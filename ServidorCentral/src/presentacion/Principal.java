@@ -14,7 +14,8 @@
 		private JDesktopPane escritorio;
 		private ModificarDatosUsuario modificar;
 		private AltaDeEvento altaEvento;
-		
+		private RegistroAEdiciónDeEvento regAEvento;
+
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
 			Principal nuevaventana= new Principal();
@@ -25,9 +26,11 @@
 			initialice();
 			altaUsuario = new AltaDeUsuario();
 			modificar = new ModificarDatosUsuario();
+
 			altaEvento = new AltaDeEvento();
+			regAEvento = new RegistroAEdiciónDeEvento();
+
 		}
-			
 		private void initialice() {
 		
 		    javax.swing.SwingUtilities.invokeLater(()->{
@@ -83,7 +86,22 @@
 			});
 			barEventos.add(itemAltaDeEvento);
 			
+			
+			
+			JMenuItem itemRegAEvento = new JMenuItem("Registro a edición de evento");
+			itemRegAEvento.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					regAEvento = new RegistroAEdiciónDeEvento();
+					escritorio.add(regAEvento);
+					regAEvento.setVisible(true);
+				}
+				
+			});
+			barUsuarios.add(itemRegAEvento);
+			
+			
 		    });
+		    
 		}
 	}
 

@@ -10,8 +10,8 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.GridBagLayout;
 
-public class AltadeUsuario extends JInternalFrame{
-	public AltadeUsuario(){
+public class AltaDeUsuario extends JInternalFrame{
+	public AltaDeUsuario(){
 		super("Alta de Usuario", true, true, true);
 		setSize(500,300);
 		setLayout(new BorderLayout());

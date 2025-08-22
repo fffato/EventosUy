@@ -27,9 +27,11 @@ public class ModificarDatosUsuario extends JInternalFrame {
 
         
         JComboBox<String> comboBox = new JComboBox<>();
+        comboBox.setEditable(true);
         comboBox.addItem(" "); // opcion nula
         comboBox.addItem("Asistente");
         comboBox.addItem("Organizador");
+        
 
         GridBagConstraints gbc_combo = new GridBagConstraints();
         gbc_combo.insets = new Insets(0, 0, 5, 0);
@@ -66,7 +68,8 @@ public class ModificarDatosUsuario extends JInternalFrame {
         panelAsistente.add(botonCancelar);
 
         panelContenedor.add(panelAsistente, "Asistente");
-
+        
+        //Panel Organizador 
         JPanel panelOrganizador = new JPanel(new GridLayout(0, 2, 10, 10));
         panelOrganizador.add(new JLabel("Nombre:"));
         JTextField txtNombreO = new JTextField();
@@ -85,6 +88,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
         panelOrganizador.add(btnAceptarO);
         panelOrganizador.add(btnCancelarO);
 
+        
         panelContenedor.add(panelOrganizador, "Organizador");
 
         GridBagConstraints gbc_panelContenedor = new GridBagConstraints();
@@ -95,7 +99,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
         gbc_panelContenedor.weighty = 1.0;
         panelcentral.add(panelContenedor, gbc_panelContenedor);
 
-
+        //Despliegue de los campos a modificar
         comboBox.addActionListener(e -> {
             String seleccionado = (String) comboBox.getSelectedItem();
             CardLayout cl = (CardLayout) panelContenedor.getLayout();
@@ -111,6 +115,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
         // Agregar al content pane
         getContentPane().add(panelcentral, BorderLayout.CENTER);
         setVisible(true);
+        
     }
 }
 
