@@ -13,7 +13,7 @@ import java.awt.GridBagLayout;
 public class AltadeUsuario extends JInternalFrame{
 	public AltadeUsuario(){
 		super("Alta de Usuario", true, true, true);
-		setSize(600,400);
+		setSize(500,300);
 		setLayout(new BorderLayout());
 		setVisible(true);
 		
