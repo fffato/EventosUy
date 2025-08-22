@@ -10,9 +10,11 @@
 
 	public class Principal {
 
-		private AltadeUsuario alta;
+		private AltaDeUsuario altaUsuario;
 		private JDesktopPane escritorio;
 		private ModificarDatosUsuario modificar;
+		private AltaDeEvento altaEvento;
+		
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
 			Principal nuevaventana= new Principal();
@@ -21,8 +23,9 @@
 		public Principal() {/////ES EL MAIN
 		    //ICU= Fabrica.getIControladorUsuario();
 			initialice();
-			alta= new AltadeUsuario();
+			altaUsuario = new AltaDeUsuario();
 			modificar = new ModificarDatosUsuario();
+			altaEvento = new AltaDeEvento();
 		}
 			
 		private void initialice() {
@@ -41,45 +44,44 @@
 			JMenuBar menu= new JMenuBar();
 			ventana.setJMenuBar(menu);
 			
-			JMenu enBar2= new JMenu("Sistema");
-			menu.add(enBar2);
+			JMenu barSistema= new JMenu("Sistema");
+			menu.add(barSistema);
 			
-			JMenu enBar= new JMenu("Usuarios");
-			menu.add(enBar);
+			JMenu barUsuarios = new JMenu("Usuarios");
+			menu.add(barUsuarios);
 			
-			JMenuItem itemusuarios = new JMenuItem("Alta Usuario");
-			itemusuarios.addActionListener(new ActionListener() {
+			JMenu barEventos = new JMenu("Eventos");
+			menu.add(barEventos);
+			
+			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
+			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					alta= new AltadeUsuario();
-					escritorio.add(alta);
-					alta.setVisible(true);
+					altaUsuario = new AltaDeUsuario();
+					escritorio.add(altaUsuario);
+					altaUsuario.setVisible(true);
 				}	
 			});
-			enBar.add(itemusuarios);
+			barUsuarios.add(itemAltaDeUsuario);
 			
-			
-			JMenuItem itemusuarios2 = new JMenuItem("Ver informacion");
-			//itemusuarios2.addActionListener(new ActionListener() {
-				//public void actionPerformed(ActionEvent e) {
-					//List<String> listaUsuarios = ICU.listarnicknames();
-					//ConsultaUsuario consulta = new ConsultaUsuario(ICU, listaUsuarios);
-					
-				//}
-			//}
-			enBar.add(itemusuarios2);
-			
-			JMenuItem itemusuarios3= new JMenuItem("Listar Usuarios");
-			enBar.add(itemusuarios3);
-			
-			JMenuItem itemusuarios4 = new JMenuItem("Modificar Datos Usuario");
-			itemusuarios4.addActionListener(new ActionListener() {
+			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
+			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					modificar = new ModificarDatosUsuario();
 					escritorio.add(modificar);
 					modificar.setVisible(true);
 				}
 			});
-			enBar.add(itemusuarios4);
+			barUsuarios.add(itemModificarDatosUsuario);
+			
+			JMenuItem itemAltaDeEvento = new JMenuItem("Alta de Evento");
+			itemAltaDeEvento.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					altaEvento = new AltaDeEvento();
+					escritorio.add(altaEvento);
+					altaEvento.setVisible(true);
+				}
+			});
+			barEventos.add(itemAltaDeEvento);
 			
 		    });
 		}
