@@ -1,90 +1,116 @@
 package presentacion;
-import javax.swing.JInternalFrame;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
-import javax.swing.SpinnerDateModel;
-import javax.swing.JPanel;
-import javax.swing.JButton;
-import javax.swing.JRadioButton;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
-import java.awt.Panel;
-import java.awt.Insets;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JComboBox;
-import javax.swing.JSpinner;
-public class ModificarDatosUsuario extends JInternalFrame{
-	private JButton botonAceptar2;
-	public ModificarDatosUsuario() {
-		super("Modificar datos de Usuario",true,true,true);
-		setSize(500,300);
-		getContentPane().setLayout(new BorderLayout());
-		setVisible(true);
-		JPanel panel = new JPanel(new GridLayout(0,2,10,10));
-		
 
-		JLabel label  = new JLabel("Nombre:");
-		JTextField text = new JTextField(15);
-		panel.add(label);
-		panel.add(text);	
-		
-		JLabel label2 = new JLabel("Apellido:");
-		JTextField text2 = new JTextField(15);
-		panel.add(label2);
-		panel.add(text2);
-		
-		JLabel label3 = new JLabel("Fecha de Nacimiento");
-		panel.add(label3);
-		
-		
-		
-		GridBagLayout gbl_panelcentral = new GridBagLayout();
-		gbl_panelcentral.columnWeights = new double[]{1.0};
-		JPanel panelcentral= new JPanel(gbl_panelcentral);
-		
-		JLabel lblNewLabel = new JLabel("Seleccionar Usuario");
-		GridBagConstraints gbc_lblNewLabel = new GridBagConstraints();
-		gbc_lblNewLabel.insets = new Insets(0, 0, 5, 0);
-		gbc_lblNewLabel.gridx = 0;
-		gbc_lblNewLabel.gridy = 0;
-		panelcentral.add(lblNewLabel, gbc_lblNewLabel);
-		
-		JComboBox<String> comboBox = new JComboBox<>();
-		comboBox.addItem(" ");
-		comboBox.addItem("Asistente1");
-		comboBox.addItem("Organizador1");
-		
-		GridBagConstraints gbc_comboBox = new GridBagConstraints();
-		gbc_comboBox.insets = new Insets(0, 0, 5, 0);
-		gbc_comboBox.fill = GridBagConstraints.HORIZONTAL;
-		gbc_comboBox.gridx = 0;
-		gbc_comboBox.gridy = 1;
-		panelcentral.add(comboBox, gbc_comboBox);
-		GridBagConstraints gbc_panel = new GridBagConstraints();
-		gbc_panel.gridx = 0;
-		gbc_panel.gridy = 3;
-		panelcentral.add(panel, gbc_panel);
-		
-		
-		SpinnerDateModel dateModel = new SpinnerDateModel();
-		JSpinner spinner = new JSpinner(dateModel);
-		JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spinner, "dd/MM/yyyy");
-		spinner.setEditor(dateEditor);
-		panel.add(spinner);
-		
-		JButton botonAceptar= new JButton("Aceptar");
-		panel.add(botonAceptar);
-		botonAceptar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		
-		botonAceptar2= new JButton("Cancelar");
-		panel.add(botonAceptar2);
-		getContentPane().add(panelcentral);
-	}
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class ModificarDatosUsuario extends JInternalFrame {
+    private JButton botonAceptar, botonCancelar;
+
+    public ModificarDatosUsuario() {
+        super("Modificar datos de Usuario", true, true, true, true);
+        setSize(500, 300);
+        getContentPane().setLayout(new BorderLayout());
+
+        
+        GridBagLayout gbl_panelcentral = new GridBagLayout();
+        gbl_panelcentral.columnWeights = new double[]{1.0};
+        JPanel panelcentral = new JPanel(gbl_panelcentral);
+
+        
+        JLabel lblSeleccion = new JLabel("Seleccionar tipo de usuario:");
+        GridBagConstraints gbc_lbl = new GridBagConstraints();
+        gbc_lbl.insets = new Insets(0, 0, 5, 0);
+        gbc_lbl.gridx = 0;
+        gbc_lbl.gridy = 0;
+        panelcentral.add(lblSeleccion, gbc_lbl);
+
+        
+        JComboBox<String> comboBox = new JComboBox<>();
+        comboBox.addItem(" "); // opcion nula
+        comboBox.addItem("Asistente");
+        comboBox.addItem("Organizador");
+
+        GridBagConstraints gbc_combo = new GridBagConstraints();
+        gbc_combo.insets = new Insets(0, 0, 5, 0);
+        gbc_combo.fill = GridBagConstraints.HORIZONTAL;
+        gbc_combo.gridx = 0;
+        gbc_combo.gridy = 1;
+        panelcentral.add(comboBox, gbc_combo);
+
+        JPanel panelContenedor = new JPanel(new CardLayout());
+
+        // Panel vacío 
+        JPanel panelVacio = new JPanel();
+        panelContenedor.add(panelVacio, " ");
+
+        // Panel Asistente
+        JPanel panelAsistente = new JPanel(new GridLayout(0, 2, 10, 10));
+        panelAsistente.add(new JLabel("Nombre:"));
+        JTextField txtNombreA = new JTextField();
+        panelAsistente.add(txtNombreA);
+
+        panelAsistente.add(new JLabel("Apellido:"));
+        JTextField txtApellido = new JTextField();
+        panelAsistente.add(txtApellido);
+
+        panelAsistente.add(new JLabel("Fecha de Nacimiento:"));
+        SpinnerDateModel dateModel = new SpinnerDateModel();
+        JSpinner spinnerFecha = new JSpinner(dateModel);
+        spinnerFecha.setEditor(new JSpinner.DateEditor(spinnerFecha, "dd/MM/yyyy"));
+        panelAsistente.add(spinnerFecha);
+
+        botonAceptar = new JButton("Aceptar");
+        botonCancelar = new JButton("Cancelar");
+        panelAsistente.add(botonAceptar);
+        panelAsistente.add(botonCancelar);
+
+        panelContenedor.add(panelAsistente, "Asistente");
+
+        JPanel panelOrganizador = new JPanel(new GridLayout(0, 2, 10, 10));
+        panelOrganizador.add(new JLabel("Nombre:"));
+        JTextField txtNombreO = new JTextField();
+        panelOrganizador.add(txtNombreO);
+
+        panelOrganizador.add(new JLabel("Descripción:"));
+        JTextField txtDescripcion = new JTextField();
+        panelOrganizador.add(txtDescripcion);
+
+        panelOrganizador.add(new JLabel("Link:"));
+        JTextField txtLink = new JTextField();
+        panelOrganizador.add(txtLink);
+
+        JButton btnAceptarO = new JButton("Aceptar");
+        JButton btnCancelarO = new JButton("Cancelar");
+        panelOrganizador.add(btnAceptarO);
+        panelOrganizador.add(btnCancelarO);
+
+        panelContenedor.add(panelOrganizador, "Organizador");
+
+        GridBagConstraints gbc_panelContenedor = new GridBagConstraints();
+        gbc_panelContenedor.gridx = 0;
+        gbc_panelContenedor.gridy = 2;
+        gbc_panelContenedor.fill = GridBagConstraints.BOTH;
+        gbc_panelContenedor.weightx = 1.0;
+        gbc_panelContenedor.weighty = 1.0;
+        panelcentral.add(panelContenedor, gbc_panelContenedor);
+
+
+        comboBox.addActionListener(e -> {
+            String seleccionado = (String) comboBox.getSelectedItem();
+            CardLayout cl = (CardLayout) panelContenedor.getLayout();
+            
+            if (seleccionado == null || seleccionado.equals(" ")) {
+                cl.show(panelContenedor, " "); // panel vacío
+            } else if (seleccionado.equals("Asistente")) {
+                cl.show(panelContenedor, "Asistente");
+            } else if (seleccionado.equals("Organizador")) {
+                cl.show(panelContenedor, "Organizador");
+            }
+        });
+        // Agregar al content pane
+        getContentPane().add(panelcentral, BorderLayout.CENTER);
+        setVisible(true);
+    }
 }
+
