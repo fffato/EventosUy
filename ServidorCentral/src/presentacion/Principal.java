@@ -83,6 +83,8 @@
 			});
 			enBar.add(itemusuarios4);
 			
+			
+			
 			JMenuItem itemRegAEvento = new JMenuItem("Registro a edición de evento");
 			itemRegAEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -94,6 +96,11 @@
 			});
 			
 			enBar.add(itemRegAEvento);
+			
+			
+			
+			
+			
 			
 			
 		    });
