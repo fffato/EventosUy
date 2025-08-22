@@ -12,7 +12,7 @@
 
 		private AltadeUsuario alta;
 		private JDesktopPane escritorio;
-
+		private ModificarDatosUsuario modificar;
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
 			Principal nuevaventana= new Principal();
@@ -22,6 +22,7 @@
 		    //ICU= Fabrica.getIControladorUsuario();
 			initialice();
 			alta= new AltadeUsuario();
+			modificar = new ModificarDatosUsuario();
 		}
 			
 		private void initialice() {
@@ -35,7 +36,7 @@
 			
 			escritorio = new JDesktopPane();
 			escritorio.setBackground(new Color(238, 238, 238));
-			ventana.add(escritorio);
+			ventana.getContentPane().add(escritorio);
 			
 			JMenuBar menu= new JMenuBar();
 			ventana.setJMenuBar(menu);
@@ -56,6 +57,7 @@
 			});
 			enBar.add(itemusuarios);
 			
+			
 			JMenuItem itemusuarios2 = new JMenuItem("Ver informacion");
 			//itemusuarios2.addActionListener(new ActionListener() {
 				//public void actionPerformed(ActionEvent e) {
@@ -68,6 +70,16 @@
 			
 			JMenuItem itemusuarios3= new JMenuItem("Listar Usuarios");
 			enBar.add(itemusuarios3);
+			
+			JMenuItem itemusuarios4 = new JMenuItem("Modificar Datos Usuario");
+			itemusuarios4.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					modificar = new ModificarDatosUsuario();
+					escritorio.add(modificar);
+					modificar.setVisible(true);
+				}
+			});
+			enBar.add(itemusuarios4);
 			
 		    });
 		}
