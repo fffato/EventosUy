@@ -1,0 +1,72 @@
+package logica;
+import java.util.Set;
+import java.util.HashSet;
+
+public class Institucion {
+	private int id;//unico
+	private String nombre;
+	private String website;
+	private String descripcion;
+	private Set<String> asistentes; //coleccion de identificadores de asistentes
+
+	public Institucion(String nombre, String website, String descripcion) {
+		this.nombre = nombre;
+		this.website = website;
+		this.descripcion = descripcion;
+		this.asistentes = new HashSet<>();
+		
+	}
+
+
+	public int getId() {
+		return id;
+	}
+
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+
+	public String getNombre() {
+		return nombre;
+	}
+
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+
+	public String getWebsite() {
+		return website;
+	}
+
+
+	public void setWebsite(String website) {
+		this.website = website;
+	}
+
+
+	public String getDescripcion() {
+		return descripcion;
+	}
+
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public Set<String> getAsistentes() {
+		return asistentes;
+	}
+	
+	public void setAsistentes(Set<String> asistentes) {
+		this.asistentes=asistentes;
+	}
+	
+	public void agregarAsistente(String nick) {
+		asistentes.add(nick);
+	}
+}
+
