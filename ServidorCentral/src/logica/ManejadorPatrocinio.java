@@ -12,7 +12,6 @@ public class ManejadorPatrocinio {
         this.patrocinioMap = new HashMap<>();
     }
 
-    // Preguntarle al profe si el programa es de varios hilos
     public static ManejadorPatrocinio getInstance() {
         if (instance == null) 
             instance = new ManejadorPatrocinio();
@@ -51,7 +50,7 @@ public class ManejadorPatrocinio {
 
     public List<Patrocinio> getPatrocinios(String nombreEdicion) {
         List<Patrocinio> resultado = new ArrayList<>();
-        if (nombreEdicion == null) return result;
+        if (nombreEdicion == null) return resultado;
         for (Patrocinio p : patrocinioMap.values()) {
             if (nombreEdicion.equalsIgnoreCase(p.getNombreEdicion())) {
                 resultado.add(p);
