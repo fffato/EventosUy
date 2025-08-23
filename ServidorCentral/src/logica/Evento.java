@@ -1,7 +1,6 @@
 package logica;
 
 import java.time.LocalDate;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -9,8 +8,7 @@ public class Evento {
 	private String nombre;
 	private String descripcion;
 	private String sigla;
-	private LocalDate fechaAlta;
-
+	private LocalDate fechaAlta ;
 	private Set<String> Ediciones; //los nombres de ediciones son unicos
 	private Set<String> Categorias; //nombres de categoria unicos
 	
