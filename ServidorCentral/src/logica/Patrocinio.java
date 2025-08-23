@@ -11,7 +11,7 @@ public class Patrocinio {
     private BigDecimal aporte;
     private String codigoPromocional;
     private LocalDate fecha;
-    private Date maxEntradasPatrocinadas;
+    private int maxEntradasPatrocinadas;
     private NivelPatrocinio nivel;
 
     public Patrocinio() {
