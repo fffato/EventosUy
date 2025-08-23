@@ -78,7 +78,7 @@ public class Evento {
 	}
 	
 	public String toString() {
-		return "Evento: "+nombre+"Sigla: "+sigla+"Descripcion: "+descripcion;
+		return "Evento: "+nombre+" Sigla: "+sigla+" Descripcion: "+descripcion;
 	}
 
 	

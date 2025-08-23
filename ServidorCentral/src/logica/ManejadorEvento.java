@@ -41,6 +41,10 @@ public class ManejadorEvento {
 		
 	}
 	
+	public void Clear() {// agregada para facilitar el testing 
+		Eventos.clear();
+	}
+	
 	
 	
 }
