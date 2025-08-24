@@ -67,7 +67,8 @@ public class TipoRegistro {
     }
 
     public String toString() {
-        return "TipoRegistro: "+ nombre +", id:" + id + ", edicion:" + nombreEdicion;
+        return "TipoRegistro: " + nombre + ", id:" + id + ", edicion:" + nombreEdicion;
     }
+
 }
 
