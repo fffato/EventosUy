@@ -1,6 +1,7 @@
 package logica;
 import java.util.Map;
 import java.util.HashMap;
+import java.time.LocalDate;
 
 public class ManejadorUsuario {
 	private static ManejadorUsuario instance= null;
@@ -19,6 +20,16 @@ public class ManejadorUsuario {
 	
 	public void agregarUsuario(Usuario Usuario) {
 		usuarios.put(Usuario.getNickname(),Usuario);
+	}
+	
+	public void crearOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite) {
+		Organizador organizador= new Organizador(nickname, nombre, mail, descripcion, webSite);
+		agregarUsuario(organizador);
+	}
+	
+	public void crearAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion) {
+		Asistente asistente= new Asistente(nickname, nombre, mail, apellido, fechaNac, idInstitucion);
+		agregarUsuario(asistente);
 	}
 
 	public void borrarUsuario(String nickname) {
