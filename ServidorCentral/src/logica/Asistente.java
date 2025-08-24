@@ -1,6 +1,10 @@
 package logica;
 import java.time.LocalDate;
 import java.util.List;
+
+import datatypes.DTAsistente;
+import java.util.stream.Collectors;
+
 import java.util.ArrayList;
 
 public class Asistente extends Usuario{
@@ -43,14 +47,19 @@ public class Asistente extends Usuario{
 		this.idInstitucion= idInstitucion;
 	}
 	
-	public List<Registro> getRegistros(ManejadorRegistro manejador){
+	public List<Registro> getRegistros(){
 		//return idRegistros;
-		return manejador.getRegistrosDeAsistente(this.getNickname());
+		return ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
 	}
 	
-	public void setRegistros(ManejadorRegistro manejador,Integer idRegistro) {
-		//idRegistros.add(idRegistro);
-		manejador.agregarRegistroAsistente(idRegistro);
+	public List<Integer> getIdsRegistros() {
+	    List<Registro> registros = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
+
+	    return registros.stream().map(Registro::getId).collect(Collectors.toList());
+	}
+	
+	public DTAsistente getDT() {
+		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
 	}
 	
 }
