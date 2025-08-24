@@ -3,6 +3,7 @@ package test;
 import org.junit.jupiter.api.Test;
 
 import datatypes.NivelPatrocinio;
+import datatypes.DTPatrocinio;
 
 import logica.Patrocinio;
 
@@ -62,5 +63,34 @@ class PatrocinioTest {
         assertEquals(100, p.getMaxEntradasPatrocinadas());
         assertEquals(NivelPatrocinio.ORO, p.getNivel());
     }
+
+    @Test
+    void testGetDt() {
+        LocalDate fecha = LocalDate.of(2025, 8, 23);
+        int maxentradas = 50;
+        NivelPatrocinio nivel = NivelPatrocinio.PLATA;
+        Patrocinio p = new Patrocinio(
+                1,
+                100,
+                "edicion2025",
+                new BigDecimal("1500.50"),
+                "promo2025",
+                fecha,
+                maxentradas,
+                nivel
+        );
+
+        DTPatrocinio dt = p.getDT();
+
+        assertEquals(dt.getId(), p.getId());
+        assertEquals(dt.getIdInstitucion(), p.getIdInstitucion());
+        assertEquals(dt.getNombreEdicion(), p.getNombreEdicion());
+        assertEquals(dt.getAporte(), p.getAporte());
+        assertEquals(dt.getCodigoPromocional(), p.getCodigoPromocional());
+        assertEquals(dt.getFecha(), p.getFecha());
+        assertEquals(dt.getMaxEntradasPatrocinadas(), p.getMaxEntradasPatrocinadas());
+        assertEquals(dt.getNivel(), p.getNivel());
+    }
+
 }
 
