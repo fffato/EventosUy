@@ -1,5 +1,9 @@
 package logica;
 import java.util.List;
+
+import datatypes.DTAsistente;
+import datatypes.DTOrganizador;
+
 import java.util.ArrayList;
 
 public class Organizador extends Usuario{
@@ -43,5 +47,9 @@ public class Organizador extends Usuario{
 
 	public void setEdiciones(List<String> nombreEdiciones) {
 		this.nombreEdiciones = nombreEdiciones;
+	}
+	
+	public DTOrganizador getDT() {
+		return new DTOrganizador(this.nickname, this.nombre, this.mail, this.descripcion, this.webSite, this.getEdiciones());
 	}
 }
