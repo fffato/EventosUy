@@ -34,10 +34,6 @@ public class Patrocinio {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public int getIdInstitucion() {
         return idInstitucion;
     }
