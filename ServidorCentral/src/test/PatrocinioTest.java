@@ -36,7 +36,7 @@ class PatrocinioTest {
         assertEquals(new BigDecimal("1500.50"), p.getAporte());
         assertEquals("PROMO2025", p.getCodigoPromocional());
         assertEquals(fecha, p.getFecha());
-        assertEquals(50, p.getMaxEntradasPatrocinadas());
+        assertEquals(maxEntradas, p.getMaxEntradasPatrocinadas());
         assertEquals(nivel, p.getNivel());
     }
 
