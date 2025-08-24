@@ -26,8 +26,15 @@ public class ManejadorRegistro {
         return instance;
     }
 
-    public void addRegistro(Registro registro) {
-        this.registros.put(registro.getId(), registro);
+    public int addRegistro(int idPatrocinio, int idTipoRegistro,
+            String nicknameAsistente, String nombreEdicion,
+            BigDecimal costo, LocalDateTime fecha) {
+    	Registro r = new Registro(this.firstAvailableId, idPatrocinio, 
+    			idTipoRegistro, nicknameAsistente, 
+    			nombreEdicion, costo, fecha);
+    	this.registros.put(r.getId(), r);
+    	this.firstAvailableId++;
+    	return r.getId();
     }
 
     public Registro getRegistroById(int id) {
@@ -52,12 +59,5 @@ public class ManejadorRegistro {
 
     public List<Registro> getRegistros() {
         return new ArrayList<>(this.registros.values());
-    }
-    
-    public void crear(int id, int idPatrocinio, int idTipoRegistro,
-            String nicknameAsistente, String nombreEdicion,
-            BigDecimal costo, LocalDateTime fecha) {
-    	Registro r = new Registro(id, idPatrocinio, idTipoRegistro, nicknameAsistente, nombreEdicion, costo, fecha);
-    	this.registros.put(r.getId(), r);
     }
 }
