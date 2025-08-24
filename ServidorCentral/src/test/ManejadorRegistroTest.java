@@ -21,18 +21,6 @@ public class ManejadorRegistroTest {
         manejador.clear();
     }
 
-    private Registro crearRegistro(int id, String nickname, String edicion) {
-        return new Registro(
-                id,
-                1,                // idPatrocinio
-                1,                // idTipoRegistro
-                nickname,
-                edicion,
-                new BigDecimal("100.50"),
-                LocalDateTime.now()
-        );
-    }
-
     @Test
     public void testSingleton() {
         ManejadorRegistro m1 = ManejadorRegistro.getInstance();
