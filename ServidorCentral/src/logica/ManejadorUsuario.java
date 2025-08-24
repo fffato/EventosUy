@@ -4,7 +4,6 @@ import java.util.HashMap;
 
 public class ManejadorUsuario {
 	private static ManejadorUsuario instance= null;
-
 	private Map<String, Usuario> usuarios;
 	
 	private ManejadorUsuario(){
