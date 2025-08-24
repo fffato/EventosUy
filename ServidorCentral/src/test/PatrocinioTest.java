@@ -44,7 +44,6 @@ class PatrocinioTest {
     void testSetters() {
         Patrocinio p = new Patrocinio();
 
-        p.setId(5);
         p.setIdInstitucion(200);
         p.setNombreEdicion("TestEdition");
         p.setAporte(new BigDecimal("99.99"));
@@ -54,7 +53,6 @@ class PatrocinioTest {
         p.setMaxEntradasPatrocinadas(100);
         p.setNivel(NivelPatrocinio.ORO);
 
-        assertEquals(5, p.getId());
         assertEquals(200, p.getIdInstitucion());
         assertEquals("TestEdition", p.getNombreEdicion());
         assertEquals(new BigDecimal("99.99"), p.getAporte());
