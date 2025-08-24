@@ -4,12 +4,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import datatypes.NivelPatrocinio;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 public class ManejadorPatrocinio {
     private final HashMap<Integer, Patrocinio> patrocinioMap;
     private static ManejadorPatrocinio instance;
+    private int firstAvailableId;
 
     private ManejadorPatrocinio() {
         this.patrocinioMap = new HashMap<>();
+        this.firstAvailableId = 1;
     }
 
     public static ManejadorPatrocinio getInstance() {
@@ -18,9 +25,15 @@ public class ManejadorPatrocinio {
         return instance;
     }
 
-    public void addPatrocinio(Patrocinio p) {
-        if (p == null) throw new IllegalArgumentException("Patrocinio no puede ser null");
+    public int addPatrocinio(int idInstitucion, String nombreEdicion, BigDecimal aporte,
+                      String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
+                      NivelPatrocinio nivel) {
+        Patrocinio p = new Patrocinio(this.firstAvailableId, idInstitucion, nombreEdicion, aporte,
+                      codigoPromocional, fecha, maxEntradasPatrocinadas, 
+                      nivel);
         patrocinioMap.put(p.getId(), p);
+        this.firstAvailableId++;
+        return p.getId();
     }
 
     public boolean removePatrocinio(int id) {
