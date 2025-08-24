@@ -21,18 +21,6 @@ public class ManejadorRegistroTest {
         manejador.clear();
     }
 
-    private Registro crearRegistro(int id, String nickname, String edicion) {
-        return new Registro(
-                id,
-                1,                // idPatrocinio
-                1,                // idTipoRegistro
-                nickname,
-                edicion,
-                new BigDecimal("100.50"),
-                LocalDateTime.now()
-        );
-    }
-
     @Test
     public void testSingleton() {
         ManejadorRegistro m1 = ManejadorRegistro.getInstance();
@@ -42,10 +30,9 @@ public class ManejadorRegistroTest {
 
     @Test
     public void testAddAndGetRegistroById() {
-        Registro r1 = crearRegistro(1, "user1", "EdicionA");
-        manejador.addRegistro(r1);
+        int id = manejador.addRegistro(1, 1, "user1", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
 
-        Registro obtenido = manejador.getRegistroById(1);
+        Registro obtenido = manejador.getRegistroById(id);
         assertNotNull(obtenido);
         assertEquals("user1", obtenido.getNicknameAsistente());
         assertEquals("EdicionA", obtenido.getNombreEdicion());
@@ -58,13 +45,9 @@ public class ManejadorRegistroTest {
 
     @Test
     public void testGetRegistrosDeAsistente() {
-        Registro r1 = crearRegistro(1, "juan", "EdicionA");
-        Registro r2 = crearRegistro(2, "maria", "EdicionB");
-        Registro r3 = crearRegistro(3, "juan", "EdicionC");
-
-        manejador.addRegistro(r1);
-        manejador.addRegistro(r2);
-        manejador.addRegistro(r3);
+        manejador.addRegistro(1, 1, "juan", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
+        manejador.addRegistro(1, 1, "maria", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
+        manejador.addRegistro(1, 1, "juan", "EdicionC", new BigDecimal("10.5"), LocalDateTime.now());
 
         List<Registro> registrosJuan = manejador.getRegistrosDeAsistente("juan");
         assertEquals(2, registrosJuan.size());
@@ -73,13 +56,9 @@ public class ManejadorRegistroTest {
 
     @Test
     public void testGetRegistrosDeEdicion() {
-        Registro r1 = crearRegistro(1, "juan", "EdicionA");
-        Registro r2 = crearRegistro(2, "maria", "EdicionA");
-        Registro r3 = crearRegistro(3, "pedro", "EdicionB");
-
-        manejador.addRegistro(r1);
-        manejador.addRegistro(r2);
-        manejador.addRegistro(r3);
+        manejador.addRegistro(1, 1, "juan", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
+        manejador.addRegistro(2, 1, "maria", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
+        manejador.addRegistro(3, 2, "pedro", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
 
         List<Registro> registrosEdicionA = manejador.getRegistrosDeEdicion("EdicionA");
         assertEquals(2, registrosEdicionA.size());
@@ -88,11 +67,8 @@ public class ManejadorRegistroTest {
 
     @Test
     public void testGetRegistros() {
-        Registro r1 = crearRegistro(1, "juan", "EdicionA");
-        Registro r2 = crearRegistro(2, "maria", "EdicionB");
-
-        manejador.addRegistro(r1);
-        manejador.addRegistro(r2);
+        manejador.addRegistro(1, 1, "juan", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
+        manejador.addRegistro(3, 2, "pedro", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
 
         List<Registro> registros = manejador.getRegistros();
         assertEquals(2, registros.size());
@@ -100,24 +76,19 @@ public class ManejadorRegistroTest {
 
     @Test
     public void testClear() {
-        Registro r1 = crearRegistro(1, "juan", "EdicionA");
-        manejador.addRegistro(r1);
-
+        manejador.addRegistro(1, 1, "juan", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
+        
         assertFalse(manejador.getRegistros().isEmpty());
 
         manejador.clear();
         assertTrue(manejador.getRegistros().isEmpty(), "Después de clear debe estar vacío");
     }
-
+    
     @Test
-    public void testAddRegistroSobrescribeSiIdExiste() {
-        Registro r1 = crearRegistro(1, "juan", "EdicionA");
-        Registro r2 = crearRegistro(1, "maria", "EdicionB");
-
-        manejador.addRegistro(r1);
-        manejador.addRegistro(r2);
-
-        Registro obtenido = manejador.getRegistroById(1);
-        assertEquals("maria", obtenido.getNicknameAsistente(), "Debe sobrescribir el registro anterior con el mismo id");
+    public void testCrear() {
+    	int id = manejador.addRegistro(1, 1, "pedro", "EdicionX", new BigDecimal("10.5"), LocalDateTime.now());
+    	Registro r = manejador.getRegistroById(id);
+    	assertNotNull(r);
+    	
     }
 }

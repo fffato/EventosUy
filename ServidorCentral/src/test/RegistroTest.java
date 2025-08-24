@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 
 import logica.Registro;
 
+import datatypes.DTRegistro;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class RegistroTest {
@@ -62,5 +64,21 @@ class RegistroTest {
 
         assertThrows(NoSuchMethodException.class,
                 () -> Registro.class.getDeclaredMethod("setId", int.class));
+    }
+    
+    @Test
+    void testGetDTRegistro() {
+    	LocalDateTime fecha = LocalDateTime.now();
+    	Registro r = new Registro(5, 50, 60, "nick", "EdicionX",
+                new BigDecimal("10.00"), fecha);
+    	
+    	DTRegistro dt = r.getDTRegistro();
+    	assertEquals(5, dt.getId());
+    	assertEquals(50, dt.getIdPatrocinio());
+    	assertEquals(60, dt.getIdTipoRegistro());
+    	assertEquals("nick", dt.getNicknameAsistente());
+    	assertEquals("EdicionX", dt.getNombreEdicion());
+    	assertEquals(new BigDecimal("10.00"), dt.getCosto());
+    	assertEquals(fecha, dt.getFecha());
     }
 }
