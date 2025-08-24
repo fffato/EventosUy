@@ -3,6 +3,8 @@ package logica;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import datatypes.DTRegistro;
+
 public class Registro {
     private int id;
     private int idPatrocinio;
@@ -77,5 +79,11 @@ public class Registro {
 
     public void setFecha(LocalDateTime fecha) {
         this.fecha = fecha;
+    }
+    
+    public DTRegistro getDTRegistro() {
+    	return new DTRegistro(this.id, this.idPatrocinio, this.idTipoRegistro,
+                this.nicknameAsistente, this.nombreEdicion,
+                this.costo, this.fecha);
     }
 }
