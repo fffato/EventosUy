@@ -1,7 +1,5 @@
 package logica;
 import java.util.List;
-
-import datatypes.DTAsistente;
 import datatypes.DTOrganizador;
 
 import java.util.ArrayList;
