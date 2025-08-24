@@ -33,11 +33,11 @@ public class Edicion {
     	return tiposRegistro.remove(idTipo); 
     }
     
-    public Set<Integer> getTiposRegistroIds() { 
+    public Set<Integer> getTiposRegistroIds() { //devuelve ids
     	return Set.copyOf(tiposRegistro); 
     }
 
-    public List<TipoRegistro> getTiposRegistro() {
+    public List<TipoRegistro> getTiposRegistro() { //devuelve los tiporegistro
         var manejador = ManejadorTipoRegistro.getInstance();
         var out = new ArrayList<TipoRegistro>(tiposRegistro.size());
         
