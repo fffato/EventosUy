@@ -1,6 +1,8 @@
 package logica;
 
 import datatypes.NivelPatrocinio;
+import datatypes.DTPatrocinio;
+
 import java.time.LocalDate;
 import java.math.BigDecimal;
 
@@ -88,6 +90,12 @@ public class Patrocinio {
 
     public void setNivel(NivelPatrocinio nivel) {
         this.nivel = nivel;
+    }
+
+    public DTPatrocinio getDT() {
+        return new DTPatrocinio(this.id, this.idInstitucion, this.nombreEdicion, this.aporte,
+                      this.codigoPromocional, this.fecha, this.maxEntradasPatrocinadas, 
+                      this.nivel);
     }
 }
 
