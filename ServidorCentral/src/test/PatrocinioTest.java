@@ -61,12 +61,12 @@ class PatrocinioTest {
         assertEquals(100, p.getMaxEntradasPatrocinadas());
         assertEquals(NivelPatrocinio.ORO, p.getNivel());
     }
-
+    
     @Test
     void testGetDt() {
         LocalDate fecha = LocalDate.of(2025, 8, 23);
         int maxentradas = 50;
-        NivelPatrocinio nivel = NivelPatrocinio.PLATA;
+        NivelPatrocinio nivel = NivelPatrocinio.PLATA; 
         Patrocinio p = new Patrocinio(
                 1,
                 100,
