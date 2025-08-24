@@ -10,7 +10,7 @@ import java.time.LocalDate;
 class AsistenteTest{
 	@Test
 	
-	void verificarConstructoryGetters(){
+	void verificarConstructorGettersySetters(){
 		
 		Asistente crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
 	//get nickname
@@ -25,6 +25,7 @@ class AsistenteTest{
 	assertEquals(LocalDate.of(2004, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
 	//get id institucion
 	assertEquals(10, crearAsistente.getIdInstitucion(), "El id esta mal.");
+	
 	//getDT
 	DTAsistente dtA= crearAsistente.getDT();
 	assertEquals("asistente1", dtA.getNickname(), "El dtA devuelve mal el Nickname");
@@ -34,6 +35,12 @@ class AsistenteTest{
 	assertEquals(LocalDate.of(2004, 01, 8), dtA.getFechaNac(), "El dtA devuelve mal la fecha de nacimiento");
 	assertEquals(10, dtA.getIdInstitucion(), "El dtA devuelve mal el id de la institucion");
 	
+	crearAsistente.setApellido("Pereyra");
+	assertEquals("Pereyra", crearAsistente.getApellido(), "El apellido esta mal.");
+	crearAsistente.setFechaNac(LocalDate.of(2005,01,8));
+	assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
+	crearAsistente.setIdInstitucion(29);
+	assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
 	
 }
 }
