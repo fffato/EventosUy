@@ -10,11 +10,13 @@ import java.util.stream.Collectors;
 
 public class ManejadorRegistro {
     private static ManejadorRegistro instance;
+    private int firstAvailableId;
 
     private Map<Integer, Registro> registros;
 
     private ManejadorRegistro() {
         this.registros = new HashMap<>();
+        this.firstAvailableId = 1;
     }
 
     public static ManejadorRegistro getInstance() {
