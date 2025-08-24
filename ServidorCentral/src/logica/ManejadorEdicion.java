@@ -1,5 +1,6 @@
 package logica;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,17 +20,26 @@ public class ManejadorEdicion {
 
     public void agregar(Edicion ed) {
         String key = ed.getNombre();
-        if (ediciones.containsKey(key)) {
-            throw new IllegalArgumentException("Ya existe una edición con nombre: " + key);
-        }
         ediciones.put(key, ed);
     }
+    
+    public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
+            String ciudad, String pais) {
+    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais);
+    	agregar(edi);
+    }
 
-    public boolean existe(String nombre) { return ediciones.containsKey(nombre); }
+    public boolean existe(String nombre) { 
+    	return ediciones.containsKey(nombre); 
+    }
 
-    public Edicion get(String nombre) { return ediciones.get(nombre); }
+    public Edicion get(String nombre) {
+    	return ediciones.get(nombre); 
+    }
 
-    public void borrar(String nombre) { ediciones.remove(nombre); }
+    public void borrar(String nombre) { 
+    	ediciones.remove(nombre); 
+    }
 
     public Map<String, Edicion> getTodos() {
         return Map.copyOf(ediciones);
