@@ -26,8 +26,6 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
 
-
-
 public class ControladorEventoImpl implements ControladorEvento {
 
 	public ControladorEventoImpl() {}
@@ -134,5 +132,13 @@ public class ControladorEventoImpl implements ControladorEvento {
         ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
     }
 	
+	public boolean existeEvento() { return true;} //prueba para los merge)
+    
+    public void AltaRegistroAEvento(string nicknameAsistente, string nombreEdicion, int idTipoRegistro) {
+        int NO_PATROCINIO = -1;
+        
+        ManejadorTipoRegsitro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
+        DTTipoRegistro dt = mjdrTipoRegistro.getDt(idTipoRegistro);
+    }
 }
 
