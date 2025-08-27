@@ -1,11 +1,16 @@
 package test;
 import logica.Asistente;
+import logica.ManejadorRegistro;
+import logica.Registro;
 import datatypes.DTAsistente;
 import datatypes.DTUsuario;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 class AsistenteTest{
 	@Test
@@ -41,6 +46,20 @@ class AsistenteTest{
 	assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
 	crearAsistente.setIdInstitucion(29);
 	assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
+	
+	ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
+	int id1 = manejadorRegistro.addRegistro(100, 1, "asistente1", "Edicion1",
+            new BigDecimal("50.00"), LocalDateTime.now());
+    int id2 = manejadorRegistro.addRegistro(101, 2, "asistente1", "Edicion2",
+            new BigDecimal("75.00"), LocalDateTime.now());
+    List<Registro> registros = crearAsistente.getRegistros();
+    assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
+    for (Registro r : registros) {
+        assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
+    }
+
+    assertTrue(registros.stream().anyMatch(r -> r.getId() == id1), "Debe contener el ID del primer registro");
+    assertTrue(registros.stream().anyMatch(r -> r.getId() == id2), "Debe contener el ID del segundo registro");
 	
 }
 }

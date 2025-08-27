@@ -18,7 +18,7 @@ public abstract class Usuario {
 		
 		public void setNickname(String nickname) {
 			this.nickname=nickname;
-		}
+		} 
 		
 		public String getNombre() {
 			return this.nombre;
