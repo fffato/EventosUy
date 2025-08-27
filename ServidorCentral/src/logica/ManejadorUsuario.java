@@ -1,5 +1,8 @@
 package logica;
 import java.util.Map;
+
+import datatypes.DTUsuario;
+
 import java.util.HashMap;
 import java.time.LocalDate;
 
@@ -40,8 +43,14 @@ public class ManejadorUsuario {
 		return usuarios.get(nickname);
 	}
 	
-	public Map<String, Usuario> getUsuarios() {
-		return usuarios;
+	public Map<String, DTUsuario> getUsuarios() {
+		Map<String, DTUsuario> dt= new HashMap<>();
+		for (Map.Entry<String,Usuario> entry: usuarios.entrySet()) {
+			String key = entry.getKey();
+			Usuario u = entry.getValue();
+			dt.put(key, u.getDT());	
+		}
+		return dt;
 		
 	}
 
@@ -58,5 +67,37 @@ public class ManejadorUsuario {
 		return usuarios.containsKey(nickname);
 	}
 	
-
+	public boolean existeMail(String mail) {
+		for (Usuario u: usuarios.values()) {
+			if (u.getMail().equalsIgnoreCase(mail)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	public void reset() {
+	    usuarios.clear(); 
+	}
+	
+	public void modificarDatosAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
+		Usuario u= usuarios.get(nickname);
+		if (u!= null & u instanceof Asistente) {
+		    Asistente o= (Asistente) u;
+			o.setNickname(nickname);
+			o.setNombre(nombre);
+			o.setApellido(apellido);
+			o.setFechaNac(fechaNacimiento);
+		}
+	}
+	
+	public void modificarDatosOrganizador(String nickname, String nombre, String descripcion, String webSite) {
+		Usuario u= usuarios.get(nickname);
+		if (u!= null & u instanceof Organizador) {
+		    Organizador o= (Organizador) u;
+			o.setNickname(nickname);
+			o.setNombre(nombre);
+			o.setDescripcion(descripcion);
+			o.setWebSite(webSite);
+		}
+}
 }
