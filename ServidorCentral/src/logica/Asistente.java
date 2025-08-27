@@ -46,20 +46,21 @@ public class Asistente extends Usuario{
 	public void setIdInstitucion (Integer idInstitucion) {
 		this.idInstitucion= idInstitucion;
 	}
-	
+	/*
 	public List<Registro> getRegistros(){
 		//return idRegistros;
 		return ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
 	}
 	
 	public List<Integer> getIdsRegistros() {
-	    List<Registro> registros = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
-
+	    List<Registro> registros  = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
+ 
 	    return registros.stream().map(Registro::getId).collect(Collectors.toList());
 	}
 	
+	
 	public DTAsistente getDT() {
 		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
-	}
+	}*/
 	
 }
