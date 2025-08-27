@@ -8,9 +8,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 import logica.ManejadorPatrocinio;
-import logica.Patrocinio;
 
 import datatypes.NivelPatrocinio;
+import datatypes.DTPatrocinio;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,14 +20,8 @@ class ManejadorPatrocinioTest {
 
     @BeforeEach
     void setUp() {
-        manejador = ManejadorPatrocinio.getInstance();
-
-        for (Patrocinio p : manejador.getPatrocinios("")) {
-            manejador.removePatrocinio(p.getId());
-        }
-        for (Patrocinio p : manejador.getPatrocinios(1)) {
-            manejador.removePatrocinio(p.getId());
-        }
+        this.manejador = ManejadorPatrocinio.getInstance();
+        manejador.clear();
     }
 
     private int crearPatrocinio(int idInstitucion, String nombreEdicion, NivelPatrocinio nivel) {
@@ -51,11 +45,11 @@ class ManejadorPatrocinioTest {
 
     @Test
     void testAddAndGetByIdInstitucionYEdicion() {
-        int id = crearPatrocinio(10, "EdicionX", NivelPatrocinio.ORO);
+        int p = crearPatrocinio(10, "EdicionX", NivelPatrocinio.ORO);
 
-        Patrocinio buscado = manejador.getPatrocinio(10, "EdicionX");
+        DTPatrocinio buscado = manejador.getPatrocinio(10, "EdicionX");
         assertNotNull(buscado);
-        assertEquals(id, buscado.getId());
+        assertEquals(p, buscado.getId());
     }
 
     @Test
@@ -63,26 +57,27 @@ class ManejadorPatrocinioTest {
         crearPatrocinio(20, "EdicionA", NivelPatrocinio.PLATA);
         crearPatrocinio(20, "EdicionB", NivelPatrocinio.ORO);
 
-        List<Patrocinio> lista = manejador.getPatrocinios(20);
+        List<DTPatrocinio> lista = manejador.getPatrociniosPorIdInstitucion(20);
         assertEquals(2, lista.size());
     }
 
     @Test
     void testGetPatrociniosByNombreEdicion() {
-        int id = crearPatrocinio(30, "EdicionEspecial", NivelPatrocinio.PLATA);
+        int p = crearPatrocinio(30, "EdicionEspecial", NivelPatrocinio.PLATA);
 
-        List<Patrocinio> lista = manejador.getPatrocinios("EdicionEspecial");
+        List<DTPatrocinio> lista = manejador.getPatrociniosPorNombreEdicion("EdicionEspecial");
         assertEquals(1, lista.size());
-        assertEquals(id, lista.get(0).getId());
+        assertEquals(p, lista.get(0).getId());
     }
 
     @Test
     void testRemovePatrocinio() {
-        int id = crearPatrocinio(40, "EdicionRemove", NivelPatrocinio.BRONCE);
+        int p = crearPatrocinio(40, "EdicionRemove", NivelPatrocinio.BRONCE);
 
-        boolean removed = manejador.removePatrocinio(id);
+        boolean removed = manejador.removePatrocinio(p);
         assertTrue(removed);
 
         assertNull(manejador.getPatrocinio(40, "EdicionRemove"));
     }
 }
+

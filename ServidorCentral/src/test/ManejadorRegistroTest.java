@@ -1,13 +1,14 @@
 package test;
 
 import logica.ManejadorRegistro;
-import logica.Registro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import datatypes.DTRegistro;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,7 +33,7 @@ public class ManejadorRegistroTest {
     public void testAddAndGetRegistroById() {
         int id = manejador.addRegistro(1, 1, "user1", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
 
-        Registro obtenido = manejador.getRegistroById(id);
+        DTRegistro obtenido = manejador.getRegistroById(id);
         assertNotNull(obtenido);
         assertEquals("user1", obtenido.getNicknameAsistente());
         assertEquals("EdicionA", obtenido.getNombreEdicion());
@@ -49,7 +50,7 @@ public class ManejadorRegistroTest {
         manejador.addRegistro(1, 1, "maria", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
         manejador.addRegistro(1, 1, "juan", "EdicionC", new BigDecimal("10.5"), LocalDateTime.now());
 
-        List<Registro> registrosJuan = manejador.getRegistrosDeAsistente("juan");
+        List<DTRegistro> registrosJuan = manejador.getRegistrosDeAsistente("juan");
         assertEquals(2, registrosJuan.size());
         assertTrue(registrosJuan.stream().allMatch(r -> r.getNicknameAsistente().equalsIgnoreCase("juan")));
     }
@@ -60,7 +61,7 @@ public class ManejadorRegistroTest {
         manejador.addRegistro(2, 1, "maria", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
         manejador.addRegistro(3, 2, "pedro", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
 
-        List<Registro> registrosEdicionA = manejador.getRegistrosDeEdicion("EdicionA");
+        List<DTRegistro> registrosEdicionA = manejador.getRegistrosDeEdicion("EdicionA");
         assertEquals(2, registrosEdicionA.size());
         assertTrue(registrosEdicionA.stream().allMatch(r -> r.getNombreEdicion().equalsIgnoreCase("EdicionA")));
     }
@@ -70,7 +71,7 @@ public class ManejadorRegistroTest {
         manejador.addRegistro(1, 1, "juan", "EdicionA", new BigDecimal("10.5"), LocalDateTime.now());
         manejador.addRegistro(3, 2, "pedro", "EdicionB", new BigDecimal("10.5"), LocalDateTime.now());
 
-        List<Registro> registros = manejador.getRegistros();
+        List<DTRegistro> registros = manejador.getRegistros();
         assertEquals(2, registros.size());
     }
 
@@ -87,7 +88,7 @@ public class ManejadorRegistroTest {
     @Test
     public void testCrear() {
     	int id = manejador.addRegistro(1, 1, "pedro", "EdicionX", new BigDecimal("10.5"), LocalDateTime.now());
-    	Registro r = manejador.getRegistroById(id);
+    	DTRegistro r = manejador.getRegistroById(id);
     	assertNotNull(r);
     	
     }
