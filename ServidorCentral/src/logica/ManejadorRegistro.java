@@ -1,5 +1,7 @@
 package logica;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -8,11 +10,13 @@ import java.util.stream.Collectors;
 
 public class ManejadorRegistro {
     private static ManejadorRegistro instance;
+    private int firstAvailableId;
 
     private Map<Integer, Registro> registros;
 
     private ManejadorRegistro() {
         this.registros = new HashMap<>();
+        this.firstAvailableId = 1;
     }
 
     public static ManejadorRegistro getInstance() {
@@ -22,8 +26,15 @@ public class ManejadorRegistro {
         return instance;
     }
 
-    public void addRegistro(Registro registro) {
-        this.registros.put(registro.getId(), registro);
+    public int addRegistro(int idPatrocinio, int idTipoRegistro,
+            String nicknameAsistente, String nombreEdicion,
+            BigDecimal costo, LocalDateTime fecha) {
+    	Registro r = new Registro(this.firstAvailableId, idPatrocinio, 
+    			idTipoRegistro, nicknameAsistente, 
+    			nombreEdicion, costo, fecha);
+    	this.registros.put(r.getId(), r);
+    	this.firstAvailableId++;
+    	return r.getId();
     }
 
     public Registro getRegistroById(int id) {
