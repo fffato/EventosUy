@@ -61,5 +61,5 @@ public class DTTipoRegistro {
         return Integer.hashCode(id);
     }
 
-
 }
+
