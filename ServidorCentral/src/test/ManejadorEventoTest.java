@@ -13,7 +13,7 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class ManejadorEventoTest {
+class ManejadorEventoTest {  
 	
 	private ManejadorEvento m;
 
@@ -95,7 +95,7 @@ class ManejadorEventoTest {
 		assertTrue( m.Existe("Inteligencia artificial"));
 		assertFalse(m.Existe("Conferencia"));
 		
-	}
+	} 
 	@Test 
 	void testclear() {
 		Set<String> categorias = new HashSet<>();
@@ -113,4 +113,48 @@ class ManejadorEventoTest {
 		assertFalse(m.Existe("Inteligencia artificial")); //chequeo que no exista en el manejador el Evento
 		assertTrue(m.Get().isEmpty()); //chequeo que realmente quedó vacio el map
 	}
+	@Test 
+	void testAgregarYGetCategoriasEvento() {
+		Set<String> categorias = new HashSet<>();
+		categorias.add("Academico");
+		categorias.add("Robotica");
+		LocalDate fecha = LocalDate.of(2025, 8, 23);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		m.Agregar(ev);
+		assertEquals(categorias, ev.getCategorias());
+		Set<String> cats = new HashSet<>();
+		cats.add("Aprendizaje");
+		cats.add("Interactivo");
+		m.AgregarCategoriasAEvento("Inteligencia artificial", cats);
+		assertEquals(Set.of("Academico","Robotica","Aprendizaje","Interactivo"),m.GetCategoriasDeEvento("Inteligencia artificial"));
+		
+	
+	}
+	@Test 
+	void testAgregarYGetEdicionesEvento() {
+		Set<String> categorias = new HashSet<>();
+		categorias.add("Academico");
+		categorias.add("Robotica");
+		LocalDate fecha = LocalDate.of(2025, 8, 23);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		m.Agregar(ev);
+		Set<String> ediciones = new HashSet<>();
+		ediciones.add("edicion1");
+		ediciones.add("edicion2");
+		m.AgregarEdicionesAEvento("Inteligencia artificial", ediciones);
+		assertEquals(ediciones,m.GetEdicionesDeEvento("Inteligencia artificial"));
+	}
+	@Test 
+	void testCrear() {
+		Set<String> categorias = new HashSet<>();
+		categorias.add("Academico");
+		categorias.add("Robotica");
+		LocalDate fecha = LocalDate.of(2025, 8, 23);
+		m.Crear("Inteligencia Art", "Aprende de forma facil la IA", "IA", fecha, categorias);
+		assertEquals(Set.of("Academico", "Robotica"),m.GetCategoriasDeEvento("Inteligencia Art"));
+		assertTrue(m.Existe("Inteligencia Art"));
+		
+	}
+	
+	
 }
