@@ -15,10 +15,17 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Arrays;
 
-class AsistenteTest{
+<<<<<<< HEAD
+class AsistenteTest {
 	private Asistente crearAsistente;
+
+    @BeforeEach
+    void setUp() {
+        asistente = new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 1, 8), 10);
+        ManejadorRegistro.getInstance().reset(); 
+    }
+
 	@Test
-	
 	void verificarConstructorGettersySetters(){
 	    crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
         //get nickname
@@ -49,9 +56,8 @@ class AsistenteTest{
         assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
         crearAsistente.setIdInstitucion(29);
         assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
-       
     }
-
+       
     @Test
     void testConstructorYGettersSetters() {
         // Getters
@@ -124,6 +130,7 @@ class AsistenteTest{
         assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
         for (DTRegistro r : registros) {
             assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
+        }
     }
-    }
-    }
+}
+
