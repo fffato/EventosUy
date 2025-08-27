@@ -17,11 +17,9 @@ public class Asistente extends Usuario{
 		super(nickname,nombre,mail);
 		this.apellido= apellido;
 		this.fechaNac= fechaNac;
-		this.idInstitucion= idInstitucion; //o es mejor hacerlo con un setter nomas, x si no trae ninguno???
+		this.idInstitucion= idInstitucion; 
 		//this.idRegistros= new ArrayList<>();
 	}
-	
-	
 	
 	public LocalDate getFechaNac() {
 		return fechaNac;
