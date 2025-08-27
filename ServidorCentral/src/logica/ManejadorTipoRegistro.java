@@ -42,9 +42,18 @@ public class ManejadorTipoRegistro {
 		return tipos.get(id);
 	}
 
+    public DTTipoRegistro getDt(int id) {
+        tipoRegistro = tipos.get(id);
+
+        return new DTTipoRegistro(
+                tipoRegistro.getNombre(), tipoRegistro.getDescripcion(),
+                tipoRegistro.getCosto(), tipoRegistro.getCupo(),
+                tipoRegistro.getNombreEdicion()
+        );
+    }
+
 	public Map<Integer, TipoRegistro> getTodos() {
 		return Map.copyOf(tipos);
 	}
 }
-
 
