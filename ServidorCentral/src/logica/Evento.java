@@ -11,13 +11,13 @@ public class Evento {
 	private LocalDate fechaAlta ;
 	private Set<String> Ediciones; //los nombres de ediciones son unicos
 	private Set<String> Categorias; //nombres de categoria unicos
-	
+
 	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias) {
 		this.nombre = nom;
 		this.descripcion= desc;
 		this.sigla = sigla;
 		this.fechaAlta = fechaAlta;
-		this.Categorias = categorias;
+		this.Categorias = new HashSet<>(categorias);
 		this.Ediciones = new HashSet<>(); //no acepta repetidos, es mas rapido, NO se guardan en orden
 		
 	}
@@ -28,7 +28,7 @@ public class Evento {
 	}
 
 	public void setNombre(String nombre) {
-		this.nombre = nombre;
+		this.nombre = nombre; 
 	}
 
 	public String getDescripcion() {
@@ -58,23 +58,24 @@ public class Evento {
 	}
 
 
-	public Set<String> getEdiciones() {
-		return Ediciones;
+	public Set<String> getEdiciones() { //retorna un set nuevo con los mismos elementos de ediciones
+		Set<String> Edi = new HashSet<>(Ediciones);
+		return Edi;
 	}
 
 
 	public void setEdiciones(Set<String> ediciones) {
-		Ediciones = ediciones;
+		this.Ediciones = new HashSet<>(ediciones);
 	}
 
 
 	public Set<String> getCategorias() {
-		return Categorias;
+		return new HashSet<>(Categorias);
 	}
 	
 
 	public void setCategorias(Set<String> categorias) {
-		Categorias = categorias;
+		this.Categorias = new HashSet<> (categorias);
 	}
 	
 	public String toString() {
