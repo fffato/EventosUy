@@ -4,4 +4,6 @@ package logica;
 
 public interface ControladorEvento {
 
+	
+	public void AltaDeEvento();
 }

@@ -7,4 +7,6 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public ControladorEventoImpl() {}
 	
 	
+	public void AltaDeEvento() {}
+	
 }
