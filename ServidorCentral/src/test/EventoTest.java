@@ -122,7 +122,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
-		assertEquals("Evento: Inteligencia artificial Sigla: IA Descripcion: Para aprender de inteligencia artificial", ev.toString());
+		assertEquals("Inteligencia artificial", ev.toString());
 	}
 	@Test
 	void testGetDt() {

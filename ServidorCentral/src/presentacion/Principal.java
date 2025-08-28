@@ -3,7 +3,10 @@
 	import javax.swing.JMenu;
 	import javax.swing.JMenuBar;
 	import javax.swing.JMenuItem;
-	import java.awt.Color;
+
+
+
+import java.awt.Color;
 	import javax.swing.JDesktopPane;
 	import java.awt.event.ActionEvent;
 	import java.awt.event.ActionListener;
@@ -15,6 +18,7 @@
 		private ModificarDatosUsuario modificar;
 		private AltaDeEvento altaEvento;
 		private RegistroAEdiciónDeEvento regAEvento;
+		private ConsultaDeEvento consultaevent;
 
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
@@ -23,12 +27,14 @@
 		
 		public Principal() {/////ES EL MAIN
 		    //ICU= Fabrica.getIControladorUsuario();
+			
 			initialice();
 			altaUsuario = new AltaDeUsuario();
 			modificar = new ModificarDatosUsuario();
 
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
+			consultaevent = new ConsultaDeEvento();
 
 		}
 		private void initialice() {
@@ -99,6 +105,16 @@
 			});
 			barUsuarios.add(itemRegAEvento);
 			
+			
+			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de evento");
+			itemConsultaEvent.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					consultaevent = new ConsultaDeEvento();
+					escritorio.add(consultaevent);
+					consultaevent.setVisible(true);
+				}
+			});
+			barEventos.add(itemConsultaEvent);
 			
 		    });
 		    

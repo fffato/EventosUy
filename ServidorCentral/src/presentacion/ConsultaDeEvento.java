@@ -1,0 +1,167 @@
+package presentacion;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+import logica.ControladorEvento;
+
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+@SuppressWarnings("serial")
+public class ConsultaDeEvento extends JInternalFrame {
+	//ControladorEvento ctrlEvent;
+	private JTextField txfnombre;
+	private JTextField txfSigla;
+	private JTextArea txAdescripcion;
+	private JTextField txffechaAlta;
+	private JTextField txfEdicionesEvent;
+	private JComboBox ComboEventos;
+	private JComboBox ComboEdiciones;
+	private JLabel lblseleccionE;
+	private JLabel lblnombre;
+	private JLabel lblfecha;
+	private JLabel lbldescripcion;
+	private JLabel lblsigla;
+	private JLabel lblEdiciones;
+	private JLabel lblinfoevento;
+	private JLabel lblcategorias;
+	private JScrollPane scrollcategorias;
+	
+	public ConsultaDeEvento() {
+		
+		super("Consulta de evento", true, true, true, true);
+		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+		setSize(400, 400);
+		JPanel panel = new JPanel(new GridBagLayout());
+		GridBagConstraints gridC = new GridBagConstraints();
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.anchor = GridBagConstraints.NORTH;
+		gridC.insets = new Insets(5, 5, 5, 5);
+		
+		lblseleccionE = new JLabel("Selecionar evento: ");
+		gridC.weightx = 0;
+		gridC.gridx = 0;
+		gridC.gridy = 0;
+		panel.add(lblseleccionE,gridC);
+		
+		ComboEventos = new JComboBox<>(new String[]{"Opción 1", "Opción 2", "Opción 3"});
+		gridC.gridwidth = 1;
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.gridx = 1;
+		gridC.gridy = 0;
+		gridC.weightx = 1.0;
+		panel.add(ComboEventos,gridC);
+		
+		GridBagConstraints gridInfo = new GridBagConstraints();
+		gridInfo.insets = new Insets(5,5,5,5);
+		gridInfo.gridy = 1;
+		gridInfo.gridwidth = 2;
+		gridInfo.weightx = 1.0;
+		gridInfo.anchor = GridBagConstraints.CENTER;
+		gridInfo.fill = GridBagConstraints.NONE;
+		lblinfoevento = new JLabel("Informacion del evento:");
+		
+        gridC.weightx = 1.0;
+		panel.add(lblinfoevento,gridInfo);
+		
+		lblnombre = new JLabel("Nombre: ");
+		gridC.weightx = 0;
+		gridC.gridy=2;
+		gridC.gridx=0;
+		panel.add(lblnombre,gridC);
+		
+		txfnombre = new JTextField();
+		txfnombre.setEditable(false);
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.weightx = 1.0;
+		gridC.gridx = 1;
+		gridC.gridy = 2;
+		panel.add(txfnombre,gridC);
+		
+		lblsigla = new JLabel("Sigla: ");
+		gridC.weightx = 0;
+		gridC.gridy=3;
+		gridC.gridx=0;
+		panel.add(lblsigla,gridC);
+		
+		txfSigla = new JTextField();
+		txfSigla.setEditable(false);
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.weightx = 1.0;
+		gridC.gridx = 1;
+		gridC.gridy = 3;
+		panel.add(txfSigla,gridC);
+		
+		lblfecha = new JLabel("Fecha de alta: ");
+		gridC.weightx = 0;
+		gridC.gridy=4;
+		gridC.gridx=0;
+		panel.add(lblfecha,gridC);
+		
+		txffechaAlta = new JTextField();
+		txffechaAlta.setEditable(false);
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.weightx = 1.0;
+		gridC.gridx = 1;
+		gridC.gridy = 4;
+		panel.add(txffechaAlta,gridC);
+		
+		lbldescripcion = new JLabel("Descripcion: ");
+		gridC.weightx = 0;
+		
+		gridC.gridy=5;
+		gridC.gridx=0;
+		panel.add(lbldescripcion,gridC);
+		
+		txAdescripcion = new JTextArea("info...");
+		txAdescripcion.setEditable(false);
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.weightx = 1.0;
+		gridC.gridy = 5;
+		gridC.gridx= 1;
+		panel.add(txAdescripcion,gridC);
+		
+		lblcategorias = new JLabel("Categorias: ");
+		gridC.weightx = 0;
+		gridC.gridy=6;
+		gridC.gridx=0;
+		panel.add(lblcategorias,gridC);
+		
+		JTextArea areacategorias = new JTextArea();
+		areacategorias.setEditable(false);
+		
+		scrollcategorias = new JScrollPane(areacategorias);
+		gridC.weightx = 1.0;
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.gridy=6;
+		gridC.gridx=1;
+		panel.add(scrollcategorias,gridC);
+		
+		lblEdiciones = new JLabel("Ediciones: ");
+		gridC.gridy = 7;
+		gridC.gridx = 0;
+		gridC.weightx = 0;
+		panel.add(lblEdiciones,gridC);
+		
+		ComboEdiciones = new JComboBox<>(new String[]{"edi 1", "edi 2", "edi 3"});
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.weightx = 1.0;
+		gridC.gridy = 7;
+		gridC.gridx=1;
+		panel.add(ComboEdiciones,gridC);
+		
+	
+		add(panel);
+		setVisible(true);
+		
+	}
+	
+	
+}
