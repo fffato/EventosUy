@@ -16,11 +16,13 @@ import java.util.List;
 import java.util.Arrays;
 
 class AsistenteTest{
+
 	private Asistente crearAsistente;
+
 	@Test
 	
 	void verificarConstructorGettersySetters(){
-	    crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
+		Asistente crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
         //get nickname
         assertEquals("asistente1", crearAsistente.getNickname(), "El nickname esta mal.");
         //get nombre
@@ -49,7 +51,7 @@ class AsistenteTest{
         assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
         crearAsistente.setIdInstitucion(29);
         assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
-       
+        
     }
 
     @Test
@@ -88,6 +90,7 @@ class AsistenteTest{
         assertTrue(dt.getRegistros().isEmpty());
     }
 
+
     @Test
     void testRegistrosYIds() {
     	 crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
@@ -124,6 +127,8 @@ class AsistenteTest{
         assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
         for (DTRegistro r : registros) {
             assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
+           
+        }
     }
     }
-    }
+
