@@ -33,7 +33,7 @@ public class ControladorEventoImpl implements ControladorEvento {
         if (yaEstaRegistrado)
             throw AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
         
-        addRegistro(
+        mjdrRegistro.addRegistro(
             NO_PATROCINIO, idTipoRegistro,
             nicknameAsistente, nombreEdicion,
             tipoRegistro.getCosto(), LocalDateTime.now()
