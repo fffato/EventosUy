@@ -1,5 +1,5 @@
 package logica;
-
+import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -31,9 +31,9 @@ public class ManejadorEvento {
 		Eventos.put(nombre,event);
 	}
 	
-	public Evento Obtener(String nombre) {
+	public DTEvento Obtener(String nombre) {
 		Evento e = Eventos.get(nombre);
-		return e;
+		return e.getDt();
 	}
 	
 	public void Borrar(String nombre) {
