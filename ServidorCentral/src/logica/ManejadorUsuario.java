@@ -53,8 +53,8 @@ public class ManejadorUsuario {
 			Usuario u = entry.getValue();
 			dt.put(key, u.getDT());	
 		}
+
 		return dt;
-		
 	}
 
 	public void setUsuarios(Map<String, Usuario> usuarios) {
@@ -78,6 +78,7 @@ public class ManejadorUsuario {
 		}
 		return false;
 	}
+
 	public void reset() {
 	    usuarios.clear(); 
 	}
@@ -103,13 +104,12 @@ public class ManejadorUsuario {
 			o.setWebSite(webSite);
 		}
 	}
-		public List<String> getIdUsuarios() {
-			List<String> lista= new ArrayList<>();
-			for (Usuario us: usuarios.values()) 
-				lista.add(us.getNickname());				
-			return lista;
-		}
-		
-		
+
+    public List<String> getIdUsuarios() {
+        List<String> lista= new ArrayList<>();
+        for (Usuario us: usuarios.values()) 
+            lista.add(us.getNickname());				
+        return lista;
+    }
 }
 
