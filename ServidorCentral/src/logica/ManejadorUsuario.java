@@ -1,6 +1,12 @@
 package logica;
 import java.util.Map;
+
+import datatypes.DTUsuario;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.time.LocalDate;
 
 public class ManejadorUsuario {
 	private static ManejadorUsuario instance= null;
@@ -20,17 +26,34 @@ public class ManejadorUsuario {
 	public void agregarUsuario(Usuario Usuario) {
 		usuarios.put(Usuario.getNickname(),Usuario);
 	}
+	
+	public void crearOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite) {
+		Organizador organizador= new Organizador(nickname, nombre, mail, descripcion, webSite);
+		agregarUsuario(organizador);
+	}
+	
+	public void crearAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion) {
+		Asistente asistente= new Asistente(nickname, nombre, mail, apellido, fechaNac, idInstitucion);
+		agregarUsuario(asistente);
+	}
 
 	public void borrarUsuario(String nickname) {
 		usuarios.remove(nickname);
 	}
 	
-	public Usuario getUsuario(String nickname) {
-		return usuarios.get(nickname);
+	public DTUsuario getUsuario(String nickname) {
+		Usuario u= usuarios.get(nickname);
+		return u.getDT();
 	}
 	
-	public Map<String, Usuario> getUsuarios() {
-		return usuarios;
+	public Map<String, DTUsuario> getUsuarios() {
+		Map<String, DTUsuario> dt= new HashMap<>();
+		for (Map.Entry<String,Usuario> entry: usuarios.entrySet()) {
+			String key = entry.getKey();
+			Usuario u = entry.getValue();
+			dt.put(key, u.getDT());	
+		}
+		return dt;
 		
 	}
 
@@ -47,5 +70,46 @@ public class ManejadorUsuario {
 		return usuarios.containsKey(nickname);
 	}
 	
-
+	public boolean existeMail(String mail) {
+		for (Usuario u: usuarios.values()) {
+			if (u.getMail().equalsIgnoreCase(mail)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	public void reset() {
+	    usuarios.clear(); 
+	}
+	
+	public void modificarDatosAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
+		Usuario u= usuarios.get(nickname);
+		if (u!= null & u instanceof Asistente) {
+		    Asistente o= (Asistente) u;
+			o.setNickname(nickname);
+			o.setNombre(nombre);
+			o.setApellido(apellido);
+			o.setFechaNac(fechaNacimiento);
+		}
+	}
+	
+	public void modificarDatosOrganizador(String nickname, String nombre, String descripcion, String webSite) {
+		Usuario u= usuarios.get(nickname);
+		if (u!= null & u instanceof Organizador) {
+		    Organizador o= (Organizador) u;
+			o.setNickname(nickname);
+			o.setNombre(nombre);
+			o.setDescripcion(descripcion);
+			o.setWebSite(webSite);
+		}
+	}
+		public List<String> getIdUsuarios() {
+			List<String> lista= new ArrayList<>();
+			for (Usuario us: usuarios.values()) 
+				lista.add(us.getNickname());				
+			return lista;
+		}
+		
+		
 }
+

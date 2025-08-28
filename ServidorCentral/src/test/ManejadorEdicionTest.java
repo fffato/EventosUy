@@ -1,5 +1,6 @@
 package test;
 
+import datatypes.DTEdicion;
 import logica.Edicion;
 import logica.ManejadorEdicion;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +18,6 @@ public class ManejadorEdicionTest {
     @BeforeEach
     public void setUp() {
         manejador = ManejadorEdicion.getInstance();
-
         for (String k : manejador.getTodos().keySet()) {
             manejador.borrar(k);
         }
@@ -25,30 +25,23 @@ public class ManejadorEdicionTest {
     }
 
     private Edicion nuevaEdicion() {
-        return new Edicion(
-                "Jornadas 2025",
-                "J25",
-                LocalDateTime.of(2025, 5, 10, 9, 0),
-                LocalDateTime.of(2025, 5, 12, 18, 0),
-                "Montevideo",
-                "Uruguay"
-        );
+        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay");
     }
 
     @Test
     public void testSingleton() {
         ManejadorEdicion m1 = ManejadorEdicion.getInstance();
         ManejadorEdicion m2 = ManejadorEdicion.getInstance();
-        assertSame(m1, m2, "Debe ser singleton");
+        assertSame(m1, m2);
     }
 
     @Test
-    public void testAgregarYGet() {
+    public void testAgregarYObtener() {
         Edicion ed = nuevaEdicion();
         manejador.agregar(ed);
 
         assertTrue(manejador.existe("Jornadas 2025"));
-        Edicion obtenido = manejador.get("Jornadas 2025");
+        DTEdicion obtenido = manejador.Obtener("Jornadas 2025");
         assertNotNull(obtenido);
         assertEquals("J25", obtenido.getSigla());
         assertEquals("Montevideo", obtenido.getCiudad());
@@ -57,21 +50,14 @@ public class ManejadorEdicionTest {
 
     @Test
     public void testCrear() {
-        manejador.crear(
-                "Conf 2025",
-                "C25",
-                LocalDateTime.of(2025, 6, 1, 9, 0),
-                LocalDateTime.of(2025, 6, 3, 18, 0),
-                "MVD",
-                "UY"
-        );
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY");
 
         assertTrue(manejador.existe("Conf 2025"));
-        Edicion e = manejador.get("Conf 2025");
+        DTEdicion e = manejador.Obtener("Conf 2025");
         assertNotNull(e);
         assertEquals("C25", e.getSigla());
 
-        Map<String, Edicion> todos = manejador.getTodos();
+        Map<String, DTEdicion> todos = manejador.getTodos();
         assertEquals(1, todos.size());
     }
 
@@ -83,19 +69,14 @@ public class ManejadorEdicionTest {
         assertTrue(manejador.existe("Jornadas 2025"));
         manejador.borrar("Jornadas 2025");
         assertFalse(manejador.existe("Jornadas 2025"));
-        assertNull(manejador.get("Jornadas 2025"));
+        assertNull(manejador.Obtener("Jornadas 2025"));
         assertEquals(0, manejador.getTodos().size());
     }
 
     @Test
     public void testGetTodos() {
         manejador.agregar(nuevaEdicion());
-        manejador.crear(
-                "Conf 2025", "C25",
-                LocalDateTime.of(2025, 6, 1, 9, 0),
-                LocalDateTime.of(2025, 6, 3, 18, 0),
-                "MVD", "UY"
-        );
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY");
         assertEquals(2, manejador.getTodos().size());
     }
 }
