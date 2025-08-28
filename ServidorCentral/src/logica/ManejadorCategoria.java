@@ -1,8 +1,13 @@
 package logica;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
+
+import java.util.Map.Entry;
+
+import datatypes.DTCategoria;
+import datatypes.DTEvento;
 
 public class ManejadorCategoria {
 	private static ManejadorCategoria instance;
@@ -14,7 +19,7 @@ public class ManejadorCategoria {
 		}
 		return instance;
 	}
-	
+	 
 	private ManejadorCategoria() {
 		Categorias = new HashMap<>();
 	}
@@ -28,29 +33,36 @@ public class ManejadorCategoria {
 		return (Categorias.get(nombre)!=null);
 		
 	}
-	public Categoria Buscar(String nombre) {
-		Categoria c = null;
+	public DTCategoria Buscar(String nombre) {
+		DTCategoria dtc = null;
 		if(Categorias.get(nombre)!=null)
-			c =  Categorias.get(nombre);
-		return c;
+			dtc = Categorias.get(nombre).getDT();
+		
+		return dtc;
 		
 	}
 	
 	public void Eliminar(String nombre) {
 		Categorias.remove(nombre);
 	}
-	 public Map<String, Categoria> Get(){
-		 return Categorias;
+	 public Map<String, DTCategoria> Get(){
+		 Map<String,DTCategoria> resu = new HashMap<>();
+			for(Entry<String, Categoria> entry: Categorias.entrySet() ) {
+				String clave = entry.getKey();
+				DTCategoria dte = entry.getValue().getDT();
+				resu.put(clave, dte);
+			}
+		return resu;
 	 }
 	 
-	 public Set<String> ObtenerEventosCat(String nombre){
+	 public List<String> ObtenerEventosCat(String nombre){
 		 Categoria c = Categorias.get(nombre);
 		 return c.getEventos();
 		 
 	 }
-	 public void AgregarEventos(Set<String> eventos, String nombre) {
+	 public void AgregarEventos(List<String> eventos, String nombre) {
 		 Categoria c = Categorias.get(nombre);
-		 Set<String>aux = c.getEventos();
+		 List<String>aux = c.getEventos();
 		 aux.addAll(eventos);
 		 c.setEventos(aux);
 				 
