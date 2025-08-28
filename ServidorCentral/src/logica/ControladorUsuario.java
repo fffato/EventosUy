@@ -31,8 +31,8 @@ public class ControladorUsuario implements IControladorUsuario {
 	
 	public DTUsuario Leer(String nickname) {
 		manejador= manejador.getInstance();
-		Usuario u= manejador.getUsuario(nickname);
-		return u.getDT();
+		DTUsuario u= manejador.getUsuario(nickname);
+		return u;
 	
 	}
 	
