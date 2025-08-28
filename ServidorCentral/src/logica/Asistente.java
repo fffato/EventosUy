@@ -3,6 +3,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 import datatypes.DTAsistente;
+import datatypes.DTRegistro;
+
 import java.util.stream.Collectors;
 
 import java.util.ArrayList;
@@ -44,16 +46,16 @@ public class Asistente extends Usuario{
 	public void setIdInstitucion (Integer idInstitucion) {
 		this.idInstitucion= idInstitucion;
 	}
-	/*
-	public List<Registro> getRegistros(){
+	
+	public List<DTRegistro> getRegistros(){
 		//return idRegistros;
 		return ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
 	}
 	
 	public List<Integer> getIdsRegistros() {
-	    List<Registro> registros  = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
+	    List<DTRegistro> registros  = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
  
-	    return registros.stream().map(Registro::getId).collect(Collectors.toList());
+	    return registros.stream().map(DTRegistro::getId).collect(Collectors.toList());
 	}
 	
 	
