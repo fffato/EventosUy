@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import datatypes.DTEdicion;
+import datatypes.DTTipoRegistro;
+
 public class Edicion {
     private String nombre;
     private String sigla;
@@ -37,12 +40,12 @@ public class Edicion {
     	return Set.copyOf(tiposRegistro); 
     }
 
-    public List<TipoRegistro> getTiposRegistro() { //devuelve los tiporegistro
+    public List<DTTipoRegistro> getTiposRegistro() { //devuelve los dttiporegistro
         var manejador = ManejadorTipoRegistro.getInstance();
-        var out = new ArrayList<TipoRegistro>(tiposRegistro.size());
+        var out = new ArrayList<DTTipoRegistro>(tiposRegistro.size());
         
         for (Integer id : tiposRegistro) {
-            var tr = manejador.get(id);
+            DTTipoRegistro tr = manejador.obtener(id);
             if (tr != null) out.add(tr);  
         }
         return List.copyOf(out);
@@ -99,4 +102,9 @@ public class Edicion {
     public String toString() {
         return "Edicion:" + nombre + ", tipos:" + tiposRegistro.size();
     }
+    
+	public DTEdicion getDt() {
+		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais);
+	}
+
 }

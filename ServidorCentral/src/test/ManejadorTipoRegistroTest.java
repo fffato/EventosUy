@@ -1,5 +1,6 @@
 package test;
 
+import datatypes.DTTipoRegistro;
 import logica.ManejadorTipoRegistro;
 import logica.TipoRegistro;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +18,6 @@ public class ManejadorTipoRegistroTest {
     @BeforeEach
     public void setUp() {
         manejador = ManejadorTipoRegistro.getInstance();
-        // limpiar estado sin clear(): borramos lo existente
         for (Integer id : manejador.getTodos().keySet()) {
             manejador.borrar(id);
         }
@@ -28,18 +28,27 @@ public class ManejadorTipoRegistroTest {
     public void testSingleton() {
         ManejadorTipoRegistro m1 = ManejadorTipoRegistro.getInstance();
         ManejadorTipoRegistro m2 = ManejadorTipoRegistro.getInstance();
-        assertSame(m1, m2, "Debe ser singleton");
+        assertSame(m1, m2);
     }
 
     @Test
-    public void testAgregarYGetPorId() {
-        var tr = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
+    public void testAgregarYObtenerPorId() {
+        TipoRegistro tr = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
         manejador.agregar(tr);
 
         int id = tr.getId();
         assertTrue(id > 0);
         assertTrue(manejador.existe(id));
-        assertSame(tr, manejador.get(id));
+
+        DTTipoRegistro dto = manejador.obtener(id);
+        assertNotNull(dto);
+        assertEquals(id, dto.getId());
+        assertEquals("General", dto.getNombre());
+        assertEquals("Acceso", dto.getDescripcion());
+        assertEquals(new BigDecimal("1000.00"), dto.getCosto());
+        assertEquals(200, dto.getCupo());
+        assertEquals("Jornadas", dto.getNombreEdicion());
+
         assertEquals(1, manejador.getTodos().size());
     }
 
@@ -47,42 +56,49 @@ public class ManejadorTipoRegistroTest {
     public void testCrearInstanciaYRegistrar() {
         manejador.crear("VIP", "Full access", new BigDecimal("2500"), 50, "Conf2025");
 
-        Map<Integer, TipoRegistro> todos = manejador.getTodos();
+        Map<Integer, DTTipoRegistro> todos = manejador.getTodos();
         assertEquals(1, todos.size());
 
-        var entry = todos.entrySet().iterator().next();
+        Map.Entry<Integer, DTTipoRegistro> entry = todos.entrySet().iterator().next();
         Integer id = entry.getKey();
-        TipoRegistro tr = entry.getValue();
+        DTTipoRegistro dto = entry.getValue();
 
-        assertNotNull(tr);
-        assertEquals(id.intValue(), tr.getId());
-        assertEquals("VIP", tr.getNombre());
-        assertEquals("Conf2025", tr.getNombreEdicion());
-        assertSame(tr, manejador.get(id));
+        assertNotNull(dto);
+        assertEquals(id.intValue(), dto.getId());
+        assertEquals("VIP", dto.getNombre());
+        assertEquals("Full access", dto.getDescripcion());
+        assertEquals(new BigDecimal("2500"), dto.getCosto());
+        assertEquals(50, dto.getCupo());
+        assertEquals("Conf2025", dto.getNombreEdicion());
     }
 
     @Test
     public void testExisteYGetTodos() {
-        var a = new TipoRegistro("General", "Acceso", new BigDecimal("1000"), 200, "Jornadas");
-        var b = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500"), 120, "Jornadas");
+        TipoRegistro a = new TipoRegistro("General", "Acceso", new BigDecimal("1000"), 200, "Jornadas");
+        TipoRegistro b = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500"), 120, "Jornadas");
         manejador.agregar(a);
         manejador.agregar(b);
 
         assertTrue(manejador.existe(a.getId()));
         assertTrue(manejador.existe(b.getId()));
-        assertEquals(2, manejador.getTodos().size());
+
+        Map<Integer, DTTipoRegistro> todos = manejador.getTodos();
+        assertEquals(2, todos.size());
+        assertTrue(todos.containsKey(a.getId()));
+        assertTrue(todos.containsKey(b.getId()));
     }
 
     @Test
     public void testBorrar() {
-        var tr = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas");
+        TipoRegistro tr = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas");
         manejador.agregar(tr);
-        int id = tr.getId();
 
+        int id = tr.getId();
         assertTrue(manejador.existe(id));
+
         manejador.borrar(id);
         assertFalse(manejador.existe(id));
-        assertNull(manejador.get(id));
+        assertNull(manejador.obtener(id));
         assertEquals(0, manejador.getTodos().size());
     }
 }
