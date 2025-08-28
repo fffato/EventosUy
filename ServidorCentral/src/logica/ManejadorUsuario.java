@@ -39,8 +39,9 @@ public class ManejadorUsuario {
 		usuarios.remove(nickname);
 	}
 	
-	public Usuario getUsuario(String nickname) {
-		return usuarios.get(nickname);
+	public DTUsuario getUsuario(String nickname) {
+		Usuario u= usuarios.get(nickname);
+		return u.getDT();
 	}
 	
 	public Map<String, DTUsuario> getUsuarios() {
