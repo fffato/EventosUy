@@ -23,11 +23,11 @@ public class Categoria {
 	}
 	
 	public Set<String> getEventos() {
-		return eventos;
+		return new HashSet<>(this.eventos);
 	}
 	
 	public void setEventos(Set<String> eventos) {
-		this.eventos = eventos;
+		this.eventos = new HashSet<>( eventos);
 	}
 	public String toString() {
 		return nombre;

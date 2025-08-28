@@ -4,6 +4,7 @@ import logica.ControladorEventoImpl;
 import datatypes.DTEvento;
 import logica.Evento;
 import logica.ManejadorCategoria;
+import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,7 +21,7 @@ class ControladorEventoImplTest {
 	ManejadorCategoria manejadorCat = ManejadorCategoria.getInstance();
 
 	@Test
-	void testAltaDeEvento() {
+	void testAltaDeEventoYConsultaDeEvento() {
 		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
 		Set<String> categorias = new HashSet<>();
 		categorias.add("cat1");
@@ -32,18 +33,39 @@ class ControladorEventoImplTest {
 		try {
 		controladorEvent.AltaDeEvento("inteligencia artificial", "para aprender", "IA", fecha, categorias);
 		}catch(NombreEventoExistenteException e) {
-			System.out.println(e.getMessage());
+			//aca no deberia lanzar excepcion
 		}
 		assertTrue(manejadorEvent.Existe("inteligencia artificial"));
 		try {
 			controladorEvent.AltaDeEvento("conferencia", "para aprender", "CONF", fecha, categorias);
 			}catch(NombreEventoExistenteException e) {
-				System.out.println(e.getMessage());
+				//no deberia lanzar excepcion
 			}
-		DTEvento dte = controladorEvent.ConsultaDeEvento("conferencia");
 		manejadorEvent.AgregarEdicionesAEvento("conferencia", ediciones);
-		System.out.println(dte.toString());
 		
+		DTEvento dte = controladorEvent.ConsultaDeEvento("conferencia");
+		//System.out.println(dte.toString());
+		assertEquals("DTEvento{nombre: conferencia descripcion: para aprender sigla: CONF fecha de alta: 2020-04-05 categorias:  [cat2, cat1] ediciones: [edi2, edi1]}",dte.toString());
+		
+		assertThrows(NombreEventoExistenteException.class, () -> {
+	        controladorEvent.AltaDeEvento("conferencia", "para aprender", "CONF", fecha, categorias);
+	    });
+		
+		
+	}
+	
+	@Test
+	void testAltaDeCategoria() { //aca tengo guardado evento de inteligencia artificial y cinferencia en el manejador
+		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
+		
+		try {
+			controladorEvent.AltaDeCategoria("categoria1");
+		}catch(NombreCategoriaExistenteException e) {
+			//no deberia lanzar exception
+		}
+		assertThrows(NombreCategoriaExistenteException.class, () -> {
+			controladorEvent.AltaDeCategoria("categoria1");
+		});
 		
 	}
 
