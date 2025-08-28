@@ -74,4 +74,10 @@ public class ManejadorRegistro {
     public List<DTRegistro> getRegistros() {
         return this.registros.values().stream().map(Registro::getDTRegistro).collect(Collectors.toList());
     }
-}
+
+	public void reset() {
+		    this.registros.clear();      
+		    this.firstAvailableId = 1;    
+		}
+		
+	}
