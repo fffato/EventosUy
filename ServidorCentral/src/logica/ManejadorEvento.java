@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 public class ManejadorEvento {
@@ -32,16 +33,27 @@ public class ManejadorEvento {
 	}
 	
 	public DTEvento Obtener(String nombre) {
+		DTEvento dte = null;
+		if(Eventos.get(nombre)!=null) {
 		Evento e = Eventos.get(nombre);
-		return e.getDt();
+		dte = e.getDt();
+		}
+		
+		return dte;
 	}
 	
 	public void Borrar(String nombre) {
 		Eventos.remove(nombre);
 	}
 	
-	public Map<String, Evento> Get(){
-		return Eventos;
+	public Map<String, DTEvento> Get(){
+		Map<String,DTEvento> resu = new HashMap<>();
+		for(Entry<String, Evento> entry: Eventos.entrySet() ) {
+			String clave = entry.getKey();
+			DTEvento dte = entry.getValue().getDt();
+			resu.put(clave, dte);
+		}
+		return resu;
 	}
 	
 	public Boolean Existe(String nombre) {

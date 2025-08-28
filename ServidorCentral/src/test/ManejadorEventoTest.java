@@ -13,6 +13,8 @@ import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import datatypes.DTEvento;
+
 class ManejadorEventoTest {  
 	
 	private ManejadorEvento m;
@@ -31,7 +33,7 @@ class ManejadorEventoTest {
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
 		m.Agregar(ev);
-		Evento resu = m.Obtener("Inteligencia artificial");
+		DTEvento resu = m.Obtener("Inteligencia artificial");
 		assertNotNull(resu);
 		assertEquals("Inteligencia artificial", resu.getNombre());
 		
@@ -63,7 +65,7 @@ class ManejadorEventoTest {
 		
 	}
 	@Test
-	void testGet() {
+	void testGet() { 
 		Set<String> categorias = new HashSet<>();
 		categorias.add("Academico");
 		categorias.add("Robotica");
@@ -79,9 +81,9 @@ class ManejadorEventoTest {
 		
 		m.Agregar(eve);
 		
-		Map<String, Evento> map =  new HashMap<>();
-		map.put("Inteligencia artificial", ev);
-		map.put("Conferencia", eve);
+		Map<String, DTEvento> map =  new HashMap<>();
+		map.put("Inteligencia artificial", ev.getDt());
+		map.put("Conferencia", eve.getDt());
 		assertEquals(map, m.Get());
 	}
 	@Test
@@ -101,7 +103,7 @@ class ManejadorEventoTest {
 		Set<String> categorias = new HashSet<>();
 		categorias.add("Academico");
 		categorias.add("Robotica");
-		LocalDate fecha = LocalDate.of(2025, 8, 23);
+		LocalDate fecha = LocalDate.of(2025, 8, 23); 
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
 		m.Agregar(ev);
 		Set<String> cat = new HashSet<>();
