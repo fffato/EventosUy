@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
-import datatypes.DTEvento;
+
 
 public class Evento {
 	private String nombre;
@@ -18,7 +18,7 @@ public class Evento {
 		this.nombre = nom;
 		this.descripcion= desc;
 		this.sigla = sigla;
-		this.fechaAlta = fechaAlta;
+		this.fechaAlta = fechaAlta; 
 		this.Categorias = new HashSet<>(categorias);
 		this.Ediciones = new HashSet<>(); //no acepta repetidos, es mas rapido, NO se guardan en orden
 		
@@ -88,11 +88,6 @@ public class Evento {
 		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.Categorias, this.Ediciones);
 		return dtevento;
 	}
-	public DTEvento getDt() {
-		return new DTEvento(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
-	}
-
 	
-
-
+	
 }
