@@ -92,10 +92,13 @@ public class Patrocinio {
         this.nivel = nivel;
     }
 
-    public DTPatrocinio getDT() {
-        return new DTPatrocinio(this.id, this.idInstitucion, this.nombreEdicion, this.aporte,
-                      this.codigoPromocional, this.fecha, this.maxEntradasPatrocinadas, 
-                      this.nivel);
+    public DTPatrocinio getDt() {
+        return new DTPatrocinio(
+            id, idInstitucion,
+            nombreEdicion, aporte,
+            codigoPromocional, fecha,
+            maxEntradasPatrocinadas, nivel
+        );
     }
 }
 

@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import datatypes.DTRegistro;
+
 public class ManejadorRegistro {
     private static ManejadorRegistro instance;
     private int firstAvailableId;
@@ -37,19 +39,31 @@ public class ManejadorRegistro {
     	return r.getId();
     }
 
-    public Registro getRegistroById(int id) {
-        return this.registros.get(id);
+    public DTRegistro getRegistroById(int id) {
+        Registro registro = this.registros.get(id);
+        
+        if (registro == null)
+        	return null;
+
+        return new DTRegistro(
+            registro.getId(), registro.getIdPatrocinio(),
+            registro.getIdTipoRegistro(), registro.getNicknameAsistente(),
+            registro.getNombreEdicion(), registro.getCosto(),
+            registro.getFecha()
+        );
     }
 
-    public List<Registro> getRegistrosDeAsistente(String nicknameAsistente) {
+    public List<DTRegistro> getRegistrosDeAsistente(String nicknameAsistente) {
         return registros.values().stream()
                 .filter(r -> r.getNicknameAsistente().equalsIgnoreCase(nicknameAsistente))
+                .map(Registro::getDTRegistro)
                 .collect(Collectors.toList());
     }
 
-    public List<Registro> getRegistrosDeEdicion(String nombreEdicion) {
+    public List<DTRegistro> getRegistrosDeEdicion(String nombreEdicion) {
         return registros.values().stream()
                 .filter(r -> r.getNombreEdicion().equalsIgnoreCase(nombreEdicion))
+                .map(Registro::getDTRegistro)
                 .collect(Collectors.toList());
     }
 
@@ -57,7 +71,7 @@ public class ManejadorRegistro {
         this.registros.clear();
     }
 
-    public List<Registro> getRegistros() {
-        return new ArrayList<>(this.registros.values());
+    public List<DTRegistro> getRegistros() {
+        return this.registros.values().stream().map(Registro::getDTRegistro).collect(Collectors.toList());
     }
 }
