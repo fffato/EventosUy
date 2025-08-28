@@ -34,7 +34,7 @@ public class Categoria {
 		this.eventos = new ArrayList<>(eventos);
 	}
 	public String toString() {
-		return "Nombre: "+nombre;
+		return nombre;
 	}
 	
 	public DTCategoria getDT() {

@@ -103,6 +103,10 @@ public class ManejadorEvento {
 		Eventos.clear();
 	}
 	
-	
+	public DTEvento getDTEvento(String nombre) {
+		Evento e = Eventos.get(nombre);
+		DTEvento dtevento = e.getDT();
+		return dtevento;
+	}
 	
 }
