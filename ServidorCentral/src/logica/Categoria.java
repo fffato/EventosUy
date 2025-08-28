@@ -33,6 +33,7 @@ public class Categoria {
 	public void setEventos(List<String> eventos) {
 		this.eventos = new ArrayList<>(eventos);
 	}
+	
 	public String toString() {
 		return nombre;
 	}
