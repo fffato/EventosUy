@@ -28,6 +28,59 @@ class DTEventoTest {
 		assertEquals(categorias, dte.getCategorias());
 		assertEquals(ediciones, dte.getEdiciones());
 		
+
+		
+	}
+	@Test
+	void testEqualsAndHashCode() {
+	    // Dos objetos con los mismos datos
+	    DTEvento e1 = new DTEvento("IA", "Para aprender", "IA",LocalDate.of(2025, 8, 23),Set.of("Aprendizaje", "Robotica"), Set.of());
+
+	    DTEvento e2 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),Set.of("Aprendizaje", "Robotica"),Set.of());
+
+	    DTEvento e3 = new DTEvento("Conferencia", "Charla completa", "CLP", LocalDate.of(2015, 8, 23),Set.of("Academico"),Set.of());
+
+	    assertEquals(e1, e1);
+	    
+	    assertEquals(e1, e2);
+	    assertEquals(e2, e1);
+
+	    
+	    DTEvento e2igual = new DTEvento("IA", "Para aprender", "IA",LocalDate.of(2025, 8, 23),Set.of("Aprendizaje", "Robotica"),Set.of());
+	    assertEquals(e1, e2);
+	    
+	    assertEquals(e2, e2igual);
+	    
+	    assertEquals(e1, e2igual);
+
+	  
+	    assertNotEquals(e1, e3);
+
+	    
+	    assertNotEquals(e1, null);
+	    assertNotEquals(e1, "prueba");
+	}
+	@Test
+	void testHashCodeConsistencia() {
+	    DTEvento e1 = new DTEvento("IA", "Para aprender", "IA",
+	            LocalDate.of(2025, 8, 23),
+	            Set.of("Aprendizaje", "Robotica"),
+	            Set.of());
+
+	    DTEvento e2 = new DTEvento("IA", "Para aprender", "IA",
+	            LocalDate.of(2025, 8, 23),
+	            Set.of("Aprendizaje", "Robotica"),
+	            Set.of());
+
+	    // Si dos objetos son iguales, deben tener el mismo hashCode
+	    assertEquals(e1, e2);
+	    assertEquals(e1.hashCode(), e2.hashCode());
+
+	    // hashCode consistente: debe devolver siempre lo mismo
+	    int hash1 = e1.hashCode();
+	    int hash2 = e1.hashCode();
+	    assertEquals(hash1, hash2);
+
 	}
 
 }

@@ -2,6 +2,10 @@ package datatypes;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+
+
+import java.util.Objects;
+
 import java.util.Set;
 
 public class DTEvento {
@@ -52,6 +56,26 @@ public class DTEvento {
 	            
 	}
 	
+
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof DTEvento)) return false;
+        DTEvento other = (DTEvento) o;
+        return Objects.equals(nombre, other.nombre) &&
+               Objects.equals(descripcion, other.descripcion) &&
+               Objects.equals(sigla, other.sigla) &&
+               Objects.equals(fechaAlta, other.fechaAlta) &&
+               Objects.equals(Categorias, other.Categorias) &&
+               Objects.equals(Ediciones, other.Ediciones);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
+    }
+	
+
 	
 	
 }

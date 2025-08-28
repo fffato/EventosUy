@@ -3,6 +3,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 import datatypes.DTAsistente;
+import datatypes.DTRegistro;
+
 import java.util.stream.Collectors;
 
 import java.util.ArrayList;
@@ -17,11 +19,9 @@ public class Asistente extends Usuario{
 		super(nickname,nombre,mail);
 		this.apellido= apellido;
 		this.fechaNac= fechaNac;
-		this.idInstitucion= idInstitucion; //o es mejor hacerlo con un setter nomas, x si no trae ninguno???
+		this.idInstitucion= idInstitucion; 
 		//this.idRegistros= new ArrayList<>();
 	}
-	
-	
 	
 	public LocalDate getFechaNac() {
 		return fechaNac;
@@ -47,16 +47,17 @@ public class Asistente extends Usuario{
 		this.idInstitucion= idInstitucion;
 	}
 	
-	public List<Registro> getRegistros(){
+	public List<DTRegistro> getRegistros(){
 		//return idRegistros;
 		return ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
 	}
 	
 	public List<Integer> getIdsRegistros() {
-	    List<Registro> registros = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
-
-	    return registros.stream().map(Registro::getId).collect(Collectors.toList());
+	    List<DTRegistro> registros  = ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
+ 
+	   return registros.stream().map(DTRegistro::getId).collect(Collectors.toList());
 	}
+	
 	
 	public DTAsistente getDT() {
 		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
