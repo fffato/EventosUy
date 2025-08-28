@@ -48,7 +48,6 @@ public class Asistente extends Usuario{
 	}
 
 	public List<DTRegistro> getRegistros(){
-		//return idRegistros;
 		return ManejadorRegistro.getInstance().getRegistrosDeAsistente(this.getNickname());
 	}
 	
@@ -58,9 +57,9 @@ public class Asistente extends Usuario{
         return registros.stream().map(DTRegistro::getId).collect(Collectors.toList());
 	}
 	
-	
 	public DTAsistente getDT() {
 		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
     }
 	
 }
+
