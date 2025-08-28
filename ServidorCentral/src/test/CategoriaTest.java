@@ -3,12 +3,16 @@ import logica.Categoria;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+
+import java.util.List;
+
 
 import org.junit.jupiter.api.Test;
 
-class CategoriaTest {
+import datatypes.DTCategoria;
+
+class CategoriaTest { 
 
 	@Test
 	void testSetNombreGet() {
@@ -19,7 +23,7 @@ class CategoriaTest {
 	}
 	@Test
 	void testGetEventos() {
-		Set<String> events = new HashSet<>();
+		List<String> events = new ArrayList<>();
 		events.add("IA");
 		events.add("Conferencia");
 		events.add("Evento");
@@ -33,5 +37,16 @@ class CategoriaTest {
 	void testToString() {
 	Categoria c = new Categoria("categoria1");
 	assertEquals("Nombre: categoria1",c.toString());
+	}
+	@Test
+	void testGetDt() {
+		Categoria c = new Categoria("categoria");
+		List<String> events = new ArrayList<>();
+		events.add("IA");
+		events.add("Conferencia");
+		events.add("Evento");
+		c.setEventos(events);
+		DTCategoria esperado = new DTCategoria("categoria",events); 
+		assertEquals(esperado,c.getDT());
 	}
 }
