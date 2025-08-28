@@ -1,5 +1,5 @@
 package logica;
-
+import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
@@ -79,7 +79,12 @@ public class Evento {
 	}
 	
 	public String toString() {
-		return "Evento: "+nombre+" Sigla: "+sigla+" Descripcion: "+descripcion;
+		return nombre;
+	}
+	
+	public DTEvento getDT() {
+		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.Categorias, this.Ediciones);
+		return dtevento;
 	}
 
 	

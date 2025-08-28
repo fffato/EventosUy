@@ -30,7 +30,7 @@ public class Categoria {
 		this.eventos = eventos;
 	}
 	public String toString() {
-		return "Nombre: "+nombre;
+		return nombre;
 	}
 	
 	

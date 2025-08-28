@@ -1,5 +1,5 @@
 package logica;
-
+import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -91,6 +91,10 @@ public class ManejadorEvento {
 		Eventos.clear();
 	}
 	
-	
+	public DTEvento getDTEvento(String nombre) {
+		Evento e = Eventos.get(nombre);
+		DTEvento dtevento = e.getDT();
+		return dtevento;
+	}
 	
 }
