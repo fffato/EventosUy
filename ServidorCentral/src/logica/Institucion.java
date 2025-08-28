@@ -9,11 +9,12 @@ public class Institucion {
 	private String descripcion;
 	private Set<String> asistentes; //coleccion de identificadores de asistentes
 
-	public Institucion(String nombre, String website, String descripcion) {
+	public Institucion(int id,String nombre, String website, String descripcion) {
 		this.nombre = nombre;
 		this.website = website;
 		this.descripcion = descripcion;
 		this.asistentes = new HashSet<>();
+		this.id = id;
 		
 	}
 

@@ -16,7 +16,7 @@ public class ManejadorTipoRegistro {
 		if (instance == null) {
 			instance = new ManejadorTipoRegistro();
 		}
-		return instance;
+		return instance;	
 	}
 
 	public void agregar(TipoRegistro tipo) { //agrega nuevo tipo

@@ -38,7 +38,7 @@ public class ManejadorPatrocinio {
 
     public boolean removePatrocinio(int id) {
         return patrocinioMap.remove(id) != null;
-    }
+    }	
 
     public Patrocinio getPatrocinio(int idInstitucion, String nombreEdicion) {
         if (nombreEdicion == null) return null;
