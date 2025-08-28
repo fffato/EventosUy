@@ -25,6 +25,8 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
+import excepciones.NoHayCuposTipoRegistroException;
+import excepciones.AsistenteYaEstaRegistradoException;
 
 public class ControladorEventoImpl implements ControladorEvento {
 
@@ -134,13 +136,24 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
 	public boolean existeEvento() { return true;} //prueba para los merge)
     
-    public void AltaRegistroAEvento(string nicknameAsistente, string nombreEdicion, int idTipoRegistro) {
+    public void AltaRegistroAEvento(string nicknameAsistente, string nombreEdicion, int idTipoRegistro) 
+            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
         int NO_PATROCINIO = -1;
 
         ManejadorTipoRegsitro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
+        ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
 
         DTTipoRegistro tipoRegistro = mjdrTipoRegistro.getDt(idTipoRegistro);
 
+        int cantRegistrosOcupados = mjdrRegistro.getCantRegistrosPorNombreEdicionYIdTipoRegistro(nombreEdicion, idTipoRegistro);
+        boolean cuposSaturados = tipoRegistro.getCupo() == cantRegistrosOcupados;
+
+        if (cuposSaturados)
+            throw NoHayCuposTipoRegistro("Los cupos del tipo de registro ya estan saturados.");
+
+        boolean yaEstaRegistrado = mjdrRegistro.estaRegistradoAsistenteAEdicion(nombreEdicion, nicknameAsistente);
+        if (yaEstaRegistrado)
+            throw AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
         
         addRegistro(
             NO_PATROCINIO, idTipoRegistro,
@@ -149,7 +162,9 @@ public class ControladorEventoImpl implements ControladorEvento {
         );
     }
 
-    public 
+    public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento() {
+
+    }
 
     public DTConsultaRegistroAEvento ConsultaRegistroAEvento() {
         ManejadorUsuarios mjdrUsuarios = ManejadorUsuarios.getInstance();
