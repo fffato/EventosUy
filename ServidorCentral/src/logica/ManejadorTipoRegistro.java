@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.math.BigDecimal;
 
+import datatypes.DTTipoRegistro;
+
 public class ManejadorTipoRegistro {
 	private static ManejadorTipoRegistro instance;
 
@@ -38,22 +40,21 @@ public class ManejadorTipoRegistro {
 		return tipos.containsKey(id);
 	}
 
-	public TipoRegistro get(int id) {
-		return tipos.get(id);
+	public DTTipoRegistro obtener(int id) { 
+		DTTipoRegistro dtt = null;
+		if(tipos.get(id)!=null) {
+			TipoRegistro tr = tipos.get(id);
+			dtt = tr.getDt();
+		}
+		return dtt;
 	}
-
-    public DTTipoRegistro getDt(int id) {
-        tipoRegistro = tipos.get(id);
-
-        return new DTTipoRegistro(
-                tipoRegistro.getNombre(), tipoRegistro.getDescripcion(),
-                tipoRegistro.getCosto(), tipoRegistro.getCupo(),
-                tipoRegistro.getNombreEdicion()
-        );
-    }
-
-	public Map<Integer, TipoRegistro> getTodos() {
-		return Map.copyOf(tipos);
+	
+	public Map<Integer, DTTipoRegistro> getTodos() {
+	    Map<Integer, DTTipoRegistro> copia = new HashMap<>();
+	    for (var e : tipos.entrySet()) {
+	    	copia.put(e.getKey(), e.getValue().getDt());
+	    }
+	    return Map.copyOf(copia);
 	}
 }
 
