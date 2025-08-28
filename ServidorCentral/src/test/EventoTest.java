@@ -8,6 +8,8 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import datatypes.DTEvento;
+
 class EventoTest {
 
 	@Test
@@ -91,7 +93,7 @@ class EventoTest {
 	void testSetcategorias() {
 		Set<String> categorias = new HashSet<>();
 		categorias.add("Aprendizaje");
-		categorias.add("Robotica");
+		categorias.add("Robotica"); 
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
 		categorias.add("Integracion");
@@ -99,7 +101,7 @@ class EventoTest {
 		assertEquals(categorias, ev.getCategorias());
 	}
 	@Test
-	void testSetSigla() {
+	void testSetSiglaSetGetEdiciones() {
 		Set<String> categorias = new HashSet<>();
 		categorias.add("Aprendizaje");
 		categorias.add("Robotica");
@@ -107,6 +109,11 @@ class EventoTest {
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
 		ev.setSigla("IA 2.0");
 		assertEquals("IA 2.0", ev.getSigla());
+		Set<String> ediciones = new HashSet<>();
+		ediciones.add("edicion1");
+		ediciones.add("edicion2");
+		ev.setEdiciones(ediciones);
+		assertEquals(ediciones, ev.getEdiciones());
 	}
 	@Test
 	void testToString() {
@@ -117,5 +124,17 @@ class EventoTest {
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
 		assertEquals("Evento: Inteligencia artificial Sigla: IA Descripcion: Para aprender de inteligencia artificial", ev.toString());
 	}
+	@Test
+	void testGetDt() {
+		Set<String> categorias = new HashSet<>(); 
+		categorias.add("Aprendizaje");
+		categorias.add("Robotica");
+		LocalDate fecha = LocalDate.of(2025, 8, 23);
+		Evento ev = new Evento("IA","Para aprender","IA",fecha, categorias);
+		DTEvento dte = ev.getDt();	
+		Set<String> ediciones = new HashSet<>();
+		DTEvento dteEsperado= new DTEvento("IA", "Para aprender","IA" ,fecha, categorias,ediciones);
+		assertEquals(dte,dteEsperado);
+		}
 	
 }
