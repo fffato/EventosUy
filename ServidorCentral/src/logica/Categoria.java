@@ -1,16 +1,20 @@
 package logica;
 
-import java.util.HashSet;
-import java.util.Set;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import datatypes.DTCategoria;
+
 
 public class Categoria {
 	private String nombre;
-	Set<String> eventos; //nombres de eventos a los que pertenece
+	List<String> eventos; //nombres de eventos a los que pertenece
 	
 
-	public Categoria(String nombre) {
+	public Categoria(String nombre) { 
 		this.nombre = nombre;
-		this.eventos = new HashSet<>();
+		this.eventos = new ArrayList<>();
 		
 	}
 	
@@ -22,16 +26,19 @@ public class Categoria {
 		return nombre;
 	}
 	
-	public Set<String> getEventos() {
-		return eventos;
+	public List<String> getEventos() {
+		return new ArrayList<>(eventos);
 	}
 	
-	public void setEventos(Set<String> eventos) {
-		this.eventos = eventos;
+	public void setEventos(List<String> eventos) {
+		this.eventos = new ArrayList<>(eventos);
 	}
 	public String toString() {
 		return "Nombre: "+nombre;
 	}
 	
+	public DTCategoria getDT() {
+		return new DTCategoria(nombre, eventos);
+	}
 	
 }
