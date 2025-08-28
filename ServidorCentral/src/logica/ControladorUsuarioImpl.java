@@ -4,12 +4,13 @@ import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
-public class ControladorUsuario implements IControladorUsuario {
+public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	private ManejadorUsuario manejador;
-	public ControladorUsuario() {
+	public ControladorUsuarioImpl() {
 		
 	}
 	
@@ -17,6 +18,11 @@ public class ControladorUsuario implements IControladorUsuario {
 		manejador= manejador.getInstance();		
 		return manejador.getUsuarios();
 	}
+	
+	public List<String> ListarIds(){
+		manejador= manejador.getInstance();
+		return manejador.getIdUsuarios();	
+		}
 	
 	public void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
 		manejador= manejador.getInstance();
