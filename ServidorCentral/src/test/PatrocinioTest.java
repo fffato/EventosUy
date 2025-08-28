@@ -78,7 +78,7 @@ class PatrocinioTest {
                 nivel
         );
 
-        DTPatrocinio dt = p.getDT();
+        DTPatrocinio dt = p.getDt();
 
         assertEquals(dt.getId(), p.getId());
         assertEquals(dt.getIdInstitucion(), p.getIdInstitucion());
