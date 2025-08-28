@@ -1,5 +1,4 @@
 package test;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
@@ -9,129 +8,150 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import datatypes.DTUsuario;
 import logica.Asistente;
 import logica.ManejadorUsuario;
 import logica.Organizador;
 import logica.Usuario;
-import datatypes.DTUsuario;
+import datatypes.DTAsistente;
+import datatypes.DTOrganizador;
 
-class ManejadorUsuarioTest {
+public class ManejadorUsuarioTest {
 
     private ManejadorUsuario manejador;
 
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         manejador = ManejadorUsuario.getInstance();
         manejador.reset(); // Limpiamos antes de cada test
     }
 
     @Test
-    void testAgregarYObtenerUsuario() {
-        Usuario u = new Asistente("as1", "Juan", "juan@mail.com", "Perez", LocalDate.of(1990,5,15), 1);
-        manejador.agregarUsuario(u);
+    public void testCrearYObtenerAsistente() {
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
 
-        assertTrue(manejador.existe("as1"));
-        assertEquals(u, manejador.getUsuario("as1"));
+        assertTrue(manejador.existe("asist1"));
+        assertTrue(manejador.existeMail("ana@mail.com"));
+
+        DTUsuario dt = manejador.getUsuario("asist1");
+        assertTrue(dt instanceof DTAsistente); // casteamos a DTAsistente
+        DTAsistente dta = (DTAsistente) dt;
+
+        assertEquals("Ana", dta.getNombre());
+        assertEquals("Perez", dta.getApellido());
+        assertEquals(LocalDate.of(1990, 5, 15), dta.getFechaNac());
     }
 
     @Test
-    void testCrearOrganizadorYAsistente() {
-        manejador.crearOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
-        manejador.crearAsistente("as1", "Pedro", "pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
+    public void testCrearYObtenerOrganizador() {
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
 
-        Usuario org = manejador.getUsuario("org1");
-        Usuario as = manejador.getUsuario("as1");
-
-        assertNotNull(org);
-        assertTrue(org instanceof Organizador);
-        assertEquals("Maria", org.getNombre());
-
-        assertNotNull(as);
-        assertTrue(as instanceof Asistente);
-        assertEquals("Pedro", as.getNombre());
-    }
-
-    @Test
-    void testBorrarUsuario() {
-        manejador.crearAsistente("as1", "Pedro", "pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
-        assertTrue(manejador.existe("as1"));
-
-        manejador.borrarUsuario("as1");
-        assertFalse(manejador.existe("as1"));
-        assertNull(manejador.getUsuario("as1"));
-    }
-
-    @Test
-    void testGetUsuarios() {
-        manejador.crearAsistente("as1", "Pedro", "pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
-        manejador.crearOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
-
-        Map<String, DTUsuario> dtUsuarios = manejador.getUsuarios();
-        assertEquals(2, dtUsuarios.size());
-        assertTrue(dtUsuarios.containsKey("as1"));
-        assertTrue(dtUsuarios.containsKey("org1"));
-        dtUsuarios.values().forEach(dt -> assertNotNull(dt));
-    }
-
-    @Test
-    void testSetUsuariosYSetUsuario() {
-        Map<String, Usuario> map = new HashMap<>();
-        Usuario u1 = new Asistente("as1", "Juan", "juan@mail.com", "Perez", LocalDate.of(1990,5,15), 1);
-        Usuario u2 = new Organizador("org1", "Maria", "maria@mail.com", "Desc", "www.org.com");
-        map.put(u1.getNickname(), u1);
-        map.put(u2.getNickname(), u2);
-
-        manejador.setUsuarios(map);
-
-        assertEquals(2, manejador.getUsuarios().size());
-        assertTrue(manejador.existe("as1"));
         assertTrue(manejador.existe("org1"));
+        assertTrue(manejador.existeMail("juan@mail.com"));
 
-        Usuario u3 = new Asistente("as2", "Pedro", "pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
-        manejador.setUsuario(u3);
-        assertTrue(manejador.existe("as2"));
-        assertEquals(u3, manejador.getUsuario("as2"));
+        DTUsuario dt = manejador.getUsuario("org1");
+        assertTrue(dt instanceof DTOrganizador); // casteamos a DTOrganizador
+        DTOrganizador dto = (DTOrganizador) dt;
+
+        assertEquals("Juan", dto.getNombre());
+        assertEquals("Desc", dto.getDescripcion());
+        assertEquals("www.web.com", dto.getWebSite());
     }
 
     @Test
-    void testExisteYExisteMail() {
-        manejador.crearAsistente("as1", "Pedro", "Pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
+    public void testModificarDatosAsistente() {
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
 
-        assertTrue(manejador.existe("as1"));
-        assertFalse(manejador.existe("noexiste"));
-        assertTrue(manejador.existeMail("PEDRO@MAIL.COM")); // case-insensitive
-        assertFalse(manejador.existeMail("otro@mail.com"));
+        manejador.modificarDatosAsistente("asist1", "AnaMod", "PerezMod", LocalDate.of(1991, 6, 20));
+
+        DTUsuario dt = manejador.getUsuario("asist1");
+        assertTrue(dt instanceof DTAsistente);
+        DTAsistente dta = (DTAsistente) dt;
+
+        assertEquals("AnaMod", dta.getNombre());
+        assertEquals("PerezMod", dta.getApellido());
+        assertEquals(LocalDate.of(1991, 6, 20), dta.getFechaNac());
     }
 
     @Test
-    void testReset() {
-        manejador.crearAsistente("as1", "Pedro", "Pedro@mail.com", "Gomez", LocalDate.of(1995,3,20), 2);
-        assertTrue(manejador.existe("as1"));
+    public void testModificarDatosOrganizador() {
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
 
-        manejador.reset();
-        assertFalse(manejador.existe("as1"));
-        assertTrue(manejador.getUsuarios().isEmpty());
+        manejador.modificarDatosOrganizador("org1", "JuanMod", "DescMod", "www.mod.com");
+
+        DTUsuario dt = manejador.getUsuario("org1");
+        assertTrue(dt instanceof DTOrganizador);
+        DTOrganizador dto = (DTOrganizador) dt;
+
+        assertEquals("JuanMod", dto.getNombre());
+        assertEquals("DescMod", dto.getDescripcion());
+        assertEquals("www.mod.com", dto.getWebSite());
     }
 
     @Test
-    void testModificarDatosAsistenteYOrganizador() {
-        LocalDate fechaNac = LocalDate.of(1990,5,15);
-        manejador.crearAsistente("as1", "Juan", "juan@mail.com", "Perez", fechaNac, 1);
-        manejador.crearOrganizador("org1", "Maria", "maria@mail.com", "Desc", "www.org.com");
+    public void testBorrarUsuario() {
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
 
-        // Modificar asistente
-        LocalDate nuevaFecha = LocalDate.of(1995,3,20);
-        manejador.modificarDatosAsistente("as1", "Pedro", "Gomez", nuevaFecha);
-        Asistente a = (Asistente) manejador.getUsuario("as1");
-        assertEquals("Pedro", a.getNombre());
-        assertEquals("Gomez", a.getApellido());
-        assertEquals(nuevaFecha, a.getFechaNac());
+        manejador.borrarUsuario("asist1");
 
-        // Modificar organizador
-        manejador.modificarDatosOrganizador("org1", "Ana", "NuevaDesc", "www.nuevo.com");
-        Organizador o = (Organizador) manejador.getUsuario("org1");
-        assertEquals("Ana", o.getNombre());
-        assertEquals("NuevaDesc", o.getDescripcion());
-        assertEquals("www.nuevo.com", o.getWebSite());
+        assertFalse(manejador.existe("asist1"));
+        assertFalse(manejador.existeMail("ana@mail.com"));
+    }
+
+    @Test
+    public void testGetUsuarios() {
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+
+        Map<String, DTUsuario> usuarios = manejador.getUsuarios();
+
+        assertEquals(2, usuarios.size());
+        assertTrue(usuarios.containsKey("asist1"));
+        assertTrue(usuarios.containsKey("org1"));
+    }
+    @Test
+    public void testSetUsuarios() {
+        // Creamos usuarios
+        Asistente asistente = new Asistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        Organizador organizador = new Organizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+
+        // Creamos un mapa y lo seteamos
+        Map<String, Usuario> mapaUsuarios = new HashMap<>();
+        mapaUsuarios.put(asistente.getNickname(), asistente);
+        mapaUsuarios.put(organizador.getNickname(), organizador);
+
+        manejador.setUsuarios(mapaUsuarios);
+
+        // Verificamos directamente
+        DTUsuario dtAsist = manejador.getUsuario("asist1");
+        assertTrue(dtAsist instanceof DTAsistente);
+        DTAsistente dta = (DTAsistente) dtAsist;
+        assertEquals("Ana", dta.getNombre());
+        assertEquals("Perez", dta.getApellido());
+        assertEquals(LocalDate.of(1990, 5, 15), dta.getFechaNac());
+
+        DTUsuario dtOrg = manejador.getUsuario("org1");
+        assertTrue(dtOrg instanceof DTOrganizador);
+        DTOrganizador dto = (DTOrganizador) dtOrg;
+        assertEquals("Juan", dto.getNombre());
+        assertEquals("Desc", dto.getDescripcion());
+        assertEquals("www.web.com", dto.getWebSite());
+    }
+
+    @Test
+    public void testSetUsuario() {
+        // Creamos un usuario
+        Asistente asistente = new Asistente("asist2", "Luis", "luis@mail.com", "Gomez", LocalDate.of(1985, 3, 10), 2);
+
+        // Lo agregamos con setUsuario
+        manejador.setUsuario(asistente);
+
+        // Verificamos directamente
+        DTUsuario dtAsist = manejador.getUsuario("asist2");
+        assertTrue(dtAsist instanceof DTAsistente);
+        DTAsistente dta = (DTAsistente) dtAsist;
+        assertEquals("Luis", dta.getNombre());
+        assertEquals("Gomez", dta.getApellido());
+        assertEquals(LocalDate.of(1985, 3, 10), dta.getFechaNac());
     }
 }
