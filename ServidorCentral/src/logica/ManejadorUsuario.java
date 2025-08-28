@@ -13,6 +13,7 @@ public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
 
+<<<<<<< HEAD
     private ManejadorUsuario(){
         usuarios= new HashMap<>();
     }
