@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
+import datatypes.DTEvento;
+
 public class Evento {
 	private String nombre;
 	private String descripcion;
@@ -80,6 +82,9 @@ public class Evento {
 	
 	public String toString() {
 		return "Evento: "+nombre+" Sigla: "+sigla+" Descripcion: "+descripcion;
+	}
+	public DTEvento getDt() {
+		return new DTEvento(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
 	}
 
 	
