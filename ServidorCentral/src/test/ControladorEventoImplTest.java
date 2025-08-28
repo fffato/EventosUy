@@ -2,7 +2,7 @@ package test;
 import logica.ManejadorEvento;
 import logica.ControladorEventoImpl;
 import datatypes.DTEvento;
-import logica.Evento;
+
 import logica.ManejadorCategoria;
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
@@ -42,7 +42,7 @@ class ControladorEventoImplTest {
 				//no deberia lanzar excepcion
 			}
 		manejadorEvent.AgregarEdicionesAEvento("conferencia", ediciones);
-		
+		 
 		DTEvento dte = controladorEvent.ConsultaDeEvento("conferencia");
 		//System.out.println(dte.toString());
 		assertEquals("DTEvento{nombre: conferencia descripcion: para aprender sigla: CONF fecha de alta: 2020-04-05 categorias:  [cat2, cat1] ediciones: [edi2, edi1]}",dte.toString());

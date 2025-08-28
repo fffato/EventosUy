@@ -13,7 +13,7 @@ import datatypes.DTEvento;
 class EventoTest {
 
 	@Test
-	void testGetnombre() {
+	void testGetnombre() { 
 		Set<String> categorias = new HashSet<>();
 		categorias.add("Aprendizaje");
 		categorias.add("Robotica");
@@ -131,7 +131,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("IA","Para aprender","IA",fecha, categorias);
-		DTEvento dte = ev.getDt();	
+		DTEvento dte = ev.getDT();	
 		Set<String> ediciones = new HashSet<>();
 		DTEvento dteEsperado= new DTEvento("IA", "Para aprender","IA" ,fecha, categorias,ediciones);
 		assertEquals(dte,dteEsperado);

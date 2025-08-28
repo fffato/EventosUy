@@ -19,7 +19,7 @@ class ManejadorEventoTest {
 	
 	private ManejadorEvento m;
 
-	@BeforeEach
+	@BeforeEach 
 	void setUp() {
 		m =  ManejadorEvento.getInstance();
 		m.Clear();
@@ -82,8 +82,8 @@ class ManejadorEventoTest {
 		m.Agregar(eve);
 		
 		Map<String, DTEvento> map =  new HashMap<>();
-		map.put("Inteligencia artificial", ev.getDt());
-		map.put("Conferencia", eve.getDt());
+		map.put("Inteligencia artificial", ev.getDT());
+		map.put("Conferencia", eve.getDT());
 		assertEquals(map, m.Get());
 	}
 	@Test

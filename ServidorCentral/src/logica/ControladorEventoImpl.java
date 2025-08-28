@@ -30,7 +30,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
 	public DTEvento ConsultaDeEvento(String nombre) {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
-		return manejadorEvento.getDTEvento(nombre);
+		return manejadorEvento.Obtener(nombre);
 		
 	}
 	
