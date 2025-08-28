@@ -63,5 +63,9 @@ public class ManejadorTipoRegistro {
 	    }
 	    return Map.copyOf(copia);
 	}
+
+    public void clear() {
+        this.tipos.clear();
+    }
 }
 

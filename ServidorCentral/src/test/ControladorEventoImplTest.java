@@ -4,7 +4,6 @@ import logica.ManejadorUsuario;
 import logica.ControladorEventoImpl;
 import datatypes.DTEvento;
 
-
 import logica.ManejadorCategoria;
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEdicionYaExiste;
@@ -18,13 +17,11 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
-
 
 import org.junit.jupiter.api.Test;
 
@@ -32,8 +29,6 @@ import java.time.LocalDateTime;
 import java.math.BigDecimal;
 	
 import org.junit.jupiter.api.Test;
-	
-
 
 class ControladorEventoImplTest {
 	
@@ -238,22 +233,4 @@ class ControladorEventoImplTest {
         });
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
