@@ -1,8 +1,10 @@
 package logica;
+import datatypes.DTCategoria;
 import datatypes.DTEvento;
 import java.time.LocalDate;
+import java.util.Map;
 import java.util.Set;
-
+import datatypes.DTEvento;
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 
@@ -32,6 +34,16 @@ public class ControladorEventoImpl implements ControladorEvento {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		return manejadorEvento.Obtener(nombre);
 		
+	}
+	
+	public Map<String,DTEvento> ObtenerEventos(){ 
+		ManejadorEvento m = ManejadorEvento.getInstance();
+		return m.Get() ;
+	}
+	
+	public Map<String,DTCategoria> ObtenerCategorias(){
+		ManejadorCategoria m = ManejadorCategoria.getInstance();
+		return m.Get();
 	}
 	
 	

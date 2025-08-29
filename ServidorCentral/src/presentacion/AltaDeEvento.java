@@ -8,30 +8,54 @@ import javax.swing.JButton;
 import javax.swing.JTextArea;
 import javax.swing.JScrollPane;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
 import javax.swing.ListSelectionModel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
+
+import datatypes.DTCategoria;
+
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.awt.GridBagLayout;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import javax.swing.JCheckBox;
 
 
-public class AltaDeEvento extends JInternalFrame {
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEventoExistenteException;
+import logica.ControladorEvento;
 
+
+@SuppressWarnings("serial")
+public class AltaDeEvento extends JInternalFrame {
+	
+	private ControladorEvento ctrlevent;
+	
     private JTextField tNombre;
     private JTextArea tDescripcion;
     private JSpinner sFechaAlta;
     private JTextField tSigla;
-    private JList<String> lCategorias;
-    private DefaultListModel<String> cat;
+    private JList<DTCategoria> lCategorias;
+    private DefaultListModel<DTCategoria> cat;
     private JCheckBox multiple;
 
-    public AltaDeEvento() {
-        super("Alta de Evento", true, true, true, true);
+    public AltaDeEvento(ControladorEvento ctrl) {
+    	ctrlevent = ctrl;
+        setTitle("Alta de Evento");
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
+        setClosable(true);
+       
         setSize(550, 380);
         setLayout(new BorderLayout());
         setVisible(true);
@@ -68,10 +92,23 @@ public class AltaDeEvento extends JInternalFrame {
        
         panel.add(new JLabel("Categorías:"));
         cat = new DefaultListModel<>();
-        cat.addElement("Evento1");
-        cat.addElement("Evento2");
-        cat.addElement("Evento3");
+        try {
+        	ctrlevent.AltaDeCategoria("prueba");
+        	ctrlevent.AltaDeCategoria("prueba2");
+        	ctrlevent.AltaDeCategoria("prueba3");
+        }catch(NombreCategoriaExistenteException exe) {
+        	
+        }
+        Map<String,DTCategoria> cats= ctrlevent.ObtenerCategorias();
         lCategorias = new JList<>(cat);
+        for (DTCategoria categoria : cats.values()) {
+        	cat.addElement(categoria);   // cat es el DefaultListModel
+        }
+        
+        
+       
+       
+       
         lCategorias.setVisibleRowCount(5);
 
         // Por defecto uno solo
@@ -95,7 +132,19 @@ public class AltaDeEvento extends JInternalFrame {
 
         
         JButton bAceptar = new JButton("Aceptar");
+        bAceptar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Alta(e);
+            }
+        });
+        
         JButton bCancelar = new JButton("Cancelar");
+        bCancelar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent ev) {
+        		limpiarFormulario();
+        		setVisible(false);
+        	}
+        });
         panel.add(bAceptar);
         panel.add(bCancelar);
 
@@ -103,6 +152,63 @@ public class AltaDeEvento extends JInternalFrame {
         panelCentral.add(panel);
         add(panelCentral, BorderLayout.CENTER);
     }
+    
+    
+	protected void Alta(ActionEvent e) {
+		String nombre = tNombre.getText();
+		String descripcion = tDescripcion.getText();
+		String sigla = tSigla.getText();
+		if(Cumple()) {
+		
+			LocalDate fechaAlta = ((Date) sFechaAlta.getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		
+			List<DTCategoria> seleccionados = lCategorias.getSelectedValuesList();
+			
+			Set<String> nombresCategorias = new HashSet<>();
+	    
+			for (DTCategoria categoria : seleccionados) {
+				nombresCategorias.add(categoria.getNombre());
+			}
+	    
+			try {
+				ctrlevent.AltaDeEvento(nombre, descripcion, sigla, fechaAlta, nombresCategorias);
+				JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente","Alta de evento",JOptionPane.INFORMATION_MESSAGE);
 
- 
+			}catch(NombreEventoExistenteException ex) {
+				JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
+			}
+	    
+		}
+		limpiarFormulario();
+	   
+	}
+	
+	private Boolean Cumple() {
+		Boolean cumple =true;
+		
+		String nombre = tNombre.getText();
+		String descripcion = tDescripcion.getText();
+		String sigla = tSigla.getText();
+		if(nombre.isEmpty()|| descripcion.isEmpty()|| sigla.isEmpty()) {
+			 JOptionPane.showMessageDialog(this, "No puede haber campos vacios","Alta de evento", JOptionPane.WARNING_MESSAGE);
+		      cumple = false; // sale del método sin hacer nada más
+		}
+		
+		List<DTCategoria> seleccionados = lCategorias.getSelectedValuesList();
+		
+	    if (seleccionados.isEmpty()) {
+	        JOptionPane.showMessageDialog(this, "Debe seleccionar al menos una categoría","Alta de evento", JOptionPane.WARNING_MESSAGE);
+	        cumple =false; // sale del método sin hacer nada más
+	    }
+	    return cumple;
+		
+	}
+	
+	private void limpiarFormulario() {
+        tNombre.setText("");
+        tDescripcion.setText("");
+        tSigla.setText("");
+    }
+	
+	
 }

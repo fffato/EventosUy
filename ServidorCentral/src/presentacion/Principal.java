@@ -4,6 +4,8 @@
 	import javax.swing.JMenuBar;
 	import javax.swing.JMenuItem;
 
+import logica.ControladorEvento;
+import logica.Factory;
 
 
 import java.awt.Color;
@@ -19,6 +21,7 @@ import java.awt.Color;
 		private AltaDeEvento altaEvento;
 		private RegistroAEdiciónDeEvento regAEvento;
 		private ConsultaDeEvento consultaevent;
+		private ControladorEvento ctrlevent;
 
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
@@ -27,14 +30,14 @@ import java.awt.Color;
 		
 		public Principal() {/////ES EL MAIN
 		    //ICU= Fabrica.getIControladorUsuario();
-			
+			ctrlevent = Factory.getInstance().getControladorEventoImpl();
 			initialice();
 			altaUsuario = new AltaDeUsuario();
 			modificar = new ModificarDatosUsuario();
 
-			altaEvento = new AltaDeEvento();
+			altaEvento = new AltaDeEvento(ctrlevent);
 			regAEvento = new RegistroAEdiciónDeEvento();
-			consultaevent = new ConsultaDeEvento();
+			consultaevent = new ConsultaDeEvento(ctrlevent);
 
 		}
 		private void initialice() {
@@ -42,7 +45,7 @@ import java.awt.Color;
 		    javax.swing.SwingUtilities.invokeLater(()->{
 		    JFrame ventana= new JFrame("Eventos.uy");
 		    
-		    ventana.setSize(600,400);
+		    ventana.setSize(600,500);
 		    ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			ventana.setVisible(true);
 			
@@ -85,7 +88,7 @@ import java.awt.Color;
 			JMenuItem itemAltaDeEvento = new JMenuItem("Alta de Evento");
 			itemAltaDeEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					altaEvento = new AltaDeEvento();
+					altaEvento = new AltaDeEvento(ctrlevent);
 					escritorio.add(altaEvento);
 					altaEvento.setVisible(true);
 				}
@@ -109,7 +112,7 @@ import java.awt.Color;
 			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de evento");
 			itemConsultaEvent.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					consultaevent = new ConsultaDeEvento();
+					consultaevent = new ConsultaDeEvento(ctrlevent);
 					escritorio.add(consultaevent);
 					consultaevent.setVisible(true);
 				}
