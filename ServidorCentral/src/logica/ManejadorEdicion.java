@@ -70,5 +70,9 @@ public class ManejadorEdicion {
         Edicion ed = ediciones.get(nombreEdicion);
         return ed != null && ed.agregarTipoRegistroId(idTipo);
     }
+    
+    public void clear() {
+    	this.ediciones.clear();
+    }
 
 }
