@@ -142,24 +142,24 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
 	public boolean existeEvento() { return true;} //prueba para los merge)
     
-    public void AltaRegistroAEvento(string nicknameAsistente, string nombreEdicion, int idTipoRegistro) 
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro) 
             throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
         int NO_PATROCINIO = -1;
 
-        ManejadorTipoRegsitro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
+        ManejadorTipoRegistro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
         ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
 
-        DTTipoRegistro tipoRegistro = mjdrTipoRegistro.getDt(idTipoRegistro);
+        DTTipoRegistro tipoRegistro = mjdrTipoRegistro.obtener(idTipoRegistro);
 
         int cantRegistrosOcupados = mjdrRegistro.getCantRegistrosPorNombreEdicionYIdTipoRegistro(nombreEdicion, idTipoRegistro);
+
         boolean cuposSaturados = tipoRegistro.getCupo() == cantRegistrosOcupados;
-
         if (cuposSaturados)
-            throw NoHayCuposTipoRegistro("Los cupos del tipo de registro ya estan saturados.");
+            throw new NoHayCuposTipoRegistroException("Los cupos del tipo de registro ya estan saturados.");
 
-        boolean yaEstaRegistrado = mjdrRegistro.estaRegistradoAsistenteAEdicion(nombreEdicion, nicknameAsistente);
+        boolean yaEstaRegistrado = mjdrRegistro.estaRegistradoAsistenteAEdicion(nicknameAsistente, nombreEdicion);
         if (yaEstaRegistrado)
-            throw AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
+            throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
         
         mjdrRegistro.addRegistro(
             NO_PATROCINIO, idTipoRegistro,
