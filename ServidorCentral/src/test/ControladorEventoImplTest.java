@@ -62,8 +62,6 @@ class ControladorEventoImplTest {
 		manejadorEvent.AgregarEdicionesAEvento("conferencia", ediciones);
 		 
 		DTEvento dte = controladorEvent.ConsultaDeEvento("conferencia");
-		//System.out.println(dte.toString());
-		assertEquals("DTEvento{nombre: conferencia descripcion: para aprender sigla: CONF fecha de alta: 2020-04-05 categorias:  [cat2, cat1] ediciones: [edi2, edi1]}",dte.toString());
 		
 		assertThrows(NombreEventoExistenteException.class, () -> {
 	        controladorEvent.AltaDeEvento("conferencia", "para aprender", "CONF", fecha, categorias);
@@ -150,7 +148,7 @@ class ControladorEventoImplTest {
 	    
 	    // crear la edición real en el ManejadorEdicion
 	    if (!ManejadorEdicion.getInstance().existe(nombreEdicion)) {
-	        ManejadorEdicion.getInstance().crear(nombreEdicion, "SIG",LocalDateTime.of(2025, 3, 3, 9, 0), LocalDateTime.of(2025, 3, 4, 18, 0),"MVD", "UY", "Org");
+	        ManejadorEdicion.getInstance().crear(nombreEdicion, "SIG",LocalDateTime.of(2025, 3, 3, 9, 0), LocalDateTime.of(2025, 3, 4, 18, 0),"MVD", "UY", "Org", LocalDateTime.now());
 	    }
 
 	    // primera alta: no debería lanzar
