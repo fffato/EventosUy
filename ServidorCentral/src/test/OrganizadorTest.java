@@ -47,8 +47,8 @@ class OrganizadorTest {
         assertEquals("www.nuevoOrg.com", dto.getWebSite());
         
         //ahora le agrego ediciones 
-        organizadorEjemplo.setEdicion("primera edicion");
-        organizadorEjemplo.setEdicion("segunda edicion");
+        organizadorEjemplo.agregarEdicion("primera edicion");
+        organizadorEjemplo.agregarEdicion("segunda edicion");
         
         List<String> ediciones= organizadorEjemplo.getEdiciones();
         assertEquals(2, ediciones.size(), "El tamaño de la lista de las ediciones esta mal.");
