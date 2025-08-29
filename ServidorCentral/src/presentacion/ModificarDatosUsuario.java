@@ -163,18 +163,37 @@ public class ModificarDatosUsuario extends JInternalFrame {
         botonAceptar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		if (panelActual.equals("Asistente")) {
-        			
+        			try { LocalDate fecha= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         			controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(),txtApellido.getText(), LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        		
-        		}}
+        			JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
+        			dispose();
+        		} catch(Exception ex) {
+        			JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "La fecha ingresada Debe estar en formato dd/MM/yyyy, y ser una fecha real.", "Error en fecha", JOptionPane.ERROR_MESSAGE);
+        		}
+        		}
+        	}
         	});
+        botonCancelar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		dispose();
+        	}
+        });
         btnAceptarO.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		if (panelActual.equals("Organizador")) {
     			controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), txtDescripcion.getText(), txtLink.getText());
+    			JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
+    			dispose();
     		}
         	}
         });
+        btnCancelarO.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        	dispose();
+        	}
+        });
+        
+        
         
         comboBox.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
