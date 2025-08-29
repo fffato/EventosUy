@@ -101,17 +101,16 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 		
 	@Override
-	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
-		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
-			
-		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
-			
-		if (!manejadorEdicion.edicionTieneTipo(nombreEdicion, nombre)) {
-			manejadorTipoRegistro.crear(nombre, descripcion, costo, cupo, nombreEdicion);
-		}
-		else {throw new NombreTipoDeRegistroParaEdicionExistenteException("Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'.");
-	}
-		
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion,
+                                     BigDecimal costo, int cupo,
+                                     String nombreEdicion)
+                                     throws NombreTipoDeRegistroParaEdicionExistenteException {
+        if (ManejadorEdicion.getInstance().edicionTieneTipo(nombreEdicion, nombre))
+            throw new NombreTipoDeRegistroParaEdicionExistenteException(
+                "Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'."
+            );
+
+        ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
 	}
 
 	
