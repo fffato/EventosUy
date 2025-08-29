@@ -4,37 +4,85 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
+import datatypes.DTAsistente;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
+import logica.ControladorEventoImpl;
+import logica.ManejadorEdicion;
+import logica.ManejadorEvento;
+import logica.ManejadorRegistro;
+import logica.ManejadorTipoRegistro;
+import logica.ManejadorUsuario;
 
-public class AltaRegistroAEventoTest {
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Month;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class ControladorEventoImplTest {
 
     private ManejadorTipoRegistro manejadorTipoRegistro;
     private ManejadorRegistro manejadorRegistro;
+    private ManejadorEvento manejadorEvento;
+    private ManejadorEdicion manejadorEdicion;
+    private ManejadorUsuario manejadorUsuario;
+    private ControladorEventoImpl controladorEvento;
+
+    public ControladorEventoImplTest() {
+	this.controladorEvento = new ControladorEventoImpl();
+    }
 
     @BeforeEach
     void setUp() {
-        manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
-        manejadorRegistro = ManejadorRegistro.getInstance();
+        this.manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
+        this.manejadorRegistro = ManejadorRegistro.getInstance();
+        this.manejadorEvento = ManejadorEvento.getInstance();
+        this.manejadorEdicion = ManejadorEdicion.getInstance();
+        this.manejadorUsuario = ManejadorUsuario.getInstance();
 
         manejadorTipoRegistro.clear();
         manejadorRegistro.clear();
+        manejadorEvento.Clear();
+        manejadorEdicion.clear();
     }
 
     @Test
     void testAltaRegistroExitoso() throws Exception {
         String edicion = "Edicion2025";
         String asistente = "nico123";
-        int idTipo = 1;
 
-        DTTipoRegistro tipo = new DTTipoRegistro(idTipo, "VIP", 100, 500.0);
-        manejadorTipoRegistro.add(tipo);
+        manejadorEvento.Crear(
+		"Evento2025", "Un evento que sucede en 2025.",
+		"E", LocalDate.now(), Set.of("Tecnologia")
+	);
 
-        // act
-        ClaseQueContieneElMetodo sut = new ClaseQueContieneElMetodo();
-        sut.AltaRegistroAEvento(asistente, edicion, idTipo);
+        manejadorEdicion.crear(
+		edicion, "E2025", LocalDateTime.now(),
+		LocalDateTime.now(), "Montevideo",
+		"Uruguay"
+        );
 
-        // assert
-        boolean registrado = manejadorRegistro.estaRegistradoAsistenteAEdicion(edicion, asistente);
+        int idTipoRegistro = manejadorTipoRegistro.crear(
+		"VIP", "Las personas VIP.",
+		new BigDecimal("467.5"), 3,
+		edicion
+        );
+
+        manejadorUsuario.crearAsistente(
+		asistente, asistente,
+		"nico@mail.com", "Dominguez",
+		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+
+        controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro);
+
+        boolean registrado = manejadorRegistro.estaRegistradoAsistenteAEdicion(asistente, edicion);
         assertTrue(registrado, "El asistente debería haber quedado registrado");
     }
 
