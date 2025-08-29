@@ -55,6 +55,10 @@ public class DTEdicion {
     	return this.nombreOrganizador; 
    }
     
+   public Set<Integer> getTiposRegistro(){
+	   return Set.copyOf(tiposRegistro);
+   }
+    
 	@Override
     public String toString() {
         return "DTEdicion:" + nombre + ", tipos:" + tiposRegistro.size();
