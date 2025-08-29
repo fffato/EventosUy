@@ -1,7 +1,15 @@
 package logica;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+import datatypes.DTTipoRegistro;
+import datatypes.DTAsistente;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTRegistro;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.AsistenteYaEstaRegistradoException;
 
@@ -41,7 +49,12 @@ public class ControladorEventoImpl implements ControladorEvento {
     }
 
     public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento() {
-
+        return new DTDatosRegistroAEdicionDeEvento(
+            ManejadorEvento.getInstance().Get(),
+            ManejadorEdicion.getInstance().getTodos(),
+            ManejadorTipoRegistro.getInstance().getTodos(),
+            ManejadorUsuario.getInstance().getAsistentes()
+        );
     }
 
     public DTConsultaRegistroAEvento ConsultaRegistroAEvento() {
