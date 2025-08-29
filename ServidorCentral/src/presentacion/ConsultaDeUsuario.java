@@ -2,8 +2,12 @@ package presentacion;
 import javax.swing.*;
 
 import datatypes.DTAsistente;
+import datatypes.DTEdicionExtendido;
 import datatypes.DTOrganizador;
+import datatypes.DTPatrocinio;
 import datatypes.DTUsuario;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import logica.ControladorUsuario;
 
 import java.awt.*;
@@ -92,9 +96,12 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	}
             	detalleArea.setText(txtInfo.toString());
             	
-            	List<Integer> registros= asistente.getRegistros();
-            	for (Integer reg: registros) {
-            		comboRegistrosEdiciones.addItem(Integer.toString(reg));
+            	//List<Integer> registros= asistente.getRegistros();
+            	List<DTRegistro> registros= controlador.getRegistrosAsistente(asistente.getNickname());
+            	for (DTRegistro reg: registros) {
+            		//comboRegistrosEdiciones.addItem(Integer.toString(reg));
+            		comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
+            		
             	}
              } else if (usuario instanceof DTOrganizador) {
             	 DTOrganizador organizador= (DTOrganizador) usuario;
@@ -103,7 +110,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	 txtInfo2.append("Nombre:").append(organizador.getNombre()).append("\n");
             	 txtInfo2.append("Mail:").append(organizador.getMail()).append("\n");
             	 txtInfo2.append("Descripcion:").append(organizador.getDescripcion()).append("\n");
-            	 if(organizador.getDescripcion()!=null) {
+            	 if(organizador.getWebSite()!=null) {
             		 txtInfo2.append("Sitio Web:").append(organizador.getWebSite()).append("\n");
             	 }
             	 // pongo aca tb las ediciones?
@@ -118,8 +125,73 @@ public class ConsultaDeUsuario extends JInternalFrame{
             
         	}
         
-        private void mostrarDetalleSeleccionado() {}
+        private void mostrarDetalleSeleccionado() {
+        	String nickname= (String) comboUsuarios.getSelectedItem();     
+        	if (nickname==null) return;
+        	
+        	DTUsuario dt= controlador.Leer(nickname);
+        	String seleccionado= (String)comboRegistrosEdiciones.getSelectedItem();
+        	if (seleccionado==null)return;
+        	
+        	StringBuilder sb= new StringBuilder(detalleArea.getText());
+        	
+        	if (dt instanceof DTAsistente) {
+        		DTRegistro registro= controlador.getRegistrobyId(Integer.parseInt(seleccionado));
+        		StringBuilder s = new StringBuilder();
+
+        	    s.append("\n--- Detalle del Registro ---\n");
+        	    s.append("ID Registro: ").append(registro.getId()).append("\n");
+        	    s.append("ID Patrocinio: ").append(registro.getIdPatrocinio()).append("\n");
+        	    s.append("ID Tipo de Registro: ").append(registro.getIdTipoRegistro()).append("\n");
+        	    s.append("Nickname Asistente: ").append(registro.getNicknameAsistente()).append("\n");
+        	    s.append("Nombre de la Edición: ").append(registro.getNombreEdicion()).append("\n");
+        	    s.append("Costo: $").append(registro.getCosto()).append("\n");
+        	    s.append("Fecha: ").append(registro.getFecha()).append("\n");
+
+        	    sb.append(s);
+        	    detalleArea.setText(sb.toString());
+        	}
+         else if (dt instanceof DTOrganizador) {
+            DTEdicionExtendido edicion = controlador.ObtenerDTExtendidoEdicion(seleccionado);
+            sb.append("\n--- Detalle Edicion ---\n");
+            sb.append("Nombre: ").append(edicion.getNombre()).append("\n");
+            sb.append("Sigla: ").append(edicion.getSigla()).append("\n");
+            sb.append("Inicio: ").append(edicion.getInicio()).append("\n");
+            sb.append("Fin: ").append(edicion.getFin()).append("\n");
+            sb.append("Ciudad: ").append(edicion.getCiudad()).append("\n");
+            sb.append("Pais: ").append(edicion.getPais()).append("\n");
+            sb.append("Organizador: ").append(edicion.getOrganizador()).append("\n");
+
+            
+            sb.append("\n--- Tipos de Registro (nicknames) ---\n");
+            for (DTTipoRegistro tipo : edicion.getTiposRegistro()) {
+            	sb.append("Nombre: ").append(tipo.getNombre()).append("\n");
+                sb.append("Costo: ").append(tipo.getCosto()).append("\n");
+                sb.append("Cupos: ").append(tipo.getCupo()).append("\n");
+                sb.append("------------\n");
+            }
+       
+            sb.append("\n--- Registros ---\n");
+            for (DTRegistro reg : edicion.getRegistros()) {
+                sb.append("ID: ").append(reg.getId()).append("\n");
+                sb.append("Costo: ").append(reg.getCosto()).append("\n");
+                sb.append("NombreEdicion: ").append(reg.getNombreEdicion()).append("\n");
+                sb.append("------------\n");
+            }
+
+           
+            sb.append("\n--- Patrocinios ---\n");
+            for (DTPatrocinio pat : edicion.getPatrocinios()) {
+                sb.append("ID: ").append(pat.getId()).append("\n");
+                sb.append("Nivel: ").append(pat.getNivel()).append("\n");
+                sb.append("Aporte: ").append(pat.getAporte()).append("\n");
+                sb.append("------------\n");
+            }
+
+        }
     }
+        }
+    
 
 
     
