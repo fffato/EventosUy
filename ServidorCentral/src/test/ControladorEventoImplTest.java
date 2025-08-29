@@ -1,236 +1,208 @@
 package test;
-import logica.ManejadorEvento;
-import logica.ManejadorUsuario;
-import logica.ControladorEventoImpl;
+
 import datatypes.DTEvento;
+import datatypes.DTTipoRegistro;
+import excepciones.*;
+import logica.*;
 
-import logica.ManejadorCategoria;
-import excepciones.NombreCategoriaExistenteException;
-import excepciones.NombreEdicionYaExiste;
-import excepciones.NombreEventoExistenteException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import logica.ManejadorEdicion;
-import logica.Edicion;
-	
-import logica.ManejadorCategoria;
-import excepciones.NombreCategoriaExistenteException;
-import excepciones.NombreEventoExistenteException;
-import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
-
-import static org.junit.jupiter.api.Assertions.*;
-
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Month;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import java.time.LocalDateTime;
-import java.math.BigDecimal;
-	
-import org.junit.jupiter.api.Test;
+public class ControladorEventoImplTest {
 
-class ControladorEventoImplTest {
-	
-	ManejadorEvento manejadorEvent = ManejadorEvento.getInstance();
-	ManejadorCategoria manejadorCat = ManejadorCategoria.getInstance();
+    private ManejadorEvento manejadorEvento;
+    private ManejadorCategoria manejadorCategoria;
+    private ManejadorEdicion manejadorEdicion;
+    private ManejadorUsuario manejadorUsuario;
+    private ManejadorTipoRegistro manejadorTipoRegistro;
+    private ManejadorRegistro manejadorRegistro;
+    private ControladorEventoImpl controladorEvento;
 
-	@Test
-	void testAltaDeEventoYConsultaDeEvento() {
-		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
-		Set<String> categorias = new HashSet<>();
-		categorias.add("cat1");
-		categorias.add("cat2");
-		Set<String> ediciones = new HashSet<>();
-		ediciones.add("edi1");
-		ediciones.add("edi2");
-		LocalDate fecha = LocalDate.of(2020, 4, 5);
-		try {
-		controladorEvent.AltaDeEvento("inteligencia artificial", "para aprender", "IA", fecha, categorias);
-		}catch(NombreEventoExistenteException e) {
-			//aca no deberia lanzar excepcion
-		}
-		assertTrue(manejadorEvent.Existe("inteligencia artificial"));
-		try {
-			controladorEvent.AltaDeEvento("conferencia", "para aprender", "CONF", fecha, categorias);
-			}catch(NombreEventoExistenteException e) {
-				//no deberia lanzar excepcion
-			}
-		manejadorEvent.AgregarEdicionesAEvento("conferencia", ediciones);
-		 
-		DTEvento dte = controladorEvent.ConsultaDeEvento("conferencia");
-		
-		assertThrows(NombreEventoExistenteException.class, () -> {
-	        controladorEvent.AltaDeEvento("conferencia", "para aprender", "CONF", fecha, categorias);
-	    });
-		
-		
-	}
-	
-	@Test
-	void testAltaDeCategoria() { //aca tengo guardado evento de inteligencia artificial y cinferencia en el manejador
-		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
-		
-		try {
-			controladorEvent.AltaDeCategoria("categoria1");
-		}catch(NombreCategoriaExistenteException e) {
-			//no deberia lanzar exception
-		}
-		assertThrows(NombreCategoriaExistenteException.class, () -> {
-			controladorEvent.AltaDeCategoria("categoria1");
-		});
+    @BeforeEach
+    void setUp() {
+        this.manejadorEvento = ManejadorEvento.getInstance();
+        this.manejadorCategoria = ManejadorCategoria.getInstance();
+        this.manejadorEdicion = ManejadorEdicion.getInstance();
+        this.manejadorUsuario = ManejadorUsuario.getInstance();
+        this.manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
+        this.manejadorRegistro = ManejadorRegistro.getInstance();
+        this.controladorEvento = new ControladorEventoImpl();
 
-	}
-	
-	@Test
-	void testListarEventos() {
-		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
-		Set<String> categorias = new HashSet<>();
-	    categorias.add("catX");
-	    LocalDate fecha = LocalDate.of(2025, 1, 1);
+        // limpiar antes de cada test
+        manejadorEvento.Clear();
+        manejadorCategoria.clear();
+        manejadorEdicion.clear();
+        manejadorUsuario.clear();
+        manejadorTipoRegistro.clear();
+        manejadorRegistro.clear();
+    }
 
-	    try {
-	        controladorEvent.AltaDeEvento("eventoListar", "desc", "EVL", fecha, categorias);
-	    } catch (NombreEventoExistenteException e) {
-	        // no debería lanzar
-	    }
+    // ---------- TESTS DE EVENTOS Y CATEGORÍAS ----------
 
-	    Set<String> nombres = controladorEvent.listarEventos();
-	    assertTrue(nombres.contains("eventoListar"));
-	}
+    @Test
+    void testAltaDeEventoYConsultaDeEvento() throws Exception {
+        Set<String> categorias = Set.of("cat1", "cat2");
+        LocalDate fecha = LocalDate.of(2020, 4, 5);
 
-	@Test
-	void testObtenerEdiciones() {
-	    ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
-	    Set<String> categorias = new HashSet<>();
-	    categorias.add("catY");
-	    LocalDate fecha = LocalDate.of(2025, 2, 2);
+        controladorEvento.AltaDeEvento("IA", "para aprender", "IA", fecha, categorias);
+        assertTrue(manejadorEvento.Existe("IA"));
 
-	    try {
-	        controladorEvent.AltaDeEvento("eventoEdiciones", "desc", "EDE", fecha, categorias);
-	    } catch (NombreEventoExistenteException e) {
-	        // no debería lanzar
-	    }
+        controladorEvento.AltaDeEvento("Conferencia", "para aprender", "CONF", fecha, categorias);
+        manejadorEvento.AgregarEdicionesAEvento("Conferencia", Set.of("edi1", "edi2"));
 
-	    Set<String> ediciones = new HashSet<>();
-	    ediciones.add("edA");
-	    ediciones.add("edB");
-	    manejadorEvent.AgregarEdicionesAEvento("eventoEdiciones", ediciones);
+        DTEvento dte = controladorEvento.ConsultaDeEvento("Conferencia");
+        assertNotNull(dte);
 
-	    Set<String> result = controladorEvent.obtenerEdiciones("eventoEdiciones");
-	    assertTrue(result.contains("edA"));
-	    assertTrue(result.contains("edB"));
-	}
+        assertThrows(NombreEventoExistenteException.class, () -> {
+            controladorEvento.AltaDeEvento("Conferencia", "otra", "CONF", fecha, categorias);
+        });
+    }
 
-	@Test
-	void testAltaDeTipoDeRegistro() {
-	    ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
-	    String nombreEvento = "eventoTipo";
-	    String nombreEdicion = "edicionTipo";
+    @Test
+    void testAltaDeCategoria() throws Exception {
+        controladorEvento.AltaDeCategoria("categoria1");
+        assertThrows(NombreCategoriaExistenteException.class, () -> {
+            controladorEvento.AltaDeCategoria("categoria1");
+        });
+    }
 
-	    // crear evento
-	    Set<String> categorias = new HashSet<>();
-	    categorias.add("catZ");
-	    LocalDate fecha = LocalDate.of(2025, 3, 3);
-	    try {
-	        controladorEvent.AltaDeEvento(nombreEvento, "desc", "ETR", fecha, categorias);
-	    } catch (NombreEventoExistenteException e) {
-	        // no debería lanzar
-	    }
+    @Test
+    void testListarEventos() throws Exception {
+        controladorEvento.AltaDeEvento("eventoListar", "desc", "EVL", LocalDate.of(2025, 1, 1), Set.of("catX"));
+        Set<String> nombres = controladorEvento.listarEventos();
+        assertTrue(nombres.contains("eventoListar"));
+    }
 
-	   // asociar la edición al evento
-	    Set<String> ediciones = new HashSet<>();
-	    ediciones.add(nombreEdicion);
-	    manejadorEvent.AgregarEdicionesAEvento(nombreEvento, ediciones);
-	    
-	    // crear la edición real en el ManejadorEdicion
-	    if (!ManejadorEdicion.getInstance().existe(nombreEdicion)) {
-	        ManejadorEdicion.getInstance().crear(nombreEdicion, "SIG",LocalDateTime.of(2025, 3, 3, 9, 0), LocalDateTime.of(2025, 3, 4, 18, 0),"MVD", "UY", "Org", LocalDateTime.now());
-	    }
+    @Test
+    void testObtenerEdiciones() throws Exception {
+        controladorEvento.AltaDeEvento("eventoEdiciones", "desc", "EDE", LocalDate.of(2025, 2, 2), Set.of("catY"));
+        manejadorEvento.AgregarEdicionesAEvento("eventoEdiciones", Set.of("edA", "edB"));
+        Set<String> result = controladorEvento.obtenerEdiciones("eventoEdiciones");
+        assertTrue(result.contains("edA"));
+        assertTrue(result.contains("edB"));
+    }
 
-	    // primera alta: no debería lanzar
-	    try {
-	        controladorEvent.AltaDeTipoDeRegistro(
-	                "General", "Acceso a charlas",
-	                new BigDecimal("1000.00"), 200, nombreEdicion
-	        );
-	    } catch (NombreTipoDeRegistroParaEdicionExistenteException e) {
-	        fail("No debería lanzar en la primera alta");
-	    }
+    @Test
+    void testAltaDeTipoDeRegistro() throws Exception {
+        String evento = "eventoTipo";
+        String edicion = "edicionTipo";
+        controladorEvento.AltaDeEvento(evento, "desc", "ETR", LocalDate.of(2025, 3, 3), Set.of("catZ"));
+        manejadorEvento.AgregarEdicionesAEvento(evento, Set.of(edicion));
 
-	    //  segunda alta con mismo nombre: debería lanzar
-	    assertThrows(NombreTipoDeRegistroParaEdicionExistenteException.class, () -> {
-	        controladorEvent.AltaDeTipoDeRegistro(
-	                "General", "Otra desc",
-	                new BigDecimal("1500.00"), 100, nombreEdicion
-	        );
-	    });
-	}
-	
-	private void inicializarTestsAltaDeEdicion() {
-        ManejadorEvento.getInstance().Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
-        ManejadorUsuario.getInstance().crearOrganizador("organizador1", "Organizador", "org@gmail.com", "Desc", "website.com");;
+        if (!manejadorEdicion.existe(edicion)) {
+            manejadorEdicion.crear(edicion, "SIG",
+                    LocalDateTime.of(2025, 3, 3, 9, 0),
+                    LocalDateTime.of(2025, 3, 4, 18, 0),
+                    "MVD", "UY", "Org", LocalDateTime.now());
+        }
 
-	}
-	
-	@Test
+        controladorEvento.AltaDeTipoDeRegistro("General", "Acceso a charlas",
+                new BigDecimal("1000.00"), 200, edicion);
+
+        assertThrows(NombreTipoDeRegistroParaEdicionExistenteException.class, () -> {
+            controladorEvento.AltaDeTipoDeRegistro("General", "Otra desc",
+                    new BigDecimal("1500.00"), 100, edicion);
+        });
+    }
+
+    private void inicializarTestsAltaDeEdicion() {
+        manejadorEvento.Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
+        manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "Desc", "website.com");
+    }
+
+    @Test
     void testAltaDeEdicionExitoso() throws Exception {
-    	inicializarTestsAltaDeEdicion();
-        ControladorEventoImpl controlador = new ControladorEventoImpl();
-        LocalDateTime inicio = LocalDateTime.of(2025, 1, 1, 10, 0);
-        LocalDateTime fin = LocalDateTime.of(2025, 1, 2, 20, 0);
-
-        controlador.AltaDeEdicion(
-                "EventoTest",
-                "organizador1",
-                "Edicion2025",
-                "ED25",
-                "Montevideo",
-                "Uruguay",
-                inicio,
-                fin
+        inicializarTestsAltaDeEdicion();
+        controladorEvento.AltaDeEdicion(
+                "EventoTest", "organizador1", "Edicion2025", "ED25",
+                "Montevideo", "Uruguay",
+                LocalDateTime.of(2025, 1, 1, 10, 0),
+                LocalDateTime.of(2025, 1, 2, 20, 0)
         );
-
-        assertTrue(ManejadorEdicion.getInstance().existe("Edicion2025"));
-
-        assertTrue(ManejadorEvento.getInstance().Obtener("EventoTest")
-                .getEdiciones().contains("Edicion2025"));
-
-        assertTrue(ManejadorUsuario.getInstance().getOrganizador("organizador1")
-                .getEdiciones().contains("Edicion2025"));
+        assertTrue(manejadorEdicion.existe("Edicion2025"));
+        assertTrue(manejadorEvento.Obtener("EventoTest").getEdiciones().contains("Edicion2025"));
+        assertTrue(manejadorUsuario.getOrganizador("organizador1").getEdiciones().contains("Edicion2025"));
     }
 
     @Test
     void testAltaDeEdicionYaExiste() throws Exception {
-    	inicializarTestsAltaDeEdicion();
-        ControladorEventoImpl controlador = new ControladorEventoImpl();
-        LocalDateTime inicio = LocalDateTime.of(2025, 1, 1, 10, 0);
-        LocalDateTime fin = LocalDateTime.of(2025, 1, 2, 20, 0);
-
-        controlador.AltaDeEdicion(
-                "EventoTest",
-                "organizador1",
-                "Edicion2026",
-                "ED25",
-                "Montevideo",
-                "Uruguay",
-                inicio,
-                fin
+        inicializarTestsAltaDeEdicion();
+        controladorEvento.AltaDeEdicion(
+                "EventoTest", "organizador1", "Edicion2026", "ED25",
+                "Montevideo", "Uruguay",
+                LocalDateTime.of(2025, 1, 1, 10, 0),
+                LocalDateTime.of(2025, 1, 2, 20, 0)
         );
-
-        // Intentar duplicar
         assertThrows(NombreEdicionYaExiste.class, () -> {
-            controlador.AltaDeEdicion(
-                    "EventoTest",
-                    "organizador1",
-                    "Edicion2026",
-                    "ED25B",
-                    "Montevideo",
-                    "Uruguay",
-                    inicio.plusDays(1),
-                    fin.plusDays(1)
+            controladorEvento.AltaDeEdicion(
+                    "EventoTest", "organizador1", "Edicion2026", "ED25B",
+                    "Montevideo", "Uruguay",
+                    LocalDateTime.of(2025, 1, 2, 10, 0),
+                    LocalDateTime.of(2025, 1, 3, 20, 0)
             );
         });
+    }
+
+    // ---------- TESTS DE REGISTRO A EVENTO ----------
+
+    @Test
+    void testAltaRegistroExitoso() throws Exception {
+        String edicion = "Edicion2025";
+        String asistente = "nico123";
+
+        manejadorEvento.Crear("Evento2025", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
+        manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now().plusDays(1),
+                "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        int idTipoRegistro = manejadorTipoRegistro.crear("VIP", "Acceso VIP",
+                new BigDecimal("467.5"), 3, edicion);
+        manejadorUsuario.crearAsistente(asistente, "Nico", "nico@mail.com", "Dominguez",
+                LocalDate.of(2004, Month.DECEMBER, 12), -1);
+
+        controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro);
+        assertTrue(manejadorRegistro.estaRegistradoAsistenteAEdicion(asistente, edicion));
+    }
+
+    @Test
+    void testAltaRegistroSinCupos() throws Exception {
+        String edicion = "Edicion2025";
+        String asistente1 = "nico123";
+        String asistente2 = "maria456";
+        int idTipo = manejadorTipoRegistro.crear("VIP", "Acceso VIP", new BigDecimal("500.0"), 1, edicion);
+
+        manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now().plusDays(1),
+                "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        manejadorUsuario.crearAsistente(asistente1, "Nico", "n@mail.com", "D", LocalDate.now(), -1);
+        manejadorUsuario.crearAsistente(asistente2, "Maria", "m@mail.com", "S", LocalDate.now(), -1);
+
+        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipo);
+
+        assertThrows(NoHayCuposTipoRegistroException.class,
+                () -> controladorEvento.AltaRegistroAEvento(asistente2, edicion, idTipo));
+    }
+
+    @Test
+    void testAltaRegistroAsistenteDuplicado() throws Exception {
+        String edicion = "Edicion2025";
+        String asistente = "nico123";
+        int idTipo = manejadorTipoRegistro.crear("VIP", "Acceso VIP", new BigDecimal("500.0"), 10, edicion);
+
+        manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now().plusDays(1),
+                "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        manejadorUsuario.crearAsistente(asistente, "Nico", "n@mail.com", "D", LocalDate.now(), -1);
+
+        controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipo);
+
+        assertThrows(AsistenteYaEstaRegistradoException.class,
+                () -> controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipo));
     }
 }
 
