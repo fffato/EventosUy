@@ -85,7 +85,7 @@ import java.awt.Color;
 					altaUsuario.setVisible(true);
 				}	
 			});
-			barUsuarios.add(itemAltaDeUsuario);
+			barUsuarios.add(itemAltaDeUsuario);	
 			
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {

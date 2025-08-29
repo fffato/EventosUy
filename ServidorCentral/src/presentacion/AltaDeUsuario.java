@@ -44,7 +44,7 @@ public class AltaDeUsuario extends JInternalFrame {
         setSize(500, 400);
         setLayout(new BorderLayout());
         setVisible(true);
-        controlador= ICU;
+        controlador= ICU;	
         
         
 

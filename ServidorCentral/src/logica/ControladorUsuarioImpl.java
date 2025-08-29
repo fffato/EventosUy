@@ -40,7 +40,7 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		DTUsuario u= manejador.getUsuario(nickname);
 		return u;
 	
-	}
+	}	
 	
 	public void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, Integer idInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 		manejador= manejador.getInstance();
