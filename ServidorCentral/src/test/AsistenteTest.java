@@ -15,13 +15,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Arrays;
 
-<<<<<<< HEAD
 class AsistenteTest {
 	private Asistente crearAsistente;
 
     @BeforeEach
     void setUp() {
-        asistente = new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 1, 8), 10);
+        crearAsistente = new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 1, 8), 10);
         ManejadorRegistro.getInstance().reset(); 
     }
 
