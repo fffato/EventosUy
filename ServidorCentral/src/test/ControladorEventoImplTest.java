@@ -1,11 +1,13 @@
 package test;
 import logica.ManejadorEvento;
+import logica.ManejadorUsuario;
 import logica.ControladorEventoImpl;
 import datatypes.DTEvento;
 
 
 import logica.ManejadorCategoria;
 import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 
 import logica.ManejadorEdicion;
@@ -169,13 +171,89 @@ class ControladorEventoImplTest {
 	        );
 	    });
 	}
+	
+	private void inicializarTestsAltaDeEdicion() {
+        ManejadorEvento.getInstance().Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
+        ManejadorUsuario.getInstance().crearOrganizador("organizador1", "Organizador", "org@gmail.com", "Desc", "website.com");;
+
+	}
+	
+	@Test
+    void testAltaDeEdicionExitoso() throws Exception {
+    	inicializarTestsAltaDeEdicion();
+        ControladorEventoImpl controlador = new ControladorEventoImpl();
+        LocalDateTime inicio = LocalDateTime.of(2025, 1, 1, 10, 0);
+        LocalDateTime fin = LocalDateTime.of(2025, 1, 2, 20, 0);
+
+        controlador.AltaDeEdicion(
+                "EventoTest",
+                "organizador1",
+                "Edicion2025",
+                "ED25",
+                "Montevideo",
+                "Uruguay",
+                inicio,
+                fin
+        );
+
+        assertTrue(ManejadorEdicion.getInstance().existe("Edicion2025"));
+
+        assertTrue(ManejadorEvento.getInstance().Obtener("EventoTest")
+                .getEdiciones().contains("Edicion2025"));
+
+        assertTrue(ManejadorUsuario.getInstance().getOrganizador("organizador1")
+                .getEdiciones().contains("Edicion2025"));
+    }
+
+    @Test
+    void testAltaDeEdicionYaExiste() throws Exception {
+    	inicializarTestsAltaDeEdicion();
+        ControladorEventoImpl controlador = new ControladorEventoImpl();
+        LocalDateTime inicio = LocalDateTime.of(2025, 1, 1, 10, 0);
+        LocalDateTime fin = LocalDateTime.of(2025, 1, 2, 20, 0);
+
+        controlador.AltaDeEdicion(
+                "EventoTest",
+                "organizador1",
+                "Edicion2026",
+                "ED25",
+                "Montevideo",
+                "Uruguay",
+                inicio,
+                fin
+        );
+
+        // Intentar duplicar
+        assertThrows(NombreEdicionYaExiste.class, () -> {
+            controlador.AltaDeEdicion(
+                    "EventoTest",
+                    "organizador1",
+                    "Edicion2026",
+                    "ED25B",
+                    "Montevideo",
+                    "Uruguay",
+                    inicio.plusDays(1),
+                    fin.plusDays(1)
+            );
+        });
+    }
 }
 
-		
-	
 
-	
-	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
