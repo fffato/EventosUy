@@ -121,6 +121,13 @@ public class ManejadorUsuario {
 
         organizador.agregarEdicion(edicion);
     }
+    
+    public Organizador getOrganizador(String nickname) throws IllegalArgumentException {
+    	Organizador organizador = (Organizador) usuarios.get(nickname);
+    	if (organizador == null)
+    		throw new IllegalArgumentException("El organizador " + nickname + " no existe");
+    	return organizador;
+    }
 
 }
 
