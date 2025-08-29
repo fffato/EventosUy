@@ -138,12 +138,7 @@ class ControladorEventoImplTest {
 	    
 	    // crear la edición real en el ManejadorEdicion
 	    if (!ManejadorEdicion.getInstance().existe(nombreEdicion)) {
-	        ManejadorEdicion.getInstance().crear(
-	                nombreEdicion, "SIG",
-	                LocalDateTime.of(2025, 3, 3, 9, 0),
-	                LocalDateTime.of(2025, 3, 4, 18, 0),
-	                "MVD", "UY"
-	        );
+	        ManejadorEdicion.getInstance().crear(nombreEdicion, "SIG",LocalDateTime.of(2025, 3, 3, 9, 0), LocalDateTime.of(2025, 3, 4, 18, 0),"MVD", "UY", "Org");
 	    }
 
 	    // primera alta: no debería lanzar

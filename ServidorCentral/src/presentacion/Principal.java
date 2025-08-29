@@ -19,7 +19,11 @@ import java.awt.Color;
 		private ModificarDatosUsuario modificar;
 		private AltaDeEvento altaEvento;
 		private RegistroAEdiciónDeEvento regAEvento;
+
 		private ControladorUsuario ICU;
+
+		private AltaDeTipoDeRegistro altaTipoRegistro;
+
 
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
@@ -35,6 +39,7 @@ import java.awt.Color;
 
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
+			altaTipoRegistro = new AltaDeTipoDeRegistro();
 
 		}
 		private void initialice() {
@@ -105,8 +110,19 @@ import java.awt.Color;
 			});
 			barUsuarios.add(itemRegAEvento);
 			
-			
+		    
+		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
+		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		    		escritorio.add(altaTipoRegistro);
+		    		altaTipoRegistro.setVisible(true);
+		    	}
 		    });
+		    
+		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    });
+		    
 		    
 		}
 	}
