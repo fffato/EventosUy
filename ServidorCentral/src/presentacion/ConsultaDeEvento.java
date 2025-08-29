@@ -7,6 +7,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import logica.ControladorEvento;
 
@@ -233,16 +234,24 @@ public class ConsultaDeEvento extends JInternalFrame {
 			txffechaAlta.setText(seleccionado.getFechaAlta().toString());
 			
 			String categoriasTexto = String.join(" , ", seleccionado.getCategorias());
-	        areacategorias.setText(categoriasTexto);			
-	        	ComboEdiciones.removeAllItems();
-	            for (String edi : seleccionado.getEdiciones()) {
-	                ComboEdiciones.addItem(edi);
-	            }
-	          ctrlEvent.
-	            
-	            
+	        areacategorias.setText(categoriasTexto);		
+	        
+	        ComboEdiciones.removeAllItems();
+	        for (String edi : seleccionado.getEdiciones()) {
+	            ComboEdiciones.addItem(edi);
+	         }
+	         String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
+	         
+	         if(!Eseleccionada.isEmpty()) {
+	         DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
+	         MostrarEdicion(dte);
+	         }
 			
 		}
+		private void MostrarEdicion(DTEdicionExtendido dt) {
+		
+		
+	}
 	}
 	
 	
