@@ -2,6 +2,7 @@ package logica;
 import java.util.Map;
 
 import datatypes.DTUsuario;
+import datatypes.DTAsistente;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,7 +14,6 @@ public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
 
-<<<<<<< HEAD
     private ManejadorUsuario(){
         usuarios= new HashMap<>();
     }
@@ -128,6 +128,19 @@ public class ManejadorUsuario {
     	if (organizador == null)
     		throw new IllegalArgumentException("El organizador " + nickname + " no existe");
     	return organizador;
+    }
+
+    public Map<String, DTAsistente> getAsistentes() {
+        Map<String, DTAsistente> asistentes = new HashMap<>();
+        Asistente asistente;
+
+        for (Usuario u : usuarios.values())
+            if (u instanceof Asistente) {
+                asistente = (Asistente) u;
+                asistentes.put(asistente.getNickname(), asistente.getDT());
+            }
+
+        return asistentes;
     }
 
 }
