@@ -2,8 +2,14 @@ package logica;
 import datatypes.DTCategoria;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
+import datatypes.DTTipoRegistro;
+
 import java.time.LocalDate;
+<<<<<<< HEAD
 import java.util.Map;
+=======
+import java.util.List;
+>>>>>>> controladorEventoMajo
 import java.util.Set;
 
 
@@ -31,6 +37,10 @@ public interface ControladorEvento {
 	public Set<String> listarEventos();
 	public Set<String> obtenerEdiciones(String nombreEvento);
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
+<<<<<<< HEAD
 
+=======
+	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
+>>>>>>> controladorEventoMajo
 }
 

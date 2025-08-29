@@ -8,13 +8,16 @@ import java.awt.event.ActionListener;
 import java.math.BigDecimal;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
+import java.util.Set;
 import java.util.Locale;
+import  java.util.ArrayList;
 
-import logica.Factory;
+
 import logica.ControladorEvento;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
 public class AltaDeTipoDeRegistro extends JInternalFrame {
+	private ControladorEvento controlador;
     private final JComboBox<String> cbEvento = new JComboBox<>();
     private final JComboBox<String> cbEdicion = new JComboBox<>();
     private final JTextField tfNombre = new JTextField();
@@ -24,15 +27,11 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
     private final JButton btnAceptar = new JButton("Aceptar");
     private final JButton btnCancelar = new JButton("Cancelar");
 
-    // Dependencias lógicas
-    private final Factory factory = Factory.getInstance();
-    private final ControladorEvento controlador = factory.getControladorEventoImpl();
-
-    public AltaDeTipoDeRegistro() {
+    public AltaDeTipoDeRegistro(ControladorEvento controlador) {
         super("Alta de Tipo de Registro", true, true, true, true);
+        this.controlador = controlador;
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setSize(640, 420);
-        //setMinimumSize(new Dimension(560, 380));
 
         JPanel root = new JPanel(new GridBagLayout());
         root.setBorder(new EmptyBorder(12, 12, 12, 12));
@@ -55,7 +54,7 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
         taDescripcion.setWrapStyleWord(true);
         JScrollPane spDescripcion = new JScrollPane(taDescripcion, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
-        setIntegerFilter(tfCupo); //restringe lo que se puede typear
+        setIntegerFilter(tfCupo); //restringe lo que se puede typear 
         setDecimalFilter(tfCosto);
 
         int row = 0;
@@ -84,27 +83,26 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
         c.gridx = 1; c.gridy = row; c.weightx = 1; root.add(tfCupo, c);
         row++;
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttons.add(btnAceptar);
         buttons.add(btnCancelar);
         c.gridx = 0; c.gridy = row; c.gridwidth = 2; c.weightx = 1; root.add(buttons, c);
 
         setContentPane(root);
 
-        // Cargar eventos y reaccionar a cambios de evento
         cargarEventos();
         cbEvento.addActionListener(e -> {
             String ev = getEventoSeleccionado();
             
             if (ev != null && !ev.isEmpty()) {
-                var eds = controlador.obtenerEdiciones(ev);
-                setEdiciones(eds == null ? java.util.List.of() : new java.util.ArrayList<>(eds));
+                Set<String> eds = controlador.obtenerEdiciones(ev);
+                setEdiciones(eds == null ? List.of() : new ArrayList<>(eds)); //si el set esta vacio, settea lista vacia, si no lista con lo que obtuvo controlador
             } else {
-                setEdiciones(java.util.List.of());
+                setEdiciones(List.of());
             }
         });
 
-        // Acciones por defecto
+       
         btnAceptar.addActionListener(e -> intentarCrear());
         btnCancelar.addActionListener(e -> dispose());
     }
@@ -123,9 +121,6 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
         cbEdicion.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
     }
 
-    public void onAceptar(ActionListener l) { btnAceptar.addActionListener(l); }
-    public void onCancelar(ActionListener l) { btnCancelar.addActionListener(l); }
-
     public String getEventoSeleccionado() {
         Object v = cbEvento.getSelectedItem();
         return v == null ? null : v.toString();
@@ -136,10 +131,10 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
         return v == null ? null : v.toString();
     }
 
-    public String getNombre() { return tfNombre.getText().trim(); }
-    public String getDescripcion() { return taDescripcion.getText().trim(); }
-    public BigDecimal getCosto() { return parseDecimal(tfCosto.getText().trim()); }
-    public Integer getCupo() { return parseInteger(tfCupo.getText().trim()); }
+    public String getNombre() { return tfNombre.getText(); }
+    public String getDescripcion() { return taDescripcion.getText(); }
+    public BigDecimal getCosto() { return parseDecimal(tfCosto.getText()); }
+    public Integer getCupo() { return parseInteger(tfCupo.getText()); }
 
     private static BigDecimal parseDecimal(String s) {
         if (s == null || s.isEmpty()) return null;
@@ -186,21 +181,22 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
             }
         });
     }
-    // ----- Integración -----
+   
+    
+    //carga 
     private void cargarEventos() {
     	var set = controlador.listarEventos();
-    	setEventos(set == null ? java.util.List.of() : new java.util.ArrayList<>(set));
-    	}
+    	setEventos(set == null ? List.of() : new ArrayList<>(set));
+    }
 
 
-    	private void intentarCrear() {
+    private void intentarCrear() {
     	String evento = getEventoSeleccionado();
     	String edicion = getEdicionSeleccionada();
     	String nombre = getNombre();
     	String descripcion = getDescripcion();
     	BigDecimal costo = getCosto();
     	Integer cupo = getCupo();
-
 
     	if (evento == null || evento.isEmpty()) { mostrarError("Debe seleccionar un evento."); return; }
     	if (edicion == null || edicion.isEmpty()) { mostrarError("Debe seleccionar una edición."); return; }
@@ -210,18 +206,18 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 
 
     	try {
-    	controlador.AltaDeTipoDeRegistro(nombre, descripcion == null ? "" : descripcion, costo, cupo, edicion);
-    	JOptionPane.showMessageDialog(this, "Tipo de registro creado correctamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-    	tfNombre.setText(""); taDescripcion.setText(""); tfCosto.setText(""); tfCupo.setText("");
-    	} catch (NombreTipoDeRegistroParaEdicionExistenteException ex) {
-    	mostrarError(ex.getMessage());
-    	} catch (RuntimeException ex) {
-    	mostrarError("Error inesperado: " + ex.getMessage());
+    		controlador.AltaDeTipoDeRegistro(nombre, descripcion == null ? "" : descripcion, costo, cupo, edicion);
+    		JOptionPane.showMessageDialog(this, "Tipo de registro creado correctamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+    		tfNombre.setText(""); taDescripcion.setText(""); tfCosto.setText(""); tfCupo.setText("");
+    		} catch (NombreTipoDeRegistroParaEdicionExistenteException ex) {
+    			mostrarError(ex.getMessage());
+    		} catch (RuntimeException ex) {
+    			mostrarError("Error inesperado: " + ex.getMessage());
     	}
-    	}
+   }
 
 
-    	private void mostrarError(String msg) {
+    private void mostrarError(String msg) {
     	JOptionPane.showMessageDialog(this, msg, "Error", JOptionPane.ERROR_MESSAGE);
-    	}
-    	}
+    }
+ }

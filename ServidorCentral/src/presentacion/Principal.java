@@ -6,6 +6,7 @@ import javax.swing.JMenuItem;
 
 import logica.ControladorEvento;
 import logica.ControladorUsuario;
+import logica.ControladorEvento;
 import logica.Factory;
 import java.awt.Color;
 import javax.swing.JDesktopPane;
@@ -31,15 +32,14 @@ public class Principal {
 		Principal miventana = new Principal();
 	}
 
-
 		private AltaDeTipoDeRegistro altaTipoRegistro;
+		private ConsultaDeTipoDeRegistro consultaTipoRegistro;
 
 
 		public Principal() {/////ES EL MAIN
 
+			Factory fabrica= Factory.getInstance();		    
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
-
-		    Factory fabrica= Factory.getInstance();		    
 		    ICU= fabrica.getControladorUsuario();
 
 			initialice();
@@ -50,8 +50,10 @@ public class Principal {
 			regAEvento = new RegistroAEdiciónDeEvento();
 
 			consultaevent = new ConsultaDeEvento(ctrlevent);
-			altaTipoRegistro = new AltaDeTipoDeRegistro();
 
+
+			altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
+			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
 
 		}
 		private void initialice() {
@@ -139,7 +141,7 @@ public class Principal {
 		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
 		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
 		    	public void actionPerformed(ActionEvent e) {
-		    		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
 		    		escritorio.add(altaTipoRegistro);
 		    		altaTipoRegistro.setVisible(true);
 		    	}
@@ -147,7 +149,19 @@ public class Principal {
 		    });
 		    
 		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    
+		    JMenuItem itemConsultaDeTipoDeRegistro = new JMenuItem("Consulta de Tipo de Registro");
+		    itemConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
+		    		escritorio.add(consultaTipoRegistro);
+		    		consultaTipoRegistro.setVisible(true);
+		    	}
 		    });
+		    
+		    barEventos.add(itemConsultaDeTipoDeRegistro);
+		    });
+		    
 		    
 		    
 		}

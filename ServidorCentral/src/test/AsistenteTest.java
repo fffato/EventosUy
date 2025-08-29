@@ -18,11 +18,12 @@ import java.util.Arrays;
 class AsistenteTest{
 
 	private Asistente crearAsistente;
-
 	@Test
 	
+
 	void verificarConstructorGettersySetters(){
 		Asistente crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
+
         //get nickname
         assertEquals("asistente1", crearAsistente.getNickname(), "El nickname esta mal.");
         //get nombre
@@ -51,7 +52,20 @@ class AsistenteTest{
         assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
         crearAsistente.setIdInstitucion(29);
         assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
+<<<<<<< HEAD
+       
+=======
         
+        ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
+        int id1 = manejadorRegistro.addRegistro(100, 1, "asistente1", "Edicion1",
+                new BigDecimal("50.00"), LocalDateTime.now());
+        int id2 = manejadorRegistro.addRegistro(101, 2, "asistente1", "Edicion2",
+                new BigDecimal("75.00"), LocalDateTime.now());
+        List<Registro> registros = crearAsistente.getRegistros();
+        assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
+        for (Registro r : registros) {
+            assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
+>>>>>>> 1f3c8a2 (Comentar tests rotos por cambios en manejadores)
     }
 
     @Test
@@ -90,7 +104,6 @@ class AsistenteTest{
         assertTrue(dt.getRegistros().isEmpty());
     }
 
-
     @Test
     void testRegistrosYIds() {
     	 crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
@@ -127,8 +140,10 @@ class AsistenteTest{
         assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
         for (DTRegistro r : registros) {
             assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
-           
-        }
     }
     }
-
+    }
+<<<<<<< HEAD
+=======
+}
+>>>>>>> 1f3c8a2 (Comentar tests rotos por cambios en manejadores)
