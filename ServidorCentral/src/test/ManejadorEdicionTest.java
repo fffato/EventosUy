@@ -3,8 +3,11 @@ package test;
 import datatypes.DTEdicion;
 import logica.Edicion;
 import logica.ManejadorEdicion;
+import logica.ManejadorTipoRegistro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -78,5 +81,42 @@ public class ManejadorEdicionTest {
         manejador.agregar(nuevaEdicion());
         manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY");
         assertEquals(2, manejador.getTodos().size());
+    }
+    
+    @Test
+    public void testEdicionTieneTipo_ParametrosNulos() {
+        // nombreEdicion nulo
+        assertFalse(manejador.edicionTieneTipo(null, "General"));
+        // nombreTipoRegistro nulo
+        manejador.agregar(nuevaEdicion());
+        assertFalse(manejador.edicionTieneTipo("Jornadas 2025", null));
+    }
+
+    @Test
+    public void testEdicionTieneTipo_EdicionInexistente() {
+        assertFalse(manejador.edicionTieneTipo("NoExiste", "General"));
+    }
+
+    @Test
+    public void testEdicionTieneTipo_SinTipos() {
+        manejador.agregar(nuevaEdicion()); // Edición sin tipos asociados
+        assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "General"));
+    }
+
+    @Test
+    public void testEdicionTieneTipo_Existe_porId() {
+        Edicion ed = nuevaEdicion();
+        manejador.agregar(ed);
+
+        var mTR = ManejadorTipoRegistro.getInstance();
+        int idGeneral = mTR.crear("General", "Acceso a charlas", new BigDecimal("1000.00"), 200, "Jornadas 2025");
+        int idVip = mTR.crear("VIP", "Acceso completo", new BigDecimal("3000.00"), 50, "Jornadas 2025");
+
+        ed.agregarTipoRegistroId(idGeneral);
+        ed.agregarTipoRegistroId(idVip);
+
+        assertTrue(manejador.edicionTieneTipo("Jornadas 2025", "General"));
+        assertTrue(manejador.edicionTieneTipo("Jornadas 2025", "VIP"));
+        assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "Estudiante"));
     }
 }

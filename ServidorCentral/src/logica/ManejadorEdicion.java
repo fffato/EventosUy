@@ -55,4 +55,20 @@ public class ManejadorEdicion {
         }
         return Map.copyOf(copia);
     }
+    
+    public boolean edicionTieneTipo(String nombreEdicion, String nombreTipoRegistro) {
+        if (nombreEdicion == null || nombreTipoRegistro == null) return false;
+        
+        Edicion ed = ediciones.get(nombreEdicion);
+        if (ed == null) return false;
+        
+        return ed.getTiposRegistro().stream()
+                .anyMatch(dt -> nombreTipoRegistro.equals(dt.getNombre()));
+    }
+    
+    public boolean agregarTipoAEdicion(String nombreEdicion, int idTipo) {
+        Edicion ed = ediciones.get(nombreEdicion);
+        return ed != null && ed.agregarTipoRegistroId(idTipo);
+    }
+
 }
