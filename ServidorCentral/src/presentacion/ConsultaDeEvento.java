@@ -244,14 +244,12 @@ public class ConsultaDeEvento extends JInternalFrame {
 	         
 	         if(!Eseleccionada.isEmpty()) {
 	         DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
-	         MostrarEdicion(dte);
+	         
+	         
 	         }
 			
 		}
-		private void MostrarEdicion(DTEdicionExtendido dt) {
 		
-		
-	}
 	}
 	
 	

@@ -75,7 +75,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 		ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
 		List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
 		
-		Set<Integer> idstpr = dt.getIds();//obtengo los id's de tiporegistro
+		Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
 		List<DTTipoRegistro> tiposreg = new ArrayList<>();
 		ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
 		for(Integer id: idstpr) {

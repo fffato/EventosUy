@@ -26,7 +26,7 @@ public class DTEdicionExtendido {
     	this.fin = dt.getFin();
     	this.ciudad = dt.getCiudad();
     	this.pais = dt.getPais();
-    	this.nomorganizador = dt.gerNombreOrganizador();
+    	this.nomorganizador = dt.getNombreOrganizador();
     	this.tiposRegistro = new ArrayList<>(tiposreg);
     	this.registros =  new ArrayList<>(regs);
     	this.patrocinios = new ArrayList<>(patrocinios);
