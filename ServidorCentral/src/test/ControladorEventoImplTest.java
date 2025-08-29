@@ -34,9 +34,9 @@ public class ControladorEventoImplTest {
     private ManejadorEdicion manejadorEdicion;
     private ManejadorUsuario manejadorUsuario;
     private ControladorEventoImpl controladorEvento;
-
+    
     public ControladorEventoImplTest() {
-	this.controladorEvento = new ControladorEventoImpl();
+    	this.controladorEvento = new ControladorEventoImpl();
     }
 
     @BeforeEach
@@ -46,7 +46,7 @@ public class ControladorEventoImplTest {
         this.manejadorEvento = ManejadorEvento.getInstance();
         this.manejadorEdicion = ManejadorEdicion.getInstance();
         this.manejadorUsuario = ManejadorUsuario.getInstance();
-
+        
         manejadorTipoRegistro.clear();
         manejadorRegistro.clear();
         manejadorEvento.Clear();
@@ -59,29 +59,29 @@ public class ControladorEventoImplTest {
         String asistente = "nico123";
 
         manejadorEvento.Crear(
-		"Evento2025", "Un evento que sucede en 2025.",
-		"E", LocalDate.now(), Set.of("Tecnologia")
-	);
-
+    		"Evento2025", "Un evento que sucede en 2025.",
+    		"E", LocalDate.now(), Set.of("Tecnologia")
+    	);
+        
         manejadorEdicion.crear(
-		edicion, "E2025", LocalDateTime.now(),
-		LocalDateTime.now(), "Montevideo",
-		"Uruguay"
+        	edicion, "E2025", LocalDateTime.now(), 
+        	LocalDateTime.now(), "Montevideo", 
+        	"Uruguay"
         );
-
+        
         int idTipoRegistro = manejadorTipoRegistro.crear(
-		"VIP", "Las personas VIP.",
-		new BigDecimal("467.5"), 3,
-		edicion
+        	"VIP", "Las personas VIP.", 
+        	new BigDecimal("467.5"), 3, 
+        	edicion
         );
-
+        
         manejadorUsuario.crearAsistente(
-		asistente, asistente,
-		"nico@mail.com", "Dominguez",
-		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	asistente, asistente, 
+        	"nico@mail.com", "Dominguez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro);
-
+        
         boolean registrado = manejadorRegistro.estaRegistradoAsistenteAEdicion(asistente, edicion);
         assertTrue(registrado, "El asistente debería haber quedado registrado");
     }
@@ -93,31 +93,31 @@ public class ControladorEventoImplTest {
         String asistente2 = "sol12";
 
         manejadorEvento.Crear(
-		"Evento2025", "Un evento que sucede en 2025.",
-		"E", LocalDate.now(), Set.of("Tecnologia")
-	);
-
+    		"Evento2025", "Un evento que sucede en 2025.",
+    		"E", LocalDate.now(), Set.of("Tecnologia")
+    	);
+        
         manejadorEdicion.crear(
-		edicion, "E2025", LocalDateTime.now(),
-		LocalDateTime.now(), "Montevideo",
-		"Uruguay"
+        	edicion, "E2025", LocalDateTime.now(), 
+        	LocalDateTime.now(), "Montevideo", 
+        	"Uruguay"
         );
-
+        
         int idTipoRegistro = manejadorTipoRegistro.crear(
-		"VIP", "Las personas VIP.",
-		new BigDecimal("467.5"), 1,
-		edicion
+        	"VIP", "Las personas VIP.", 
+        	new BigDecimal("467.5"), 1, 
+        	edicion
         );
-
+        
         manejadorUsuario.crearAsistente(
-		asistente1, asistente1,
-		"nico@mail.com", "Dominguez",
-		LocalDate.of(2004, Month.DECEMBER, 12), -1);
-
+        	asistente1, asistente1, 
+        	"nico@mail.com", "Dominguez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        
         manejadorUsuario.crearAsistente(
-            asistente2, asistente2,
-		"sol@mail.com", "Fernandez",
-		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+            asistente2, asistente2, 
+        	"sol@mail.com", "Fernandez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // Saturar cupo
         controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
@@ -132,26 +132,26 @@ public class ControladorEventoImplTest {
         String asistente1 = "nico123";
 
         manejadorEvento.Crear(
-		"Evento2025", "Un evento que sucede en 2025.",
-		"E", LocalDate.now(), Set.of("Tecnologia")
-	);
-
+    		"Evento2025", "Un evento que sucede en 2025.",
+    		"E", LocalDate.now(), Set.of("Tecnologia")
+    	);
+        
         manejadorEdicion.crear(
-		edicion, "E2025", LocalDateTime.now(),
-		LocalDateTime.now(), "Montevideo",
-		"Uruguay"
+        	edicion, "E2025", LocalDateTime.now(), 
+        	LocalDateTime.now(), "Montevideo", 
+        	"Uruguay"
         );
-
+        
         int idTipoRegistro = manejadorTipoRegistro.crear(
-		"VIP", "Las personas VIP.",
-		new BigDecimal("467.5"), 2,
-		edicion
+        	"VIP", "Las personas VIP.", 
+        	new BigDecimal("467.5"), 2, 
+        	edicion
         );
-
+        
         manejadorUsuario.crearAsistente(
-		asistente1, asistente1,
-		"nico@mail.com", "Dominguez",
-		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	asistente1, asistente1, 
+        	"nico@mail.com", "Dominguez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // primera vez funciona
         controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
@@ -160,10 +160,10 @@ public class ControladorEventoImplTest {
         assertThrows(AsistenteYaEstaRegistradoException.class,
             () -> controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro));
     }
-
+    
     @Test
     void testGetDatosRegistroAEdicionDeEvento() {
-	// Arrange
+    	// Arrange
 	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"));
 	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY");
 	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
@@ -178,7 +178,7 @@ public class ControladorEventoImplTest {
 	    assertTrue(datos.getTiposDeRegistro().size() == 1);
 	    assertTrue(datos.getAsistentes().containsKey("pepe"));
 	}
-
+    
     @Test
     void testConsultaRegistroAEvento() {
         ManejadorUsuario.getInstance().crearAsistente(
