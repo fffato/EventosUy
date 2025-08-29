@@ -1,58 +1,246 @@
 package presentacion;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+
+import excepciones.MailExistenteExcepcion;
+import excepciones.UsuarioExistenteExcepcion;
+import logica.ControladorUsuario;
+
 import javax.swing.JPanel;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JRadioButton;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
+import java.awt.Insets;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.awt.GridBagLayout;
+import java.awt.event.ActionEvent;
 
-public class AltaDeUsuario extends JInternalFrame{
-	public AltaDeUsuario(){
-		super("Alta de Usuario", true, true, true);
-		setSize(500,300);
-		setLayout(new BorderLayout());
-		setVisible(true);
-		
-		JPanel panel= new JPanel(new GridLayout(0,2,10,10));
-		
-		JLabel label  = new JLabel("Nick:");
-		JTextField text = new JTextField(15);
-		panel.add(label);
-		panel.add(text);	
-		
-		JLabel label2 = new JLabel("Nombre:");
-		JTextField text2 = new JTextField(15);
-		panel.add(label2);
-		panel.add(text2);
-		
-		JLabel label3 = new JLabel("Correo:");
-		JTextField text3 = new JTextField(15);
-		panel.add(label3);
-		panel.add(text3);
-		
-		JLabel label4= new JLabel("Tipo de usuario:");
-		JRadioButton boton = new JRadioButton("Organizador");
-		JRadioButton boton2= new JRadioButton("Asistente");
-		JPanel panelbotones = new JPanel(new FlowLayout(FlowLayout.LEFT, 5,0));
-		panel.add(label4);
-		panelbotones.add(boton);
-		panelbotones.add(boton2);
-		panel.add(panelbotones);
-		
-		JButton botonAceptar= new JButton("Aceptar");
-		panel.add(botonAceptar);
-		
-		JButton botonAceptar2= new JButton("Cancelar");
-		panel.add(botonAceptar2);
-		
-		
-		JPanel panelcentral= new JPanel(new GridBagLayout());
-		panelcentral.add(panel);
-		add(panelcentral);
-	}
+public class AltaDeUsuario extends JInternalFrame {
+	private ControladorUsuario controlador;
+	private JTextField text;
+	private JTextField text2;
+	private JTextField text3;
+	private JRadioButton botonAsistente;
+	private JRadioButton botonOrganizador;
+	private JTextField txtApellido;
+	private JTextField txtFechaNac;
+	private JCheckBox chkInstitucion;
+	private JTextField txtInstitucion;
+	private JTextField txtDescripcion;
+	private JTextField txtWeb;
+	private Integer institucion;
+    public AltaDeUsuario(ControladorUsuario ICU) {
+        super("Alta de Usuario", true, true, true);
+        setSize(500, 400);
+        setLayout(new BorderLayout());
+        setVisible(true);
+        controlador= ICU;
+        
+        
+
+        // Panel principal con GridBagLayout (permite centrar y alinear)
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5); // margen entre componentes
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+  
+        panel.add(new JLabel("Nick:"), gbc);
+        gbc.gridx = 1;
+        text = new JTextField(15);
+        panel.add(text, gbc);
+
+  
+        gbc.gridx = 0; gbc.gridy++;
+        panel.add(new JLabel("Nombre:"), gbc);
+        gbc.gridx = 1;
+        text2 = new JTextField(15);
+        panel.add(text2, gbc);
+
+ 
+        gbc.gridx = 0; gbc.gridy++;
+        panel.add(new JLabel("Correo:"), gbc);
+        gbc.gridx = 1;
+        text3 = new JTextField(15);
+        panel.add(text3, gbc);
+
+        
+        gbc.gridx = 0; gbc.gridy++;
+        panel.add(new JLabel("Tipo de usuario:"), gbc);
+
+        gbc.gridx = 1;
+        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        botonOrganizador = new JRadioButton("Organizador");
+        botonAsistente = new JRadioButton("Asistente");
+        ButtonGroup group = new ButtonGroup();
+        group.add(botonOrganizador);
+        group.add(botonAsistente);
+        panelBotones.add(botonOrganizador);
+        panelBotones.add(botonAsistente);
+        panel.add(panelBotones, gbc);
+
+        // Panel asistente
+        gbc.gridx = 0; gbc.gridy++;
+        gbc.gridwidth = 2;
+        JPanel panelAsistente = new JPanel(new GridLayout(0, 2, 10, 10));
+        panelAsistente.add(new JLabel("Apellido:"));
+        txtApellido = new JTextField(15);
+        panelAsistente.add(txtApellido);
+
+        panelAsistente.add(new JLabel("Fecha Nacimiento (dd/MM/yyyy):"));
+        txtFechaNac = new JTextField(15);
+        panelAsistente.add(txtFechaNac);
+        panelAsistente.add(new JLabel("Pertenece a institución?"));
+        chkInstitucion = new JCheckBox();
+        panelAsistente.add(chkInstitucion);
+        txtInstitucion = new JTextField(15);
+        txtInstitucion.setEnabled(false);
+        panelAsistente.add(new JLabel("Nombre institución:"));
+        panelAsistente.add(txtInstitucion);
+
+        chkInstitucion.addActionListener(e -> {
+            txtInstitucion.setEnabled(chkInstitucion.isSelected());
+        });
+
+        panel.add(panelAsistente, gbc);
+
+        // Panel organizador
+        gbc.gridy++;
+        JPanel panelOrganizador = new JPanel(new GridLayout(0, 2, 10, 10));
+        panelOrganizador.add(new JLabel("Descripción:"));
+        txtDescripcion = new JTextField(15);
+        panelOrganizador.add(txtDescripcion);
+
+        panelOrganizador.add(new JLabel("Sitio Web (opcional):"));
+        txtWeb = new JTextField(15);
+        panelOrganizador.add(txtWeb);
+
+        panel.add(panelOrganizador, gbc);
+
+        panelAsistente.setVisible(false);
+        panelOrganizador.setVisible(false);
+
+        botonOrganizador.addActionListener(e -> {
+            panelOrganizador.setVisible(true);
+            panelAsistente.setVisible(false);
+            panel.revalidate();
+            panel.repaint();
+        });
+
+        botonAsistente.addActionListener(e -> {
+            panelAsistente.setVisible(true);
+            panelOrganizador.setVisible(false);
+            panel.revalidate();
+            panel.repaint();
+        });
+
+        gbc.gridy++;
+        JPanel panelBotonera = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+        JButton botonAceptar = new JButton("Aceptar");
+        JButton botonCancelar = new JButton("Cancelar");
+        panelBotonera.add(botonAceptar);
+        panelBotonera.add(botonCancelar);
+        panel.add(panelBotonera, gbc);
+        JPanel panelCentral = new JPanel(new GridBagLayout());
+        panelCentral.add(panel);
+        add(panelCentral, BorderLayout.CENTER);
+        
+        botonAceptar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		botonAceptarActionPerformed(e);
+        }
+        });
+        
+        botonCancelar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		dispose();
+        	}
+        });
+        	
+       
+    }
+    private void botonAceptarActionPerformed(ActionEvent e) {
+    	try {
+    		String nickname=  text.getText();    		
+    		String nombre= text2.getText();
+    		String mail= text3.getText();
+    		if (nickname.isEmpty()|| nombre.isEmpty()||mail.isEmpty()) {
+    			JOptionPane.showMessageDialog(this, "El Nickname, Nombre y mail son campos obligatorios.", "Error", JOptionPane.ERROR_MESSAGE);
+    			return;
+    		}
+    		if(botonAsistente.isSelected()) {
+    		    String apellido= txtApellido.getText();
+    		    String fechaNacString= txtFechaNac.getText();    		    
+    		    
+    		    if (apellido.isEmpty()||txtFechaNac.getText().isEmpty()) {
+    		    	JOptionPane.showMessageDialog(this, "El apellido y la fecha de nacimiento del usuario son campos obligatorios.", "ERROR", JOptionPane.ERROR_MESSAGE);
+    		    	return;
+    		    }
+    		    try {
+    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    		    }
+    		    catch(Exception ex) {
+    		    	JOptionPane.showMessageDialog(this, "La fecha ingresada no tiene un formato valido. Debe tener este formato:  (dd/MM/yyyy.)", "Error", JOptionPane.ERROR_MESSAGE);
+    		    	return;
+    		    } institucion= -1;
+    		    if (chkInstitucion.isSelected()) {
+    		    	if (txtInstitucion.getText().isEmpty()) {
+    		    		JOptionPane.showMessageDialog(this,"Debe ingresar el id de la institucion","Error", JOptionPane.ERROR_MESSAGE);
+    		    		}
+    		    	else {
+    		    	try {
+    		    		institucion= Integer.parseInt(txtInstitucion.getText());
+    		    	}
+    		    	catch(NumberFormatException ex) {
+    		    		JOptionPane.showMessageDialog(this, "Debe ingresar un número válido en institución.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    	    return;
+    		    	}
+    		    	}
+    		    	}
+    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    		   
+    		    	
+    		    controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, institucion);
+    		}
+    		else if(botonOrganizador.isSelected()) {
+    			String descripcion= txtDescripcion.getText();
+    			String web= txtWeb.getText().isEmpty() ? null : txtWeb.getText();
+    				
+    			if (descripcion.isEmpty()) {
+    				JOptionPane.showMessageDialog(this, "La Descripcion es un campo obligatorio.","Error", JOptionPane.ERROR_MESSAGE);
+    				return;
+    			}
+    			
+    			controlador.AltaDeOrganizador(nickname, nombre, mail, descripcion, web);
+    			
+    		}
+    		else { JOptionPane.showMessageDialog(this, "Debe seleccionar un tipo de usuario.", "Error",JOptionPane.ERROR_MESSAGE);
+    		return;
+    		}
+    		
+    		JOptionPane.showMessageDialog(this,"El usuario fue dado de alta con exito.");
+    		dispose();
+    	} catch (UsuarioExistenteExcepcion ex) {
+    		JOptionPane.showMessageDialog(this,"El nickname ya esta en uso.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    
+    	} catch(MailExistenteExcepcion ex){
+    		JOptionPane.showMessageDialog(this, "El correo ya está en uso.", "Error", JOptionPane.ERROR_MESSAGE);
+    	}  catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    	
+    	
+    }
 }
-

@@ -1,0 +1,77 @@
+package datatypes;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.Objects;
+
+
+public class DTEdicion {
+	private String nombre;
+    private String sigla;
+    private LocalDateTime inicio;
+    private LocalDateTime fin;
+    private String ciudad;
+    private String pais;
+    private final Set<Integer> tiposRegistro = new HashSet<>();
+
+    public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
+                   String ciudad, String pais) {
+        this.nombre = nombre;
+        this.sigla = sigla;
+        this.inicio = inicio;
+        this.fin = fin;
+        this.ciudad = ciudad;
+        this.pais = pais;
+    }
+
+    public String getNombre() { 
+    	return this.nombre; 
+   }
+
+    public String getSigla() { 
+    	return this.sigla; 
+    }
+
+    public LocalDateTime getInicio() { 
+    	return this.inicio; 
+    }
+
+    public LocalDateTime getFin() { 
+    	return this.fin; 
+    }
+
+    public String getCiudad() { 
+    	return this.ciudad; 
+    }
+
+    public String getPais() { 
+    	return this.pais; 
+    }
+    
+	@Override
+    public String toString() {
+        return "DTEdicion:" + nombre + ", tipos:" + tiposRegistro.size();
+    }
+	
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof DTEdicion)) return false;
+        DTEdicion other = (DTEdicion) o;
+        return Objects.equals(nombre, other.nombre) &&
+               Objects.equals(sigla, other.sigla) &&
+               Objects.equals(inicio, other.inicio) &&
+               Objects.equals(fin, other.fin) &&
+               Objects.equals(ciudad, other.ciudad) &&
+               Objects.equals(pais, other.pais) &&
+               Objects.equals(tiposRegistro, other.tiposRegistro);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre, sigla, inicio, fin, ciudad, pais, tiposRegistro);
+    }
+}
+
+

@@ -49,4 +49,5 @@ class CategoriaTest {
 		DTCategoria esperado = new DTCategoria("categoria",events); 
 		assertEquals(esperado,c.getDT());
 	}
+	
 }

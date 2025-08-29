@@ -1,38 +1,40 @@
-    package presentacion;
-	import javax.swing.JFrame;
-	import javax.swing.JMenu;
-	import javax.swing.JMenuBar;
-	import javax.swing.JMenuItem;
+package presentacion;
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 
 import logica.ControladorEvento;
+import logica.ControladorUsuario;
 import logica.Factory;
-
-
 import java.awt.Color;
-	import javax.swing.JDesktopPane;
-	import java.awt.event.ActionEvent;
-	import java.awt.event.ActionListener;
+import javax.swing.JDesktopPane;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-	public class Principal {
+public class Principal {
 
-		private AltaDeUsuario altaUsuario;
-		private JDesktopPane escritorio;
-		private ModificarDatosUsuario modificar;
-		private AltaDeEvento altaEvento;
-		private RegistroAEdiciónDeEvento regAEvento;
-		private ConsultaDeEvento consultaevent;
-		private ControladorEvento ctrlevent;
+	private AltaDeUsuario altaUsuario;
+	private JDesktopPane escritorio;
+	private ModificarDatosUsuario modificar;
+	private AltaDeEvento altaEvento;
+	private RegistroAEdiciónDeEvento regAEvento;
 
-		public static void main(String[] args) {//// LLAMA AL MAIN
-			// TODO Auto-generated method stub
-			Principal nuevaventana= new Principal();
-			}
+	private ConsultaDeEvento consultaevent;
+	private ControladorEvento ctrlevent;
+
+	private ControladorUsuario ICU;
+
 		
 		public Principal() {/////ES EL MAIN
-		    //ICU= Fabrica.getIControladorUsuario();
+
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
+
+		    Factory fabrica= Factory.getInstance();		    
+		    ICU= fabrica.getControladorUsuario();
+
 			initialice();
-			altaUsuario = new AltaDeUsuario();
+			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario();
 
 			altaEvento = new AltaDeEvento(ctrlevent);
@@ -68,7 +70,7 @@ import java.awt.Color;
 			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
 			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					altaUsuario = new AltaDeUsuario();
+					altaUsuario = new AltaDeUsuario(ICU);
 					escritorio.add(altaUsuario);
 					altaUsuario.setVisible(true);
 				}	

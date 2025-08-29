@@ -1,27 +1,25 @@
 package test;
 
 import logica.TipoRegistro;
+import datatypes.DTTipoRegistro;
 import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class TipoRegistroTest {
 
     @Test
     void testConstructorYGetters() {
-        var tr = new TipoRegistro("General", "Acceso a charlas",
+        TipoRegistro tr = new TipoRegistro("General", "Acceso a charlas",
                 new BigDecimal("1000.00"), 200, "Jornadas 2025");
-
+        tr.setId(10);
+        
         assertEquals("General", tr.getNombre());
         assertEquals("Acceso a charlas", tr.getDescripcion());
         assertEquals(new BigDecimal("1000.00"), tr.getCosto());
         assertEquals(200, tr.getCupo());
         assertEquals("Jornadas 2025", tr.getNombreEdicion());
-
-        //valor por defecto
-        assertEquals(0, tr.getId());
+        assertEquals(10, tr.getId());
     }
 
     @Test
@@ -54,5 +52,23 @@ class TipoRegistroTest {
         // id aún no asignado por el manejador → debería ser "0"
         assertTrue(s.contains("id:0"));
     }
+
+    @Test
+    void testGetDt() {
+    	TipoRegistro tr = new TipoRegistro( "General","Acceso a charlas",new BigDecimal("1000.00"),200,"Jornadas 2025");
+
+    	DTTipoRegistro dto = tr.getDt();
+
+        // Assert: verifico que los datos coincidan
+        assertNotNull(dto);
+        assertEquals(tr.getId(), dto.getId());
+        assertEquals(tr.getNombre(), dto.getNombre());
+        assertEquals(tr.getDescripcion(), dto.getDescripcion());
+        assertEquals(tr.getCosto(), dto.getCosto());
+        assertEquals(tr.getCupo(), dto.getCupo());
+        assertEquals(tr.getNombreEdicion(), dto.getNombreEdicion());
+        }
 }
+
+
 

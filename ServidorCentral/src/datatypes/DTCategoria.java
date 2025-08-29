@@ -23,6 +23,7 @@ public class DTCategoria {
 	
 	@Override
 	public String toString() {
+
 		return nombre;
 	}
 	

@@ -2,6 +2,8 @@ package logica;
 
 import java.math.BigDecimal;
 
+import datatypes.DTTipoRegistro;
+
 public class TipoRegistro {
 	private int id; //lo asigna manejador
 	private String nombre;
@@ -11,6 +13,7 @@ public class TipoRegistro {
 	private String nombreEdicion; // guarda nombre de la edicion perteneciente
 	
 	public TipoRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
+		this.id = 0; //inicializacion
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.costo = costo;
@@ -18,7 +21,7 @@ public class TipoRegistro {
 		this.nombreEdicion = nombreEdicion;
 	}
 	
-	void setId(int id) { // privado para el paquete
+	public void setId(int id) {
 		this.id = id; 
 	}  
 	
@@ -69,6 +72,9 @@ public class TipoRegistro {
     public String toString() {
         return "TipoRegistro: " + nombre + ", id:" + id + ", edicion:" + nombreEdicion;
     }
-
+    
+	public DTTipoRegistro getDt() {
+		return new DTTipoRegistro(id, nombre, descripcion, costo, cupo, nombreEdicion);
+	}
 }
 

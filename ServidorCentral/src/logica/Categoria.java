@@ -26,7 +26,6 @@ public class Categoria {
 		return nombre;
 	}
 	
-
 	public List<String> getEventos() {
 		return new ArrayList<>(eventos);
 	}
