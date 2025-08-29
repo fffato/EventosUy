@@ -15,6 +15,7 @@ public interface ControladorUsuario {
 		 Map<String, DTUsuario> Listar();
 		 List<DTRegistro> getRegistrosAsistente(String nickname) ;
 	     DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion);
+	 	 DTRegistro getRegistrobyId(Integer idReg) ;
 		 List<String> ListarIds();
 		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
 		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
