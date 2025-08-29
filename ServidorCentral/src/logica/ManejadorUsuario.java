@@ -2,6 +2,7 @@ package logica;
 import java.util.Map;
 
 import datatypes.DTUsuario;
+import datatypes.DTAsistente;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -111,5 +112,19 @@ public class ManejadorUsuario {
             lista.add(us.getNickname());				
         return lista;
     }
+
+    public Map<String, DTAsistente> getAsistentes() {
+        Map<String, DTAsistente> asistentes = new HashMap<>();
+        Asistente asistente;
+
+        for (Usuario u : usuarios.values())
+            if (u instanceof Asistente) {
+                asistente = (Asistente) u;
+                asistentes.put(asistente.getNickname(), asistente.getDT());
+            }
+
+        return asistentes;
+    }
+
 }
 
