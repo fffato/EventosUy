@@ -28,7 +28,7 @@ public class ManejadorEdicionTest {
     }
 
     private Edicion nuevaEdicion() {
-        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay");
+        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org");
     }
 
     @Test
@@ -49,19 +49,22 @@ public class ManejadorEdicionTest {
         assertEquals("J25", obtenido.getSigla());
         assertEquals("Montevideo", obtenido.getCiudad());
         assertEquals("Uruguay", obtenido.getPais());
+        assertEquals("Org", obtenido.getNombreOrganizador());
     }
 
     @Test
     public void testCrear() {
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY");
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org Conf");
 
         assertTrue(manejador.existe("Conf 2025"));
         DTEdicion e = manejador.Obtener("Conf 2025");
         assertNotNull(e);
         assertEquals("C25", e.getSigla());
+        assertEquals("Org Conf", e.getNombreOrganizador());
 
         Map<String, DTEdicion> todos = manejador.getTodos();
         assertEquals(1, todos.size());
+        assertEquals("Org Conf", todos.get("Conf 2025").getNombreOrganizador());
     }
 
     @Test
@@ -79,8 +82,11 @@ public class ManejadorEdicionTest {
     @Test
     public void testGetTodos() {
         manejador.agregar(nuevaEdicion());
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY");
-        assertEquals(2, manejador.getTodos().size());
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org");
+        Map<String, DTEdicion> todos = manejador.getTodos();
+        assertEquals(2, todos.size());
+        assertEquals("Org", todos.get("Jornadas 2025").getNombreOrganizador());
+        assertEquals("Org", todos.get("Conf 2025").getNombreOrganizador());
     }
     
     @Test
