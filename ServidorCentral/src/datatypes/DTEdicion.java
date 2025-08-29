@@ -14,10 +14,11 @@ public class DTEdicion {
     private String ciudad;
     private String pais;
     private String nombreOrganizador;
+    private LocalDateTime fechaCreacion;
     private final Set<Integer> tiposRegistro = new HashSet<>();
 
     public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais, String nombreOrganizador) {
+                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -25,6 +26,7 @@ public class DTEdicion {
         this.ciudad = ciudad;
         this.pais = pais;
         this.nombreOrganizador = nombreOrganizador;
+        this.fechaCreacion = fechaCreacion;
     }
 
     public String getNombre() { 
@@ -57,6 +59,10 @@ public class DTEdicion {
     
    public Set<Integer> getTiposRegistro(){
 	   return Set.copyOf(tiposRegistro);
+   }
+   
+   public LocalDateTime getFechaCreacion() {
+	   return this.fechaCreacion;
    }
     
 	@Override
