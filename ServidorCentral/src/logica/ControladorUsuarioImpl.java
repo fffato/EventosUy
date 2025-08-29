@@ -1,4 +1,5 @@
 package logica;
+import datatypes.DTRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
@@ -10,6 +11,8 @@ import java.util.Map;
 public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	private ManejadorUsuario manejador;
+	private ManejadorRegistro manejadorRegistro;
+	private ManejadorEdicion manejadorEdicion;
 	public ControladorUsuarioImpl() {
 		
 	}
@@ -63,5 +66,15 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		}
 		manejador.crearOrganizador(nickname, nombre, mail, descripcion, webSite);
 	}
+	
+	public List<DTRegistro> getRegistrosAsistente(String nickname) {
+		manejadorRegistro= manejadorRegistro.getInstance();
+		return manejadorRegistro.getRegistrosDeAsistente(nickname);
+	}
+	
+	//public List<DTEdicionExtendido> getInfoEdicion(String nickname){
+		//manejadorEdicion= manejadorEdicion.getInstance();
+		//return manejadorEdicion.getDTEdicionExtendido();
+	//}
 	
 }

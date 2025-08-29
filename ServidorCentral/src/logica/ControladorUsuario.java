@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import datatypes.DTRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
@@ -11,6 +12,8 @@ import excepciones.UsuarioExistenteExcepcion;
 public interface ControladorUsuario {
 	
 		 Map<String, DTUsuario> Listar();
+		 List<DTRegistro> getRegistrosAsistente(String nickname) ;
+		//public List<DTEdicionExtendido> getInfoEdicion(String nickname);
 		 List<String> ListarIds();
 		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
 		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
