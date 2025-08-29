@@ -58,17 +58,16 @@ public class ControladorEventoImpl implements ControladorEvento {
     }
 
     public DTConsultaRegistroAEvento ConsultaRegistroAEvento() {
-        ManejadorUsuarios mjdrUsuarios = ManejadorUsuarios.getInstance();
-        ManejadorRegistros mjdrRegistros = ManejadorRegistros.getInstance();
+        ManejadorUsuario mjdrUsuarios = ManejadorUsuario.getInstance();
+        ManejadorRegistro mjdrRegistros = ManejadorRegistro.getInstance();
 
-        Map<String, DTUsuario> usuarios = mjdrUsuarios.getDTUsuarios();
-        Map<String, List<DTRegistro>> registrosDeUsuario = new Map<String, List<DTRegistro>>();
+        Map<String, DTAsistente> asistentes = mjdrUsuarios.getAsistentes();
+        Map<String, List<DTRegistro>> registrosDeUsuario = new HashMap<>();
 
-        for (String nickname : usuarios.key())
-            registrosDeUsuario.put(nickname, mjdrRegistros.getRegistroDeUsuario(nickname));
+        for (String nickname : asistentes.keySet())
+            registrosDeUsuario.put(nickname, mjdrRegistros.getRegistrosDeAsistente(nickname));
 
-
-        DTConsultaRegistroAEvento resultado = new DTConsultaRegistroAEvento(usuarios, registrosDeUsuario);
+        return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, ManejadorTipoRegistro.getInstance().getTodos());
     }
 }
 
