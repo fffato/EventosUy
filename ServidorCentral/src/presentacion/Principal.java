@@ -31,7 +31,7 @@ import java.awt.Color;
 		    ICU= fabrica.getControladorUsuario();
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
-			modificar = new ModificarDatosUsuario();
+			modificar = new ModificarDatosUsuario(ICU);
 
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
@@ -75,7 +75,7 @@ import java.awt.Color;
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					modificar = new ModificarDatosUsuario();
+					modificar = new ModificarDatosUsuario(ICU);
 					escritorio.add(modificar);
 					modificar.setVisible(true);
 				}
