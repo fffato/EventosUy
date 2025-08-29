@@ -2,8 +2,10 @@ package excepciones;
 
 import java.lang.Exception;
 
-class AsistenteYaEstaRegistradoException extends Exception {
-    public AsistenteYaEstaRegistradoException(String msg) {
+public class AsistenteYaEstaRegistradoException extends Exception {
+    private static final long serialVersionUID = 1L;
+
+	public AsistenteYaEstaRegistradoException(String msg) {
         super(msg);
     }
 }
