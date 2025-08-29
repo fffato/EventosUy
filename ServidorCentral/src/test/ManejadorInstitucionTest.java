@@ -2,6 +2,7 @@ package test;
 
 import logica.ManejadorInstitucion;
 import logica.Institucion;
+import datatypes.DTInstitucion;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.HashSet;
 import java.util.Set;
 
-public class ManejadorInstitucionTest {
+public class ManejadorInstitucionTest {	
 
     private ManejadorInstitucion manejador;
 
@@ -25,10 +26,8 @@ public class ManejadorInstitucionTest {
     void testCrearAsignaIdCorrectamente() {
         int id1 = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria");
         int id2 = manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica");
-
         assertEquals(1, id1);
-        assertEquals(2, id2);	
-
+        assertEquals(2, id2);
         assertTrue(manejador.Existe(id1));
         assertTrue(manejador.Existe(id2));
     }
@@ -37,24 +36,25 @@ public class ManejadorInstitucionTest {
     void testSingleton() {
         ManejadorInstitucion m1 = ManejadorInstitucion.getInstance();
         ManejadorInstitucion m2 = ManejadorInstitucion.getInstance();
-        assertSame(m1, m2);	
+        assertSame(m1, m2);
     }
 
     @Test
-    void testGetInstitucion() {
+    void testGetInstitucionDevuelveDT() {
         int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
-        Institucion i = manejador.Get(id);
-
-        assertNotNull(i);
-        assertEquals("UDELAR", i.getNombre());
+        DTInstitucion dto = manejador.Get(id);
+        assertNotNull(dto);
+        assertEquals("UDELAR", dto.getNombre());
+        assertEquals("www.udelar.edu.uy", dto.getWebsite());
+        assertEquals("Universidad de la Republica", dto.getDescripcion());
+        assertEquals(id, dto.getId());
     }
 
     @Test
     void testBorrarInstitucion() {
         int id = manejador.Crear("ANTEL", "www.antel.com.uy", "Internet");
-
+        assertTrue(manejador.Existe(id));
         manejador.Borrar(id);
-
         assertFalse(manejador.Existe(id));
         assertNull(manejador.Get(id));
     }
@@ -63,7 +63,6 @@ public class ManejadorInstitucionTest {
     void testObtenerTodasLasInstituciones() {
         manejador.Crear("MOVISTAR", "www.movistar.com", "movistar");
         manejador.Crear("CLARO", "www.claro.com", "claro");
-
         assertEquals(2, manejador.Obtener().size());
     }
 
@@ -71,15 +70,12 @@ public class ManejadorInstitucionTest {
     void testReiniciarContador() {
         manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT");
         manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica");
-
         manejador.reiniciarContador();
         manejador.Obtener().clear();
-
         int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
-        Institucion i = manejador.Get(id);
-
-        assertEquals(1, i.getId());
-        assertEquals("UDELAR", i.getNombre());
+        DTInstitucion dto = manejador.Get(id);
+        assertEquals(1, dto.getId());
+        assertEquals("UDELAR", dto.getNombre());
     }
 
     @Test
@@ -94,17 +90,14 @@ public class ManejadorInstitucionTest {
         i.setNombre("NUEVO");
         i.setWebsite("www.nuevo.com");
         i.setDescripcion("Desc");
-
         assertEquals(20, i.getId());
         assertEquals("NUEVO", i.getNombre());
         assertEquals("www.nuevo.com", i.getWebsite());
         assertEquals("Desc", i.getDescripcion());
-
         i.agregarAsistente("user1");
         Set<String> asistentes = new HashSet<>();
         asistentes.add("user2");
         i.setAsistentes(asistentes);
-
         assertTrue(i.getAsistentes().contains("user2"));
         assertFalse(i.getAsistentes().contains("user1"));
     }
@@ -113,11 +106,10 @@ public class ManejadorInstitucionTest {
     void testCrearInstitucion() {
         int id = manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT Uruguay");
         assertEquals(1, manejador.Obtener().size());
-
-        Institucion i = manejador.Get(id);
-        assertNotNull(i);
-        assertEquals("ORT", i.getNombre());
-        assertEquals("www.ort.edu.uy", i.getWebsite());
-        assertEquals("Universidad ORT Uruguay", i.getDescripcion());
+        DTInstitucion dto = manejador.Get(id);
+        assertNotNull(dto);
+        assertEquals("ORT", dto.getNombre());
+        assertEquals("www.ort.edu.uy", dto.getWebsite());
+        assertEquals("Universidad ORT Uruguay", dto.getDescripcion());
     }
 }

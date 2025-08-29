@@ -1,6 +1,7 @@
 package logica;
 import java.util.Map;
 import java.util.HashMap;
+import datatypes.DTInstitucion;
 public class ManejadorInstitucion {
 	
 	private Map<Integer,Institucion> instituciones;
@@ -16,9 +17,13 @@ public class ManejadorInstitucion {
 	private ManejadorInstitucion() {
 		instituciones = new HashMap<>();
 	}
-	public Institucion Get(int id) {
-		Institucion i = instituciones.get(id);
-		return i;
+	public DTInstitucion Get(int id) {
+		DTInstitucion dti = null;
+		if (instituciones.get(id)!=null) {
+			Institucion i = instituciones.get(id);
+			dti = i.getDt();
+		}
+		return dti;
 	}
 	public void Borrar(int id) {
 		instituciones.remove(id);

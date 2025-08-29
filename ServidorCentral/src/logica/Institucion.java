@@ -1,6 +1,7 @@
 package logica;
 import java.util.Set;
 import java.util.HashSet;
+import datatypes.DTInstitucion;
 
 public class Institucion {
 	private int id;//unico
@@ -69,5 +70,8 @@ public class Institucion {
 	public void agregarAsistente(String nick) {
 		asistentes.add(nick);
 	}
-}
 
+	public DTInstitucion getDt() {
+		return new DTInstitucion(id,nombre,website,descripcion,asistentes);
+	}
+}

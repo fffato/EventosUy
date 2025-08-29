@@ -2,48 +2,99 @@ package test;
 
 import logica.ManejadorInstitucion;
 import logica.Institucion;
+import datatypes.DTInstitucion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.HashSet;
 import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-class InstitucionTest {
+class InstitucionYManejadorTest {
 
     private ManejadorInstitucion manejador;
 
     @BeforeEach
     void setup() {
         manejador = ManejadorInstitucion.getInstance();
-        manejador.Obtener().clear();
-        manejador.reiniciarContador();
+        manejador.Obtener().clear(); // limpia instituciones
+        manejador.reiniciarContador(); // resetea los ids	
     }
 
     @Test
-    void testCrearInstitucionConManejador() {
+    void testCrearYObtenerInstitucion() {
         int id = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria");
-        Institucion i = manejador.Get(id);
+        assertTrue(manejador.Existe(id));
 
-        assertNotNull(i);
-        assertEquals(1, i.getId());
-        assertEquals("FING", i.getNombre());
-        assertEquals("www.fing.edu.uy", i.getWebsite());
-        assertEquals("Facultad de Ingenieria", i.getDescripcion());
-        assertTrue(i.getAsistentes().isEmpty());
+        DTInstitucion dto = manejador.Get(id);
+        assertNotNull(dto);
+        assertEquals(id, dto.getId());
+        assertEquals("FING", dto.getNombre());
+        assertEquals("www.fing.edu.uy", dto.getWebsite());
+        assertEquals("Facultad de Ingenieria", dto.getDescripcion());
+        assertTrue(dto.getAsistentes().isEmpty());
     }
 
     @Test
-    void testAgregarAsistente() {
-        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
-        Institucion i = manejador.Get(id);
+    void testBorrarInstitucion() {
+        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad");
+        assertTrue(manejador.Existe(id));
 
-        i.agregarAsistente("Pepe");
-        i.agregarAsistente("Rosa");
-        i.agregarAsistente("Rosa"); // no se duplica
-        Set<String> asistentes = i.getAsistentes();
+        manejador.Borrar(id);
+        assertFalse(manejador.Existe(id));
+        assertNull(manejador.Get(id)); // ahora tiene que devolver null
+    }
 
-        assertEquals(2, asistentes.size());
-        assertTrue(asistentes.contains("Rosa"));
-        assertTrue(asistentes.contains("Pepe"));
-        assertFalse(asistentes.contains("Juan"));
+    @Test
+    void testSettersYGettersInstitucion() {
+        Institucion inst = new Institucion(10, "Nombre", "url", "desc");
+
+        inst.setId(20);
+        inst.setNombre("NuevoNombre");
+        inst.setWebsite("www.nuevo.com");
+        inst.setDescripcion("NuevaDesc");
+
+        assertEquals(20, inst.getId());
+        assertEquals("NuevoNombre", inst.getNombre());
+        assertEquals("www.nuevo.com", inst.getWebsite());
+        assertEquals("NuevaDesc", inst.getDescripcion());
+    }
+
+    @Test
+    void testAgregarYSetAsistentes() {
+        Institucion inst = new Institucion(3, "Org", "web", "desc");
+
+        inst.agregarAsistente("Pepe");
+        inst.agregarAsistente("Rosa");
+        inst.agregarAsistente("Rosa"); // no se duplica
+        assertEquals(2, inst.getAsistentes().size());
+
+        Set<String> nuevos = new HashSet<>();
+        nuevos.add("A1");
+        inst.setAsistentes(nuevos);
+
+        assertEquals(1, inst.getAsistentes().size());
+        assertTrue(inst.getAsistentes().contains("A1"));
+    }
+
+    @Test
+    void testGetDt() {
+        Institucion inst = new Institucion(5, "Test", "url", "desc");
+        inst.agregarAsistente("Ana");
+
+        DTInstitucion dto = inst.getDt();
+
+        assertEquals(5, dto.getId());
+        assertEquals("Test", dto.getNombre());
+        assertEquals("url", dto.getWebsite());
+        assertEquals("desc", dto.getDescripcion());
+        assertTrue(dto.getAsistentes().contains("Ana"));
+    }
+
+    @Test
+    void testGetInexistente() {
+        assertNull(manejador.Get(999)); // no existe
+        assertFalse(manejador.Existe(999));
     }
 }
