@@ -6,6 +6,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import logica.ControladorEvento;
 
@@ -18,7 +19,7 @@ import java.awt.event.ActionListener;
 import java.util.Map;
 
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
+
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
 	private ControladorEvento ctrlEvent;
@@ -26,9 +27,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JTextField txfSigla;
 	private JTextArea txAdescripcion;
 	private JTextField txffechaAlta;
-	private JTextField txfEdicionesEvent;
 	private JComboBox<DTEvento> ComboEventos;
-	private JComboBox ComboEdiciones;
+	private JComboBox <String>ComboEdiciones;
 	private JLabel lblseleccionE;
 	private JLabel lblnombre;
 	private JLabel lblfecha;
@@ -38,6 +38,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JLabel lblinfoevento;
 	private JLabel lblcategorias;
 	private JScrollPane scrollcategorias;
+	private JTextArea areacategorias;
+	private JTextArea areaEdicion;
 	
 	public ConsultaDeEvento(ControladorEvento ctrlE) {
 		ctrlEvent = ctrlE;
@@ -151,7 +153,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridx=0;
 		panel.add(lblcategorias,gridC);
 		
-		JTextArea areacategorias = new JTextArea();
+		areacategorias = new JTextArea();
 		areacategorias.setEditable(false);
 		
 		scrollcategorias = new JScrollPane(areacategorias);
@@ -167,7 +169,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.weightx = 0;
 		panel.add(lblEdiciones,gridC);
 		
-		ComboEdiciones = new JComboBox<>(new String[]{"edi 1", "edi 2", "edi 3"});
+		ComboEdiciones = new JComboBox<String>();
 		gridC.fill = GridBagConstraints.HORIZONTAL;
 		gridC.weightx = 1.0;
 		gridC.gridy = 7;
@@ -179,8 +181,22 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setVisible(true);
 		
 	}
-	private void InicializarInfo(ActionEvent e, DTEvento dt) {
-		
+	private void InicializarInfo(ActionEvent e, DTEvento seleccionado) {
+		if(seleccionado !=null) {
+			txfnombre.setText(seleccionado.getNombre());
+			txAdescripcion.setText(seleccionado.getDescripcion());
+			txfSigla.setText(seleccionado.getSigla());
+			txffechaAlta.setText(seleccionado.getFechaAlta().toString());
+			
+			String categoriasTexto = String.join(" , ", seleccionado.getCategorias());
+	        areacategorias.setText(categoriasTexto);			
+	        	ComboEdiciones.removeAllItems();
+	            for (String edi : seleccionado.getEdiciones()) {
+	                ComboEdiciones.addItem(edi);
+	            }
+	            
+			
+		}
 	}
 	
 	

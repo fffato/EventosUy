@@ -51,7 +51,7 @@ public class DTEdicion {
     
 	@Override
     public String toString() {
-        return "DTEdicion:" + nombre + ", tipos:" + tiposRegistro.size();
+        return  nombre ;
     }
 	
     @Override

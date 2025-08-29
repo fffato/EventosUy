@@ -25,7 +25,11 @@ public class Principal {
 
 	private ControladorUsuario ICU;
 
-		
+	
+
+	public static void main(String[]args) {
+		Principal miventana = new Principal();
+	}
 		public Principal() {/////ES EL MAIN
 
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
@@ -125,4 +129,5 @@ public class Principal {
 		    
 		}
 	}
+
 
