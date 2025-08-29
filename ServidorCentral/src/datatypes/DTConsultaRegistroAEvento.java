@@ -1,22 +1,29 @@
 package datatypes;
 
-import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-class DTConsultaRegistroAEvento {
-    private Map<String, DTUsuario> usuarios;
+public class DTConsultaRegistroAEvento {
+    private Map<String, DTAsistente> asistentes;
     private Map<String, List<DTRegistro>> registros;
+    private Map<Integer, DTTipoRegistro> tiposDeRegistro;
 
-    public DTConsultaRegistroAEvento(Map<String, DTUsuario> usuarios, Map<String, List<DTRegistro>> registros) {
-        this.usuarios = usuarios;
+    public DTConsultaRegistroAEvento(Map<String, DTAsistente> asistentes, Map<String, List<DTRegistro>> registros, Map<Integer, DTTipoRegistro> tiposDeRegistro) {
+        this.asistentes = asistentes;
         this.registros = registros;
+        this.tiposDeRegistro = tiposDeRegistro;
     }
 
-    public Map<String, DTUsuario> getUsuarios() {
-        return usuarios;
+    public Map<String, DTAsistente> getUsuarios() {
+        return asistentes;
     }
 
     public Map<String, List<DTRegistro>> getRegistros() {
         return registros;
+    }
+
+    public Map<Integer, DTTipoRegistro> getTiposDeRegistro() {
+        return tiposDeRegistro;
     }
 }
 
