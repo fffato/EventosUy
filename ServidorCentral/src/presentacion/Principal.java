@@ -47,7 +47,7 @@ public class Principal {
 			
 			ICPI = fabrica.getControladorPatrocinioInstitucion();
 			
-			initialice();		
+				
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
 			altaInstitucion = new AltaDeInstitucion(ICPI);
