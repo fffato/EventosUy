@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -23,7 +24,7 @@ public class ManejadorUsuarioTest {
     @BeforeEach
     public void setUp() {
         manejador = ManejadorUsuario.getInstance();
-        manejador.reset(); // Limpiamos antes de cada test
+        manejador.reset(); 
     }
 
     @Test
@@ -50,7 +51,7 @@ public class ManejadorUsuarioTest {
         assertTrue(manejador.existeMail("juan@mail.com"));
 
         DTUsuario dt = manejador.getUsuario("org1");
-        assertTrue(dt instanceof DTOrganizador); // casteamos a DTOrganizador
+        assertTrue(dt instanceof DTOrganizador); // casteamos a DTOrganizador (para ver si es org o asistente)
         DTOrganizador dto = (DTOrganizador) dt;
 
         assertEquals("Juan", dto.getNombre());
@@ -111,18 +112,17 @@ public class ManejadorUsuarioTest {
     }
     @Test
     public void testSetUsuarios() {
-        // Creamos usuarios
         Asistente asistente = new Asistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
         Organizador organizador = new Organizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
 
-        // Creamos un mapa y lo seteamos
+    
         Map<String, Usuario> mapaUsuarios = new HashMap<>();
         mapaUsuarios.put(asistente.getNickname(), asistente);
         mapaUsuarios.put(organizador.getNickname(), organizador);
 
         manejador.setUsuarios(mapaUsuarios);
 
-        // Verificamos directamente
+  
         DTUsuario dtAsist = manejador.getUsuario("asist1");
         assertTrue(dtAsist instanceof DTAsistente);
         DTAsistente dta = (DTAsistente) dtAsist;
@@ -140,18 +140,29 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testSetUsuario() {
-        // Creamos un usuario
+    
         Asistente asistente = new Asistente("asist2", "Luis", "luis@mail.com", "Gomez", LocalDate.of(1985, 3, 10), 2);
 
-        // Lo agregamos con setUsuario
+ 
         manejador.setUsuario(asistente);
 
-        // Verificamos directamente
+       
         DTUsuario dtAsist = manejador.getUsuario("asist2");
         assertTrue(dtAsist instanceof DTAsistente);
         DTAsistente dta = (DTAsistente) dtAsist;
         assertEquals("Luis", dta.getNombre());
         assertEquals("Gomez", dta.getApellido());
         assertEquals(LocalDate.of(1985, 3, 10), dta.getFechaNac());
+    }
+    @Test
+    public void testListarSoloNombres() {
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+
+        List<String> nombres = manejador.getIdUsuarios();
+
+        assertEquals(2, nombres.size());
+        assertTrue(nombres.contains("asist1"));
+        assertTrue(nombres.contains("org1"));
     }
 }

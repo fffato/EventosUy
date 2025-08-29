@@ -3,7 +3,9 @@ import java.util.Map;
 
 import datatypes.DTUsuario;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.time.LocalDate;
 
 public class ManejadorUsuario {
@@ -100,5 +102,14 @@ public class ManejadorUsuario {
 			o.setDescripcion(descripcion);
 			o.setWebSite(webSite);
 		}
+	}
+		public List<String> getIdUsuarios() {
+			List<String> lista= new ArrayList<>();
+			for (Usuario us: usuarios.values()) 
+				lista.add(us.getNickname());				
+			return lista;
+		}
+		
+		
 }
-}
+

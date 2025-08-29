@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import datatypes.DTEdicion;
+import datatypes.DTTipoRegistro;
+
 public class Edicion {
     private String nombre;
     private String sigla;
@@ -13,16 +16,17 @@ public class Edicion {
     private LocalDateTime fin;
     private String ciudad;
     private String pais;
+    private String nombreOrganizador;
     private final Set<Integer> tiposRegistro = new HashSet<>();
 
-    public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais) {
+    public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais, String nombreOrganizador) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
         this.fin = fin;
         this.ciudad = ciudad;
         this.pais = pais;
+        this.nombreOrganizador = nombreOrganizador;
     }
 
     public boolean agregarTipoRegistroId(int idTipo) { 
@@ -37,12 +41,12 @@ public class Edicion {
     	return Set.copyOf(tiposRegistro); 
     }
 
-    public List<TipoRegistro> getTiposRegistro() { //devuelve los tiporegistro
+    public List<DTTipoRegistro> getTiposRegistro() { //devuelve los dttiporegistro
         var manejador = ManejadorTipoRegistro.getInstance();
-        var out = new ArrayList<TipoRegistro>(tiposRegistro.size());
+        var out = new ArrayList<DTTipoRegistro>(tiposRegistro.size());
         
         for (Integer id : tiposRegistro) {
-            var tr = manejador.get(id);
+            DTTipoRegistro tr = manejador.obtener(id);
             if (tr != null) out.add(tr);  
         }
         return List.copyOf(out);
@@ -95,8 +99,22 @@ public class Edicion {
     public void setPais(String pais) { 
     	this.pais = pais; 
     }
+    
+    public String getNombreOrganizador() { 
+    	return nombreOrganizador; 
+   }
+    
+    public void setNombreOrganizador(String nombreOrganizador) { 
+    	this.nombreOrganizador = nombreOrganizador; 
+    }
 
     public String toString() {
         return "Edicion:" + nombre + ", tipos:" + tiposRegistro.size();
     }
+    
+	public DTEdicion getDt() {
+		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador);
+	}
+
 }
+

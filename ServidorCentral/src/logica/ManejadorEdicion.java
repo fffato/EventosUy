@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+import datatypes.DTEdicion;
+
 public class ManejadorEdicion {
     private static ManejadorEdicion instance;
 
@@ -24,8 +26,8 @@ public class ManejadorEdicion {
     }
     
     public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-            String ciudad, String pais) {
-    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais);
+            String ciudad, String pais, String nombreOrganizador) {
+    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador);
     	agregar(edi);
     }
 
@@ -33,15 +35,40 @@ public class ManejadorEdicion {
     	return ediciones.containsKey(nombre); 
     }
 
-    public Edicion get(String nombre) {
-    	return ediciones.get(nombre); 
+    public DTEdicion Obtener(String nombre) {
+        DTEdicion dte = null;
+        if (ediciones.get(nombre)!=null) {
+        	Edicion ed = ediciones.get(nombre);
+        	dte = ed.getDt();
+        }
+        return dte;
     }
-
+    
     public void borrar(String nombre) { 
     	ediciones.remove(nombre); 
     }
 
-    public Map<String, Edicion> getTodos() {
-        return Map.copyOf(ediciones);
+    public Map<String, DTEdicion> getTodos() {
+        Map<String, DTEdicion> copia = new HashMap<>();
+        for (Map.Entry<String, Edicion> e : ediciones.entrySet()) {
+            copia.put(e.getKey(), e.getValue().getDt());
+        }
+        return Map.copyOf(copia);
     }
+    
+    public boolean edicionTieneTipo(String nombreEdicion, String nombreTipoRegistro) {
+        if (nombreEdicion == null || nombreTipoRegistro == null) return false;
+        
+        Edicion ed = ediciones.get(nombreEdicion);
+        if (ed == null) return false;
+        
+        return ed.getTiposRegistro().stream()
+                .anyMatch(dt -> nombreTipoRegistro.equals(dt.getNombre()));
+    }
+    
+    public boolean agregarTipoAEdicion(String nombreEdicion, int idTipo) {
+        Edicion ed = ediciones.get(nombreEdicion);
+        return ed != null && ed.agregarTipoRegistroId(idTipo);
+    }
+
 }

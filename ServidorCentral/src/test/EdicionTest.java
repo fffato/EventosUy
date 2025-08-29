@@ -3,6 +3,8 @@ package test;
 import logica.Edicion;
 import logica.ManejadorTipoRegistro;
 import logica.TipoRegistro;
+import datatypes.DTEdicion;
+import datatypes.DTTipoRegistro;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -18,7 +20,7 @@ class EdicionTest {
         LocalDateTime inicio = LocalDateTime.of(2025, 5, 10, 9, 0);
         LocalDateTime fin    = LocalDateTime.of(2025, 5, 12, 18, 0);
 
-        var ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay");
+        Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A");
 
         assertEquals("Jornadas 2025", ed.getNombre());
         assertEquals("J25", ed.getSigla());
@@ -26,6 +28,7 @@ class EdicionTest {
         assertEquals(fin, ed.getFin());
         assertEquals("Montevideo", ed.getCiudad());
         assertEquals("Uruguay", ed.getPais());
+        assertEquals("Org A", ed.getNombreOrganizador());
     }
 
     @Test
@@ -33,14 +36,15 @@ class EdicionTest {
         LocalDateTime inicio = LocalDateTime.of(2025, 6, 1, 9, 0);
         LocalDateTime fin    = LocalDateTime.of(2025, 6, 3, 18, 0);
 
-        var ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A");
-
+        Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A");
+        
         ed.setNombre("Nueva");
         ed.setSigla("N25");
         ed.setInicio(inicio.plusDays(1));
         ed.setFin(fin.plusDays(1));
         ed.setCiudad("Ciudad B");
         ed.setPais("Pais B");
+        ed.setNombreOrganizador("Org B");
 
         assertEquals("Nueva", ed.getNombre());
         assertEquals("N25", ed.getSigla());
@@ -48,15 +52,13 @@ class EdicionTest {
         assertEquals(fin.plusDays(1), ed.getFin());
         assertEquals("Ciudad B", ed.getCiudad());
         assertEquals("Pais B", ed.getPais());
+        assertEquals("Org B", ed.getNombreOrganizador());
+   
     }
 
     @Test
     void testToString() {
-        var ed = new Edicion(
-                "Conf 2025", "C25",
-                LocalDateTime.now(), LocalDateTime.now().plusDays(2),
-                "MVD", "UY"
-        );
+        Edicion ed = new Edicion("Conf 2025", "C25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"MVD", "UY", "Org X");
 
         String s = ed.toString();
         assertTrue(s.contains("Edicion"));
@@ -67,11 +69,7 @@ class EdicionTest {
 
     @Test
     void testIDs() {
-        var ed = new Edicion(
-                "Evento X", "X1",
-                LocalDateTime.now(), LocalDateTime.now().plusDays(1),
-                "Ciudad", "Pais"
-        );
+        Edicion ed = new Edicion("Evento X", "X1",LocalDateTime.now(), LocalDateTime.now().plusDays(1),"Ciudad", "Pais", "Org X");
 
         assertTrue(ed.agregarTipoRegistroId(10));
         assertTrue(ed.agregarTipoRegistroId(20));
@@ -84,26 +82,44 @@ class EdicionTest {
     void testGetTiposRegistroIdsValidos() {
         var mt = ManejadorTipoRegistro.getInstance();
 
-        var ed = new Edicion(
-                "Jornadas", "J25",
-                LocalDateTime.now(), LocalDateTime.now().plusDays(2),
-                "Montevideo", "Uruguay"
-        );
+        Edicion ed = new Edicion("Jornadas", "J25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"Montevideo", "Uruguay", "Org J");
 
-        var trG = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
+        TipoRegistro trG = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
         mt.agregar(trG);
-        var trE = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas");
+        TipoRegistro trE = new TipoRegistro("Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas");
         mt.agregar(trE);
 
         assertTrue(ed.agregarTipoRegistroId(trG.getId()));
         assertTrue(ed.agregarTipoRegistroId(trE.getId()));
 
-        List<TipoRegistro> lista = ed.getTiposRegistro();
+        List<DTTipoRegistro> lista = ed.getTiposRegistro();
         assertEquals(2, lista.size());
-        assertTrue(lista.contains(trG));
-        assertTrue(lista.contains(trE));
+
+        assertTrue(lista.stream().anyMatch(dto -> dto.getId() == trG.getId()));
+        assertTrue(lista.stream().anyMatch(dto -> dto.getId() == trE.getId()));
 
         assertTrue(ed.quitarTipoRegistroId(trE.getId()));
         assertEquals(1, ed.getTiposRegistro().size());
     }
+    
+    @Test
+    void testGetDt() {
+        LocalDateTime inicio = LocalDateTime.of(2025, 1, 10, 9, 0);
+        LocalDateTime fin = LocalDateTime.of(2025, 1, 12, 18, 0);
+
+        Edicion ed = new Edicion("Jornadas de Software","JS25",inicio,fin,"Montevideo","Uruguay","Org JS");
+
+        DTEdicion dto = ed.getDt();
+
+        assertNotNull(dto);
+        assertEquals(ed.getNombre(), dto.getNombre());
+        assertEquals(ed.getSigla(), dto.getSigla());
+        assertEquals(ed.getInicio(), dto.getInicio());
+        assertEquals(ed.getFin(), dto.getFin());
+        assertEquals(ed.getCiudad(), dto.getCiudad());
+        assertEquals(ed.getPais(), dto.getPais());
+        assertEquals(ed.getNombreOrganizador(), dto.getNombreOrganizador());
+    }
+    
+    
 }

@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.math.BigDecimal;
 
+import datatypes.DTTipoRegistro;
+
 public class ManejadorTipoRegistro {
 	private static ManejadorTipoRegistro instance;
 
@@ -25,10 +27,17 @@ public class ManejadorTipoRegistro {
 		tipos.put(id, tipo);
 	}
 	
-	public void crear(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
-	        TipoRegistro tr = new TipoRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
-	        agregar(tr);
+	public int crear(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
+	    TipoRegistro tr = new TipoRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
+	    agregar(tr);                 
+	    int id = tr.getId();        
+
+	    //notificar a la edición correspondiente
+	    ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
+
+	    return id;
 	}
+
 
 	public void borrar(int id) {
 		tipos.remove(id);
@@ -38,12 +47,21 @@ public class ManejadorTipoRegistro {
 		return tipos.containsKey(id);
 	}
 
-	public TipoRegistro get(int id) {
-		return tipos.get(id);
+	public DTTipoRegistro obtener(int id) { 
+		DTTipoRegistro dtt = null;
+		if(tipos.get(id)!=null) {
+			TipoRegistro tr = tipos.get(id);
+			dtt = tr.getDt();
+		}
+		return dtt;
 	}
-
-	public Map<Integer, TipoRegistro> getTodos() {
-		return Map.copyOf(tipos);
+	
+	public Map<Integer, DTTipoRegistro> getTodos() {
+	    Map<Integer, DTTipoRegistro> copia = new HashMap<>();
+	    for (var e : tipos.entrySet()) {
+	    	copia.put(e.getKey(), e.getValue().getDt());
+	    }
+	    return Map.copyOf(copia);
 	}
 }
 
