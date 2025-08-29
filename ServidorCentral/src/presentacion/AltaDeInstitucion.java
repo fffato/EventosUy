@@ -29,7 +29,7 @@ public class AltaDeInstitucion extends JInternalFrame {
 					AltaDeInstitucion frame = new AltaDeInstitucion();
 					frame.setVisible(true);
 				} catch (Exception e) {
-					e.printStackTrace();
+					e.printStackTrace();	
 				}
 			}
 		});

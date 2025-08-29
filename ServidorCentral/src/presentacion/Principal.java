@@ -18,6 +18,7 @@ import java.awt.Color;
 		private JDesktopPane escritorio;
 		private ModificarDatosUsuario modificar;
 		private AltaDeEvento altaEvento;
+		private AltaPatrocinio altaPatrocinio;
 		private RegistroAEdiciónDeEvento regAEvento;
 
 		private ControladorUsuario ICU;
@@ -56,7 +57,7 @@ import java.awt.Color;
 			ventana.getContentPane().add(escritorio);
 			
 			JMenuBar menu= new JMenuBar();
-			ventana.setJMenuBar(menu);
+			ventana.setJMenuBar(menu);	
 			
 			JMenu barSistema= new JMenu("Sistema");
 			menu.add(barSistema);
@@ -66,7 +67,16 @@ import java.awt.Color;
 			
 			JMenu barEventos = new JMenu("Eventos");
 			menu.add(barEventos);
-			
+			JMenuItem itemAltaPatrocinio = new JMenuItem("Alta de Patrocinio");
+				itemAltaPatrocinio.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent e) {
+					altaPatrocinio = new AltaPatrocinio();
+					escritorio.add(altaPatrocinio);
+					altaPatrocinio.setVisible(true);
+					
+				}
+				});
+				barEventos.add(itemAltaPatrocinio);
 			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
 			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {

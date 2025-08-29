@@ -12,15 +12,15 @@ public class ManejadorTipoRegistro {
 	private final Map<Integer, TipoRegistro> tipos = new HashMap<>(); // el final se asegura que siempre sea la misma coleccion
 	private int ultimoID = 0;
  
-	private ManejadorTipoRegistro() {}
+	private ManejadorTipoRegistro() {}	
 
 	public static ManejadorTipoRegistro getInstance() {
 		if (instance == null) {
 			instance = new ManejadorTipoRegistro();
 		}
-		return instance;
+		return instance;	
 	}
-
+	
 	public void agregar(TipoRegistro tipo) { //agrega nuevo tipo
 		int id = ++ultimoID;
 		tipo.setId(id);
@@ -41,7 +41,7 @@ public class ManejadorTipoRegistro {
 
 	public void borrar(int id) {
 		tipos.remove(id);
-	}
+	}		
 
 	public boolean existe(int id) {
 		return tipos.containsKey(id);

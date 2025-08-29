@@ -43,7 +43,7 @@ public class ManejadorPatrocinio {
 
     public boolean removePatrocinio(int id) {
         return patrocinioMap.remove(id) != null;
-    }
+    }	
 
     public DTPatrocinio getPatrocinio(int idInstitucion, String nombreEdicion) {
         if (nombreEdicion == null)
@@ -67,12 +67,12 @@ public class ManejadorPatrocinio {
             }
         }
         return resultado;
-    }
+    }		
 
     public List<DTPatrocinio> getPatrociniosPorNombreEdicion(String nombreEdicion) {
         List<DTPatrocinio> resultado = new ArrayList<>();
         if (nombreEdicion == null) 
-        	return resultado;
+        	return resultado;	
         
         for (Patrocinio p : patrocinioMap.values()) {
             if (nombreEdicion.equalsIgnoreCase(p.getNombreEdicion())) {

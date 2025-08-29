@@ -18,7 +18,7 @@ class ManejadorPatrocinioTest {
 
     private ManejadorPatrocinio manejador;
 
-    @BeforeEach
+    @BeforeEach	
     void setUp() {
         this.manejador = ManejadorPatrocinio.getInstance();
         manejador.clear();

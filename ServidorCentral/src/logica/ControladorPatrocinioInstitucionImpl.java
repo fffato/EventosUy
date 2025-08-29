@@ -1,0 +1,68 @@
+package logica;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.stream.Collectors;
+import java.util.List;
+import java.util.ArrayList;
+
+import excepciones.CostoExcedidoException;
+import excepciones.InstitucionYaExisteExcepcion;
+import excepciones.PatrocinioYaExiste;
+import datatypes.NivelPatrocinio;
+import datatypes.DTTipoRegistro;
+import datatypes.DTPatrocinio;
+import datatypes.DTInstitucion;
+
+public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocinioInstitucion {
+
+	@Override
+	public void AltaInstitucion(String nombre, String website, String descripcion) throws InstitucionYaExisteExcepcion {
+		boolean existe = ManejadorInstitucion.getInstance().Obtener().values().stream()
+                .anyMatch(i -> i.getNombre().equalsIgnoreCase(nombre));
+		if (existe) {
+			throw new InstitucionYaExisteExcepcion("Ya existe una institución con el nombre '" + nombre + "'.");		}
+		ManejadorInstitucion.getInstance().Crear(nombre, website, descripcion);
+	}
+
+	public void AltaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel, BigDecimal aporte,
+	        int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas, String codigoPatrocinio)
+	        throws CostoExcedidoException, PatrocinioYaExiste {
+
+	    if (ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion) != null) {
+	        throw new PatrocinioYaExiste(
+	            "Ya existe un patrocinio de esta institucion para la edicion " + nombreEdicion);
+	    }	
+
+	    DTTipoRegistro tipo = ManejadorTipoRegistro.getInstance().obtener(idTipoRegistro);
+	    BigDecimal cantEntradas = new BigDecimal(cantidadEntradasPatrocinadas);
+	    BigDecimal costoEntradas = tipo.getCosto().multiply(cantEntradas);
+	    BigDecimal limite = aporte.multiply(new BigDecimal("0.2"));
+
+	    if (costoEntradas.compareTo(limite) > 0) {
+	        throw new CostoExcedidoException(
+	            "El costo de los registros gratuitos (" + costoEntradas
+	            + ") supera el 20% del aporte (" + limite + ").");
+	    }
+
+	    ManejadorPatrocinio.getInstance().addPatrocinio(
+	        idInstitucion, nombreEdicion, aporte, codigoPatrocinio,
+	        fecha, cantidadEntradasPatrocinadas, nivel
+	    );
+	}
+	public DTPatrocinio ObtenerDetalles(int idInstitucion,String nombreEdicion) {
+		DTPatrocinio dtp = ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion);
+	return dtp;
+	}	
+	
+	public List<DTInstitucion> obtenerInstituciones() {
+        return ManejadorInstitucion.getInstance().Obtener().values().stream()
+                .map(i -> i.getDt())
+                .collect(Collectors.toList());
+    }
+	public List<DTTipoRegistro> obtenerTiposRegistro() {
+        return new ArrayList<>(ManejadorTipoRegistro.getInstance().getTodos().values());
+    }
+}
+
+
