@@ -1,16 +1,40 @@
 package presentacion;
 
 import javax.swing.*;
+
+import datatypes.DTAsistente;
+import datatypes.DTOrganizador;
+import datatypes.DTUsuario;
+import logica.ControladorUsuario;
+
 import java.awt.*;
+import java.util.List;
 import java.awt.event.*;
+import java.time.format.DateTimeFormatter;
 
 public class ModificarDatosUsuario extends JInternalFrame {
     private JButton botonAceptar, botonCancelar;
+    private ControladorUsuario controlador;
+    private JTextField txtNombreA;
+    private JTextField txtNombreO;
+    private JTextField txtApellido;
+    private JTextField txtFechaNac;
+    private JTextField txtNickname;
+    private JTextField txtMail;
+    private JTextField txtNickname2;
+    private JTextField txtMail2;
+    private JTextField txtDescripcion;
+    private JTextField txtLink;
+    private JPanel panelContenedor;
+    private CardLayout cardLayout;
+    private JCheckBox checkBox;
+    
 
-    public ModificarDatosUsuario() {
+    public ModificarDatosUsuario(ControladorUsuario ICU) {
         super("Modificar datos de Usuario", true, true, true, true);
         setSize(500, 300);
         getContentPane().setLayout(new BorderLayout());
+    	controlador= ICU;
 
         
         GridBagLayout gbl_panelcentral = new GridBagLayout();
@@ -18,20 +42,35 @@ public class ModificarDatosUsuario extends JInternalFrame {
         JPanel panelcentral = new JPanel(gbl_panelcentral);
 
         
-        JLabel lblSeleccion = new JLabel("Seleccionar tipo de usuario:");
-        GridBagConstraints gbc_lbl = new GridBagConstraints();
-        gbc_lbl.insets = new Insets(0, 0, 5, 0);
-        gbc_lbl.gridx = 0;
-        gbc_lbl.gridy = 0;
-        panelcentral.add(lblSeleccion, gbc_lbl);
+        //JLabel lblSeleccion = new JLabel("Seleccionar usuario a modificar:");
+        //GridBagConstraints gbc_lbl = new GridBagConstraints();
+        //gbc_lbl.insets = new Insets(0, 0, 5, 0);
+        //gbc_lbl.gridx = 0;
+        //gbc_lbl.gridy = 0;
+        //panelcentral.add(lblSeleccion, gbc_lbl);
 
         
         JComboBox<String> comboBox = new JComboBox<>();
+        comboBox.addItem("Seleccionar usuario a modificar:");
         comboBox.setEditable(true);
-        comboBox.addItem(" "); // opcion nula
-        comboBox.addItem("Asistente");
-        comboBox.addItem("Organizador");
+        //comboBox.addItem(" "); // opcion nula
+        List<String> lista= controlador.ListarIds();
+        for(String nicknameUsuario: lista) {
+        	comboBox.addItem(nicknameUsuario);
+        checkBox= new JCheckBox(nicknameUsuario);
         
+        checkBox.addItemListener(new ItemListener(){
+        	public void itemStateChanged(ItemEvent e) {
+        		if (e.getStateChange()==ItemEvent.SELECTED) {
+        			mostrarDatosUsuario(nicknameUsuario);
+        		}
+        		else { cardLayout.show(panelContenedor, "Vacio");
+        	
+        	}
+        	}
+        		});
+        }
+    
 
         GridBagConstraints gbc_combo = new GridBagConstraints();
         gbc_combo.insets = new Insets(0, 0, 5, 0);
@@ -40,27 +79,36 @@ public class ModificarDatosUsuario extends JInternalFrame {
         gbc_combo.gridy = 1;
         panelcentral.add(comboBox, gbc_combo);
 
-        JPanel panelContenedor = new JPanel(new CardLayout());
+        cardLayout= new CardLayout();
+        panelContenedor= new JPanel(cardLayout);
 
         // Panel vacío 
         JPanel panelVacio = new JPanel();
-        panelContenedor.add(panelVacio, " ");
-
+        panelContenedor.add(panelVacio, "Vacio");
+        
         // Panel Asistente
+
         JPanel panelAsistente = new JPanel(new GridLayout(0, 2, 10, 10));
+        
+        panelAsistente.add(new JLabel("Nickname:"));
+        txtNickname= new JTextField();
+        panelAsistente.add(txtNickname);
+        
+        panelAsistente.add(new JLabel("Mail:"));
+        txtMail=new JTextField();
+        panelAsistente.add(txtMail);
+        
         panelAsistente.add(new JLabel("Nombre:"));
-        JTextField txtNombreA = new JTextField();
+        txtNombreA = new JTextField();
         panelAsistente.add(txtNombreA);
 
         panelAsistente.add(new JLabel("Apellido:"));
-        JTextField txtApellido = new JTextField();
+        txtApellido = new JTextField();
         panelAsistente.add(txtApellido);
-
+        
         panelAsistente.add(new JLabel("Fecha de Nacimiento:"));
-        SpinnerDateModel dateModel = new SpinnerDateModel();
-        JSpinner spinnerFecha = new JSpinner(dateModel);
-        spinnerFecha.setEditor(new JSpinner.DateEditor(spinnerFecha, "dd/MM/yyyy"));
-        panelAsistente.add(spinnerFecha);
+        txtFechaNac= new JTextField();
+        panelAsistente.add(txtFechaNac);
 
         botonAceptar = new JButton("Aceptar");
         botonCancelar = new JButton("Cancelar");
@@ -71,26 +119,32 @@ public class ModificarDatosUsuario extends JInternalFrame {
         
         //Panel Organizador 
         JPanel panelOrganizador = new JPanel(new GridLayout(0, 2, 10, 10));
+        panelOrganizador.add(new JLabel("Nickname:"));
+        txtNickname2= new JTextField();
+        panelOrganizador.add(txtNickname2);
+        
+        panelOrganizador.add(new JLabel("Mail:"));
+        txtMail2=new JTextField();
+        panelOrganizador.add(txtMail2);
+        
         panelOrganizador.add(new JLabel("Nombre:"));
-        JTextField txtNombreO = new JTextField();
+        txtNombreO = new JTextField();
         panelOrganizador.add(txtNombreO);
 
         panelOrganizador.add(new JLabel("Descripción:"));
-        JTextField txtDescripcion = new JTextField();
+        txtDescripcion = new JTextField();
         panelOrganizador.add(txtDescripcion);
 
-        panelOrganizador.add(new JLabel("Link:"));
-        JTextField txtLink = new JTextField();
+        panelOrganizador.add(new JLabel("Sitio Web:"));
+        txtLink = new JTextField();
         panelOrganizador.add(txtLink);
 
         JButton btnAceptarO = new JButton("Aceptar");
         JButton btnCancelarO = new JButton("Cancelar");
         panelOrganizador.add(btnAceptarO);
         panelOrganizador.add(btnCancelarO);
-
-        
         panelContenedor.add(panelOrganizador, "Organizador");
-
+        
         GridBagConstraints gbc_panelContenedor = new GridBagConstraints();
         gbc_panelContenedor.gridx = 0;
         gbc_panelContenedor.gridy = 2;
@@ -98,24 +152,64 @@ public class ModificarDatosUsuario extends JInternalFrame {
         gbc_panelContenedor.weightx = 1.0;
         gbc_panelContenedor.weighty = 1.0;
         panelcentral.add(panelContenedor, gbc_panelContenedor);
-
-        //Despliegue de los campos a modificar
-        comboBox.addActionListener(e -> {
-            String seleccionado = (String) comboBox.getSelectedItem();
-            CardLayout cl = (CardLayout) panelContenedor.getLayout();
-            
-            if (seleccionado == null || seleccionado.equals(" ")) {
-                cl.show(panelContenedor, " "); // panel vacío
-            } else if (seleccionado.equals("Asistente")) {
-                cl.show(panelContenedor, "Asistente");
-            } else if (seleccionado.equals("Organizador")) {
-                cl.show(panelContenedor, "Organizador");
-            }
-        });
-        // Agregar al content pane
+        
+        
+     // Agregar al content pane
         getContentPane().add(panelcentral, BorderLayout.CENTER);
         setVisible(true);
         
+        comboBox.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		String usuarioSeleccionado= (String) comboBox.getSelectedItem();
+        		if(usuarioSeleccionado!=null && !usuarioSeleccionado.trim().isEmpty()) {
+        		mostrarDatosUsuario(usuarioSeleccionado);
+        		}
+        		else { 
+        		cardLayout.show(panelContenedor, "Vacio");
+        		
+        		}
+        	}
+        });
+
+        
+        
+    }
+    
+    private void mostrarDatosUsuario(String nicknameUsuario) {
+    	DTUsuario dt= controlador.Leer(nicknameUsuario);
+    	if (dt==null) {
+    		JOptionPane.showMessageDialog(null, "No se pudo cargar el Usuario.");
+    		return;
+    	}
+    	
+    	
+    	if (dt instanceof DTAsistente) {
+    		DTAsistente da= (DTAsistente) dt;
+    		txtNickname.setText(da.getNickname());
+        	txtNombreA.setText(da.getNombre());
+        	txtMail.setText(da.getMail());
+    		txtApellido.setText(da.getApellido());
+    		txtNickname.setEditable(false);
+        	txtMail.setEditable(false);
+    		txtFechaNac.setText(da.getFechaNac().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+    		cardLayout.show(panelContenedor, "Asistente");
+    		
+    	}
+    	else if(dt instanceof DTOrganizador) {
+    		DTOrganizador dta= (DTOrganizador) dt;
+    		txtNickname2.setText(dta.getNickname());
+        	txtMail2.setText(dta.getMail());
+        	txtNickname2.setEditable(false);
+        	txtMail2.setEditable(false);
+        	txtNombreO.setText(dta.getNombre());
+    		txtDescripcion.setText(dta.getDescripcion());
+    		txtLink.setText(dta.getWebSite());
+    		cardLayout.show(panelContenedor, "Organizador");
+    		
+    		
+    	}
+    	// debo agregar los botones de los botones aceptae y cancelar , y usando el controlador llamo a modificar Asistente u organizador, dependiendo de lo que sea.
+    	
     }
 }
 
