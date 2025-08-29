@@ -171,6 +171,37 @@ class ControladorEventoImplTest {
 	        );
 	    });
 	}
+	
+	@Test
+	void testListarTiposRegistroDeEdicionInexistente() {
+	    ControladorEventoImpl controlador = new ControladorEventoImpl();
+	    // si la edición no existe devuelve lista vacía
+	    assertTrue(controlador.listarTiposRegistroDeEdicion("noExiste").isEmpty());
+	}
+
+	@Test
+	void testListarTiposRegistroDeEdicionConTipos() throws Exception {
+	    ControladorEventoImpl controlador = new ControladorEventoImpl();
+	    String evento  = "eventoLT";
+	    String edicion = "edLT";
+
+	    // creo evento y le agrego edición
+	    controlador.AltaDeEvento(evento, "desc", "SIG",LocalDate.of(2025, 5, 5), Set.of("cat"));
+	    manejadorEvent.AgregarEdicionesAEvento(evento, Set.of(edicion));
+	    ManejadorEdicion.getInstance().crear(edicion, "SIG",LocalDateTime.of(2025,5,6,9,0),LocalDateTime.of(2025,5,7,18,0),"MVD","UY","Org");
+
+	    // agrego tipos de registro
+	    controlador.AltaDeTipoDeRegistro("General","desc",new BigDecimal("1000"),100,edicion);
+	    controlador.AltaDeTipoDeRegistro("VIP","desc",new BigDecimal("2000"),50,edicion);
+
+	    // verifico que aparecen los dos
+	    var tipos = controlador.listarTiposRegistroDeEdicion(edicion);
+	    assertEquals(2, tipos.size());
+	    assertTrue(tipos.stream().anyMatch(t -> "General".equals(t.getNombre())));
+	    assertTrue(tipos.stream().anyMatch(t -> "VIP".equals(t.getNombre())));
+	}
+
+	
 }
 
 		
