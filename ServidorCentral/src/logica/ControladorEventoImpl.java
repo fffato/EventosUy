@@ -8,6 +8,7 @@ import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +24,7 @@ import java.math.BigDecimal;
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+import excepciones.NombreEdicionYaExiste;
 
 
 
@@ -101,18 +103,36 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 		
 	@Override
-	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
-		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
-			
-		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
-			
-		if (!manejadorEdicion.edicionTieneTipo(nombreEdicion, nombre)) {
-			manejadorTipoRegistro.crear(nombre, descripcion, costo, cupo, nombreEdicion);
-		}
-		else {throw new NombreTipoDeRegistroParaEdicionExistenteException("Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'.");
-	}
-		
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion,
+                                     BigDecimal costo, int cupo, 
+                                     String nombreEdicion)
+                                     throws NombreTipoDeRegistroParaEdicionExistenteException {
+        if (ManejadorEdicion.getInstance().edicionTieneTipo(nombreEdicion, nombre))
+            throw new NombreTipoDeRegistroParaEdicionExistenteException(
+                "Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'."
+            );
+
+        ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
 	}
 
+    public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
+                              String nombreEdicion, String sigla, String ciudad,
+                              String pais, LocalDateTime inicio, LocalDateTime fin)
+                              throws NombreEdicionYaExiste {
+        ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
+        if (manejadorEdicion.existe(nombreEdicion))
+            throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
+
+        manejadorEdicion.crear(
+            nombreEdicion, sigla, 
+            inicio, fin,
+            ciudad, pais,
+            nicknameOrganizador, LocalDateTime.now()
+        );
+
+        ManejadorEvento.getInstance().AgregarEdicionAEvento(nombreEvento, nombreEdicion);
+        ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
+    }
 	
 }
+

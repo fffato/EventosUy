@@ -19,8 +19,9 @@ class EdicionTest {
     void testConstructorYGetters() {
         LocalDateTime inicio = LocalDateTime.of(2025, 5, 10, 9, 0);
         LocalDateTime fin    = LocalDateTime.of(2025, 5, 12, 18, 0);
+        LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A");
+        Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A", fechaCreacion);
 
         assertEquals("Jornadas 2025", ed.getNombre());
         assertEquals("J25", ed.getSigla());
@@ -29,6 +30,7 @@ class EdicionTest {
         assertEquals("Montevideo", ed.getCiudad());
         assertEquals("Uruguay", ed.getPais());
         assertEquals("Org A", ed.getNombreOrganizador());
+        assertEquals(fechaCreacion, ed.getFechaCreacion());
     }
 
     @Test
@@ -36,7 +38,7 @@ class EdicionTest {
         LocalDateTime inicio = LocalDateTime.of(2025, 6, 1, 9, 0);
         LocalDateTime fin    = LocalDateTime.of(2025, 6, 3, 18, 0);
 
-        Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A");
+        Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A", LocalDateTime.now());
         
         ed.setNombre("Nueva");
         ed.setSigla("N25");
@@ -58,7 +60,7 @@ class EdicionTest {
 
     @Test
     void testToString() {
-        Edicion ed = new Edicion("Conf 2025", "C25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"MVD", "UY", "Org X");
+        Edicion ed = new Edicion("Conf 2025", "C25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"MVD", "UY", "Org X", LocalDateTime.now());
 
         String s = ed.toString();
         assertTrue(s.contains("Edicion"));
@@ -69,7 +71,7 @@ class EdicionTest {
 
     @Test
     void testIDs() {
-        Edicion ed = new Edicion("Evento X", "X1",LocalDateTime.now(), LocalDateTime.now().plusDays(1),"Ciudad", "Pais", "Org X");
+        Edicion ed = new Edicion("Evento X", "X1",LocalDateTime.now(), LocalDateTime.now().plusDays(1),"Ciudad", "Pais", "Org X", LocalDateTime.now());
 
         assertTrue(ed.agregarTipoRegistroId(10));
         assertTrue(ed.agregarTipoRegistroId(20));
@@ -82,7 +84,7 @@ class EdicionTest {
     void testGetTiposRegistroIdsValidos() {
         var mt = ManejadorTipoRegistro.getInstance();
 
-        Edicion ed = new Edicion("Jornadas", "J25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"Montevideo", "Uruguay", "Org J");
+        Edicion ed = new Edicion("Jornadas", "J25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"Montevideo", "Uruguay", "Org J", LocalDateTime.now());
 
         TipoRegistro trG = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
         mt.agregar(trG);
@@ -106,8 +108,9 @@ class EdicionTest {
     void testGetDt() {
         LocalDateTime inicio = LocalDateTime.of(2025, 1, 10, 9, 0);
         LocalDateTime fin = LocalDateTime.of(2025, 1, 12, 18, 0);
+        LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        Edicion ed = new Edicion("Jornadas de Software","JS25",inicio,fin,"Montevideo","Uruguay","Org JS");
+        Edicion ed = new Edicion("Jornadas de Software","JS25",inicio,fin,"Montevideo","Uruguay","Org JS", fechaCreacion);
 
         DTEdicion dto = ed.getDt();
 
@@ -119,6 +122,7 @@ class EdicionTest {
         assertEquals(ed.getCiudad(), dto.getCiudad());
         assertEquals(ed.getPais(), dto.getPais());
         assertEquals(ed.getNombreOrganizador(), dto.getNombreOrganizador());
+        assertEquals(ed.getFechaCreacion(), dto.getFechaCreacion());
     }
     
     

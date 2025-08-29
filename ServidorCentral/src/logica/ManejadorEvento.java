@@ -33,13 +33,10 @@ public class ManejadorEvento {
 	}
 	
 	public DTEvento Obtener(String nombre) {
-		DTEvento dte = null;
-		if(Eventos.get(nombre)!=null) {
-		Evento e = Eventos.get(nombre);
-		dte = e.getDT();
-		}
-		
-		return dte; 
+		Evento evento = Eventos.get(nombre);
+		if (evento == null)
+			return null;
+		return evento.getDT();
 	}
 	
 	public void Borrar(String nombre) {
@@ -103,6 +100,13 @@ public class ManejadorEvento {
 		Eventos.clear();
 	}
 	
+    public void AgregarEdicionAEvento(String nombreEvento, String nombreEdicion) {
+        Evento e = Eventos.get(nombreEvento);
+        if (e == null)
+            return;
+
+        e.agregarEdicion(nombreEdicion);
+    }
 	
 	
 }

@@ -21,9 +21,7 @@ public class Evento {
 		this.fechaAlta = fechaAlta; 
 		this.Categorias = new HashSet<>(categorias);
 		this.Ediciones = new HashSet<>(); //no acepta repetidos, es mas rapido, NO se guardan en orden
-		
 	}
-	
 
 	public String getNombre() {
 		return nombre;
@@ -88,6 +86,9 @@ public class Evento {
 		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.Categorias, this.Ediciones);
 		return dtevento;
 	}
-	
-	
+
+    public void agregarEdicion(String nombreEdicion) {
+        this.Ediciones.add(nombreEdicion);
+    }
 }
+

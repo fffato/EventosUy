@@ -26,8 +26,8 @@ public class ManejadorEdicion {
     }
     
     public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-            String ciudad, String pais, String nombreOrganizador) {
-    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador);
+            String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
+    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion);
     	agregar(edi);
     }
 
@@ -69,6 +69,10 @@ public class ManejadorEdicion {
     public boolean agregarTipoAEdicion(String nombreEdicion, int idTipo) {
         Edicion ed = ediciones.get(nombreEdicion);
         return ed != null && ed.agregarTipoRegistroId(idTipo);
+    }
+    
+    public void clear() {
+    	this.ediciones.clear();
     }
 
 }

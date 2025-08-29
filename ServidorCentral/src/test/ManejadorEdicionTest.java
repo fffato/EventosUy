@@ -28,7 +28,7 @@ public class ManejadorEdicionTest {
     }
 
     private Edicion nuevaEdicion() {
-        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org");
+        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now());
     }
 
     @Test
@@ -54,7 +54,7 @@ public class ManejadorEdicionTest {
 
     @Test
     public void testCrear() {
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org Conf");
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org Conf", LocalDateTime.now());
 
         assertTrue(manejador.existe("Conf 2025"));
         DTEdicion e = manejador.Obtener("Conf 2025");
@@ -82,7 +82,7 @@ public class ManejadorEdicionTest {
     @Test
     public void testGetTodos() {
         manejador.agregar(nuevaEdicion());
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org");
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org", LocalDateTime.now());
         Map<String, DTEdicion> todos = manejador.getTodos();
         assertEquals(2, todos.size());
         assertEquals("Org", todos.get("Jornadas 2025").getNombreOrganizador());
@@ -125,4 +125,5 @@ public class ManejadorEdicionTest {
         assertTrue(manejador.edicionTieneTipo("Jornadas 2025", "VIP"));
         assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "Estudiante"));
     }
+    
 }
