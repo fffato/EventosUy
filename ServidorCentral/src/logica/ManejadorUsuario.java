@@ -110,6 +110,19 @@ public class ManejadorUsuario {
 			return lista;
 		}
 		
+		public void agregarEdicionAOrganizador(String nickname, String edicion) {
+			Usuario u= usuarios.get(nickname);
+			if ((nickname!=null && u instanceof Organizador)) {
+				Organizador o= (Organizador) u;
+				o.setEdicion(edicion);
+			}
+		else {
+	        throw new IllegalArgumentException("El usuario con nickname " + nickname + " no es un organizador o no existe.");
+	    }
+		}
+		
+		
+		
 		
 }
 
