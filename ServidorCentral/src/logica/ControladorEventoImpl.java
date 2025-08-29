@@ -66,9 +66,11 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
+		DTEdicionExtendido dtresu= null;
+		
 		ManejadorEdicion me = ManejadorEdicion.getInstance();
 		DTEdicion dt = me.Obtener(nomEdicion);
-		
+		if(dt!=null) {
 		ManejadorRegistro mr = ManejadorRegistro.getInstance();
 		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
 		
@@ -83,8 +85,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 			tiposreg.add(dtt);
 			
 		}
-		
-		return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+		dtresu = new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+
+		}
+		return dtresu;
 	}
 
 	//funciones para alta de tipo registro:
