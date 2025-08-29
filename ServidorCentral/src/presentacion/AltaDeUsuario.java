@@ -37,6 +37,7 @@ public class AltaDeUsuario extends JInternalFrame {
 	private JTextField txtInstitucion;
 	private JTextField txtDescripcion;
 	private JTextField txtWeb;
+	private Integer institucion;
     public AltaDeUsuario(ControladorUsuario ICU) {
         super("Alta de Usuario", true, true, true);
         setSize(500, 400);
@@ -160,28 +161,68 @@ public class AltaDeUsuario extends JInternalFrame {
         	public void actionPerformed(ActionEvent e) {
         		botonAceptarActionPerformed(e);
         }
-        	
         });
+        
+        botonCancelar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		dispose();
+        	}
+        });
+        	
+       
     }
     private void botonAceptarActionPerformed(ActionEvent e) {
     	try {
     		String nickname=  text.getText();    		
     		String nombre= text2.getText();
     		String mail= text3.getText();
+    		if (nickname.isEmpty()|| nombre.isEmpty()||mail.isEmpty()) {
+    			JOptionPane.showMessageDialog(this, "El Nickname, Nombre y mail son campos obligatorios.", "Error", JOptionPane.ERROR_MESSAGE);
+    			return;
+    		}
     		if(botonAsistente.isSelected()) {
     		    String apellido= txtApellido.getText();
-    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-    		   // if (chkInstitucion.isSelected()) {
-    		    	//int institucion= txtInstitucion.getText();
-    		    //}
-    		    //else { int institucion= null;}
+    		    String fechaNacString= txtFechaNac.getText();    		    
     		    
-    		    controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, null);
+    		    if (apellido.isEmpty()||txtFechaNac.getText().isEmpty()) {
+    		    	JOptionPane.showMessageDialog(this, "El apellido y la fecha de nacimiento del usuario son campos obligatorios.", "ERROR", JOptionPane.ERROR_MESSAGE);
+    		    	return;
+    		    }
+    		    try {
+    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    		    }
+    		    catch(Exception ex) {
+    		    	JOptionPane.showMessageDialog(this, "La fecha ingresada no tiene un formato valido. Debe tener este formato:  (dd/MM/yyyy.)", "Error", JOptionPane.ERROR_MESSAGE);
+    		    	return;
+    		    } institucion= -1;
+    		    if (chkInstitucion.isSelected()) {
+    		    	if (txtInstitucion.getText().isEmpty()) {
+    		    		JOptionPane.showMessageDialog(this,"Debe ingresar el id de la institucion","Error", JOptionPane.ERROR_MESSAGE);
+    		    		}
+    		    	else {
+    		    	try {
+    		    		institucion= Integer.parseInt(txtInstitucion.getText());
+    		    	}
+    		    	catch(NumberFormatException ex) {
+    		    		JOptionPane.showMessageDialog(this, "Debe ingresar un número válido en institución.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    	    return;
+    		    	}
+    		    	}
+    		    	}
+    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    		   
+    		    	
+    		    controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, institucion);
     		}
     		else if(botonOrganizador.isSelected()) {
     			String descripcion= txtDescripcion.getText();
     			String web= txtWeb.getText().isEmpty() ? null : txtWeb.getText();
     				
+    			if (descripcion.isEmpty()) {
+    				JOptionPane.showMessageDialog(this, "La Descripcion es un campo obligatorio.","Error", JOptionPane.ERROR_MESSAGE);
+    				return;
+    			}
+    			
     			controlador.AltaDeOrganizador(nickname, nombre, mail, descripcion, web);
     			
     		}
