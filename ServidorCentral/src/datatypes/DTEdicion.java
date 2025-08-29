@@ -13,16 +13,18 @@ public class DTEdicion {
     private LocalDateTime fin;
     private String ciudad;
     private String pais;
+    private String nombreOrganizador;
     private final Set<Integer> tiposRegistro = new HashSet<>();
 
     public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais) {
+                   String ciudad, String pais, String nombreOrganizador) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
         this.fin = fin;
         this.ciudad = ciudad;
         this.pais = pais;
+        this.nombreOrganizador = nombreOrganizador;
     }
 
     public String getNombre() { 
@@ -49,6 +51,14 @@ public class DTEdicion {
     	return this.pais; 
     }
     
+    public String getNombreOrganizador() { 
+    	return this.nombreOrganizador; 
+   }
+    
+   public Set<Integer> getTiposRegistro(){
+	   return Set.copyOf(tiposRegistro);
+   }
+    
 	@Override
     public String toString() {
         return "DTEdicion:" + nombre + ", tipos:" + tiposRegistro.size();
@@ -65,12 +75,13 @@ public class DTEdicion {
                Objects.equals(fin, other.fin) &&
                Objects.equals(ciudad, other.ciudad) &&
                Objects.equals(pais, other.pais) &&
-               Objects.equals(tiposRegistro, other.tiposRegistro);
+               Objects.equals(tiposRegistro, other.tiposRegistro) &&
+               Objects.equals(nombreOrganizador, other.nombreOrganizador);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nombre, sigla, inicio, fin, ciudad, pais, tiposRegistro);
+        return Objects.hash(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador,tiposRegistro);
     }
 }
 

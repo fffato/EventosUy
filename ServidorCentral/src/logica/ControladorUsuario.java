@@ -1,6 +1,7 @@
 package logica;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 
 import datatypes.DTUsuario;
@@ -10,6 +11,7 @@ import excepciones.UsuarioExistenteExcepcion;
 public interface ControladorUsuario {
 	
 		 Map<String, DTUsuario> Listar();
+		 List<String> ListarIds();
 		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
 		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
 		 DTUsuario Leer(String nickname) ;

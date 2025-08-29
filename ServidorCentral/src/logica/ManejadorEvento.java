@@ -36,10 +36,10 @@ public class ManejadorEvento {
 		DTEvento dte = null;
 		if(Eventos.get(nombre)!=null) {
 		Evento e = Eventos.get(nombre);
-		dte = e.getDt();
+		dte = e.getDT();
 		}
 		
-		return dte;
+		return dte; 
 	}
 	
 	public void Borrar(String nombre) {
@@ -50,7 +50,7 @@ public class ManejadorEvento {
 		Map<String,DTEvento> resu = new HashMap<>();
 		for(Entry<String, Evento> entry: Eventos.entrySet() ) {
 			String clave = entry.getKey();
-			DTEvento dte = entry.getValue().getDt();
+			DTEvento dte = entry.getValue().getDT();
 			resu.put(clave, dte);
 		}
 		return resu;

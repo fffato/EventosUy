@@ -3,7 +3,11 @@
 	import javax.swing.JMenu;
 	import javax.swing.JMenuBar;
 	import javax.swing.JMenuItem;
-	import java.awt.Color;
+
+import logica.ControladorUsuario;
+import logica.Factory;
+
+import java.awt.Color;
 	import javax.swing.JDesktopPane;
 	import java.awt.event.ActionEvent;
 	import java.awt.event.ActionListener;
@@ -17,19 +21,26 @@
 		private AltaPatrocinio altaPatrocinio;
 		private RegistroAEdiciónDeEvento regAEvento;
 
+		private ControladorUsuario ICU;
+
+		private AltaDeTipoDeRegistro altaTipoRegistro;
+
+
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
 			Principal nuevaventana= new Principal();
 			}
 		
 		public Principal() {/////ES EL MAIN
-		    //ICU= Fabrica.getIControladorUsuario();
+		    Factory fabrica= Factory.getInstance();		    
+		    ICU= fabrica.getControladorUsuario();
 			initialice();
-			altaUsuario = new AltaDeUsuario();
-			modificar = new ModificarDatosUsuario();
-			altaPatrocinio = new AltaPatrocinio();
+			altaUsuario = new AltaDeUsuario(ICU);
+			modificar = new ModificarDatosUsuario(ICU);
+
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
+			altaTipoRegistro = new AltaDeTipoDeRegistro();
 
 		}
 		private void initialice() {
@@ -69,7 +80,7 @@
 			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
 			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					altaUsuario = new AltaDeUsuario();
+					altaUsuario = new AltaDeUsuario(ICU);
 					escritorio.add(altaUsuario);
 					altaUsuario.setVisible(true);
 				}	
@@ -79,7 +90,7 @@
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					modificar = new ModificarDatosUsuario();
+					modificar = new ModificarDatosUsuario(ICU);
 					escritorio.add(modificar);
 					modificar.setVisible(true);
 				}
@@ -109,8 +120,19 @@
 			});
 			barUsuarios.add(itemRegAEvento);
 			
-			
+		    
+		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
+		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		    		escritorio.add(altaTipoRegistro);
+		    		altaTipoRegistro.setVisible(true);
+		    	}
 		    });
+		    
+		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    });
+		    
 		    
 		}
 	}
