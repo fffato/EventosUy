@@ -2,10 +2,10 @@ package datatypes;
 
 import java.util.Map;
 
-class DTDatosRegistroAEdicionDeEvento {
+public class DTDatosRegistroAEdicionDeEvento {
     private Map<String, DTEvento> eventos;
     private Map<String, DTEdicion> ediciones;
-    private Map<Int, DTTipoRegistro> tiposDeRegistro;
+    private Map<Integer, DTTipoRegistro> tiposDeRegistro;
     private Map<String, DTAsistente> asistentes;
 
     public DTDatosRegistroAEdicionDeEvento(
