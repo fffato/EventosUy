@@ -52,8 +52,7 @@ public class DTEvento {
 	}
 	@Override
 	public String toString() {
-		return nombre; 
-	            
+		return nombre + " (" + sigla + ")" + " - " + descripcion; 
 	}
 	
 
@@ -73,9 +72,5 @@ public class DTEvento {
     @Override
     public int hashCode() {
         return Objects.hash(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
-    }
-	
-
-	
-	
+    }	
 }
