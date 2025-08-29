@@ -13,7 +13,7 @@ class DTEdicionTest {
     void testConstructorYGetters() {
         LocalDateTime ini = LocalDateTime.of(2025, 1, 10, 9, 0);
         LocalDateTime fin = LocalDateTime.of(2025, 1, 12, 18, 0);
-        DTEdicion dto = new DTEdicion("Jornadas", "J25", ini, fin, "Montevideo", "Uruguay");
+        DTEdicion dto = new DTEdicion("Jornadas", "J25", ini, fin, "Montevideo", "Uruguay", "Org A");
 
         assertEquals("Jornadas", dto.getNombre());
         assertEquals("J25", dto.getSigla());
@@ -21,11 +21,12 @@ class DTEdicionTest {
         assertEquals(fin, dto.getFin());
         assertEquals("Montevideo", dto.getCiudad());
         assertEquals("Uruguay", dto.getPais());
+        assertEquals("Org A", dto.getNombreOrganizador());
     }
 
     @Test
     void testToString() {
-        DTEdicion dto = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
+        DTEdicion dto = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
         String s = dto.toString();
         assertTrue(s.contains("DTEdicion:"));
         assertTrue(s.contains("Jornadas"));
@@ -34,8 +35,8 @@ class DTEdicionTest {
 
     @Test
     void testEqualsMismosDatos() {
-        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
-        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
+        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
+        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
 
         assertEquals(a, b);
         assertEquals(a.hashCode(), b.hashCode());
@@ -43,16 +44,16 @@ class DTEdicionTest {
 
     @Test
     void testNotEqualsCampoDistinto() {
-        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
-        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Buenos Aires", "Argentina");
+        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
+        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Buenos Aires", "Argentina", "Org B");
 
         assertNotEquals(a, b);
     }
 
     @Test
     void testUsoEnHashSet() {
-        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
-        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay");
+        DTEdicion a = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
+        DTEdicion b = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A");
 
         HashSet<DTEdicion> set = new HashSet<>();
         set.add(a);
