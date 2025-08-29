@@ -17,6 +17,10 @@ import excepciones.NombreEventoExistenteException;
 
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
 
 public interface ControladorEvento {
 	
@@ -31,6 +35,13 @@ public interface ControladorEvento {
 	public Set<String> listarEventos();
 	public Set<String> obtenerEdiciones(String nombreEvento);
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
+	
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro)
+    		throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
+    
+    public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento();
+    
+    public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
 
 }
 
