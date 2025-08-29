@@ -1,18 +1,23 @@
 package logica;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
+import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	private ManejadorUsuario manejador;
 	private ManejadorRegistro manejadorRegistro;
-	private ManejadorEdicion manejadorEdicion;
 	public ControladorUsuarioImpl() {
 		
 	}
@@ -72,9 +77,27 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return manejadorRegistro.getRegistrosDeAsistente(nickname);
 	}
 	
-	//public List<DTEdicionExtendido> getInfoEdicion(String nickname){
-		//manejadorEdicion= manejadorEdicion.getInstance();
-		//return manejadorEdicion.getDTEdicionExtendido();
-	//}
+		public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
+			ManejadorEdicion me = ManejadorEdicion.getInstance();
+			DTEdicion dt = me.Obtener(nomEdicion);
+			
+			ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
+			List<DTRegistro> regs = manejadorRegistro.getRegistrosDeEdicion(nomEdicion);
+			
+			ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
+			List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
+			
+			Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
+			List<DTTipoRegistro> tiposreg = new ArrayList<>();
+			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
+			for(Integer id: idstpr) {
+				DTTipoRegistro dtt = mtp.obtener(id);
+				tiposreg.add(dtt);
+				
+			}
+			
+			return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+		}
+	}
 	
-}
+
