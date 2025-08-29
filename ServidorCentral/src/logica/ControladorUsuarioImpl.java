@@ -77,6 +77,11 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return manejadorRegistro.getRegistrosDeAsistente(nickname);
 	}
 	
+	public DTRegistro getRegistrobyId(Integer idReg) {
+		manejadorRegistro= manejadorRegistro.getInstance();
+		return manejadorRegistro.getRegistroById(idReg);
+	}
+	
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
 			ManejadorEdicion me = ManejadorEdicion.getInstance();
 			DTEdicion dt = me.Obtener(nomEdicion);
