@@ -16,16 +16,17 @@ public class Edicion {
     private LocalDateTime fin;
     private String ciudad;
     private String pais;
+    private String nombreOrganizador;
     private final Set<Integer> tiposRegistro = new HashSet<>();
 
-    public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais) {
+    public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais, String nombreOrganizador) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
         this.fin = fin;
         this.ciudad = ciudad;
         this.pais = pais;
+        this.nombreOrganizador = nombreOrganizador;
     }
 
     public boolean agregarTipoRegistroId(int idTipo) { 
@@ -98,13 +99,22 @@ public class Edicion {
     public void setPais(String pais) { 
     	this.pais = pais; 
     }
+    
+    public String getNombreOrganizador() { 
+    	return nombreOrganizador; 
+   }
+    
+    public void setNombreOrganizador(String nombreOrganizador) { 
+    	this.nombreOrganizador = nombreOrganizador; 
+    }
 
     public String toString() {
         return "Edicion:" + nombre + ", tipos:" + tiposRegistro.size();
     }
     
 	public DTEdicion getDt() {
-		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais);
+		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador);
 	}
 
 }
+

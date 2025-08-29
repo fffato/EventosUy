@@ -14,6 +14,7 @@ import java.awt.event.ActionListener;
 
 public class Principal {
 
+
 	private AltaDeUsuario altaUsuario;
 	private JDesktopPane escritorio;
 	private ModificarDatosUsuario modificar;
@@ -24,12 +25,16 @@ public class Principal {
 	private ControladorEvento ctrlevent;
 
 	private ControladorUsuario ICU;
-
 	
 
 	public static void main(String[]args) {
 		Principal miventana = new Principal();
 	}
+
+
+		private AltaDeTipoDeRegistro altaTipoRegistro;
+
+
 		public Principal() {/////ES EL MAIN
 
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
@@ -39,11 +44,14 @@ public class Principal {
 
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
-			modificar = new ModificarDatosUsuario();
+			modificar = new ModificarDatosUsuario(ICU);
 
 			altaEvento = new AltaDeEvento(ctrlevent);
 			regAEvento = new RegistroAEdiciónDeEvento();
+
 			consultaevent = new ConsultaDeEvento(ctrlevent);
+			altaTipoRegistro = new AltaDeTipoDeRegistro();
+
 
 		}
 		private void initialice() {
@@ -84,7 +92,7 @@ public class Principal {
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					modificar = new ModificarDatosUsuario();
+					modificar = new ModificarDatosUsuario(ICU);
 					escritorio.add(modificar);
 					modificar.setVisible(true);
 				}
@@ -114,6 +122,7 @@ public class Principal {
 			});
 			barUsuarios.add(itemRegAEvento);
 			
+
 			
 			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de evento");
 			itemConsultaEvent.addActionListener(new ActionListener() {
@@ -125,7 +134,21 @@ public class Principal {
 			});
 			barEventos.add(itemConsultaEvent);
 			
+
+		    
+		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
+		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		    		escritorio.add(altaTipoRegistro);
+		    		altaTipoRegistro.setVisible(true);
+		    	}
+
 		    });
+		    
+		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    });
+		    
 		    
 		}
 	}

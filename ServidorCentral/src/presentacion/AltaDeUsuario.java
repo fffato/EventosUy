@@ -38,6 +38,7 @@ public class AltaDeUsuario extends JInternalFrame {
 	private JTextField txtDescripcion;
 	private JTextField txtWeb;
 	private Integer institucion;
+	private JLabel labelInstitucion;
     public AltaDeUsuario(ControladorUsuario ICU) {
         super("Alta de Usuario", true, true, true);
         setSize(500, 400);
@@ -75,6 +76,7 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc.gridx = 1;
         text3 = new JTextField(15);
         panel.add(text3, gbc);
+       
 
         
         gbc.gridx = 0; gbc.gridy++;
@@ -106,12 +108,20 @@ public class AltaDeUsuario extends JInternalFrame {
         chkInstitucion = new JCheckBox();
         panelAsistente.add(chkInstitucion);
         txtInstitucion = new JTextField(15);
-        txtInstitucion.setEnabled(false);
-        panelAsistente.add(new JLabel("Nombre institución:"));
+        //txtInstitucion.setEnabled(false);
+        labelInstitucion= new JLabel("Nombre institución:");
+        panelAsistente.add(labelInstitucion);
         panelAsistente.add(txtInstitucion);
+        txtInstitucion.setVisible(false);
+        labelInstitucion.setVisible(false);
+        
 
+        //chkInstitucion.addActionListener(e -> {
+            //txtInstitucion.setEnabled(chkInstitucion.isSelected());
+        //});
         chkInstitucion.addActionListener(e -> {
-            txtInstitucion.setEnabled(chkInstitucion.isSelected());
+            txtInstitucion.setVisible(chkInstitucion.isSelected());
+            labelInstitucion.setVisible(chkInstitucion.isSelected());
         });
 
         panel.add(panelAsistente, gbc);
@@ -180,6 +190,13 @@ public class AltaDeUsuario extends JInternalFrame {
     			JOptionPane.showMessageDialog(this, "El Nickname, Nombre y mail son campos obligatorios.", "Error", JOptionPane.ERROR_MESSAGE);
     			return;
     		}
+    		
+    		String emailFormato = "^[\\w-.]+@[\\w-]+\\.[a-zA-Z]{2,}$";
+            if (!mail.matches(emailFormato)) {
+            	JOptionPane.showMessageDialog(this,"El mail ingresado no tiene un formato valido", "Error", JOptionPane.ERROR_MESSAGE);
+            	return;
+            }
+            
     		if(botonAsistente.isSelected()) {
     		    String apellido= txtApellido.getText();
     		    String fechaNacString= txtFechaNac.getText();    		    
@@ -198,7 +215,8 @@ public class AltaDeUsuario extends JInternalFrame {
     		    if (chkInstitucion.isSelected()) {
     		    	if (txtInstitucion.getText().isEmpty()) {
     		    		JOptionPane.showMessageDialog(this,"Debe ingresar el id de la institucion","Error", JOptionPane.ERROR_MESSAGE);
-    		    		}
+    		    		return;
+    		    	}
     		    	else {
     		    	try {
     		    		institucion= Integer.parseInt(txtInstitucion.getText());

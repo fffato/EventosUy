@@ -25,7 +25,9 @@ public class Categoria {
 	public String getNombre() {
 		return nombre;
 	}
+
 	
+
 	public List<String> getEventos() {
 		return new ArrayList<>(eventos);
 	}
@@ -34,6 +36,7 @@ public class Categoria {
 		this.eventos = new ArrayList<>(eventos);
 
 	}
+
 	public String toString() {
 		return nombre;
 	}

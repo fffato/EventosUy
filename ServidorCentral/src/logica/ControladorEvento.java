@@ -6,9 +6,17 @@ import java.time.LocalDate;
 import java.util.Map;
 import java.util.Set;
 
+
+import java.math.BigDecimal;
+
+
 import excepciones.NombreCategoriaExistenteException;
 
 import excepciones.NombreEventoExistenteException;
+
+
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+
 
 public interface ControladorEvento {
 	
@@ -17,5 +25,12 @@ public interface ControladorEvento {
 	public Map<String,DTEvento> ObtenerEventos();
 	public Map<String,DTCategoria> ObtenerCategorias();
 	public DTEvento ConsultaDeEvento(String nombre);
+
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion (String nombreEdicion);
+
+	public Set<String> listarEventos();
+	public Set<String> obtenerEdiciones(String nombreEvento);
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
+
 }
+

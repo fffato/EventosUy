@@ -19,5 +19,4 @@ public class Factory {
 		return new ControladorEventoImpl();
 	}
 
-
 }

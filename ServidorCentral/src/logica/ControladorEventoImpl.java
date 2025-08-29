@@ -13,8 +13,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import datatypes.DTEvento;
+
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
+
+import java.util.Map;
+import java.math.BigDecimal;
+
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+
+
 
 public class ControladorEventoImpl implements ControladorEvento {
 
@@ -44,6 +54,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 		
 	}
 	
+
 	public Map<String,DTEvento> ObtenerEventos(){ 
 		ManejadorEvento m = ManejadorEvento.getInstance();
 		return m.Get() ;
@@ -75,5 +86,33 @@ public class ControladorEventoImpl implements ControladorEvento {
 		
 		return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
 	}
+
+	//funciones para alta de tipo registro:
+	
+	@Override
+	public Set<String> listarEventos() {
+		Map<String, DTEvento> eventos = ManejadorEvento.getInstance().Get();
+		return Set.copyOf(eventos.keySet()); // devuelve los nombres de los eventos
+	}
+		
+	@Override
+	public Set<String> obtenerEdiciones(String nombreEvento) {
+		return ManejadorEvento.getInstance().GetEdicionesDeEvento(nombreEvento);
+	}
+		
+	@Override
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
+		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
+			
+		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
+			
+		if (!manejadorEdicion.edicionTieneTipo(nombreEdicion, nombre)) {
+			manejadorTipoRegistro.crear(nombre, descripcion, costo, cupo, nombreEdicion);
+		}
+		else {throw new NombreTipoDeRegistroParaEdicionExistenteException("Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'.");
+	}
+		
+	}
+
 	
 }
