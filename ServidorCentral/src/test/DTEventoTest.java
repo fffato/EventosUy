@@ -28,7 +28,7 @@ class DTEventoTest {
 		assertEquals(categorias, dte.getCategorias());
 		assertEquals(ediciones, dte.getEdiciones());
 		
-<<<<<<< HEAD
+
 		
 	}
 	@Test
@@ -80,8 +80,7 @@ class DTEventoTest {
 	    int hash1 = e1.hashCode();
 	    int hash2 = e1.hashCode();
 	    assertEquals(hash1, hash2);
-=======
->>>>>>> ee8688e (Funciones controlador evento y cambios evento y manejador evento)
+
 	}
 
 }
