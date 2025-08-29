@@ -172,6 +172,28 @@ class ControladorPatrocinioInstitucionImplTest {
         var dtpInexistente = controlador.ObtenerDetalles(idInstitucion, "NombreInexistente");
         assertNull(dtpInexistente);
     }
+    
+    @Test
+    void testObtenerInstituciones() throws InstitucionYaExisteExcepcion {
+        controlador.AltaInstitucion("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
+        controlador.AltaInstitucion("ORT", "www.ort.edu.uy", "Universidad ORT");
+
+        var instituciones = controlador.obtenerInstituciones();
+        assertEquals(2, instituciones.size());
+        assertTrue(instituciones.stream().anyMatch(i -> i.getNombre().equals("UDELAR")));
+        assertTrue(instituciones.stream().anyMatch(i -> i.getNombre().equals("ORT")));
+    }
+
+    @Test
+    void testObtenerTiposRegistro() {
+        String nombreEdicion = "Edicion2025";
+        int idTipo1 = crearTipoRegistro(nombreEdicion, new BigDecimal("50.0"));
+        int idTipo2 = crearTipoRegistro(nombreEdicion, new BigDecimal("100.0"));
+
+        var tipos = controlador.obtenerTiposRegistro();
+        assertTrue(tipos.stream().anyMatch(t -> t.getId() == idTipo1));
+        assertTrue(tipos.stream().anyMatch(t -> t.getId() == idTipo2));
+    }
 
 }
 
