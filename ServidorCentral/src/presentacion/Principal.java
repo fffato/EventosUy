@@ -4,6 +4,7 @@
 	import javax.swing.JMenuBar;
 	import javax.swing.JMenuItem;
 
+import logica.ControladorEvento;
 import logica.ControladorUsuario;
 import logica.Factory;
 
@@ -18,10 +19,12 @@ import java.awt.Color;
 		private JDesktopPane escritorio;
 		private ModificarDatosUsuario modificar;
 		private AltaDeEvento altaEvento;
+		private AltaDeInstitucion altaInstitucion;
 		private AltaPatrocinio altaPatrocinio;
 		private RegistroAEdiciónDeEvento regAEvento;
 
 		private ControladorUsuario ICU;
+		private ControladorEvento ICE;
 
 		private AltaDeTipoDeRegistro altaTipoRegistro;
 
@@ -34,9 +37,11 @@ import java.awt.Color;
 		public Principal() {/////ES EL MAIN
 		    Factory fabrica= Factory.getInstance();		    
 		    ICU= fabrica.getControladorUsuario();
+		    ICE= fabrica.getControladorEventoImpl();
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
+			altaInstitucion = new AltaDeInstitucion();
 
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
@@ -67,6 +72,18 @@ import java.awt.Color;
 			
 			JMenu barEventos = new JMenu("Eventos");
 			menu.add(barEventos);
+			
+			JMenu barOtros = new JMenu("Otros");
+			menu.add(barOtros);
+			JMenuItem itemAltaInstitucion = new JMenuItem("Alta de institucion");
+			itemAltaInstitucion.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {	
+					altaInstitucion = new AltaDeInstitucion();
+					escritorio.add(altaInstitucion);
+					altaInstitucion.setVisible(true);
+				}
+			});
+			barOtros.add(itemAltaInstitucion);
 			JMenuItem itemAltaPatrocinio = new JMenuItem("Alta de Patrocinio");
 				itemAltaPatrocinio.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent e) {
