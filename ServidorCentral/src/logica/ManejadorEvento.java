@@ -103,6 +103,13 @@ public class ManejadorEvento {
 		Eventos.clear();
 	}
 	
+    public void AgregarEdicionAEvento(String nombreEvento, String nombreEdicion) {
+        Evento e = Eventos.get(nombreEvento);
+        if (e == null)
+            return;
+
+        e.agregarEdicion(nombreEdicion);
+    }
 	
 	
 }
