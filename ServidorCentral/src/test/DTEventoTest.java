@@ -29,7 +29,6 @@ class DTEventoTest {
 		assertEquals(ediciones, dte.getEdiciones());
 		
 
-		
 	}
 	@Test
 	void testEqualsAndHashCode() {

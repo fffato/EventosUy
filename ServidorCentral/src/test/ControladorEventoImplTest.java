@@ -2,6 +2,12 @@ package test;
 import logica.ManejadorEvento;
 import logica.ControladorEventoImpl;
 import datatypes.DTEvento;
+
+
+import logica.ManejadorCategoria;
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEventoExistenteException;
+
 import logica.ManejadorEdicion;
 import logica.Edicion;
 	
@@ -10,17 +16,22 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+
+
+import org.junit.jupiter.api.Test;
+
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
 	
 import org.junit.jupiter.api.Test;
 	
-	
+
 
 class ControladorEventoImplTest {
 	
@@ -73,6 +84,7 @@ class ControladorEventoImplTest {
 		assertThrows(NombreCategoriaExistenteException.class, () -> {
 			controladorEvent.AltaDeCategoria("categoria1");
 		});
+
 	}
 	
 	@Test
@@ -166,5 +178,6 @@ class ControladorEventoImplTest {
 
 	
 	
+
 
 

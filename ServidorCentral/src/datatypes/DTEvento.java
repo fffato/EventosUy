@@ -3,6 +3,7 @@ package datatypes;
 import java.time.LocalDate;
 import java.util.HashSet;
 
+
 import java.util.Objects;
 
 import java.util.Set;
@@ -51,10 +52,11 @@ public class DTEvento {
 	}
 	@Override
 	public String toString() {
-		return "DTEvento{"+ "nombre: "+nombre+" descripcion: "+descripcion+" sigla: "+sigla+" fecha de alta: "+fechaAlta+" categorias:  "+Categorias+" ediciones: "+Ediciones+"}"; 
+		return nombre; 
 	            
 	}
 	
+
 	@Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -73,6 +75,7 @@ public class DTEvento {
         return Objects.hash(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
     }
 	
+
 	
 	
 }
