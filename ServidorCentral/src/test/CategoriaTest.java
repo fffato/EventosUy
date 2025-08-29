@@ -36,7 +36,7 @@ class CategoriaTest {
 	@Test 
 	void testToString() {
 	Categoria c = new Categoria("categoria1");
-	assertEquals("Nombre: categoria1",c.toString());
+	assertEquals("categoria1",c.toString());
 	}
 	@Test
 	void testGetDt() {

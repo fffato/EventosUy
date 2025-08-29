@@ -6,7 +6,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
+import datatypes.DTEvento;
 import logica.ControladorEvento;
+
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -16,13 +18,13 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
-	//ControladorEvento ctrlEvent;
+	private ControladorEvento ctrlEvent;
 	private JTextField txfnombre;
 	private JTextField txfSigla;
 	private JTextArea txAdescripcion;
 	private JTextField txffechaAlta;
 	private JTextField txfEdicionesEvent;
-	private JComboBox ComboEventos;
+	private JComboBox<String> ComboEventos;
 	private JComboBox ComboEdiciones;
 	private JLabel lblseleccionE;
 	private JLabel lblnombre;
@@ -34,9 +36,9 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JLabel lblcategorias;
 	private JScrollPane scrollcategorias;
 	
-	public ConsultaDeEvento() {
-		
-		super("Consulta de evento", true, true, true, true);
+	public ConsultaDeEvento(ControladorEvento ctrlE) {
+		ctrlEvent = ctrlE;
+		setTitle("Consulta de evento");
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setSize(400, 400);
 		JPanel panel = new JPanel(new GridBagLayout());
@@ -51,7 +53,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridy = 0;
 		panel.add(lblseleccionE,gridC);
 		
-		ComboEventos = new JComboBox<>(new String[]{"Opción 1", "Opción 2", "Opción 3"});
+		ComboEventos = new JComboBox<>();
 		gridC.gridwidth = 1;
 		gridC.fill = GridBagConstraints.HORIZONTAL;
 		gridC.gridx = 1;

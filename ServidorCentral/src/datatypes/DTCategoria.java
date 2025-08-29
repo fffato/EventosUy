@@ -23,7 +23,7 @@ public class DTCategoria {
 	
 	@Override
 	public String toString() {
-		return "Nombre: "+nombre+" Eventos: "+eventos;
+		return nombre;
 	}
 	
 	

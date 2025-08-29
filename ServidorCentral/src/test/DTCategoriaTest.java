@@ -36,7 +36,7 @@ class DTCategoriaTest {
 		assertNotEquals(dtc, null);
 		assertEquals(dtc.hashCode(),dtc.hashCode());
 		assertNotEquals(dtc.hashCode(),dtc3.hashCode());
-		String esperado = "Nombre: categoria1 Eventos: [evento1, evento2]";
+		String esperado = "categoria1";
 		assertEquals(esperado, dtc.toString());
 
 		
