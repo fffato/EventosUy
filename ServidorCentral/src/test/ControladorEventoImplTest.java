@@ -90,40 +90,123 @@ public class ControladorEventoImplTest {
     void testAltaRegistroSinCupos() throws Exception {
         String edicion = "Edicion2025";
         String asistente1 = "nico123";
-        String asistente2 = "maria456";
-        int idTipo = 1;
+        String asistente2 = "sol12";
 
-        // cupo = 1
-        DTTipoRegistro tipo = new DTTipoRegistro(idTipo, "VIP", 1, 500.0);
-        manejadorTipoRegistro.add(tipo);
+        manejadorEvento.Crear(
+		"Evento2025", "Un evento que sucede en 2025.",
+		"E", LocalDate.now(), Set.of("Tecnologia")
+	);
 
-        ClaseQueContieneElMetodo sut = new ClaseQueContieneElMetodo();
+        manejadorEdicion.crear(
+		edicion, "E2025", LocalDateTime.now(),
+		LocalDateTime.now(), "Montevideo",
+		"Uruguay"
+        );
 
-        // registro al primer asistente (llena el cupo)
-        sut.AltaRegistroAEvento(asistente1, edicion, idTipo);
+        int idTipoRegistro = manejadorTipoRegistro.crear(
+		"VIP", "Las personas VIP.",
+		new BigDecimal("467.5"), 1,
+		edicion
+        );
 
-        // segundo debería fallar
+        manejadorUsuario.crearAsistente(
+		asistente1, asistente1,
+		"nico@mail.com", "Dominguez",
+		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+
+        manejadorUsuario.crearAsistente(
+            asistente2, asistente2,
+		"sol@mail.com", "Fernandez",
+		LocalDate.of(2004, Month.DECEMBER, 12), -1);
+
+        // Saturar cupo
+        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
+
         assertThrows(NoHayCuposTipoRegistroException.class,
-            () -> sut.AltaRegistroAEvento(asistente2, edicion, idTipo));
+            () -> controladorEvento.AltaRegistroAEvento(asistente2, edicion, idTipoRegistro));
     }
 
     @Test
     void testAltaRegistroAsistenteDuplicado() throws Exception {
         String edicion = "Edicion2025";
-        String asistente = "nico123";
-        int idTipo = 1;
+        String asistente1 = "nico123";
 
-        DTTipoRegistro tipo = new DTTipoRegistro(idTipo, "VIP", 10, 500.0);
-        manejadorTipoRegistro.add(tipo);
+        manejadorEvento.Crear(
+		"Evento2025", "Un evento que sucede en 2025.",
+		"E", LocalDate.now(), Set.of("Tecnologia")
+	);
 
-        ClaseQueContieneElMetodo sut = new ClaseQueContieneElMetodo();
+        manejadorEdicion.crear(
+		edicion, "E2025", LocalDateTime.now(),
+		LocalDateTime.now(), "Montevideo",
+		"Uruguay"
+        );
+
+        int idTipoRegistro = manejadorTipoRegistro.crear(
+		"VIP", "Las personas VIP.",
+		new BigDecimal("467.5"), 2,
+		edicion
+        );
+
+        manejadorUsuario.crearAsistente(
+		asistente1, asistente1,
+		"nico@mail.com", "Dominguez",
+		LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // primera vez funciona
-        sut.AltaRegistroAEvento(asistente, edicion, idTipo);
+        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
 
-        // segunda vez debería lanzar excepción
+        // segunda vez debería lanzar excepcion
         assertThrows(AsistenteYaEstaRegistradoException.class,
-            () -> sut.AltaRegistroAEvento(asistente, edicion, idTipo));
+            () -> controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro));
+    }
+
+    @Test
+    void testGetDatosRegistroAEdicionDeEvento() {
+	// Arrange
+	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"));
+	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY");
+	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
+	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "Pérez", LocalDate.now(), 1);
+
+	    // Act
+	    DTDatosRegistroAEdicionDeEvento datos = controladorEvento.GetDatosRegistroAEdicionDeEvento();
+
+	    // Assert
+	    assertTrue(datos.getEventos().containsKey("Evento1"));
+	    assertTrue(datos.getEdiciones().containsKey("Ed1"));
+	    assertTrue(datos.getTiposDeRegistro().size() == 1);
+	    assertTrue(datos.getAsistentes().containsKey("pepe"));
+	}
+
+    @Test
+    void testConsultaRegistroAEvento() {
+        ManejadorUsuario.getInstance().crearAsistente(
+            "pepe", "Pepe", "pepe@mail.com", "Pérez",
+            LocalDate.of(2000, 1, 1), 1
+        );
+
+        int tipoId = ManejadorTipoRegistro.getInstance().crear(
+            "VIP", "Acceso completo", BigDecimal.TEN, 100, "Ed1"
+        );
+
+        ManejadorRegistro.getInstance().addRegistro(
+            1, tipoId, "pepe", "Ed1", BigDecimal.TEN, LocalDateTime.now()
+        );
+
+        DTConsultaRegistroAEvento consulta = controladorEvento.ConsultaRegistroAEvento();
+
+        Map<String, DTAsistente> asistentes = consulta.getUsuarios();
+        Map<String, List<DTRegistro>> registros = consulta.getRegistros();
+        Map<Integer, DTTipoRegistro> tipos = consulta.getTiposDeRegistro();
+
+        assertTrue(asistentes.containsKey("pepe"), "El asistente 'pepe' debería estar en la consulta");
+        assertEquals(1, registros.get("pepe").size(), "El asistente debería tener 1 registro");
+        assertTrue(tipos.containsKey(tipoId), "El tipo de registro debería estar en la consulta");
+
+        // Chequeo de consistencia interna
+        DTRegistro reg = registros.get("pepe").get(0);
+        assertEquals("Ed1", reg.getNombreEdicion());
+        assertEquals(tipoId, reg.getIdTipoRegistro());
     }
 }
-
