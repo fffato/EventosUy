@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import datatypes.DTEvento;
+import java.util.HashMap;
 
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
@@ -25,6 +26,11 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
+import datatypes.DTTipoRegistro;
+import datatypes.DTAsistente;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTRegistro;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.AsistenteYaEstaRegistradoException;
 
@@ -163,7 +169,12 @@ public class ControladorEventoImpl implements ControladorEvento {
     }
 
     public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento() {
-
+        return new DTDatosRegistroAEdicionDeEvento(
+            ManejadorEvento.getInstance().Get(),
+            ManejadorEdicion.getInstance().getTodos(),
+            ManejadorTipoRegistro.getInstance().getTodos(),
+            ManejadorUsuario.getInstance().getAsistentes()
+        );
     }
 
     public DTConsultaRegistroAEvento ConsultaRegistroAEvento() {
