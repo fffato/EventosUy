@@ -1,7 +1,15 @@
 package logica;
 import datatypes.DTCategoria;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
+import datatypes.DTPatrocinio;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import datatypes.DTEvento;
@@ -45,6 +53,27 @@ public class ControladorEventoImpl implements ControladorEvento {
 		ManejadorCategoria m = ManejadorCategoria.getInstance();
 		return m.Get();
 	}
-	
+
+	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
+		ManejadorEdicion me = ManejadorEdicion.getInstance();
+		DTEdicion dt = me.Obtener(nomEdicion);
+		
+		ManejadorRegistro mr = ManejadorRegistro.getInstance();
+		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
+		
+		ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
+		
+		Set<Integer> idstpr = dt.getIds();//obtengo los id's de tiporegistro
+		List<DTTipoRegistro> tiposreg = new ArrayList<>();
+		ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
+		for(Integer id: idstpr) {
+			DTTipoRegistro dtt = mtp.obtener(id);
+			tiposreg.add(dtt);
+			
+		}
+		
+		return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+	}
 	
 }

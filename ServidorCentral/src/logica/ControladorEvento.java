@@ -1,5 +1,6 @@
 package logica;
 import datatypes.DTCategoria;
+import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.Map;
@@ -16,4 +17,5 @@ public interface ControladorEvento {
 	public Map<String,DTEvento> ObtenerEventos();
 	public Map<String,DTCategoria> ObtenerCategorias();
 	public DTEvento ConsultaDeEvento(String nombre);
+	public DTEdicionExtendido ObtenerDTExtendidoEdicion (String nombreEdicion);
 }

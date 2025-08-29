@@ -46,6 +46,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setTitle("Consulta de evento");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
+        setMaximizable(true);
 		setSize(400, 400);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
@@ -54,6 +55,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.insets = new Insets(5, 5, 5, 5);
 		
 		lblseleccionE = new JLabel("Selecionar evento: ");
+		
 		gridC.weightx = 0;
 		gridC.gridx = 0;
 		gridC.gridy = 0;
@@ -72,6 +74,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		});
 		
 		gridC.gridwidth = 1;
+		
 		gridC.fill = GridBagConstraints.HORIZONTAL;
 		gridC.gridx = 1;
 		gridC.gridy = 0;
@@ -133,19 +136,37 @@ public class ConsultaDeEvento extends JInternalFrame {
 		panel.add(txffechaAlta,gridC);
 		
 		lbldescripcion = new JLabel("Descripcion: ");
+		gridC.weighty = 1;
 		gridC.weightx = 0;
-		
 		gridC.gridy=5;
 		gridC.gridx=0;
 		panel.add(lbldescripcion,gridC);
 		
-		txAdescripcion = new JTextArea("info...");
+		txAdescripcion = new JTextArea(4,10);
 		txAdescripcion.setEditable(false);
 		gridC.fill = GridBagConstraints.HORIZONTAL;
-		gridC.weightx = 1.0;
-		gridC.gridy = 5;
-		gridC.gridx= 1;
-		panel.add(txAdescripcion,gridC);
+		
+		txAdescripcion.setLineWrap(true);       // que el texto haga wrap
+		txAdescripcion.setWrapStyleWord(true);
+		txAdescripcion.setEditable(false);
+
+		
+		JScrollPane scrolldesc = new JScrollPane(txAdescripcion);
+
+		// 3. GridBagConstraints para que ocupe espacio
+		GridBagConstraints gridd = new GridBagConstraints();
+		gridd.insets = new Insets(5,5,5,5);
+		gridd.gridy = 5;
+		gridd.gridx = 1;
+		gridd.gridwidth = 2;
+		gridd.weightx = 1.0;
+		gridd.weighty = 0.75;
+		gridd.fill = GridBagConstraints.BOTH; // ocupa todo el espacio disponible
+
+		
+		panel.add(txAdescripcion, gridd);
+	
+		
 		
 		lblcategorias = new JLabel("Categorias: ");
 		gridC.weightx = 0;
@@ -157,6 +178,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		areacategorias.setEditable(false);
 		
 		scrollcategorias = new JScrollPane(areacategorias);
+		gridC.weighty = 0.5;
 		gridC.weightx = 1.0;
 		gridC.fill = GridBagConstraints.HORIZONTAL;
 		gridC.gridy=6;
@@ -164,6 +186,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		panel.add(scrollcategorias,gridC);
 		
 		lblEdiciones = new JLabel("Ediciones: ");
+		
 		gridC.gridy = 7;
 		gridC.gridx = 0;
 		gridC.weightx = 0;
@@ -171,11 +194,32 @@ public class ConsultaDeEvento extends JInternalFrame {
 		
 		ComboEdiciones = new JComboBox<String>();
 		gridC.fill = GridBagConstraints.HORIZONTAL;
+		
 		gridC.weightx = 1.0;
 		gridC.gridy = 7;
 		gridC.gridx=1;
 		panel.add(ComboEdiciones,gridC);
 		
+		areaEdicion = new JTextArea(4, 20); 
+		areaEdicion.setLineWrap(true);      
+		areaEdicion.setWrapStyleWord(true);
+		areaEdicion.setEditable(false);
+
+		
+		JScrollPane scrollEdicion = new JScrollPane(areaEdicion);
+
+		
+		GridBagConstraints grida = new GridBagConstraints();
+		grida.insets = new Insets(5,5,5,5);
+		grida.gridy = 8;
+		grida.gridx = 0;
+		grida.gridwidth = 2;
+		grida.weightx = 1.0;
+		grida.weighty = 0.75;
+		grida.fill = GridBagConstraints.BOTH; // ocupa todo el espacio disponible
+
+		
+		panel.add(scrollEdicion, grida);
 	
 		add(panel);
 		setVisible(true);
@@ -194,6 +238,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 	            for (String edi : seleccionado.getEdiciones()) {
 	                ComboEdiciones.addItem(edi);
 	            }
+	          ctrlEvent.
+	            
 	            
 			
 		}
