@@ -18,5 +18,8 @@ public class Factory {
 	public ControladorEvento getControladorEventoImpl() {
 		return new ControladorEventoImpl();
 	}
-		
+
+	public ControladorPatrocinioInstitucion getControladorPatrocinioInstitucion() {
+		return new ControladorPatrocinioInstitucionImpl();
+	}
 }
