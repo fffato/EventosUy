@@ -27,9 +27,10 @@ public class ManejadorTipoRegistro {
 		tipos.put(id, tipo);
 	}
 	
-	public void crear(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
-	        TipoRegistro tr = new TipoRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
-	        agregar(tr);
+	public int crear(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
+        TipoRegistro tr = new TipoRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
+        agregar(tr);
+        return tr.getId();
 	}
 
 	public void borrar(int id) {
