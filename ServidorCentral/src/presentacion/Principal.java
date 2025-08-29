@@ -39,6 +39,7 @@ public class Principal {
 	}
 
 		public Principal() {/////ES EL MAIN
+<<<<<<< HEAD
 
 			Factory fabrica= Factory.getInstance();		    
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
@@ -48,6 +49,14 @@ public class Principal {
 			ICPI = fabrica.getControladorPatrocinioInstitucion();
 			
 				
+=======
+		    Factory fabrica= Factory.getInstance();		    
+		    ICU= fabrica.getControladorUsuario();
+		    ICE= fabrica.getControladorEventoImpl();
+		    ICPI = fabrica.getControladorPatrocinioInstitucion();
+		    
+			initialice();		
+>>>>>>> aa11cf4 (Otros cambios minimos)
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
 			altaInstitucion = new AltaDeInstitucion(ICPI);

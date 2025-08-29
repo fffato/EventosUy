@@ -40,14 +40,12 @@ public class AltaPatrocinio extends JInternalFrame {
 
         JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
 
-        // Evento
         panel.add(new JLabel("Evento:"));
         cbEventos = new JComboBox<>();
         List<String> eventos = new ArrayList<>(ICE.listarEventos());
         for (String evento : eventos) cbEventos.addItem(evento);
         panel.add(cbEventos);
 
-        // Edición
         panel.add(new JLabel("Edición:"));
         cbEdiciones = new JComboBox<>();
         panel.add(cbEdiciones);
