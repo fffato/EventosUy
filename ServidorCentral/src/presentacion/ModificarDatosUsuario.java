@@ -10,6 +10,7 @@ import logica.ControladorUsuario;
 import java.awt.*;
 import java.util.List;
 import java.awt.event.*;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class ModificarDatosUsuario extends JInternalFrame {
@@ -28,6 +29,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
     private JPanel panelContenedor;
     private CardLayout cardLayout;
     private JCheckBox checkBox;
+    private String panelActual= "Vacio";
     
 
     public ModificarDatosUsuario(ControladorUsuario ICU) {
@@ -52,7 +54,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
         
         JComboBox<String> comboBox = new JComboBox<>();
         comboBox.addItem("Seleccionar usuario a modificar:");
-        comboBox.setEditable(true);
+        comboBox.setEditable(false);
         //comboBox.addItem(" "); // opcion nula
         List<String> lista= controlador.ListarIds();
         for(String nicknameUsuario: lista) {
@@ -158,6 +160,22 @@ public class ModificarDatosUsuario extends JInternalFrame {
         getContentPane().add(panelcentral, BorderLayout.CENTER);
         setVisible(true);
         
+        botonAceptar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		if (panelActual.equals("Asistente")) {
+        			
+        			controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(),txtApellido.getText(), LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        		
+        		}}
+        	});
+        btnAceptarO.addActionListener(new ActionListener(){
+        	public void actionPerformed(ActionEvent e) {
+        		if (panelActual.equals("Organizador")) {
+    			controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), txtDescripcion.getText(), txtLink.getText());
+    		}
+        	}
+        });
+        
         comboBox.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		String usuarioSeleccionado= (String) comboBox.getSelectedItem();
@@ -193,6 +211,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
         	txtMail.setEditable(false);
     		txtFechaNac.setText(da.getFechaNac().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     		cardLayout.show(panelContenedor, "Asistente");
+    		panelActual= "Asistente";
     		
     	}
     	else if(dt instanceof DTOrganizador) {
@@ -205,11 +224,9 @@ public class ModificarDatosUsuario extends JInternalFrame {
     		txtDescripcion.setText(dta.getDescripcion());
     		txtLink.setText(dta.getWebSite());
     		cardLayout.show(panelContenedor, "Organizador");
-    		
+    		panelActual="Organizador";
     		
     	}
-    	// debo agregar los botones de los botones aceptae y cancelar , y usando el controlador llamo a modificar Asistente u organizador, dependiendo de lo que sea.
-    	
     }
 }
 
