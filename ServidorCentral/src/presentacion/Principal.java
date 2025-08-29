@@ -20,6 +20,7 @@ import java.awt.Color;
 		private AltaDeEvento altaEvento;
 		private RegistroAEdiciónDeEvento regAEvento;
 		private ControladorUsuario ICU;
+		private ConsultaDeUsuario consultaDeUsuario;
 
 		public static void main(String[] args) {//// LLAMA AL MAIN
 			// TODO Auto-generated method stub
@@ -32,7 +33,7 @@ import java.awt.Color;
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
-
+			consultaDeUsuario = new ConsultaDeUsuario(ICU);
 			altaEvento = new AltaDeEvento();
 			regAEvento = new RegistroAEdiciónDeEvento();
 
@@ -72,6 +73,7 @@ import java.awt.Color;
 			});
 			barUsuarios.add(itemAltaDeUsuario);
 			
+			
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -104,6 +106,17 @@ import java.awt.Color;
 				
 			});
 			barUsuarios.add(itemRegAEvento);
+			
+			JMenuItem consultarUsuario = new JMenuItem("Consulta De Usuario");
+			consultarUsuario.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					consultaDeUsuario = new ConsultaDeUsuario(ICU);
+					escritorio.add(consultaDeUsuario);
+					consultaDeUsuario.setVisible(true);
+				}	
+			});
+			barUsuarios.add(consultarUsuario);
+			
 			
 			
 		    });
