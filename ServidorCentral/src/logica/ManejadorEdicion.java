@@ -55,4 +55,9 @@ public class ManejadorEdicion {
         }
         return Map.copyOf(copia);
     }
+    
+    public void clear() {
+    	this.ediciones.clear();
+    }
 }
+
