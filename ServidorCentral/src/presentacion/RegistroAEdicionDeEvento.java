@@ -1,21 +1,50 @@
 package presentacion;
 
 import javax.swing.*;
-import java.awt.*;
 
-public class RegistroAEdicionDeEvento extends JInternalFrame {
+import datatypes.DTAsistente;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTEdicion;
+import datatypes.DTEvento;
+import datatypes.DTTipoRegistro;
+import logica.ControladorEvento;
+import logica.ControladorEventoImpl;
+import logica.ManejadorEdicion;
+import logica.ManejadorEvento;
+import logica.ManejadorTipoRegistro;
+import logica.ManejadorUsuario;
+
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Month;
+import java.util.Set;
+
+public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionListener {
 
     private static final long serialVersionUID = 1L;
     private JButton btnAceptar, btnCancelar;
-    private JComboBox<String> comboEventos;
-    private JComboBox<String> comboEdiciones;
-    private JComboBox<String> comboTiposRegistro;
-    private JComboBox<String> comboAsistentes;
+    private JComboBox<DTEvento> comboEventos;
+    private JComboBox<DTEdicion> comboEdiciones;
+    private JComboBox<DTTipoRegistro> comboTiposRegistro;
+    private JComboBox<DTAsistente> comboAsistentes;
+    
+    DTDatosRegistroAEdicionDeEvento datos;
+    ControladorEvento controlador;
 
     public RegistroAEdicionDeEvento() {
         super("Registro a edición de evento", true, true, true, true);
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setSize(450, 300);
+        
+        // reemplazar esto por factory !!!
+        obtenerControlador();
+        this.datos = controlador.GetDatosRegistroAEdicionDeEvento();
+        
+        insertarDatosFalsos();
 
         JPanel panel = new JPanel(new GridBagLayout());
         Insets padding = new Insets(5, 5, 5, 5);
@@ -29,7 +58,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         gbcLblEventos.fill = GridBagConstraints.HORIZONTAL;
         panel.add(lblEventos, gbcLblEventos);
 
-        comboEventos = new JComboBox<>(new String[]{"Evento1", "Evento2"});
+        comboEventos = getComboEventos();
+        comboEventos.addActionListener(this);
         GridBagConstraints gbcComboEventos = new GridBagConstraints();
         gbcComboEventos.gridx = 0;
         gbcComboEventos.gridy = 1;
@@ -48,7 +78,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         gbcLblEdiciones.fill = GridBagConstraints.HORIZONTAL;
         panel.add(lblEdiciones, gbcLblEdiciones);
 
-        comboEdiciones = new JComboBox<>(new String[]{"Bienvenida evento 1", "Capacitación evento 1"});
+        comboEdiciones = new JComboBox<>();
         GridBagConstraints gbcComboEdiciones = new GridBagConstraints();
         gbcComboEdiciones.gridx = 0;
         gbcComboEdiciones.gridy = 3;
@@ -73,7 +103,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         gbcLblAsistentes.fill = GridBagConstraints.HORIZONTAL;
         panel.add(lblAsistentes, gbcLblAsistentes);
 
-        comboTiposRegistro = new JComboBox<>(new String[]{"Tipo1", "Tipo2"});
+        comboTiposRegistro = new JComboBox<>();
         GridBagConstraints gbcComboTipos = new GridBagConstraints();
         gbcComboTipos.gridx = 0;
         gbcComboTipos.gridy = 5;
@@ -81,7 +111,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         gbcComboTipos.fill = GridBagConstraints.HORIZONTAL;
         panel.add(comboTiposRegistro, gbcComboTipos);
 
-        comboAsistentes = new JComboBox<>(new String[]{"A1", "A2"});
+        comboAsistentes = new JComboBox<>();
         GridBagConstraints gbcComboAsistentes = new GridBagConstraints();
         gbcComboAsistentes.gridx = 1;
         gbcComboAsistentes.gridy = 5;
@@ -102,14 +132,81 @@ public class RegistroAEdicionDeEvento extends JInternalFrame {
         gbcBtnCancelar.gridy = 6;
         gbcBtnCancelar.insets = padding;
         panel.add(btnCancelar, gbcBtnCancelar);
-
+        
         add(panel);
+    }
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+    	if (e.getSource() == this.comboEventos) {
+    		comboEventosAction();
+    	}
+    }
+    
+    private void comboEventosAction() {
+    	this.comboEdiciones.removeAllItems();
+    	DTEvento eventoSeleccionado = (DTEvento) this.comboEventos.getSelectedItem();
+    	for (String e : eventoSeleccionado.getEdiciones())
+    		this.comboEdiciones.addItem(this.datos.getEdiciones().get(e));
     }
 
     public JButton getBtnAceptar() { return btnAceptar; }
     public JButton getBtnCancelar() { return btnCancelar; }
-    public JComboBox<String> getComboEventos() { return comboEventos; }
-    public JComboBox<String> getComboEdiciones() { return comboEdiciones; }
-    public JComboBox<String> getComboTiposRegistro() { return comboTiposRegistro; }
-    public JComboBox<String> getComboAsistentes() { return comboAsistentes; }
+    
+    public JComboBox<DTEvento> getComboEventos() {
+    	DTEvento[] eventos = new DTEvento[datos.getEventos().values().size()];
+    	eventos = datos.getEventos().values().toArray(eventos);
+    	return new JComboBox<>(eventos);
+    }
+    
+    
+    
+    public JComboBox<DTEdicion> getComboEdiciones() {
+    	return comboEdiciones;
+    }
+    
+    public JComboBox<DTTipoRegistro> getComboTiposRegistro() {
+    	return comboTiposRegistro;
+    }
+    
+    public JComboBox<DTAsistente> getComboAsistentes() {
+    	return comboAsistentes;
+    }
+    
+    private void obtenerControlador() {
+    	this.controlador = new ControladorEventoImpl();
+    }
+    
+    private void insertarDatosFalsos() {
+        String edicion = "Edicion2025";
+        String asistente1 = "nico123";
+        String asistente2 = "sol12";
+
+		ManejadorEvento.getInstance().Crear(
+    		"Evento2025", "Un evento que sucede en 2025.",
+    		"E", LocalDate.now(), Set.of("Tecnologia")
+    	);
+        
+        ManejadorEdicion.getInstance().crear(
+        	edicion, "E2025", LocalDateTime.now(), 
+        	LocalDateTime.now(), "Montevideo", 
+        	"Uruguay"
+        );
+        
+        int idTipoRegistro = ManejadorTipoRegistro.getInstance().crear(
+        	"VIP", "Las personas VIP.", 
+        	new BigDecimal("467.5"), 1, 
+        	edicion
+        );
+        
+        ManejadorUsuario.getInstance().crearAsistente(
+        	asistente1, asistente1, 
+        	"nico@mail.com", "Dominguez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        
+        ManejadorUsuario.getInstance().crearAsistente(
+            asistente2, asistente2, 
+        	"sol@mail.com", "Fernandez", 
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+    }
 }
