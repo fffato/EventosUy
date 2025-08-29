@@ -4,6 +4,7 @@ import datatypes.DTEdicion;
 import logica.Edicion;
 import logica.ManejadorEdicion;
 import logica.ManejadorTipoRegistro;
+import datatypes.DTTipoRegistro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +12,7 @@ import java.math.BigDecimal;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -126,4 +128,58 @@ public class ManejadorEdicionTest {
         assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "Estudiante"));
     }
     
+
+    @Test
+    public void testGetTiposRegistroDeEdicion() {
+        // edición inexistente, lista vacía
+        List<DTTipoRegistro> tiposInexistente = manejador.getTiposRegistroDeEdicion("NoExiste");
+        assertNotNull(tiposInexistente);
+        assertTrue(tiposInexistente.isEmpty());
+
+        // edición sin tipos, lista vacía
+        manejador.agregar(nuevaEdicion());
+        List<DTTipoRegistro> tiposVacia = manejador.getTiposRegistroDeEdicion("Jornadas 2025");
+        assertNotNull(tiposVacia);
+        assertTrue(tiposVacia.isEmpty());
+
+        // edición con tipos, lista con los nombres esperados
+        ManejadorTipoRegistro mTR = ManejadorTipoRegistro.getInstance();
+        int idGeneral = mTR.crear("General", "Acceso a charlas", new BigDecimal("1000.00"), 200, "Jornadas 2025");
+        int idVip = mTR.crear("VIP", "Acceso completo", new BigDecimal("3000.00"), 50, "Jornadas 2025");
+
+        Edicion ed = new Edicion("Jornadas 2025", "J25",LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        ed.agregarTipoRegistroId(idGeneral);
+        ed.agregarTipoRegistroId(idVip);
+        manejador.borrar("Jornadas 2025"); // reemplazo por la edición con tipos
+        manejador.agregar(ed);
+
+        List<DTTipoRegistro> tipos = manejador.getTiposRegistroDeEdicion("Jornadas 2025");
+        assertEquals(2, tipos.size());
+        assertTrue(tipos.stream().anyMatch(t -> "General".equals(t.getNombre())));
+        assertTrue(tipos.stream().anyMatch(t -> "VIP".equals(t.getNombre())));
+    }
+    
+    @Test
+    public void testAgregarTipoAEdicion_OK() {
+        // edición vacía
+        String nombreEdicion = "Expo 2025";
+        manejador.crear(nombreEdicion, "E25",LocalDateTime.of(2025, 7, 1, 9, 0),LocalDateTime.of(2025, 7, 3, 18, 0),"Montevideo", "Uruguay", "Org Expo", LocalDateTime.now());
+
+        // tipo de registro asociado a esa edición
+        ManejadorTipoRegistro mTR = ManejadorTipoRegistro.getInstance();
+        int idGeneral = mTR.crear("General", "Acceso base", new BigDecimal("1500.00"), 300, nombreEdicion);
+
+        // agrego el tipo a la edición 
+        boolean agregado = manejador.agregarTipoAEdicion(nombreEdicion, idGeneral);
+        assertTrue(agregado, "Debería agregar el id de tipo a la edición");
+
+        assertTrue(manejador.edicionTieneTipo(nombreEdicion, "General"));
+    }
+
+    @Test
+    public void testAgregarTipoAEdicion_EdicionInexistente() {
+        boolean result = manejador.agregarTipoAEdicion("NoExiste", 12345);
+        assertFalse(result);
+    }
+
 }

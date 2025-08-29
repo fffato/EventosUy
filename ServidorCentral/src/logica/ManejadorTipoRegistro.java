@@ -32,9 +32,8 @@ public class ManejadorTipoRegistro {
 	    agregar(tr);                 
 	    int id = tr.getId();        
 
-	    //notificar a la edición correspondiente
-	    ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
-
+	   //notificar a la edición correspondiente, comentado porque lo hago del controlador
+	   // ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
 	    return id;
 	}
 

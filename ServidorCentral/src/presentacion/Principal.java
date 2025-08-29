@@ -7,6 +7,8 @@ import javax.swing.JMenuItem;
 import logica.ControladorEvento;
 import logica.ControladorUsuario;
 import logica.ControladorPatrocinioInstitucion;
+
+
 import logica.Factory;
 import java.awt.Color;
 import javax.swing.JDesktopPane;
@@ -27,6 +29,7 @@ public class Principal {
 	private AltaDeTipoDeRegistro altaTipoRegistro;
 	private ConsultaDeEvento consultaevent;
 	private ConsultaDeUsuario consultaDeUsuario;
+	private ConsultaDeTipoDeRegistro consultaTipoRegistro;
 
 	private ControladorUsuario ICU;
 		
@@ -40,34 +43,28 @@ public class Principal {
 	public static void main(String[]args) {
 		Principal miventana = new Principal();
 	}
-
 		public Principal() {/////ES EL MAIN
 			Factory fabrica= Factory.getInstance();		    
 			ctrlevent = Factory.getInstance().getControladorEventoImpl();
-
 			ICU= fabrica.getControladorUsuario();
+			ICPI = fabrica.getControladorPatrocinioInstitucion();   
 			
-			ICPI = fabrica.getControladorPatrocinioInstitucion();    
-		    ICU= fabrica.getControladorUsuario();
-		    ICE= fabrica.getControladorEventoImpl();
-		    
-			initialice();			
+		   		
+
+			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
-
+			
 			altaInstitucion = new AltaDeInstitucion(ICPI);
 			altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
 			altaEvento = new AltaDeEvento(ctrlevent);
-
 			consultaDeUsuario = new ConsultaDeUsuario(ICU);
-
 			regAEvento = new RegistroAEdiciónDeEvento();
-			consultaevent = new ConsultaDeEvento(ctrlevent);
-			altaTipoRegistro = new AltaDeTipoDeRegistro();
 			consultaPatrocinio = new ConsultaPatrocinio(ICPI,ctrlevent);
+			altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
+			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
 
-			initialice();
-	
+
 		}
 		private void initialice() {
 		
@@ -197,7 +194,7 @@ public class Principal {
 		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
 		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
 		    	public void actionPerformed(ActionEvent e) {
-		    		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
 		    		escritorio.add(altaTipoRegistro);
 		    		altaTipoRegistro.setVisible(true);
 		    	}
@@ -205,7 +202,19 @@ public class Principal {
 		    });
 		    
 		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    
+		    JMenuItem itemConsultaDeTipoDeRegistro = new JMenuItem("Consulta de Tipo de Registro");
+		    itemConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
+		    		escritorio.add(consultaTipoRegistro);
+		    		consultaTipoRegistro.setVisible(true);
+		    	}
 		    });
+		    
+		    barEventos.add(itemConsultaDeTipoDeRegistro);
+		    });
+		    
 		    
 		    
 		}

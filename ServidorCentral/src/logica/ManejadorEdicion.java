@@ -2,9 +2,14 @@ package logica;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 
 import datatypes.DTEdicion;
+import datatypes.DTTipoRegistro;
 
 public class ManejadorEdicion {
     private static ManejadorEdicion instance;
@@ -73,6 +78,18 @@ public class ManejadorEdicion {
     
     public void clear() {
     	this.ediciones.clear();
+    }
+
+    public List<DTTipoRegistro> getTiposRegistroDeEdicion(String nombreEdicion) {
+        List<DTTipoRegistro> tipos = new ArrayList<>();
+        
+        Edicion ed = ediciones.get(nombreEdicion);
+        if (ed != null) {
+            tipos = ed.getTiposRegistro();
+        }
+        
+        return tipos;
+
     }
 
 }

@@ -1,6 +1,7 @@
 package presentacion;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -9,6 +10,10 @@ import javax.swing.JTextField;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
+import datatypes.DTPatrocinio;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+import datatypes.NivelPatrocinio;
 import logica.ControladorEvento;
 
 
@@ -17,6 +22,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 import javax.swing.JComboBox;
@@ -48,7 +54,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
-		setSize(400, 400);
+		setSize(500, 500);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
 		gridC.fill = GridBagConstraints.HORIZONTAL;
@@ -240,17 +246,78 @@ public class ConsultaDeEvento extends JInternalFrame {
 	        for (String edi : seleccionado.getEdiciones()) {
 	            ComboEdiciones.addItem(edi);
 	         }
-	         String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
-	         
-	         if(!Eseleccionada.isEmpty()) {
-	         DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
-	         
-	         
-	         }
+	        
+	        ComboEdiciones.addItem( "seleccionar edicion");
+	        ComboEdiciones.addActionListener(new ActionListener() {
+	        	public void actionPerformed(ActionEvent e) {
+	        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
+	        		
+	        		if(!Eseleccionada.isEmpty()) {
+	        			DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
+	        			MostrarInfo(dte);
+	        			
+	        		}
+	        	}
+	        });
 			
 		}
 		
 	}
-	
+	private void MostrarInfo(DTEdicionExtendido dt) {
+		StringBuilder sb = new StringBuilder();
+		if(dt == null) {
+			sb.append(" Informacionde la edicion: ").append("\n");
+			sb.append(" No hay informacion de la edicion seleccionada");
+		}else {
+			sb.append(" Informacion de la edicion: ").append("\n");
+		    sb.append(" Nombre: ").append(dt.getNombre()).append("\n");
+		    sb.append(" Sigla: ").append(dt.getSigla()).append("\n");
+		    sb.append(" Inicio: ").append(dt.getInicio()).append("\n");
+		    sb.append(" Fin: ").append(dt.getFin()).append("\n");
+		    sb.append(" Ciudad: ").append(dt.getCiudad()).append("\n");
+		    sb.append(" País: ").append(dt.getPais()).append("\n");
+		    sb.append(" Organizador: ").append(dt.getOrganizador()).append("\n");
+		    
+		    sb.append(" Asistentes registrados: ").append("\n");
+		    if (dt.getRegistros() != null && !dt.getRegistros().isEmpty()) {
+		        for (DTRegistro reg : dt.getRegistros()) {
+		            sb.append(" - ").append(reg.getNicknameAsistente()).append("\n");
+		        }
+		    } else {
+		        sb.append(" (Sin registros)\n");
+		    }
+		    
+		    sb.append(" Tipos de registro de la edicion: ").append("\n");
+		    if (dt.getTiposRegistro() != null && !dt.getTiposRegistro().isEmpty()) {
+		        for (DTTipoRegistro tipo : dt.getTiposRegistro()) {
+		        
+		            sb.append("Nombre: ").append(tipo.getNombre()).append("\n");
+		            sb.append("Costo:").append(tipo.getCosto()).append("\n");
+		            sb.append("Cupos: ").append(tipo.getCupo()).append("\n");
+		            
+		        }
+		    } else {
+		        sb.append(" (Sin tipos de registro)\n");
+		    }
+		    sb.append(" Patrocinios de la edicion: ").append("\n");
+		    if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
+		        for (DTPatrocinio tipo : dt.getPatrocinios()) {
+		        
+		            sb.append("Id del patrocinio: ").append(tipo.getId()).append("\n");
+		            sb.append("Cant entradas patrocinadas : ").append(tipo.getMaxEntradasPatrocinadas()).append("\n");
+		            sb.append("Aporte del patrocinio: ").append(tipo.getAporte()).append("\n");
+		            sb.append("Nivel: ").append(tipo.getNivel()).append("\n");
+		            
+		        }
+		    } else {
+		        sb.append(" La edicion no tiene patrocinadores");
+		    }
+		    
+		    
+		}
+		areaEdicion.setText(sb.toString());
+		
+		
+	}
 	
 }

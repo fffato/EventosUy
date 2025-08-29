@@ -17,15 +17,22 @@ import datatypes.DTEvento;
 
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+import datatypes.DTTipoRegistro;
+
 
 import java.util.Map;
 import java.math.BigDecimal;
+<<<<<<< HEAD
 
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
 
+=======
+import java.util.List;
+>>>>>>> controladorEvento
 
 
 public class ControladorEventoImpl implements ControladorEvento {
@@ -68,9 +75,11 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
+		DTEdicionExtendido dtresu= null;
+		
 		ManejadorEdicion me = ManejadorEdicion.getInstance();
 		DTEdicion dt = me.Obtener(nomEdicion);
-		
+		if(dt!=null) {
 		ManejadorRegistro mr = ManejadorRegistro.getInstance();
 		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
 		
@@ -85,8 +94,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 			tiposreg.add(dtt);
 			
 		}
-		
-		return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+		dtresu = new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+
+		}
+		return dtresu;
 	}
 
 	//funciones para alta de tipo registro:
@@ -103,6 +114,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 		
 	@Override
+<<<<<<< HEAD
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion,
                                      BigDecimal costo, int cupo, 
                                      String nombreEdicion)
@@ -132,6 +144,25 @@ public class ControladorEventoImpl implements ControladorEvento {
 
         ManejadorEvento.getInstance().AgregarEdicionAEvento(nombreEvento, nombreEdicion);
         ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
+=======
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
+		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
+		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
+			
+		if (!manejadorEdicion.edicionTieneTipo(nombreEdicion, nombre)) {
+			int idCreado = manejadorTipoRegistro.crear(nombre, descripcion, costo, cupo, nombreEdicion);
+			manejadorEdicion.agregarTipoAEdicion(nombreEdicion, idCreado); //notifica a la edicion correspondiente
+		}
+		else {throw new NombreTipoDeRegistroParaEdicionExistenteException("Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'.");
+		}	
+	}
+	
+	//funciones para consulta de tipo de registro: 
+
+    public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
+    	ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
+        return manejadorEdicion.getTiposRegistroDeEdicion(nombreEdicion);
+>>>>>>> controladorEvento
     }
 	
 }
