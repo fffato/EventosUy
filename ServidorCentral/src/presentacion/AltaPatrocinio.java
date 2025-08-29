@@ -22,7 +22,7 @@ public class AltaPatrocinio extends JInternalFrame {
 
     private JComboBox<String> cbEventos;
     private JComboBox<String> cbEdiciones;
-    private JComboBox<DTInstitucion> cbInstituciones;
+    private JComboBox<String> cbInstituciones;
     private JComboBox<NivelPatrocinio> cbNivel;
     private JComboBox<DTTipoRegistro> cbTipoRegistro;
     private JTextField txtAporte, txtCantidadRegistros, txtCodigo;
@@ -47,7 +47,7 @@ public class AltaPatrocinio extends JInternalFrame {
         panel.add(cbEventos);
 
         panel.add(new JLabel("Edición:"));
-        cbEdiciones = new JComboBox<>();
+        cbEdiciones = new JComboBox<>();	
         panel.add(cbEdiciones);
 
         cbEventos.addActionListener(e -> {
@@ -63,7 +63,7 @@ public class AltaPatrocinio extends JInternalFrame {
         panel.add(new JLabel("Institución:"));
         cbInstituciones = new JComboBox<>();
         List<DTInstitucion> instituciones = ICPI.obtenerInstituciones();
-        for (DTInstitucion dt : instituciones) cbInstituciones.addItem(dt);
+        for (DTInstitucion dt : instituciones) cbInstituciones.addItem(dt.getNombre());
         panel.add(cbInstituciones);
 
         
