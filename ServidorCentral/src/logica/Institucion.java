@@ -5,7 +5,7 @@ import datatypes.DTInstitucion;
 
 public class Institucion {
 	private int id;//unico
-	private String nombre;
+	private String nombre;//unico tambien
 	private String website;
 	private String descripcion;
 	private Set<String> asistentes; //coleccion de identificadores de asistentes

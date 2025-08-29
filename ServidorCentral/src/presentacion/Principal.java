@@ -6,6 +6,7 @@
 
 import logica.ControladorEvento;
 import logica.ControladorUsuario;
+import logica.ControladorPatrocinioInstitucion;
 import logica.Factory;
 
 import java.awt.Color;
@@ -22,10 +23,11 @@ import java.awt.Color;
 		private AltaDeInstitucion altaInstitucion;
 		private AltaPatrocinio altaPatrocinio;
 		private RegistroAEdiciónDeEvento regAEvento;
+		private ConsultaPatrocinio consultaPatrocinio;
 
 		private ControladorUsuario ICU;
 		private ControladorEvento ICE;
-
+		private ControladorPatrocinioInstitucion ICPI;
 		private AltaDeTipoDeRegistro altaTipoRegistro;
 
 
@@ -38,14 +40,16 @@ import java.awt.Color;
 		    Factory fabrica= Factory.getInstance();		    
 		    ICU= fabrica.getControladorUsuario();
 		    ICE= fabrica.getControladorEventoImpl();
-			initialice();
+		    ICPI = fabrica.getControladorPatrocinioInstitucion();
+			initialice();		
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
-			altaInstitucion = new AltaDeInstitucion();
-
-			altaEvento = new AltaDeEvento();
+			altaInstitucion = new AltaDeInstitucion(ICPI);
+			altaPatrocinio = new AltaPatrocinio(ICPI,ICE);
+			altaEvento = new AltaDeEvento();			
 			regAEvento = new RegistroAEdiciónDeEvento();
 			altaTipoRegistro = new AltaDeTipoDeRegistro();
+			consultaPatrocinio = new ConsultaPatrocinio(ICPI,ICE);
 
 		}
 		private void initialice() {
@@ -78,7 +82,7 @@ import java.awt.Color;
 			JMenuItem itemAltaInstitucion = new JMenuItem("Alta de institucion");
 			itemAltaInstitucion.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {	
-					altaInstitucion = new AltaDeInstitucion();
+					altaInstitucion = new AltaDeInstitucion(ICPI);
 					escritorio.add(altaInstitucion);
 					altaInstitucion.setVisible(true);
 				}
@@ -87,13 +91,23 @@ import java.awt.Color;
 			JMenuItem itemAltaPatrocinio = new JMenuItem("Alta de Patrocinio");
 				itemAltaPatrocinio.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent e) {
-					altaPatrocinio = new AltaPatrocinio();
+					altaPatrocinio = new AltaPatrocinio(ICPI,ICE);
 					escritorio.add(altaPatrocinio);
 					altaPatrocinio.setVisible(true);
 					
 				}
 				});
 				barEventos.add(itemAltaPatrocinio);
+				JMenuItem itemConsultaPatrocinio = new JMenuItem("Consulta de Patrocinio");
+				itemConsultaPatrocinio.addActionListener(new ActionListener(){
+				public void actionPerformed(ActionEvent e) {
+					consultaPatrocinio = new ConsultaPatrocinio(ICPI,ICE);
+					escritorio.add(consultaPatrocinio);
+					consultaPatrocinio.setVisible(true);
+					
+				}
+				});
+				barEventos.add(itemConsultaPatrocinio);
 			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
 			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {

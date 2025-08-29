@@ -1,77 +1,83 @@
 package presentacion;
 
-import java.awt.EventQueue;
-import java.awt.FlowLayout;
-
+import java.awt.BorderLayout;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-
-import java.awt.BorderLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.JTextField;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridLayout;
+
+import logica.ControladorPatrocinioInstitucion;
+import excepciones.InstitucionYaExisteExcepcion;
 
 public class AltaDeInstitucion extends JInternalFrame {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					AltaDeInstitucion frame = new AltaDeInstitucion();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();	
-				}
-			}
-		});
-	}
+    public AltaDeInstitucion(ControladorPatrocinioInstitucion ICPI) {
+        super("Alta de Institución", true, true, true);
+        setSize(500, 300);
+        getContentPane().setLayout(new BorderLayout());
+        setVisible(true);
 
-	/**
-	 * Create the frame.
-	 */
-	public AltaDeInstitucion() {
-		super("Alta de Institucion", true, true, true);
-		setSize(500,300);
-		getContentPane().setLayout(new BorderLayout());
-		setVisible(true);
-		
-		JPanel panel= new JPanel(new GridLayout(0,2,10,10));
-		
-		JLabel lblNombre  = new JLabel("Nombre:");
-		JTextField text = new JTextField(15);
-		panel.add(lblNombre);
-		panel.add(text);	
-		
-		JLabel label2 = new JLabel("Descripcion:");
-		JTextField text2 = new JTextField(15);
-		panel.add(label2);
-		panel.add(text2);
-		
-		JLabel label3 = new JLabel("Sitio web:");
-		JTextField text3 = new JTextField(15);
-		panel.add(label3);
-		panel.add(text3);
-		
-		JButton botonAceptar= new JButton("Aceptar");
-		panel.add(botonAceptar);
-		
-		JButton botonAceptar2= new JButton("Cancelar");
-		panel.add(botonAceptar2);
-		
-		
-		JPanel panelcentral= new JPanel(new GridBagLayout());
-		panelcentral.add(panel);
-		getContentPane().add(panelcentral);
+        JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
 
-	}
+        JLabel lblNombre = new JLabel("Nombre:");
+        JTextField txtNombre = new JTextField(15);
+        panel.add(lblNombre);
+        panel.add(txtNombre);
 
+        JLabel lblDescripcion = new JLabel("Descripción:");
+        JTextField txtDescripcion = new JTextField(15);
+        panel.add(lblDescripcion);
+        panel.add(txtDescripcion);
+
+        JLabel lblWebsite = new JLabel("Sitio web:");
+        JTextField txtWebsite = new JTextField(15);
+        panel.add(lblWebsite);
+        panel.add(txtWebsite);
+
+        JButton btnAceptar = new JButton("Aceptar");
+        JButton btnCancelar = new JButton("Cancelar");
+        panel.add(btnAceptar);
+        panel.add(btnCancelar);
+
+        JPanel panelCentral = new JPanel(new GridBagLayout());
+        panelCentral.add(panel);
+        getContentPane().add(panelCentral);
+
+        btnAceptar.addActionListener(e -> {
+            String nombre = txtNombre.getText().trim();
+            String descripcion = txtDescripcion.getText().trim();
+            String website = txtWebsite.getText().trim();
+
+            if (nombre.isEmpty() || descripcion.isEmpty() || website.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Todos los campos son obligatorios.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            try {
+                ICPI.AltaInstitucion(nombre, website, descripcion);
+                JOptionPane.showMessageDialog(this,
+                        "Institución creada con éxito.",
+                        "Éxito", JOptionPane.INFORMATION_MESSAGE);
+                dispose();
+            } catch (InstitucionYaExisteExcepcion ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Ya existe una institución con ese nombre.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this,
+                        "Error al crear la institución: " + ex.getMessage(),
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+
+        btnCancelar.addActionListener(e -> dispose());
+    }
 }
