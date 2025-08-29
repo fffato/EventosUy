@@ -23,16 +23,16 @@ import datatypes.DTTipoRegistro;
 
 import java.util.Map;
 import java.math.BigDecimal;
-<<<<<<< HEAD
+
 
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
 
-=======
+
 import java.util.List;
->>>>>>> controladorEvento
+
 
 
 public class ControladorEventoImpl implements ControladorEvento {
@@ -112,20 +112,6 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public Set<String> obtenerEdiciones(String nombreEvento) {
 		return ManejadorEvento.getInstance().GetEdicionesDeEvento(nombreEvento);
 	}
-		
-	@Override
-<<<<<<< HEAD
-	public void AltaDeTipoDeRegistro(String nombre, String descripcion,
-                                     BigDecimal costo, int cupo, 
-                                     String nombreEdicion)
-                                     throws NombreTipoDeRegistroParaEdicionExistenteException {
-        if (ManejadorEdicion.getInstance().edicionTieneTipo(nombreEdicion, nombre))
-            throw new NombreTipoDeRegistroParaEdicionExistenteException(
-                "Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'."
-            );
-
-        ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
-	}
 
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
                               String nombreEdicion, String sigla, String ciudad,
@@ -144,7 +130,9 @@ public class ControladorEventoImpl implements ControladorEvento {
 
         ManejadorEvento.getInstance().AgregarEdicionAEvento(nombreEvento, nombreEdicion);
         ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
-=======
+
+    }
+    
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
 		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
 		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
@@ -162,7 +150,7 @@ public class ControladorEventoImpl implements ControladorEvento {
     public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
     	ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
         return manejadorEdicion.getTiposRegistroDeEdicion(nombreEdicion);
->>>>>>> controladorEvento
+
     }
 	
 }
