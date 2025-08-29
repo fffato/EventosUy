@@ -26,6 +26,7 @@ public class Principal {
 	private ConsultaPatrocinio consultaPatrocinio;
 	private AltaDeTipoDeRegistro altaTipoRegistro;
 	private ConsultaDeEvento consultaevent;
+	private ConsultaDeUsuario consultaDeUsuario;
 
 	private ControladorUsuario ICU;
 		
@@ -53,9 +54,13 @@ public class Principal {
 			initialice();			
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
+
 			altaInstitucion = new AltaDeInstitucion(ICPI);
 			altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
 			altaEvento = new AltaDeEvento(ctrlevent);
+
+			consultaDeUsuario = new ConsultaDeUsuario(ICU);
+
 			regAEvento = new RegistroAEdiciónDeEvento();
 			consultaevent = new ConsultaDeEvento(ctrlevent);
 			altaTipoRegistro = new AltaDeTipoDeRegistro();
@@ -130,6 +135,7 @@ public class Principal {
 			});
 			barUsuarios.add(itemAltaDeUsuario);	
 			
+			
 			JMenuItem itemModificarDatosUsuario = new JMenuItem("Modificar Datos Usuario");
 			itemModificarDatosUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -162,6 +168,17 @@ public class Principal {
 				
 			});
 			barUsuarios.add(itemRegAEvento);
+			
+
+			JMenuItem consultarUsuario = new JMenuItem("Consulta De Usuario");
+			consultarUsuario.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					consultaDeUsuario = new ConsultaDeUsuario(ICU);
+					escritorio.add(consultaDeUsuario);
+					consultaDeUsuario.setVisible(true);
+				}	
+			});
+			barUsuarios.add(consultarUsuario);
 			
 
 			
