@@ -17,64 +17,81 @@ public class ConsultaPatrocinio extends JInternalFrame {
     private JComboBox<String> cbEventos;
     private JComboBox<String> cbEdiciones;
     private JComboBox<String> cbPatrocinios;
-    private JTextArea txtDetallePatrocinio;
+    private JButton btnCancelar;
 
-    private ControladorPatrocinioInstitucion ICPI;
-    private ControladorEvento ICE;
+    private JTextField tfInstitucion;
+    private JTextField tfEdicion;
+    private JTextField tfNivel;
+    private JTextField tfAporte;
+    private JTextField tfCodigo;
+    private JTextField tfMaxEntradas;
+    private JTextField tfFecha;
+
 
     public ConsultaPatrocinio(ControladorPatrocinioInstitucion ICPI, ControladorEvento ICE) {
         super("Consulta de Patrocinio", true, true, true);
-        this.ICPI = ICPI;
-        this.ICE = ICE;
-
         setSize(700, 500);
         setLayout(new BorderLayout());
 
-        JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
+        JPanel panelSeleccion = new JPanel(new GridLayout(0, 2, 10, 10));
 
-        panel.add(new JLabel("Evento:"));
+        panelSeleccion.add(new JLabel("Evento:"));
         cbEventos = new JComboBox<>();
-        List<String> eventos = new ArrayList<>(ICE.listarEventos()); // casteo a ArrayList
+        List<String> eventos = new ArrayList<>(ICE.listarEventos());
         for (String evento : eventos) cbEventos.addItem(evento);
-        panel.add(cbEventos);
+        panelSeleccion.add(cbEventos);
 
-        panel.add(new JLabel("Edición:"));
+        panelSeleccion.add(new JLabel("Edición:"));
         cbEdiciones = new JComboBox<>();
-        panel.add(cbEdiciones);
+        panelSeleccion.add(cbEdiciones);
 
-        panel.add(new JLabel("Patrocinio:"));
+        panelSeleccion.add(new JLabel("Patrocinio:"));
         cbPatrocinios = new JComboBox<>();
-        panel.add(cbPatrocinios);
+        panelSeleccion.add(cbPatrocinios);
 
-        txtDetallePatrocinio = new JTextArea(10, 40);
-        txtDetallePatrocinio.setEditable(false);
-        JScrollPane scrollDetalle = new JScrollPane(txtDetallePatrocinio);
+        add(panelSeleccion, BorderLayout.NORTH);
 
-        JPanel panelSuperior = new JPanel(new GridBagLayout());
-        panelSuperior.add(panel);
+        
+        JPanel panelDetalle = new JPanel(new GridLayout(0, 2, 10, 10));
+        tfInstitucion = new JTextField(20); tfInstitucion.setEditable(false);
+        tfEdicion = new JTextField(20); tfEdicion.setEditable(false);
+        tfNivel = new JTextField(20); tfNivel.setEditable(false);
+        tfAporte = new JTextField(20); tfAporte.setEditable(false);
+        tfCodigo = new JTextField(20); tfCodigo.setEditable(false);
+        tfMaxEntradas = new JTextField(20); tfMaxEntradas.setEditable(false);
+        tfFecha = new JTextField(20); tfFecha.setEditable(false);
 
-        add(panelSuperior, BorderLayout.NORTH);
-        add(scrollDetalle, BorderLayout.CENTER);
+        panelDetalle.add(new JLabel("Institucion:")); panelDetalle.add(tfInstitucion);
+        panelDetalle.add(new JLabel("Edicion:")); panelDetalle.add(tfEdicion);
+        panelDetalle.add(new JLabel("Nivel:")); panelDetalle.add(tfNivel);
+        panelDetalle.add(new JLabel("Aporte economico:")); panelDetalle.add(tfAporte);
+        panelDetalle.add(new JLabel("Codigo:")); panelDetalle.add(tfCodigo);
+        panelDetalle.add(new JLabel("Max. entradas gratuitas:")); panelDetalle.add(tfMaxEntradas);
+        panelDetalle.add(new JLabel("Fecha alta:")); panelDetalle.add(tfFecha);
 
-        // Listeners para llenar comboBox de ediciones
+        add(panelDetalle, BorderLayout.CENTER);
+
+        JPanel panelInferior = new JPanel();
+        btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(e -> this.dispose());
+        panelInferior.add(btnCancelar);
+        add(panelInferior, BorderLayout.SOUTH);
+
         cbEventos.addActionListener(e -> {
             String eventoSeleccionado = (String) cbEventos.getSelectedItem();
             cbEdiciones.removeAllItems();
             cbPatrocinios.removeAllItems();
-            txtDetallePatrocinio.setText("");
-
+            limpiarCampos();
             if (eventoSeleccionado != null) {
-                List<String> ediciones = new ArrayList<>(ICE.obtenerEdiciones(eventoSeleccionado)); // casteo
+                List<String> ediciones = new ArrayList<>(ICE.obtenerEdiciones(eventoSeleccionado));
                 for (String ed : ediciones) cbEdiciones.addItem(ed);
             }
         });
 
-        // Listener para llenar comboBox de patrocinios
         cbEdiciones.addActionListener(e -> {
             String nombreEdicion = (String) cbEdiciones.getSelectedItem();
             cbPatrocinios.removeAllItems();
-            txtDetallePatrocinio.setText("");
-
+            limpiarCampos();
             if (nombreEdicion != null) {
                 List<DTInstitucion> instituciones = ICPI.obtenerInstituciones();
                 for (DTInstitucion inst : instituciones) {
@@ -85,36 +102,39 @@ public class ConsultaPatrocinio extends JInternalFrame {
             }
         });
 
-        // Listener para mostrar detalles del patrocinio seleccionado
         cbPatrocinios.addActionListener(e -> {
             String nombreInstitucion = (String) cbPatrocinios.getSelectedItem();
             String nombreEdicion = (String) cbEdiciones.getSelectedItem();
-            txtDetallePatrocinio.setText("");
-
             if (nombreInstitucion != null && nombreEdicion != null) {
                 DTInstitucion inst = ICPI.obtenerInstituciones().stream()
                         .filter(i -> i.getNombre().equals(nombreInstitucion))
                         .findFirst()
                         .orElse(null);
-
                 if (inst != null) {
                     DTPatrocinio p = ICPI.ObtenerDetalles(inst.getId(), nombreEdicion);
                     if (p != null) {
-                        StringBuilder sb = new StringBuilder();
-                        sb.append("Institución: ").append(nombreInstitucion).append("\n");
-                        sb.append("Edición: ").append(nombreEdicion).append("\n");
-                        sb.append("Nivel: ").append(p.getNivel()).append("\n");
-                        sb.append("Aporte económico: ").append(p.getAporte()).append("\n");
-                        sb.append("Código: ").append(p.getCodigoPromocional()).append("\n");
-                        sb.append("Max. entradas gratuitas: ").append(p.getMaxEntradasPatrocinadas()).append("\n");
-                        sb.append("Fecha alta: ").append(p.getFecha()).append("\n");
-
-                        txtDetallePatrocinio.setText(sb.toString());
+                        tfInstitucion.setText(nombreInstitucion);
+                        tfEdicion.setText(nombreEdicion);
+                        tfNivel.setText(p.getNivel().toString());
+                        tfAporte.setText(p.getAporte().toString());
+                        tfCodigo.setText(p.getCodigoPromocional());
+                        tfMaxEntradas.setText(String.valueOf(p.getMaxEntradasPatrocinadas()));
+                        tfFecha.setText(p.getFecha().toString());
                     }
                 }
             }
         });
 
         setVisible(true);
+    }
+
+    private void limpiarCampos() {
+        tfInstitucion.setText("");
+        tfEdicion.setText("");
+        tfNivel.setText("");
+        tfAporte.setText("");
+        tfCodigo.setText("");
+        tfMaxEntradas.setText("");
+        tfFecha.setText("");
     }
 }
