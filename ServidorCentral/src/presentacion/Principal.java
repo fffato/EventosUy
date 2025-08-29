@@ -14,7 +14,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Principal {
-
+    private AltaDeUsuario altaUsuario;
+    private JDesktopPane escritorio;
+    private ModificarDatosUsuario modificar;
+    private AltaDeEvento altaEvento;
+    private RegistroAEdicionDeEvento regAEvento;
+    private ControladorUsuario ICU;
 
 	private AltaDeUsuario altaUsuario;
 	private JDesktopPane escritorio;
@@ -58,6 +63,7 @@ public class Principal {
 			altaInstitucion = new AltaDeInstitucion(ICPI);
 			altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
 			altaEvento = new AltaDeEvento(ctrlevent);
+			regAEvento = new RegistroAEdicionDeEvento();
 
 			consultaDeUsuario = new ConsultaDeUsuario(ICU);
 
@@ -161,7 +167,7 @@ public class Principal {
 			JMenuItem itemRegAEvento = new JMenuItem("Registro a edición de evento");
 			itemRegAEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					regAEvento = new RegistroAEdiciónDeEvento();
+					regAEvento = new RegistroAEdicionDeEvento();
 					escritorio.add(regAEvento);
 					regAEvento.setVisible(true);
 				}
