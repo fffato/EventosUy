@@ -13,6 +13,9 @@ import logica.ControladorEvento;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Map;
 
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -24,7 +27,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JTextArea txAdescripcion;
 	private JTextField txffechaAlta;
 	private JTextField txfEdicionesEvent;
-	private JComboBox<String> ComboEventos;
+	private JComboBox<DTEvento> ComboEventos;
 	private JComboBox ComboEdiciones;
 	private JLabel lblseleccionE;
 	private JLabel lblnombre;
@@ -39,7 +42,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 	public ConsultaDeEvento(ControladorEvento ctrlE) {
 		ctrlEvent = ctrlE;
 		setTitle("Consulta de evento");
-		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
+        setClosable(true);
 		setSize(400, 400);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
@@ -53,7 +57,18 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridy = 0;
 		panel.add(lblseleccionE,gridC);
 		
-		ComboEventos = new JComboBox<>();
+		ComboEventos = new JComboBox<DTEvento>();
+		Map<String, DTEvento> eventos = ctrlEvent.ObtenerEventos(); 
+		for (DTEvento evt : eventos.values()) {
+		    ComboEventos.addItem(evt); 
+		}
+		ComboEventos.addActionListener(new ActionListener () {
+			public void actionPerformed(ActionEvent e) {
+				DTEvento seleccionado = (DTEvento) ComboEventos.getSelectedItem();
+				InicializarInfo(e,seleccionado);
+			}
+		});
+		
 		gridC.gridwidth = 1;
 		gridC.fill = GridBagConstraints.HORIZONTAL;
 		gridC.gridx = 1;
@@ -162,6 +177,9 @@ public class ConsultaDeEvento extends JInternalFrame {
 	
 		add(panel);
 		setVisible(true);
+		
+	}
+	private void InicializarInfo(ActionEvent e, DTEvento dt) {
 		
 	}
 	
