@@ -17,7 +17,8 @@ public interface ControladorPatrocinioInstitucion {
 	DTPatrocinio ObtenerDetalles(int idInstitucion,String nombreEdicion);
 	public List<DTInstitucion> obtenerInstituciones();
 	public List<DTTipoRegistro> obtenerTiposRegistro();
-}
+	public Map<String, List<String>> listarEventosYEdiciones();
+	}
 
 
 

@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.stream.Collectors;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.ArrayList;
 
 import excepciones.CostoExcedidoException;
@@ -63,6 +65,17 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	public List<DTTipoRegistro> obtenerTiposRegistro() {
         return new ArrayList<>(ManejadorTipoRegistro.getInstance().getTodos().values());
     }
+	public Map<String, List<String>> listarEventosYEdiciones() {
+        Map<String, List<String>> resultado = new HashMap<>();
+        ManejadorEvento me = ManejadorEvento.getInstance();
+        for (String nombreEvento : me.Get().keySet()) {
+            List<String> ediciones = new ArrayList<>(me.GetEdicionesDeEvento(nombreEvento));
+            resultado.put(nombreEvento, ediciones);
+        }
+        return resultado;
+    }
+	
+
 }
 
 
