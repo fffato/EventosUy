@@ -109,7 +109,7 @@ public class AltaDeUsuario extends JInternalFrame {
         panelAsistente.add(chkInstitucion);
         txtInstitucion = new JTextField(15);
         //txtInstitucion.setEnabled(false);
-        labelInstitucion= new JLabel("Nombre institución:");
+        labelInstitucion= new JLabel("Id institución:");
         panelAsistente.add(labelInstitucion);
         panelAsistente.add(txtInstitucion);
         txtInstitucion.setVisible(false);
@@ -220,6 +220,10 @@ public class AltaDeUsuario extends JInternalFrame {
     		    	else {
     		    	try {
     		    		institucion= Integer.parseInt(txtInstitucion.getText());
+    		    		if(!controlador.existeInstitucion(institucion)) {
+    		    			JOptionPane.showMessageDialog(this, "No existe una institución con ese ID.", "Error", JOptionPane.ERROR_MESSAGE);
+    		                return;
+    		    		}
     		    	}
     		    	catch(NumberFormatException ex) {
     		    		JOptionPane.showMessageDialog(this, "Debe ingresar un número válido en institución.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -227,6 +231,7 @@ public class AltaDeUsuario extends JInternalFrame {
     		    	}
     		    	}
     		    	}
+    		  
     		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     		   
     		    	
