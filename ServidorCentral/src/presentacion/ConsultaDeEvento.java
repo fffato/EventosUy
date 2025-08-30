@@ -304,7 +304,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		    if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
 		        for (DTPatrocinio tipo : dt.getPatrocinios()) {
 		        	sb.append("\n");
-		            sb.append("Institucion: ").append(tipo.getnombreInstitucion()).append("\n");
+		            sb.append("Institucion: ").append(tipo.getNombreInstitucion()).append("\n");
 		            sb.append("Cant entradas patrocinadas : ").append(tipo.getMaxEntradasPatrocinadas()).append("\n");
 		            sb.append("Aporte del patrocinio: ").append(tipo.getAporte()).append("\n");
 		            sb.append("Nivel: ").append(tipo.getNivel()).append("\n");
