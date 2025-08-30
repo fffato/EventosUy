@@ -1,6 +1,10 @@
 package test;
 
+import datatypes.DTAsistente;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEvento;
+import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import excepciones.*;
 import logica.*;
@@ -13,6 +17,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,7 +51,7 @@ public class ControladorEventoImplTest {
         manejadorEvento.Clear();
         manejadorCategoria.clear();
         manejadorEdicion.clear();
-        manejadorUsuario.clear();
+        manejadorUsuario.reset();
         manejadorTipoRegistro.clear();
         manejadorRegistro.clear();
     }
@@ -162,6 +168,8 @@ public class ControladorEventoImplTest {
     void testAltaRegistroExitoso() throws Exception {
         String edicion = "Edicion2025";
         String asistente = "nico123";
+        
+        manejadorUsuario.crearOrganizador("asistente", "Asistente", "asis@tente.com", "desc", "web.com");
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
@@ -170,8 +178,8 @@ public class ControladorEventoImplTest {
         
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
-        	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay"
+        	LocalDateTime.now(), "Montevideo",
+        	"Uruguay", "asistente", LocalDateTime.now()
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -196,6 +204,12 @@ public class ControladorEventoImplTest {
         String edicion = "Edicion2025";
         String asistente1 = "nico123";
         String asistente2 = "sol12";
+        
+        manejadorUsuario.crearOrganizador(
+        	"asistente", "Asistente", 
+        	"asis@tente.com", "desc", 
+        	"web.com"
+        );
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
@@ -205,7 +219,7 @@ public class ControladorEventoImplTest {
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay"
+        	"Uruguay", "asistente", LocalDateTime.now()	
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -235,6 +249,12 @@ public class ControladorEventoImplTest {
     void testAltaRegistroAsistenteDuplicado() throws Exception {
         String edicion = "Edicion2025";
         String asistente1 = "nico123";
+        
+        manejadorUsuario.crearOrganizador(
+        	"asistente", "Asistente", 
+        	"asis@tente.com", "desc", 
+        	"web.com"
+        );
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
@@ -244,7 +264,7 @@ public class ControladorEventoImplTest {
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay"
+        	"Uruguay", "asistente", LocalDateTime.now()
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -268,9 +288,15 @@ public class ControladorEventoImplTest {
     
     @Test
     void testGetDatosRegistroAEdicionDeEvento() {
+        manejadorUsuario.crearOrganizador(
+            	"asistente", "Asistente", 
+            	"asis@tente.com", "desc", 
+            	"web.com"
+            );
+
     	// Arrange
 	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"));
-	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY");
+	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now());
 	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
 	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "Pérez", LocalDate.now(), 1);
 
