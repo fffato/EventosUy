@@ -65,8 +65,9 @@ class ControladorPatrocinioInstitucionImplTest {
 
     @Test
     void testAltaPatrocinioExitoso() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
+        String nombreInstitucion = "UCU_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear("UCU_" + System.nanoTime(), "www.ucu.edu.uy", "Universidad Catolica");
+                .Crear(nombreInstitucion, "www.ucu.edu.uy", "Universidad Catolica");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -79,14 +80,16 @@ class ControladorPatrocinioInstitucionImplTest {
                 idTipoRegistro,
                 LocalDate.now(),
                 1,
-                "cod1" + System.nanoTime()
+                "cod1" + System.nanoTime(),
+                nombreInstitucion
         );
     }
 
     @Test
     void testAltaPatrocinioCostoExcedido() throws InstitucionYaExisteExcepcion {
+        String nombreInstitucion = "ORT_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear("ORT_" + System.nanoTime(), "www.ort.edu.uy", "Universidad ORT");
+                .Crear(nombreInstitucion, "www.ort.edu.uy", "Universidad ORT");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("100.0"));
@@ -102,15 +105,17 @@ class ControladorPatrocinioInstitucionImplTest {
                     idTipoRegistro,
                     LocalDate.now(),
                     5,
-                    "cod2" + System.nanoTime()
+                    "cod2" + System.nanoTime(),
+                    nombreInstitucion
             );
         });
     }
 
     @Test
     void testAltaPatrocinioDuplicado() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
+        String nombreInstitucion = "FING_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear("FING_" + System.nanoTime(), "www.fing.edu.uy", "Facultad de Ingenieria");
+                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -125,7 +130,8 @@ class ControladorPatrocinioInstitucionImplTest {
                 idTipoRegistro,
                 LocalDate.now(),
                 1,
-                "cod3" + System.nanoTime()
+                "cod3" + System.nanoTime(),
+                nombreInstitucion
         );
 
         assertThrows(PatrocinioYaExiste.class, () -> {
@@ -137,14 +143,17 @@ class ControladorPatrocinioInstitucionImplTest {
                     idTipoRegistro,
                     LocalDate.now(),
                     1,
-                    "cod4" + System.nanoTime()
+                    "cod4" + System.nanoTime(),
+                    nombreInstitucion
             );
         });
     }
+
     @Test
     void testObtenerDetalles() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
+        String nombreInstitucion = "FING_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear("FING_" + System.nanoTime(), "www.fing.edu.uy", "Facultad de Ingenieria");
+                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -159,7 +168,8 @@ class ControladorPatrocinioInstitucionImplTest {
                 idTipoRegistro,
                 LocalDate.now(),
                 1,
-                "cod5" + System.nanoTime()
+                "cod5" + System.nanoTime(),
+                nombreInstitucion
         );
 
         // Caso exitoso, existe el patrocinio
@@ -172,7 +182,7 @@ class ControladorPatrocinioInstitucionImplTest {
         var dtpInexistente = controlador.ObtenerDetalles(idInstitucion, "NombreInexistente");
         assertNull(dtpInexistente);
     }
-    
+
     @Test
     void testObtenerInstituciones() throws InstitucionYaExisteExcepcion {
         controlador.AltaInstitucion("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
@@ -196,4 +206,3 @@ class ControladorPatrocinioInstitucionImplTest {
     }
 
 }
-
