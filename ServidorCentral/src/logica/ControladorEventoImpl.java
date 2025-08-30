@@ -118,7 +118,8 @@ public class ControladorEventoImpl implements ControladorEvento {
                 "Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'."
             );
 
-        ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
+        int id = ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
+        ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
 	}
 
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
@@ -189,5 +190,6 @@ public class ControladorEventoImpl implements ControladorEvento {
 
         return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, ManejadorTipoRegistro.getInstance().getTodos());
     }
+
 }
 
