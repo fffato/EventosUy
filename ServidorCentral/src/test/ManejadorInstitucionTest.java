@@ -112,4 +112,16 @@ public class ManejadorInstitucionTest {
         assertEquals("www.ort.edu.uy", dto.getWebsite());
         assertEquals("Universidad ORT Uruguay", dto.getDescripcion());
     }
+    @Test
+    void testGetIdPorNombre() {
+        int idCreado = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la República");
+        int idObtenido = manejador.getId("UDELAR");
+        assertEquals(idCreado, idObtenido);
+    }
+    @Test
+    void testGetIdNombreInexistenteLanzaExcepcion() {
+        assertThrows(NullPointerException.class, () -> manejador.getId("NO_EXISTE"));
+    }
+
+
 }
