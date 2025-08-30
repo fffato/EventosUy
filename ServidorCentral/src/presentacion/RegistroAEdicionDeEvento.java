@@ -7,6 +7,9 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
+import excepciones.NombreEdicionYaExiste;
+import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import logica.ControladorEvento;
 import logica.ControladorEventoImpl;
 import logica.ManejadorEdicion;
@@ -42,9 +45,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         
         // reemplazar esto por factory !!!
         obtenerControlador();
-        this.datos = controlador.GetDatosRegistroAEdicionDeEvento();
-        
         insertarDatosFalsos();
+        this.datos = controlador.GetDatosRegistroAEdicionDeEvento();
 
         JPanel panel = new JPanel(new GridBagLayout());
         Insets padding = new Insets(5, 5, 5, 5);
@@ -78,7 +80,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         gbcLblEdiciones.fill = GridBagConstraints.HORIZONTAL;
         panel.add(lblEdiciones, gbcLblEdiciones);
 
-        comboEdiciones = new JComboBox<>();
+        comboEdiciones = getComboEdiciones();
+        comboEdiciones.addActionListener(this);
         GridBagConstraints gbcComboEdiciones = new GridBagConstraints();
         gbcComboEdiciones.gridx = 0;
         gbcComboEdiciones.gridy = 3;
@@ -103,7 +106,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         gbcLblAsistentes.fill = GridBagConstraints.HORIZONTAL;
         panel.add(lblAsistentes, gbcLblAsistentes);
 
-        comboTiposRegistro = new JComboBox<>();
+        comboTiposRegistro = getComboTiposRegistro();
         GridBagConstraints gbcComboTipos = new GridBagConstraints();
         gbcComboTipos.gridx = 0;
         gbcComboTipos.gridy = 5;
@@ -111,7 +114,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         gbcComboTipos.fill = GridBagConstraints.HORIZONTAL;
         panel.add(comboTiposRegistro, gbcComboTipos);
 
-        comboAsistentes = new JComboBox<>();
+        comboAsistentes = getComboAsistentes();
         GridBagConstraints gbcComboAsistentes = new GridBagConstraints();
         gbcComboAsistentes.gridx = 1;
         gbcComboAsistentes.gridy = 5;
@@ -138,9 +141,11 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     
     @Override
     public void actionPerformed(ActionEvent e) {
-    	if (e.getSource() == this.comboEventos) {
+    	if (e.getSource() == this.comboEventos)
     		comboEventosAction();
-    	}
+    	
+    	if (e.getSource() ==  this.comboEdiciones)
+    		comboEdicionesAction();    	
     }
     
     private void comboEventosAction() {
@@ -149,6 +154,32 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	for (String e : eventoSeleccionado.getEdiciones())
     		this.comboEdiciones.addItem(this.datos.getEdiciones().get(e));
     }
+    
+    private void comboEdicionesAction() {
+    	this.comboTiposRegistro.removeAllItems();
+    	DTEdicion edicionSeleccionada = (DTEdicion) this.comboEdiciones.getSelectedItem();
+    	for (int idTipoRegistro : edicionSeleccionada.getTiposRegistro()) {
+    		this.comboTiposRegistro.addItem(this.datos.getTiposDeRegistro().get(idTipoRegistro));
+        	System.out.println("Hola mundo!");
+    	}
+
+    	
+    	this.comboAsistentes.removeAllItems();
+    	for (DTAsistente a : datos.getAsistentes().values())
+    		this.comboAsistentes.addItem(a);
+    }
+    
+    public void btnAceptarAction() {
+    	String nicknameAsistente = ((DTAsistente) this.comboAsistentes.getSelectedItem()).getNickname();
+    	try {
+			this.controlador.AltaRegistroAEvento(this.comboAsistentes.getSelectedItem(), TOOL_TIP_TEXT_KEY, WIDTH);
+			JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente","Alta de evento",JOptionPane.INFORMATION_MESSAGE);
+
+		}catch(NombreEventoExistenteException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
+		}
+
+    }
 
     public JButton getBtnAceptar() { return btnAceptar; }
     public JButton getBtnCancelar() { return btnCancelar; }
@@ -156,20 +187,77 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     public JComboBox<DTEvento> getComboEventos() {
     	DTEvento[] eventos = new DTEvento[datos.getEventos().values().size()];
     	eventos = datos.getEventos().values().toArray(eventos);
-    	return new JComboBox<>(eventos);
+    	JComboBox<DTEvento> comboEventos = new JComboBox<>(eventos);
+    	comboEventos.setRenderer(new DefaultListCellRenderer() {
+			@Override
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+
+                if (value instanceof DTEvento e) {
+                    setText(e.getNombre() + " (" + e.getSigla() + ")" + " - " + e.getDescripcion());
+                }
+                return this;
+            }
+        });
+    	return comboEventos;
     }
     
-    
-    
     public JComboBox<DTEdicion> getComboEdiciones() {
+    	JComboBox<DTEdicion> comboEdiciones = new JComboBox<>();
+    	comboEdiciones.setRenderer(new DefaultListCellRenderer() {
+			@Override
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+
+                if (value instanceof DTEdicion e) {
+                    setText(e.getNombre() + " (" + e.getSigla() + ")");
+                }
+                return this;
+            }
+        });
+    	
     	return comboEdiciones;
     }
     
     public JComboBox<DTTipoRegistro> getComboTiposRegistro() {
-    	return comboTiposRegistro;
+    	JComboBox<DTTipoRegistro> comboTipoRegistro = new JComboBox<>();
+    	comboTipoRegistro.setRenderer(new DefaultListCellRenderer() {
+			@Override
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+
+                if (value instanceof DTTipoRegistro e) {
+                    setText(e.getNombre() + " (" + e.getDescripcion() + ")" + " - $ " + e.getCosto());
+                }
+                return this;
+            }
+        });
+    	
+    	return comboTipoRegistro;
     }
     
     public JComboBox<DTAsistente> getComboAsistentes() {
+    	JComboBox<DTAsistente> comboAsistentes = new JComboBox<>();
+    	comboAsistentes.setRenderer(new DefaultListCellRenderer() {
+			@Override
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+
+                if (value instanceof DTAsistente e) {
+                    setText(e.getNombre() + " (" + e.getNickname() + ")");
+                }
+                return this;
+            }
+        });
+    	
     	return comboAsistentes;
     }
     
@@ -181,23 +269,27 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         String edicion = "Edicion2025";
         String asistente1 = "nico123";
         String asistente2 = "sol12";
-
+        
+        ManejadorEdicion.getInstance().clear();
+        
+        ManejadorUsuario.getInstance().crearOrganizador("organizador", "Orgo", "desc", "mail", "web.com");
+        
 		ManejadorEvento.getInstance().Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
     		"E", LocalDate.now(), Set.of("Tecnologia")
     	);
-        
-        ManejadorEdicion.getInstance().crear(
-        	edicion, "E2025", LocalDateTime.now(), 
-        	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay"
-        );
-        
-        int idTipoRegistro = ManejadorTipoRegistro.getInstance().crear(
-        	"VIP", "Las personas VIP.", 
-        	new BigDecimal("467.5"), 1, 
-        	edicion
-        );
+		
+		try {
+			controlador.AltaDeEdicion("Evento2025", "organizador", edicion, "E2025", "MVD", "UY", LocalDateTime.now(), LocalDateTime.now().plusHours(4));
+		} catch (NombreEdicionYaExiste e) {
+			e.printStackTrace();
+		}
+		
+		try {
+			controlador.AltaDeTipoDeRegistro("VIP", "Las personas VIP.", new BigDecimal("467.5"), 10, edicion);
+		} catch (NombreTipoDeRegistroParaEdicionExistenteException e) {
+			e.printStackTrace();
+		}
         
         ManejadorUsuario.getInstance().crearAsistente(
         	asistente1, asistente1, 
