@@ -249,4 +249,3 @@ class ControladorUsuarioImplTest {
         assertTrue(dt.getPatrocinios().isEmpty());
     }
 }
-
