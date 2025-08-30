@@ -41,4 +41,32 @@ public class DTPatrocinioTest {
         assertEquals(nivel, dt.getNivel());
         assertEquals(nombreInstitucion, dt.getNombreInstitucion());
     }
+    
+    
+    @Test
+    void testToString() {
+        LocalDate fecha = LocalDate.of(2025, 8, 23);
+        DTPatrocinio dt = new DTPatrocinio(
+                2,
+                200,
+                "EdicionTest",
+                new BigDecimal("999.99"),
+                "CODIGO123",
+                fecha,
+                75,
+                NivelPatrocinio.ORO,
+                "institucion"
+        );
+
+        String s = dt.toString();
+
+        assertTrue(s.contains("Patrocinio #2"));
+        assertTrue(s.contains("Edición: EdicionTest"));
+        assertTrue(s.contains("Institución ID: 200"));
+        assertTrue(s.contains("Aporte: 999.99"));
+        assertTrue(s.contains("Código promocional: CODIGO123"));
+        assertTrue(s.contains("Fecha: 2025-08-23"));
+        assertTrue(s.contains("Entradas patrocinadas: 75"));
+        assertTrue(s.contains("Nivel: ORO"));
+    }
 }

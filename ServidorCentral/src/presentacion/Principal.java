@@ -30,6 +30,7 @@ public class Principal {
 	private ConsultaDeEvento consultaevent;
 	private ConsultaDeUsuario consultaDeUsuario;
 	private ConsultaDeTipoDeRegistro consultaTipoRegistro;
+	private ConsultaDeEdicionDeEvento consultaEdicionEvento;
 
 	private ControladorUsuario ICU;
 		
@@ -63,6 +64,7 @@ public class Principal {
 			consultaPatrocinio = new ConsultaPatrocinio(ICPI);
 			altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
 			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
+			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ctrlevent);
 
 
 		}
@@ -213,10 +215,18 @@ public class Principal {
 		    });
 		    
 		    barEventos.add(itemConsultaDeTipoDeRegistro);
-		    });
 		    
-		    
-		    
+			JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
+			itemConsultaEdicionEvent.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ctrlevent);
+					escritorio.add(consultaEdicionEvento);
+					consultaEdicionEvento.setVisible(true);
+				}
+			});
+			barEventos.add(itemConsultaEdicionEvent);
+			
+		    });  
 		}
 	}
 
