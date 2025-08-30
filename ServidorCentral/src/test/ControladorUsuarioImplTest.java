@@ -1,13 +1,20 @@
 package test;
 
 import logica.*;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
+import datatypes.DTPatrocinio;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -17,11 +24,13 @@ class ControladorUsuarioImplTest {
 
 	private ControladorUsuarioImpl controlador;
 	private ManejadorUsuario manejador;
+	private ManejadorInstitucion manejadorI;
 
 	@BeforeEach
 	void setUp() {
 		controlador = new ControladorUsuarioImpl();
 		manejador = ManejadorUsuario.getInstance();
+		manejadorI=ManejadorInstitucion.getInstance();		
 		manejador.reset();
 	}
 
@@ -104,4 +113,97 @@ class ControladorUsuarioImplTest {
 		assertTrue(usuarios.contains("asistente1"));
 		assertTrue(usuarios.contains("org1"));
 	}
+	
+	@Test
+	void testExisteInstitucionTrue() {
+		int i= manejadorI.Crear("fing","www.fing.com","descripcion");
+		assertTrue(controlador.existeInstitucion(i));
+	}
+	@Test
+	void textExisteInstitucionFalse() {
+		assertFalse(controlador.existeInstitucion(99));
+	}
+	
+	@Test
+	void testGetRegistrosAsistenteConRegistros() {
+		ManejadorRegistro manejadorRegistro= ManejadorRegistro.getInstance();		
+		manejadorRegistro.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"), LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+		List<DTRegistro> reg= controlador.getRegistrosAsistente("holaNombre");
+		 assertEquals(1, reg.size());
+	        assertEquals("holaNombre", reg.get(0).getNicknameAsistente());
+	    }
+	@Test
+	void testGetRegistrosAsistenteSinRegistro() {
+		List<DTRegistro> reg= controlador.getRegistrosAsistente("asistenteInexistente");
+		assertTrue(reg.isEmpty());
+	}
+	
+	@Test
+	void testGetRegistroByIDexiste() {
+		ManejadorRegistro manejadorRegistro= ManejadorRegistro.getInstance();	
+		int i= manejadorRegistro.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"), LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+		DTRegistro reg= controlador.getRegistrobyId(i);
+		assertNotNull(reg);
+		assertEquals(i,reg.getId());
+	}
+	@Test
+	 void testGetRegistroByIdNoExiste() {
+	        DTRegistro obtenido = controlador.getRegistrobyId(999);
+	        assertNull(obtenido);
+	}
+	@Test
+    void testObtenerDTExtendidoEdicionConDatos() {
+      
+		ManejadorTipoRegistro manejadorTipoRegistro= ManejadorTipoRegistro.getInstance();        
+		int idTipo1 = manejadorTipoRegistro.crear("General", "General", new BigDecimal("100"), 50, "ed1");
+        int idTipo2 = manejadorTipoRegistro.crear("VIP", "VIP", new BigDecimal("200"), 10, "ed1");
+
+       
+        LocalDateTime inicio = LocalDateTime.of(2025, 8, 30, 10, 0);
+        LocalDateTime fin = LocalDateTime.of(2025, 9, 1, 18, 0);
+        LocalDateTime fechaCreacion = LocalDateTime.now();
+        ManejadorEdicion manejadorEdicion= ManejadorEdicion.getInstance(); 
+        manejadorEdicion.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion);
+
+      
+        manejadorEdicion.agregarTipoAEdicion("ed1", idTipo1);
+        manejadorEdicion.agregarTipoAEdicion("ed1", idTipo2);
+
+      
+        ManejadorRegistro manejadorRegistro= ManejadorRegistro.getInstance(); 
+        manejadorRegistro.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now());
+
+       
+        DTEdicionExtendido dtExtendido = controlador.ObtenerDTExtendidoEdicion("ed1");
+
+        assertNotNull(dtExtendido);
+        assertEquals("ed1", dtExtendido.getNombre());
+        assertEquals(2, dtExtendido.getTiposRegistro().size());
+        assertEquals(1, dtExtendido.getRegistros().size());
+        assertEquals(0, dtExtendido.getPatrocinios().size()); 
+    }
+
+    @Test
+    void testObtenerDTExtendidoEdicionSinDatos() {
+       
+        LocalDateTime ahora = LocalDateTime.now();
+        ManejadorEdicion manejadorEdicion= ManejadorEdicion.getInstance(); 
+        manejadorEdicion.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora);
+
+        DTEdicionExtendido dtExtendido = controlador.ObtenerDTExtendidoEdicion("edVacia");
+
+        assertNotNull(dtExtendido);
+        assertTrue(dtExtendido.getTiposRegistro().isEmpty());
+        assertTrue(dtExtendido.getRegistros().isEmpty());
+        assertTrue(dtExtendido.getPatrocinios().isEmpty());
+    }
 }
+	
+	
+
+	
+	
+
+	
+	
+
