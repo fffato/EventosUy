@@ -82,7 +82,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         //los agrego directamente a el panel de asistente
         txtApellido    = crearCampo(panelAsistente, gbcA, "Apellido:", 0);
         txtFechadeNac    = crearCampo(panelAsistente, gbcA, "Fecha Nacimiento:", 1);
-        txtIdInstitucion = crearCampo(panelAsistente, gbcA, "Institución:", 2);
+        txtIdInstitucion = crearCampo(panelAsistente, gbcA, "Id Institución:", 2);
 
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
         panelInfo.add(panelAsistente, gbc);
@@ -310,9 +310,10 @@ public class ConsultaDeUsuario extends JInternalFrame{
            
             sb.append("\n--- Patrocinios ---\n");
             for (DTPatrocinio pat : edicion.getPatrocinios()) {
-                sb.append("ID: ").append(pat.getId()).append("\n");
+                sb.append("Id institucion: ").append(pat.getIdInstitucion()).append("\n");
                 sb.append("Nivel: ").append(pat.getNivel()).append("\n");
                 sb.append("Aporte: ").append(pat.getAporte()).append("\n");
+                sb.append("Entradas patrocinadas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
                 sb.append("------------\n");
             }
             detalleArea.setText(sb.toString());
