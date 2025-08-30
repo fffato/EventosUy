@@ -64,18 +64,18 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 	
 
-	public Map<String,DTEvento> ObtenerEventos(){ 
+	public Map<String,DTEvento> ObtenerEventos(){
 		ManejadorEvento m = ManejadorEvento.getInstance();
 		return m.Get() ;
 	}
 	
-	public Map<String,DTCategoria> ObtenerCategorias(){
+	public Map<String,DTCategoria> ObtenerCategorias(){ 
 		ManejadorCategoria m = ManejadorCategoria.getInstance();
 		return m.Get();
 	}
 
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
-		DTEdicionExtendido dtresu= null;
+		DTEdicionExtendido dtresu= null; 
 		
 		ManejadorEdicion me = ManejadorEdicion.getInstance();
 		DTEdicion dt = me.Obtener(nomEdicion);
