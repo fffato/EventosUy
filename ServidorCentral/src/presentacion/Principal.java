@@ -21,20 +21,13 @@ public class Principal {
     private RegistroAEdicionDeEvento regAEvento;
     private ControladorUsuario ICU;
 
-	private AltaDeUsuario altaUsuario;
-	private JDesktopPane escritorio;
-	private ModificarDatosUsuario modificar;
-	private AltaDeEvento altaEvento;
-	private AltaDeInstitucion altaInstitucion;
+    private AltaDeInstitucion altaInstitucion;
 	private AltaPatrocinio altaPatrocinio;
-	private RegistroAEdiciónDeEvento regAEvento;
 	private ConsultaPatrocinio consultaPatrocinio;
 	private AltaDeTipoDeRegistro altaTipoRegistro;
 	private ConsultaDeEvento consultaevent;
 	private ConsultaDeUsuario consultaDeUsuario;
-
-	private ControladorUsuario ICU;
-		
+	
 	private ControladorPatrocinioInstitucion ICPI;
 	
 	private ControladorEvento ICE;
@@ -46,35 +39,34 @@ public class Principal {
 		Principal miventana = new Principal();
 	}
 
-		public Principal() {/////ES EL MAIN
-			Factory fabrica= Factory.getInstance();		    
-			ctrlevent = Factory.getInstance().getControladorEventoImpl();
+	public Principal() {/////ES EL MAIN
+		Factory fabrica= Factory.getInstance();		    
+		ctrlevent = Factory.getInstance().getControladorEventoImpl();
 
-			ICU= fabrica.getControladorUsuario();
-			
-			ICPI = fabrica.getControladorPatrocinioInstitucion();    
-		    ICU= fabrica.getControladorUsuario();
-		    ICE= fabrica.getControladorEventoImpl();
-		    
-			initialice();			
-			altaUsuario = new AltaDeUsuario(ICU);
-			modificar = new ModificarDatosUsuario(ICU);
+		ICU= fabrica.getControladorUsuario();
+		
+		ICPI = fabrica.getControladorPatrocinioInstitucion();    
+	    ICU= fabrica.getControladorUsuario();
+	    ICE= fabrica.getControladorEventoImpl();
+	    
+		altaUsuario = new AltaDeUsuario(ICU);
+		modificar = new ModificarDatosUsuario(ICU);
 
-			altaInstitucion = new AltaDeInstitucion(ICPI);
-			altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
-			altaEvento = new AltaDeEvento(ctrlevent);
-			regAEvento = new RegistroAEdicionDeEvento();
+		altaInstitucion = new AltaDeInstitucion(ICPI);
+		altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
+		altaEvento = new AltaDeEvento(ctrlevent);
+		regAEvento = new RegistroAEdicionDeEvento();
 
-			consultaDeUsuario = new ConsultaDeUsuario(ICU);
+		consultaDeUsuario = new ConsultaDeUsuario(ICU);
 
-			regAEvento = new RegistroAEdiciónDeEvento();
-			consultaevent = new ConsultaDeEvento(ctrlevent);
-			altaTipoRegistro = new AltaDeTipoDeRegistro();
-			consultaPatrocinio = new ConsultaPatrocinio(ICPI,ctrlevent);
+		regAEvento = new RegistroAEdicionDeEvento();
+		consultaevent = new ConsultaDeEvento(ctrlevent);
+		altaTipoRegistro = new AltaDeTipoDeRegistro();
+		consultaPatrocinio = new ConsultaPatrocinio(ICPI,ctrlevent);
 
-			initialice();
-	
-		}
+		initialice();
+
+	}
 		private void initialice() {
 		
 		    javax.swing.SwingUtilities.invokeLater(()->{
@@ -216,5 +208,3 @@ public class Principal {
 		    
 		}
 	}
-
-
