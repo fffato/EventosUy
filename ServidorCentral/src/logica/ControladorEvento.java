@@ -3,6 +3,7 @@ import datatypes.DTCategoria;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Set;
 
@@ -11,7 +12,7 @@ import java.math.BigDecimal;
 
 
 import excepciones.NombreCategoriaExistenteException;
-
+import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 
 
@@ -42,6 +43,11 @@ public interface ControladorEvento {
     public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento();
     
     public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
+    
+    public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
+            String nombreEdicion, String sigla, String ciudad,
+            String pais, LocalDateTime inicio, LocalDateTime fin) throws NombreEdicionYaExiste;
 
 }
 
+;
