@@ -165,4 +165,38 @@ public class ManejadorUsuarioTest {
         assertTrue(nombres.contains("asist1"));
         assertTrue(nombres.contains("org1"));
     }
+    
+    @Test
+    public void testAgregarEdicionAOrganizador() {
+    	manejador.crearOrganizador("org1", "Juan", "j@gmail.com", "Descripcion", "www.j.com");
+    	manejador.agregarEdicionAOrganizador("org1", "Edicion1");
+    	Organizador org = manejador.getOrganizador("org1");
+    	assertTrue(org.getEdiciones().contains("Edicion1"));
+    	
+    }
+    @Test
+    public void testAgregarEdicionAOrganizadorInexistente() {
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            manejador.agregarEdicionAOrganizador("noExiste", "EdicionX");
+        });
+        assertTrue(ex.getMessage().contains("no es un organizador o no existe"));
+    }
+
+    @Test
+    public void testGetOrganizadorExistente() {
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+
+        Organizador org = manejador.getOrganizador("org1");
+        assertNotNull(org);
+        assertEquals("org1", org.getNickname());
+        assertEquals("Juan", org.getNombre());
+    }
+
+    @Test
+    public void testGetOrganizadorInexistente() {
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            manejador.getOrganizador("noExiste");
+        });
+        assertTrue(ex.getMessage().contains("no existe"));
+    }
 }
