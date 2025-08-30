@@ -45,7 +45,14 @@ public class DTTipoRegistro {
     }
     
     public String toString() {
-        return "DTTipoRegistro: " + nombre + ", id:" + id + ", edicion:" + nombreEdicion;
+        return new StringBuilder()
+            .append("TipoRegistro [#").append(id).append("]\n")
+            .append(" Nombre: ").append(nombre != null ? nombre : "N/A").append("\n")
+            .append(" Descripción: ").append(descripcion != null ? descripcion : "N/A").append("\n")
+            .append(" Costo: ").append(costo != null ? costo.toPlainString() : "N/A").append("\n")
+            .append(" Cupo: ").append(cupo).append("\n")
+            .append(" Edición: ").append(nombreEdicion != null ? nombreEdicion : "N/A")
+            .toString();
     }
     
     @Override
