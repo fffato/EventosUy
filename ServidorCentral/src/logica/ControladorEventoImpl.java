@@ -152,6 +152,6 @@ public class ControladorEventoImpl implements ControladorEvento {
         return manejadorEdicion.getTiposRegistroDeEdicion(nombreEdicion);
 
     }
-	
+    
 }
 

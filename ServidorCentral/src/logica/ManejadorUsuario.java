@@ -12,7 +12,7 @@ import java.lang.IllegalArgumentException;
 public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
-
+ 
     private ManejadorUsuario(){
         usuarios= new HashMap<>();
     }
