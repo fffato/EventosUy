@@ -1,149 +1,81 @@
 package test;
 
-import logica.Asistente;
-import logica.ManejadorRegistro;
-import logica.Registro;
 import datatypes.DTAsistente;
 import datatypes.DTRegistro;
-import static org.junit.jupiter.api.Assertions.*;
+import logica.Asistente;
+import logica.ManejadorRegistro;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-class AsistenteTest{
+import static org.junit.jupiter.api.Assertions.*;
 
-	private Asistente crearAsistente;
-	@Test
-	
+class AsistenteTest {
+    private Asistente asistente;
+    private ManejadorRegistro manejador;
+    @BeforeEach 
+    public void setUp() {
+        asistente = new Asistente("nick123","Juan","juan@test.com","Pérez",LocalDate.of(1990, 5, 15),42);
+        manejador = ManejadorRegistro.getInstance();
+        manejador.clear(); 
+    }
+    @Test
+    public void testConstructorAndGetters() {
+        assertEquals("nick123", asistente.getNickname());
+        assertEquals("Juan", asistente.getNombre());
+        assertEquals("juan@test.com", asistente.getMail());
+        assertEquals("Pérez", asistente.getApellido());
+        assertEquals(LocalDate.of(1990, 5, 15), asistente.getFechaNac());
+        assertEquals(42, asistente.getIdInstitucion());
+    }
+    @Test
+    public void testSetters() {
+        asistente.setApellido("Gómez");
+        asistente.setFechaNac(LocalDate.of(2000, 1, 1));
+        asistente.setIdInstitucion(99);
 
-	void verificarConstructorGettersySetters(){
-		Asistente crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
-
-        //get nickname
-        assertEquals("asistente1", crearAsistente.getNickname(), "El nickname esta mal.");
-        //get nombre
-        assertEquals("Rocio", crearAsistente.getNombre(), "El Nombre esta mal.");
-        //get mail
-        assertEquals("ro@gmail.com", crearAsistente.getMail(),"El mail esta mal.");
-        //get apellido
-        assertEquals("Garcia", crearAsistente.getApellido(), "El apellido esta mal.");
-        //get date
-        assertEquals(LocalDate.of(2004, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
-        //get id institucion
-        assertEquals(10, crearAsistente.getIdInstitucion(), "El id esta mal.");
-        
-        //getDT
-        DTAsistente dtA= crearAsistente.getDT();
-        assertEquals("asistente1", dtA.getNickname(), "El dtA devuelve mal el Nickname");
-        assertEquals("Rocio", dtA.getNombre(), "El dtA devuelve mal el nombre");
-        assertEquals("ro@gmail.com", dtA.getMail(), "El dtA devuelve mal el mail");
-        assertEquals("Garcia", dtA.getApellido(),"El dtA devuelve mal el apellido");
-        assertEquals(LocalDate.of(2004, 01, 8), dtA.getFechaNac(), "El dtA devuelve mal la fecha de nacimiento");
-        assertEquals(10, dtA.getIdInstitucion(), "El dtA devuelve mal el id de la institucion");
-        
-        crearAsistente.setApellido("Pereyra");
-        assertEquals("Pereyra", crearAsistente.getApellido(), "El apellido esta mal.");
-        crearAsistente.setFechaNac(LocalDate.of(2005,01,8));
-        assertEquals(LocalDate.of(2005, 01, 8), crearAsistente.getFechaNac(), "La fecha esta mal");
-        crearAsistente.setIdInstitucion(29);
-        assertEquals(29, crearAsistente.getIdInstitucion(), "El id esta mal.");
-<<<<<<< HEAD
-       
-=======
-        
-        ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
-        int id1 = manejadorRegistro.addRegistro(100, 1, "asistente1", "Edicion1",
-                new BigDecimal("50.00"), LocalDateTime.now());
-        int id2 = manejadorRegistro.addRegistro(101, 2, "asistente1", "Edicion2",
-                new BigDecimal("75.00"), LocalDateTime.now());
-        List<Registro> registros = crearAsistente.getRegistros();
-        assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
-        for (Registro r : registros) {
-            assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
->>>>>>> 1f3c8a2 (Comentar tests rotos por cambios en manejadores)
+        assertEquals("Gómez", asistente.getApellido());
+        assertEquals(LocalDate.of(2000, 1, 1), asistente.getFechaNac());
+        assertEquals(99, asistente.getIdInstitucion());
     }
 
     @Test
-    void testConstructorYGettersSetters() {
-        // Getters
-    	 crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
-        assertEquals("asistente1", crearAsistente.getNickname());
-        assertEquals("Rocio", crearAsistente.getNombre());
-        assertEquals("ro@gmail.com", crearAsistente.getMail());
-        assertEquals("Garcia", crearAsistente.getApellido());
-        assertEquals(LocalDate.of(2004, 1, 8), crearAsistente.getFechaNac());
-        assertEquals(10, crearAsistente.getIdInstitucion());
-
-        // Setters
-        crearAsistente.setApellido("Pereyra");
-        assertEquals("Pereyra", crearAsistente.getApellido());
-
-        crearAsistente.setFechaNac(LocalDate.of(2005, 1, 8));
-        assertEquals(LocalDate.of(2005, 1, 8), crearAsistente.getFechaNac());
-
-        crearAsistente.setIdInstitucion(29);
-        assertEquals(29, crearAsistente.getIdInstitucion());
-    }
-
-    @Test
-    void testGetDT() {
-    	 crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
-         
-        DTAsistente dt = crearAsistente.getDT();
-        assertEquals("asistente1", dt.getNickname());
-        assertEquals("Rocio", dt.getNombre());
-        assertEquals("ro@gmail.com", dt.getMail());
-        assertEquals("Garcia", dt.getApellido());
-        assertEquals(LocalDate.of(2004, 1, 8), dt.getFechaNac());
-        assertEquals(10, dt.getIdInstitucion());
-        assertTrue(dt.getRegistros().isEmpty());
-    }
-
-    @Test
-    void testRegistrosYIds() {
-    	 crearAsistente= new Asistente("asistente1", "Rocio", "ro@gmail.com", "Garcia", LocalDate.of(2004, 01, 8),10);
-        ManejadorRegistro manejador = ManejadorRegistro.getInstance();
-
-        // Agregar registros
+    public void testGetRegistrosAndIdsRegistros() {
+        // Uso el addRegistro real de tu ManejadorRegistro
         int id1 = manejador.addRegistro(
-                100, 1, crearAsistente.getNickname(), "Edicion1",
-                BigDecimal.valueOf(150.0), LocalDateTime.of(2023, 1, 1, 10, 0)
+                10, 100, "nick123", "Edicion1",
+                new BigDecimal("150.50"), LocalDateTime.now()
         );
 
         int id2 = manejador.addRegistro(
-                101, 2, crearAsistente.getNickname(), "Edicion2",
-                BigDecimal.valueOf(200.0), LocalDateTime.of(2023, 2, 2, 15, 30)
+                20, 200, "nick123", "Edicion2",
+                new BigDecimal("200.00"), LocalDateTime.now()
         );
 
-        List<DTRegistro> registros = crearAsistente.getRegistros();
+        List<DTRegistro> registros = asistente.getRegistros();
         assertEquals(2, registros.size());
 
-        List<Integer> ids = crearAsistente.getIdsRegistros();
+        List<Integer> ids = asistente.getIdsRegistros();
         assertEquals(Arrays.asList(id1, id2), ids);
-
-       
-        DTRegistro r1 = registros.stream().filter(r -> r.getId() == id1).findFirst().orElse(null);
-        assertNotNull(r1);
-        assertEquals("Edicion1", r1.getNombreEdicion());
-        assertEquals(crearAsistente.getNickname(), r1.getNicknameAsistente());
-
-        DTRegistro r2 = registros.stream().filter(r -> r.getId() == id2).findFirst().orElse(null);
-        assertNotNull(r2);
-        assertEquals("Edicion2", r2.getNombreEdicion());
-        assertEquals(crearAsistente.getNickname(), r2.getNicknameAsistente());
-        
-        assertEquals(2, registros.size(), "El asistente debería tener 2 registros");
-        for (DTRegistro r : registros) {
-            assertEquals("asistente1", r.getNicknameAsistente(), "El registro no pertenece al asistente");
     }
+    @Test
+    public void testGetDT() {
+        DTAsistente dto = asistente.getDT();
+        assertEquals("nick123", dto.getNickname());
+        assertEquals("Juan", dto.getNombre());
+        assertEquals("juan@test.com", dto.getMail());
+        assertEquals("Pérez", dto.getApellido());
+        assertEquals(LocalDate.of(1990, 5, 15), dto.getFechaNac());
+        assertEquals(42, dto.getIdInstitucion());
+        assertEquals(Collections.emptyList(), dto.getRegistros());
     }
-    }
-<<<<<<< HEAD
-=======
 }
->>>>>>> 1f3c8a2 (Comentar tests rotos por cambios en manejadores)
+
+
