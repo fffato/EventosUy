@@ -21,5 +21,4 @@ public interface ControladorUsuario {
 		 DTUsuario Leer(String nickname) ;
 		 void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, Integer idInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion ;
 		 void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion;	
-	}
-
+}

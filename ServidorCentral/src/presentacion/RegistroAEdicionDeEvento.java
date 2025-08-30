@@ -7,6 +7,8 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
@@ -172,10 +174,12 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     public void btnAceptarAction() {
     	String nicknameAsistente = ((DTAsistente) this.comboAsistentes.getSelectedItem()).getNickname();
     	try {
-			this.controlador.AltaRegistroAEvento(this.comboAsistentes.getSelectedItem(), TOOL_TIP_TEXT_KEY, WIDTH);
+			this.controlador.AltaRegistroAEvento(nicknameAsistente, TOOL_TIP_TEXT_KEY, WIDTH);
 			JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente","Alta de evento",JOptionPane.INFORMATION_MESSAGE);
 
-		}catch(NombreEventoExistenteException ex) {
+		}catch(NoHayCuposTipoRegistroException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
+		}catch(AsistenteYaEstaRegistradoException ex) {
 			JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
 		}
 

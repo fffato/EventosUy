@@ -10,6 +10,7 @@ import java.util.List;
 import java.time.LocalDate;
 import java.lang.IllegalArgumentException;
 
+
 public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
@@ -142,6 +143,5 @@ public class ManejadorUsuario {
 
         return asistentes;
     }
-
 }
 

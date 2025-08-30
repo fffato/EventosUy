@@ -34,6 +34,7 @@ import datatypes.DTRegistro;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.AsistenteYaEstaRegistradoException;
 
+
 public class ControladorEventoImpl implements ControladorEvento {
 
 	public ControladorEventoImpl() {}
@@ -142,7 +143,7 @@ public class ControladorEventoImpl implements ControladorEvento {
     }
 	
 	public boolean existeEvento() { return true;} //prueba para los merge)
-    
+	
     public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro) 
             throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
         int NO_PATROCINIO = -1;
@@ -190,6 +191,4 @@ public class ControladorEventoImpl implements ControladorEvento {
 
         return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, ManejadorTipoRegistro.getInstance().getTodos());
     }
-
 }
-

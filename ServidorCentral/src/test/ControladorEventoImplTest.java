@@ -341,4 +341,3 @@ public class ControladorEventoImplTest {
         assertEquals(tipoId, reg.getIdTipoRegistro());
     }
 }
-

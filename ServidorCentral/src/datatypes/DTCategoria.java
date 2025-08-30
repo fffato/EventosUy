@@ -43,3 +43,4 @@ public class DTCategoria {
 	    return Objects.hash(nombre, eventos);
 	}
 }
+
