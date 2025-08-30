@@ -26,7 +26,7 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	}
 
 	public void AltaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel, BigDecimal aporte,
-	        int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas, String codigoPatrocinio)
+	        int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas, String codigoPatrocinio,String nombreInstitucion)
 	        throws CostoExcedidoException, PatrocinioYaExiste {
 
 	    if (ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion) != null) {
@@ -47,7 +47,7 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 
 	    ManejadorPatrocinio.getInstance().addPatrocinio(
 	        idInstitucion, nombreEdicion, aporte, codigoPatrocinio,
-	        fecha, cantidadEntradasPatrocinadas, nivel
+	        fecha, cantidadEntradasPatrocinadas, nivel, nombreInstitucion
 	    );
 	}
 	public DTPatrocinio ObtenerDetalles(int idInstitucion,String nombreEdicion) {

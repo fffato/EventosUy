@@ -19,6 +19,8 @@ class PatrocinioTest {
         LocalDate fecha = LocalDate.of(2025, 8, 23);
         int maxEntradas = 50;
         NivelPatrocinio nivel = NivelPatrocinio.PLATA; 
+        String nombreInstitucion = "UDELAR";
+        
         Patrocinio p = new Patrocinio(
                 1,
                 100,
@@ -27,7 +29,8 @@ class PatrocinioTest {
                 "PROMO2025",
                 fecha,
                 maxEntradas,
-                nivel
+                nivel,
+                nombreInstitucion
         );
 
         assertEquals(1, p.getId());
@@ -38,6 +41,7 @@ class PatrocinioTest {
         assertEquals(fecha, p.getFecha());
         assertEquals(maxEntradas, p.getMaxEntradasPatrocinadas());
         assertEquals(nivel, p.getNivel());
+        assertEquals(nombreInstitucion, p.getNombreInstitucion());
     }
 
     @Test
@@ -52,6 +56,7 @@ class PatrocinioTest {
         p.setFecha(fecha);
         p.setMaxEntradasPatrocinadas(100);
         p.setNivel(NivelPatrocinio.ORO);
+        p.setNombreInstitucion("ORT");
 
         assertEquals(200, p.getIdInstitucion());
         assertEquals("TestEdition", p.getNombreEdicion());
@@ -60,13 +65,16 @@ class PatrocinioTest {
         assertEquals(fecha, p.getFecha());
         assertEquals(100, p.getMaxEntradasPatrocinadas());
         assertEquals(NivelPatrocinio.ORO, p.getNivel());
+        assertEquals("ORT", p.getNombreInstitucion());
     }
     
     @Test
     void testGetDt() {
         LocalDate fecha = LocalDate.of(2025, 8, 23);
-        int maxentradas = 50;
+        int maxEntradas = 50;
         NivelPatrocinio nivel = NivelPatrocinio.PLATA; 
+        String nombreInstitucion = "FING";
+        
         Patrocinio p = new Patrocinio(
                 1,
                 100,
@@ -74,8 +82,9 @@ class PatrocinioTest {
                 new BigDecimal("1500.50"),
                 "promo2025",
                 fecha,
-                maxentradas,
-                nivel
+                maxEntradas,
+                nivel,
+                nombreInstitucion
         );
 
         DTPatrocinio dt = p.getDt();
@@ -88,7 +97,6 @@ class PatrocinioTest {
         assertEquals(dt.getFecha(), p.getFecha());
         assertEquals(dt.getMaxEntradasPatrocinadas(), p.getMaxEntradasPatrocinadas());
         assertEquals(dt.getNivel(), p.getNivel());
+        assertEquals(dt.getNombreInstitucion(), p.getNombreInstitucion()); 
     }
-
 }
-

@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 public class Patrocinio {
     private int id;
     private int idInstitucion;
+    private String nombreInstitucion;
     private String nombreEdicion;
     private BigDecimal aporte;
     private String codigoPromocional;
@@ -21,7 +22,7 @@ public class Patrocinio {
 
     public Patrocinio(int id, int idInstitucion, String nombreEdicion, BigDecimal aporte,
                       String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
-                      NivelPatrocinio nivel) {
+                      NivelPatrocinio nivel,String nombreInstitucion) {
         this.id = id;
         this.idInstitucion = idInstitucion;
         this.nombreEdicion = nombreEdicion;
@@ -30,6 +31,7 @@ public class Patrocinio {
         this.fecha = fecha;
         this.maxEntradasPatrocinadas = maxEntradasPatrocinadas;
         this.nivel = nivel;
+        this.nombreInstitucion = nombreInstitucion;
     }
 
     public int getId() {
@@ -39,9 +41,14 @@ public class Patrocinio {
     public int getIdInstitucion() {
         return idInstitucion;
     }
-
+    public String getNombreInstitucion() {
+    	return nombreInstitucion;
+    }
     public void setIdInstitucion(int idInstitucion) {
         this.idInstitucion = idInstitucion;
+    }
+    public void setNombreInstitucion(String nombre) {
+    	this.nombreInstitucion=nombre;
     }
 
     public String getNombreEdicion() {
@@ -97,7 +104,7 @@ public class Patrocinio {
             id, idInstitucion,
             nombreEdicion, aporte,
             codigoPromocional, fecha,
-            maxEntradasPatrocinadas, nivel
+            maxEntradasPatrocinadas, nivel,nombreInstitucion
         );
     }
 }

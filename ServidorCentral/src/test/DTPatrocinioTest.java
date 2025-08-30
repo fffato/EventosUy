@@ -11,11 +11,14 @@ import datatypes.DTPatrocinio;
 import datatypes.NivelPatrocinio;
 
 public class DTPatrocinioTest {
-	@Test
-	void testGetters() {
+
+    @Test
+    void testGetters() {
         LocalDate fecha = LocalDate.of(2025, 8, 23);
         int maxEntradas = 50;
         NivelPatrocinio nivel = NivelPatrocinio.PLATA; 
+        String nombreInstitucion = "UDELAR";
+
         DTPatrocinio dt = new DTPatrocinio(
                 1,
                 100,
@@ -24,18 +27,18 @@ public class DTPatrocinioTest {
                 "PROMO2025",
                 fecha,
                 maxEntradas,
-                nivel
+                nivel,
+                nombreInstitucion
         );
 
-        assertEquals(dt.getId(), 1);
-        assertEquals(dt.getIdInstitucion(), 100);
-        assertEquals(dt.getNombreEdicion(), "Edicion2025");
-        assertEquals(dt.getAporte(), new BigDecimal("1500.50"));
-        assertEquals(dt.getCodigoPromocional(), "PROMO2025");
-        assertEquals(dt.getFecha(), fecha);
-        assertEquals(dt.getMaxEntradasPatrocinadas(), maxEntradas);
-        assertEquals(dt.getNivel(), nivel);
-
-	}
+        assertEquals(1, dt.getId());
+        assertEquals(100, dt.getIdInstitucion());
+        assertEquals("Edicion2025", dt.getNombreEdicion());
+        assertEquals(new BigDecimal("1500.50"), dt.getAporte());
+        assertEquals("PROMO2025", dt.getCodigoPromocional());
+        assertEquals(fecha, dt.getFecha());
+        assertEquals(maxEntradas, dt.getMaxEntradasPatrocinadas());
+        assertEquals(nivel, dt.getNivel());
+        assertEquals(nombreInstitucion, dt.getNombreInstitucion());
+    }
 }
-

@@ -18,6 +18,7 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	private ManejadorUsuario manejador;
 	private ManejadorRegistro manejadorRegistro;
+	private ManejadorInstitucion manejadorInstitucion;
 	public ControladorUsuarioImpl() {
 		
 	}
@@ -103,6 +104,10 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 			
 			return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
 		}
+	public boolean existeInstitucion(int idInstitucion) {
+		 manejadorInstitucion= ManejadorInstitucion.getInstance();
+		 return manejadorInstitucion.Existe(idInstitucion);
+	}
 	}
 	
 
