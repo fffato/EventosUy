@@ -1,0 +1,156 @@
+package presentacion;
+
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+
+import javax.swing.JComboBox;
+import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+
+import datatypes.DTAsistente;
+import datatypes.DTRegistro;
+import datatypes.DTUsuario;
+import logica.ControladorUsuario;
+
+@SuppressWarnings("serial")
+public class ConsultaDeRegistro extends JInternalFrame{
+	private ControladorUsuario ctrluser;
+	private JComboBox<DTUsuario> comboUsuarios;
+	private JComboBox<DTRegistro> comboRegistros;
+	private JLabel lblUsuarios;
+	private JLabel lblRegistros;
+	private JLabel lblinfoReg;
+	private JTextArea areaInfoReg;
+	private JScrollPane scrollarea;
+	
+	
+	public ConsultaDeRegistro(ControladorUsuario ctrlu) {
+		ctrluser = ctrlu;
+		setTitle("Consulta de registro");
+		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
+        setClosable(true);
+        setMaximizable(true);
+		setSize(350, 250);
+		JPanel panel = new JPanel(new GridBagLayout());
+		GridBagConstraints gridC = new GridBagConstraints();
+		gridC.weightx = 1.0;
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		gridC.anchor = GridBagConstraints.NORTH;
+		gridC.insets = new Insets(5, 5, 5, 5);
+		
+		lblUsuarios = new JLabel("Usuarios:");
+		gridC.gridy = 0;
+		gridC.gridwidth = 2;
+		
+		panel.add(lblUsuarios,gridC);
+		
+		comboUsuarios = new JComboBox<DTUsuario>();
+		Map<String,DTUsuario> users = ctrluser.Listar();
+		for(DTUsuario user: users.values()) {
+			comboUsuarios.addItem(user);
+		}
+		
+		comboUsuarios.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				InicializarRegistros(e);
+				
+			}
+		});
+		gridC.gridy=1;
+		gridC.gridwidth=2;
+		panel.add(comboUsuarios,gridC);
+		
+		
+
+		lblRegistros = new JLabel("Registros del usuario: ");
+		gridC.gridy =2;
+		gridC.gridwidth = 2;
+		panel.add(lblRegistros,gridC);
+		
+		comboRegistros = new JComboBox<DTRegistro>();
+		gridC.gridy=3;
+		gridC.weightx = 1.0;
+		gridC.gridwidth=2;
+		panel.add(comboRegistros,gridC);
+		
+		areaInfoReg = new JTextArea(4,10);
+		areaInfoReg.setEditable(false);
+		gridC.fill = GridBagConstraints.HORIZONTAL;
+		
+		areaInfoReg .setLineWrap(true);       // que el texto haga wrap
+		areaInfoReg .setWrapStyleWord(true);
+		areaInfoReg .setEditable(false);
+
+		
+		JScrollPane scrollarea = new JScrollPane(areaInfoReg );
+
+		// 3. GridBagConstraints para que ocupe espacio
+		GridBagConstraints gridd = new GridBagConstraints();
+		gridd.insets = new Insets(5,5,5,5);
+		gridd.gridy = 4;
+		gridd.gridwidth = 2;
+		gridd.weightx = 1.0;
+		gridd.weighty = 0.75;
+		gridd.fill = GridBagConstraints.BOTH;
+		panel.add(areaInfoReg, gridd);
+	
+		
+		add(panel);
+		setVisible(true);
+		
+	}
+	
+	private void InicializarRegistros(ActionEvent e) {
+		DTUsuario seleccionado = (DTUsuario)comboUsuarios.getSelectedItem();
+		if(seleccionado instanceof DTAsistente) {
+			List<DTRegistro> regs = ctrluser.getRegistrosAsistente(seleccionado.getNickname());
+			if(!regs.isEmpty()) {
+				for(DTRegistro reg: regs) {
+					comboRegistros.addItem(reg);
+				}
+				
+				comboRegistros.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent ev) {
+						MostrarInfoRegistro(ev);
+					}
+				});
+				
+				
+				
+			}else {
+				JOptionPane.showMessageDialog(this,"El asistente no tiene registros asociados","Consulta de registro",JOptionPane.INFORMATION_MESSAGE);
+				
+			}
+			
+			
+		}else {
+			JOptionPane.showMessageDialog(this,"El usuario es un organizador y no tiene registros asociados","Consulta de registro",JOptionPane.INFORMATION_MESSAGE);
+		}
+		
+	}
+	private void MostrarInfoRegistro(ActionEvent ev) {
+		DTRegistro select = (DTRegistro) comboRegistros.getSelectedItem();
+		StringBuilder sb = new StringBuilder();
+		sb.append(" Detalles del registo a: ").append(select.getNombreEdicion()).append("\n");
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+		sb.append(" Fecha : ").append(select.getFecha().format(formatter)).append("\n");
+		sb.append(" Costo : ").append(select.getCosto()).append("\n");
+		sb.append(" Tipo: ").append(select.getIdTipoRegistro());
+		
+	
+		areaInfoReg.setText(sb.toString());
+		
+	}
+	
+	
+}
