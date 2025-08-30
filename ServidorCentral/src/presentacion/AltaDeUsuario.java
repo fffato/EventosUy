@@ -39,6 +39,7 @@ public class AltaDeUsuario extends JInternalFrame {
 	private JTextField txtWeb;
 	private Integer institucion;
 	private JLabel labelInstitucion;
+	private LocalDate fechaNac;
     public AltaDeUsuario(ControladorUsuario ICU) {
         super("Alta de Usuario", true, true, true);
         setSize(500, 400);
@@ -109,7 +110,7 @@ public class AltaDeUsuario extends JInternalFrame {
         panelAsistente.add(chkInstitucion);
         txtInstitucion = new JTextField(15);
         //txtInstitucion.setEnabled(false);
-        labelInstitucion= new JLabel("Id institución:");
+        labelInstitucion= new JLabel("Nombre institución:");
         panelAsistente.add(labelInstitucion);
         panelAsistente.add(txtInstitucion);
         txtInstitucion.setVisible(false);
@@ -206,36 +207,30 @@ public class AltaDeUsuario extends JInternalFrame {
     		    	return;
     		    }
     		    try {
-    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+    		     fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
     		    }
     		    catch(Exception ex) {
     		    	JOptionPane.showMessageDialog(this, "La fecha ingresada no tiene un formato valido. Debe tener este formato:  (dd/MM/yyyy.)", "Error", JOptionPane.ERROR_MESSAGE);
     		    	return;
     		    } institucion= -1;
     		    if (chkInstitucion.isSelected()) {
-    		    	if (txtInstitucion.getText().isEmpty()) {
-    		    		JOptionPane.showMessageDialog(this,"Debe ingresar el id de la institucion","Error", JOptionPane.ERROR_MESSAGE);
-    		    		return;
-    		    	}
-    		    	else {
-    		    	try {
-    		    		institucion= Integer.parseInt(txtInstitucion.getText());
-    		    		if(!controlador.existeInstitucion(institucion)) {
-    		    			JOptionPane.showMessageDialog(this, "No existe una institución con ese ID.", "Error", JOptionPane.ERROR_MESSAGE);
+    		        if (txtInstitucion.getText().isEmpty()) {
+    		            JOptionPane.showMessageDialog(this,"Debe ingresar el nombre de la institución","Error", JOptionPane.ERROR_MESSAGE);
+    		            return;
+    		        } else {
+    		            String nombreInstitucion = txtInstitucion.getText();
+    		            if(!controlador.existeInstitucion(nombreInstitucion)) {
+    		                JOptionPane.showMessageDialog(this, "No existe una institución con ese nombre.", "Error", JOptionPane.ERROR_MESSAGE);
     		                return;
-    		    		}
-    		    	}
-    		    	catch(NumberFormatException ex) {
-    		    		JOptionPane.showMessageDialog(this, "Debe ingresar un número válido en institución.", "Error", JOptionPane.ERROR_MESSAGE);
-    		    	    return;
-    		    	}
-    		    	}
-    		    	}
-    		  
-    		    LocalDate fechaNac= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-    		   
-    		    	
-    		    controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, institucion);
+    		            }
+    		            // ahora guardamos el nombre de la institución
+    		            controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, nombreInstitucion);
+    		        }
+    		    } else {
+    		        // si no pertenece a institución, mandamos null o string vacío
+    		        controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, null);
+    		    
+    		}
     		}
     		else if(botonOrganizador.isSelected()) {
     			String descripcion= txtDescripcion.getText();
