@@ -4,8 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
 import datatypes.DTPatrocinio;
 import datatypes.DTInstitucion;
@@ -27,9 +27,12 @@ public class ConsultaPatrocinio extends JInternalFrame {
     private JTextField tfMaxEntradas;
     private JTextField tfFecha;
 
+    private ControladorPatrocinioInstitucion ICPI;
 
-    public ConsultaPatrocinio(ControladorPatrocinioInstitucion ICPI, ControladorEvento ICE) {
+    public ConsultaPatrocinio(ControladorPatrocinioInstitucion ICPI) {
         super("Consulta de Patrocinio", true, true, true);
+        this.ICPI = ICPI;
+
         setSize(700, 500);
         setLayout(new BorderLayout());
 
@@ -37,8 +40,8 @@ public class ConsultaPatrocinio extends JInternalFrame {
 
         panelSeleccion.add(new JLabel("Evento:"));
         cbEventos = new JComboBox<>();
-        List<String> eventos = new ArrayList<>(ICE.listarEventos());
-        for (String evento : eventos) cbEventos.addItem(evento);
+        Map<String, List<String>> eventosYEdiciones = ICPI.listarEventosYEdiciones();
+        for (String evento : eventosYEdiciones.keySet()) cbEventos.addItem(evento);
         panelSeleccion.add(cbEventos);
 
         panelSeleccion.add(new JLabel("Edición:"));
@@ -51,7 +54,6 @@ public class ConsultaPatrocinio extends JInternalFrame {
 
         add(panelSeleccion, BorderLayout.NORTH);
 
-        
         JPanel panelDetalle = new JPanel(new GridLayout(0, 2, 10, 10));
         tfInstitucion = new JTextField(20); tfInstitucion.setEditable(false);
         tfEdicion = new JTextField(20); tfEdicion.setEditable(false);
@@ -83,8 +85,10 @@ public class ConsultaPatrocinio extends JInternalFrame {
             cbPatrocinios.removeAllItems();
             limpiarCampos();
             if (eventoSeleccionado != null) {
-                List<String> ediciones = new ArrayList<>(ICE.obtenerEdiciones(eventoSeleccionado));
-                for (String ed : ediciones) cbEdiciones.addItem(ed);
+                List<String> ediciones = eventosYEdiciones.get(eventoSeleccionado);
+                if (ediciones != null) {
+                    for (String ed : ediciones) cbEdiciones.addItem(ed);
+                }
             }
         });
 

@@ -56,11 +56,11 @@ public class Principal {
 			modificar = new ModificarDatosUsuario(ICU);
 			
 			altaInstitucion = new AltaDeInstitucion(ICPI);
-			altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);		
+			altaPatrocinio = new AltaPatrocinio(ICPI);		
 			altaEvento = new AltaDeEvento(ctrlevent);
 			consultaDeUsuario = new ConsultaDeUsuario(ICU);
 			regAEvento = new RegistroAEdiciónDeEvento();
-			consultaPatrocinio = new ConsultaPatrocinio(ICPI,ctrlevent);
+			consultaPatrocinio = new ConsultaPatrocinio(ICPI);
 			altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
 			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
 
@@ -105,7 +105,7 @@ public class Principal {
 			JMenuItem itemAltaPatrocinio = new JMenuItem("Alta de Patrocinio");
 				itemAltaPatrocinio.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent e) {
-					altaPatrocinio = new AltaPatrocinio(ICPI,ctrlevent);
+					altaPatrocinio = new AltaPatrocinio(ICPI);
 					escritorio.add(altaPatrocinio);
 					altaPatrocinio.setVisible(true);
 					
@@ -115,7 +115,7 @@ public class Principal {
 				JMenuItem itemConsultaPatrocinio = new JMenuItem("Consulta de Patrocinio");
 				itemConsultaPatrocinio.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent e) {
-					consultaPatrocinio = new ConsultaPatrocinio(ICPI,ctrlevent);
+					consultaPatrocinio = new ConsultaPatrocinio(ICPI);
 					escritorio.add(consultaPatrocinio);
 					consultaPatrocinio.setVisible(true);
 					
