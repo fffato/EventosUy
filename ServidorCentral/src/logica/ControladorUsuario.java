@@ -17,6 +17,7 @@ public interface ControladorUsuario {
 	     DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion);
 	 	 DTRegistro getRegistrobyId(Integer idReg) ;
 		 List<String> ListarIds();
+		 boolean existeInstitucion(int idInstitucion);
 		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
 		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
 		 DTUsuario Leer(String nickname) ;
