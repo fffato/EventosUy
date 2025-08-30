@@ -14,16 +14,22 @@ import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.NivelPatrocinio;
+import excepciones.NombreEdicionYaExiste;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import logica.ControladorEvento;
-
+import logica.ManejadorEvento;
+import logica.ManejadorUsuario;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.Set;
 
 import javax.swing.JComboBox;
 
@@ -50,6 +56,27 @@ public class ConsultaDeEvento extends JInternalFrame {
 	
 	public ConsultaDeEvento(ControladorEvento ctrlE) {
 		ctrlEvent = ctrlE;
+		ManejadorEvento.getInstance().Crear(
+	            "Evento2025", "Un evento que sucede en 2025.",
+	            "E", LocalDate.now(), Set.of("Tecnologia")
+	        );
+		
+		ManejadorUsuario.getInstance().crearOrganizador("organizador", "Orgo", "desc", "mail", "web.com");
+	        try {
+	            ctrlEvent.AltaDeEdicion("Evento2025", "organizador", "edicion evento2025", "E2025", "MVD", "UY", LocalDateTime.now(), LocalDateTime.now().plusHours(4));
+	        } catch (NombreEdicionYaExiste e) {
+	            e.printStackTrace();
+	        }
+	        try {
+	            ctrlEvent.AltaDeTipoDeRegistro("VIP", "Las personas VIP.", new BigDecimal("467.5"), 10, "edicion evento2025");
+	        } catch (NombreTipoDeRegistroParaEdicionExistenteException e) {
+	            e.printStackTrace();
+	        }
+	        
+	        
+	        
+	      
+	        
 		setTitle("Consulta de evento");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);

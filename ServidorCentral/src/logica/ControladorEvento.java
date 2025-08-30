@@ -5,6 +5,7 @@ import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.List;
 import java.util.Set;
@@ -14,7 +15,7 @@ import java.math.BigDecimal;
 
 
 import excepciones.NombreCategoriaExistenteException;
-
+import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 
 
@@ -36,6 +37,10 @@ public interface ControladorEvento {
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
+	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
+            String nombreEdicion, String sigla, String ciudad,
+            String pais, LocalDateTime inicio, LocalDateTime fin)
+            throws NombreEdicionYaExiste ;
 
 }
 
