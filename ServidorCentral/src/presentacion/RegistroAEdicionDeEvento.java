@@ -125,6 +125,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         panel.add(comboAsistentes, gbcComboAsistentes);
 
         btnAceptar = new JButton("Aceptar");
+        btnAceptar.addActionListener(this);
         GridBagConstraints gbcBtnAceptar = new GridBagConstraints();
         gbcBtnAceptar.gridx = 0;
         gbcBtnAceptar.gridy = 6;
@@ -132,6 +133,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         panel.add(btnAceptar, gbcBtnAceptar);
 
         btnCancelar = new JButton("Cancelar");
+        btnCancelar.addActionListener(this);
         GridBagConstraints gbcBtnCancelar = new GridBagConstraints();
         gbcBtnCancelar.gridx = 1;
         gbcBtnCancelar.gridy = 6;
@@ -148,6 +150,12 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	
     	if (e.getSource() ==  this.comboEdiciones)
     		comboEdicionesAction();    	
+    	
+    	if (e.getSource() == this.btnAceptar)
+    		btnAceptarAction();
+    	
+    	if (e.getSource() == this.btnCancelar)
+    		btnCancelarAction();
     }
     
     private void comboEventosAction() {
@@ -162,7 +170,6 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	DTEdicion edicionSeleccionada = (DTEdicion) this.comboEdiciones.getSelectedItem();
     	for (int idTipoRegistro : edicionSeleccionada.getTiposRegistro()) {
     		this.comboTiposRegistro.addItem(this.datos.getTiposDeRegistro().get(idTipoRegistro));
-        	System.out.println("Hola mundo!");
     	}
 
     	
@@ -188,6 +195,10 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
 		}catch(AsistenteYaEstaRegistradoException ex) {
 			JOptionPane.showMessageDialog(this, ex.getMessage(), "Registro a edicion de evento", JOptionPane.ERROR_MESSAGE);
 		}
+    }
+    
+    public void btnCancelarAction() {
+    	dispose();
     }
 
     public JButton getBtnAceptar() { return btnAceptar; }
