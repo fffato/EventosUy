@@ -4,7 +4,6 @@ import logica.*;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTRegistro;
 import datatypes.DTUsuario;
-import datatypes.DTTipoRegistro;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 
@@ -22,17 +21,34 @@ import static org.junit.jupiter.api.Assertions.*;
 class ControladorUsuarioImplTest {
 
     private ControladorUsuarioImpl controlador;
-    private ManejadorUsuario manejador;
+
+    // Manejadores para acceso directo
+    private ManejadorUsuario manejadorU;
     private ManejadorInstitucion manejadorI;
+    private ManejadorRegistro manejadorR;
+    private ManejadorEdicion manejadorE;
+    private ManejadorTipoRegistro manejadorT;
+    private ManejadorPatrocinio manejadorP;
 
     @BeforeEach
     void setUp() {
         controlador = new ControladorUsuarioImpl();
-        manejador = ManejadorUsuario.getInstance();
+
+        // Instanciar manejadores
+        manejadorU = ManejadorUsuario.getInstance();
         manejadorI = ManejadorInstitucion.getInstance();
-        manejador.reset();
-        manejadorI.Obtener().clear();
-        manejadorI.reiniciarContador();
+        manejadorR = ManejadorRegistro.getInstance();
+        manejadorE = ManejadorEdicion.getInstance();
+        manejadorT = ManejadorTipoRegistro.getInstance();
+        manejadorP = ManejadorPatrocinio.getInstance();
+
+        // Resetear todos antes de cada test
+        manejadorU.reset();
+        manejadorI.reset();
+        manejadorR.reset();
+        manejadorE.clear();
+        manejadorT.reset();
+        manejadorP.clear();
     }
 
     @Test
@@ -178,8 +194,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testGetRegistrosAsistenteConRegistros() {
-        ManejadorRegistro mReg = ManejadorRegistro.getInstance();
-        mReg.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
+        int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
                 LocalDateTime.of(2000, 12, 5, 10, 30, 15));
 
         List<DTRegistro> reg = controlador.getRegistrosAsistente("holaNombre");
@@ -195,8 +210,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testGetRegistroByIDexiste() {
-        ManejadorRegistro mReg = ManejadorRegistro.getInstance();
-        int id = mReg.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
+        int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
                 LocalDateTime.of(2000, 12, 5, 10, 30, 15));
 
         DTRegistro reg = controlador.getRegistrobyId(id);
@@ -212,21 +226,18 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testObtenerDTExtendidoEdicionConDatos() {
-        ManejadorTipoRegistro mTipo = ManejadorTipoRegistro.getInstance();
-        int idTipo1 = mTipo.crear("General", "General", new BigDecimal("100"), 50, "ed1");
-        int idTipo2 = mTipo.crear("VIP", "VIP", new BigDecimal("200"), 10, "ed1");
+        int idTipo1 = manejadorT.crear("General", "General", new BigDecimal("100"), 50, "ed1");
+        int idTipo2 = manejadorT.crear("VIP", "VIP", new BigDecimal("200"), 10, "ed1");
 
         LocalDateTime inicio = LocalDateTime.of(2025, 8, 30, 10, 0);
         LocalDateTime fin = LocalDateTime.of(2025, 9, 1, 18, 0);
         LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        ManejadorEdicion mEd = ManejadorEdicion.getInstance();
-        mEd.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion);
-        mEd.agregarTipoAEdicion("ed1", idTipo1);
-        mEd.agregarTipoAEdicion("ed1", idTipo2);
+        manejadorE.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion);
+        manejadorE.agregarTipoAEdicion("ed1", idTipo1);
+        manejadorE.agregarTipoAEdicion("ed1", idTipo2);
 
-        ManejadorRegistro mRegistro = ManejadorRegistro.getInstance();
-        mRegistro.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now());
+        manejadorR.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now());
 
         DTEdicionExtendido dt = controlador.ObtenerDTExtendidoEdicion("ed1");
         assertNotNull(dt);
@@ -239,8 +250,7 @@ class ControladorUsuarioImplTest {
     @Test
     void testObtenerDTExtendidoEdicionSinDatos() {
         LocalDateTime ahora = LocalDateTime.now();
-        ManejadorEdicion mEd = ManejadorEdicion.getInstance();
-        mEd.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora);
+        manejadorE.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora);
 
         DTEdicionExtendido dt = controlador.ObtenerDTExtendidoEdicion("edVacia");
         assertNotNull(dt);
