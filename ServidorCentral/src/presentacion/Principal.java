@@ -74,7 +74,7 @@ public class Principal {
 		    javax.swing.SwingUtilities.invokeLater(()->{
 		    JFrame ventana= new JFrame("Eventos.uy");
 		    
-		    ventana.setSize(750,600);
+		    ventana.setSize(850,700);
 		    ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			ventana.setVisible(true);
 			
