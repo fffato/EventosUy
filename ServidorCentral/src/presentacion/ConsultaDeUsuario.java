@@ -222,9 +222,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	 DTOrganizador organizador= (DTOrganizador) usuario;
             	 txtDescripcion.setText(organizador.getDescripcion());
             	 
-            	 if(organizador.getWebSite()!=null) {
-            		 txtSitioWeb.setText(organizador.getWebSite());
-            	 }
+            	 txtSitioWeb.setText(organizador.getWebSite() != null ? organizador.getWebSite() : "");
             	 //getteo las ediciones y las agrego en el combo box que cree en el principal para esto
             	    lblRegistrosEdiciones.setText("Edición:");
             	    comboRegistrosEdiciones.removeAllItems();
@@ -328,7 +326,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         		txtFechadeNac.setText("");
         		txtIdInstitucion.setText("");
         		txtDescripcion.setText("");
-        		
+        		txtSitioWeb.setText("");       		
         	}
 }
     
