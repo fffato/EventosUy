@@ -81,6 +81,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
+        setResizable(true);
+        setIconifiable(true);
 		setSize(500, 500);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
@@ -313,29 +315,30 @@ public class ConsultaDeEvento extends JInternalFrame {
 		    } else {
 		        sb.append(" (Sin registros)\n");
 		    }
-		    
+		    sb.append("\n");
 		    sb.append(" Tipos de registro de la edicion: ").append("\n");
 		    if (dt.getTiposRegistro() != null && !dt.getTiposRegistro().isEmpty()) {
 		        for (DTTipoRegistro tipo : dt.getTiposRegistro()) {
-		        
-		            sb.append("Nombre: ").append(tipo.getNombre()).append("\n");
-		            sb.append("Costo:").append(tipo.getCosto()).append("\n");
-		            sb.append("Cupos: ").append(tipo.getCupo()).append("\n");
+		        	sb.append("\n");
+		            sb.append(" Nombre: ").append(tipo.getNombre()).append("\n");
+		            sb.append(" Costo:").append(tipo.getCosto()).append("\n");
+		            sb.append(" Cupos: ").append(tipo.getCupo()).append("\n");
 		            
 		        }
 		    } else {
 		        sb.append(" (Sin tipos de registro)\n");
 		    }
+		    sb.append("\n");
 		    sb.append(" Patrocinios de la edicion: ").append("\n");
 		    if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
 		        for (DTPatrocinio tipo : dt.getPatrocinios()) {
-		        
-		            sb.append("Id del patrocinio: ").append(tipo.getId()).append("\n");
+		        	sb.append("\n");
+		            sb.append("Institucion: ").append(tipo.getNombreInstitucion()).append("\n");
 		            sb.append("Cant entradas patrocinadas : ").append(tipo.getMaxEntradasPatrocinadas()).append("\n");
 		            sb.append("Aporte del patrocinio: ").append(tipo.getAporte()).append("\n");
 		            sb.append("Nivel: ").append(tipo.getNivel()).append("\n");
 		            
-		        }
+		        } 
 		    } else {
 		        sb.append(" La edicion no tiene patrocinadores");
 		    }

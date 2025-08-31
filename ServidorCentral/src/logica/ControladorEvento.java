@@ -37,10 +37,10 @@ public interface ControladorEvento {
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
+
 	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
             String nombreEdicion, String sigla, String ciudad,
             String pais, LocalDateTime inicio, LocalDateTime fin)
             throws NombreEdicionYaExiste ;
-
 }
 

@@ -21,6 +21,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
     //para mostrar los ids de los registros o ids d ediciones dependiendo que DT sea
     private JComboBox<String> comboRegistrosEdiciones;
     private JTextArea detalleArea;
+    private JLabel lblRegistrosEdiciones;
     
     //panel para asistente y organizador
     private JPanel panelAsistente, panelOrganizador;
@@ -31,7 +32,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
     public ConsultaDeUsuario(ControladorUsuario ICU) {
     	super("Consulta de Usuarios", true, true, true, true);
         this.controlador = ICU;
-        setSize(600, 500);
+        setSize(550, 450);
         setLayout(new BorderLayout());
         initComponents();
         setVisible(true);
@@ -81,7 +82,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         //los agrego directamente a el panel de asistente
         txtApellido    = crearCampo(panelAsistente, gbcA, "Apellido:", 0);
         txtFechadeNac    = crearCampo(panelAsistente, gbcA, "Fecha Nacimiento:", 1);
-        txtIdInstitucion = crearCampo(panelAsistente, gbcA, "Institución:", 2);
+        txtIdInstitucion = crearCampo(panelAsistente, gbcA, "Id Institución:", 2);
 
         gbc.gridx = 0; gbc.gridy = 3; gbc.gridwidth = 2;
         panelInfo.add(panelAsistente, gbc);
@@ -118,6 +119,10 @@ public class ConsultaDeUsuario extends JInternalFrame{
         //ahora, otro combo box para que cuando le muestre la info del asistente u organizador, 
         //pueda mostrarle la list de ediciones o registros, en un combobox, 
         //y luego que pueda elegir una y yo desplegarle la informacion
+         lblRegistrosEdiciones = new JLabel();  // etiqueta fija
+        gbc.gridx = 0; gbc.gridy = 5; gbc.weightx = 0;
+        panelInfo.add(lblRegistrosEdiciones, gbc);
+
         comboRegistrosEdiciones = new JComboBox<>();
         comboRegistrosEdiciones.addActionListener(new ActionListener() {
             @Override
@@ -125,9 +130,11 @@ public class ConsultaDeUsuario extends JInternalFrame{
                 mostrarDetalleSeleccionado();
             }
         });
+        gbc.gridx = 1; gbc.weightx = 1.0;
         panelInfo.add(comboRegistrosEdiciones, gbc);
 
-        add(panelInfo, BorderLayout.CENTER);
+        // Inicialmente lo dejamos deshabilitado
+        comboRegistrosEdiciones.setEnabled(false);
        
         
         
@@ -136,28 +143,46 @@ public class ConsultaDeUsuario extends JInternalFrame{
         detalleArea.setEditable(false);
         detalleArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
         JScrollPane scrollDetalle = new JScrollPane(detalleArea);
-
+        
+        JPanel panelDetalle= new JPanel();
+        panelDetalle.setLayout(new FlowLayout(FlowLayout.CENTER));
+        panelDetalle.add(scrollDetalle);
+        panelDetalle.setPreferredSize(new Dimension(600,80));
+        JPanel panelBorde= new JPanel(new BorderLayout());
+        panelBorde.setBorder(BorderFactory.createEmptyBorder(10,10,20,10));
+        panelBorde.add(panelDetalle,BorderLayout.CENTER);
+        
         //add(panelSuperior, BorderLayout.CEN);
-        add(scrollDetalle, BorderLayout.SOUTH);
-        panelAsistente.setVisible(false);
-        panelOrganizador.setVisible(false);
+        add(panelBorde, BorderLayout.SOUTH);
     }
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
     //me devuelve el JText field creaos para esos campos que le pase
     private JTextField crearCampo(JPanel panel,GridBagConstraints gbc, String label, int fila) {
     	gbc.gridx = 0; gbc.gridy = fila;
-    	panel.add(new JLabel(label), gbc);
+        gbc.weightx = 0; // etiqueta no se expande
+        panel.add(new JLabel(label), gbc);
+        
         gbc.gridx = 1;
-    	JTextField campo= new JTextField(25);
-    	campo.setEditable(false);
-    	panel.add(campo,gbc);
-    	return campo;
+        gbc.weightx = 1.0; // el JTextField sí ocupa todo el espacio
+        JTextField campo = new JTextField(25);
+        campo.setEditable(false);
+        gbc.fill = GridBagConstraints.HORIZONTAL; // rellena horizontalmente
+        panel.add(campo, gbc);
+        
+        return campo;
     }
     
         private void usuarioSeleccionado() {
         	//getteo el usuario seleccionado en el combo box de los id de usuarios, entonces obtengo el id y luego con una funcion su datatype, al cual le pido toda la informacion para mostrar
         	String nickname= (String) comboUsuarios.getSelectedItem();
-        	if (nickname==null) return;
+        	if ((nickname==null)||nickname.equals("Selecciona un usuario:")){
+        		limpiarCampos();
+        		panelAsistente.setVisible(false);
+        		panelOrganizador.setVisible(false);
+        		comboRegistrosEdiciones.removeAllItems();
+        		detalleArea.setText("");
+        		return;
+        	}
         	DTUsuario usuario= controlador.Leer(nickname);
         	comboRegistrosEdiciones.removeAllItems();
         	limpiarCampos();
@@ -168,6 +193,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             txtNombre.setText(usuario.getNombre());
             txtMail.setText(usuario.getMail());
             
+            
             if (usuario instanceof DTAsistente) {
             	DTAsistente asistente= (DTAsistente) usuario;
             	panelAsistente.setVisible(true);
@@ -177,33 +203,36 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	txtFechadeNac.setText(asistente.getFechaNac().toString());
             	if (asistente.getIdInstitucion()!=-1) {
             	txtIdInstitucion.setText(asistente.getIdInstitucion().toString());
-            
+            	}
             	
-            	//List<Integer> registros= asistente.getRegistros();
-            	List<DTRegistro> registros= controlador.getRegistrosAsistente(asistente.getNickname());
-            	comboRegistrosEdiciones.addItem("Registros:");
-            	for (DTRegistro reg: registros) {
-            		//comboRegistrosEdiciones.addItem(Integer.toString(reg));
-            		comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
-            		
-            	}
-            	}
+            	lblRegistrosEdiciones.setText("Registro:");
+            	comboRegistrosEdiciones.setEnabled(true);
+                comboRegistrosEdiciones.removeAllItems();
+                comboRegistrosEdiciones.addItem("Ver informacion:");
+                List<DTRegistro> registros= controlador.getRegistrosAsistente(asistente.getNickname());
+                for (DTRegistro reg: registros) {
+                    comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
+                }
+                comboRegistrosEdiciones.setEnabled(true);
             }
+            
               else if (usuario instanceof DTOrganizador) {
             	 panelAsistente.setVisible(false);
                  panelOrganizador.setVisible(true);
             	 DTOrganizador organizador= (DTOrganizador) usuario;
             	 txtDescripcion.setText(organizador.getDescripcion());
             	 
-            	 if(organizador.getWebSite()!=null) {
-            		 txtSitioWeb.setText(organizador.getWebSite());
-            	 }
+            	 txtSitioWeb.setText(organizador.getWebSite() != null ? organizador.getWebSite() : "");
             	 //getteo las ediciones y las agrego en el combo box que cree en el principal para esto
-            	 List<String> ediciones= organizador.getEdiciones();
-            	 comboRegistrosEdiciones.addItem("Ediciones:");
-            	 for(String edic:ediciones) {
-            		 comboRegistrosEdiciones.addItem(edic);
-            	 }
+            	    lblRegistrosEdiciones.setText("Edición:");
+            	    comboRegistrosEdiciones.removeAllItems();
+            	    comboRegistrosEdiciones.addItem("Ver informacion:");
+            	    List<String> ediciones= organizador.getEdiciones();
+            	    for(String edic:ediciones) {
+            	        comboRegistrosEdiciones.addItem(edic);
+            	    }
+            	    comboRegistrosEdiciones.setEnabled(true);
+
              }
             	
             
@@ -219,9 +248,15 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	if (seleccionado==null)return;
         	
         	
+        	if (seleccionado.equals("Ver informacion:")) {
+        		detalleArea.setText("");
+        		return;
+        	}
+        	
         	StringBuilder sb= new StringBuilder();
         	
         	if (dt instanceof DTAsistente) {
+        		try {
         		DTRegistro registro= controlador.getRegistrobyId(Integer.parseInt(seleccionado));
         		StringBuilder s = new StringBuilder();
 
@@ -233,12 +268,17 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	    s.append("Nombre de la Edición: ").append(registro.getNombreEdicion()).append("\n");
         	    s.append("Costo: $").append(registro.getCosto()).append("\n");
         	    s.append("Fecha: ").append(registro.getFecha()).append("\n");
-
-        	    
         	    detalleArea.setText(s.toString());
+        		} catch(NumberFormatException ex) {
+                    detalleArea.setText("Error: el id de registro no es válido.");
+                    return;
+        		}
         	}
          else if (dt instanceof DTOrganizador) {
             DTEdicionExtendido edicion = controlador.ObtenerDTExtendidoEdicion(seleccionado);
+            if (edicion==null) {
+            	detalleArea.setText("No se encontró información para la edición seleccionada.");
+            }
             sb.append("\n--- Detalle Edicion ---\n");
             sb.append("Nombre: ").append(edicion.getNombre()).append("\n");
             sb.append("Sigla: ").append(edicion.getSigla()).append("\n");
@@ -268,9 +308,10 @@ public class ConsultaDeUsuario extends JInternalFrame{
            
             sb.append("\n--- Patrocinios ---\n");
             for (DTPatrocinio pat : edicion.getPatrocinios()) {
-                sb.append("ID: ").append(pat.getId()).append("\n");
+                sb.append("Id institucion: ").append(pat.getIdInstitucion()).append("\n");
                 sb.append("Nivel: ").append(pat.getNivel()).append("\n");
                 sb.append("Aporte: ").append(pat.getAporte()).append("\n");
+                sb.append("Entradas patrocinadas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
                 sb.append("------------\n");
             }
             detalleArea.setText(sb.toString());
@@ -285,13 +326,17 @@ public class ConsultaDeUsuario extends JInternalFrame{
         		txtFechadeNac.setText("");
         		txtIdInstitucion.setText("");
         		txtDescripcion.setText("");
-        		
+        		txtSitioWeb.setText("");       		
         	}
 }
     
 
 
     
+
+
+    
+
 
 
 

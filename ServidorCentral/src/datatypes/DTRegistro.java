@@ -51,4 +51,8 @@ public class DTRegistro {
     public String getNicknameAsistente() {
         return nicknameAsistente;
     }
+    
+    public String toString() {
+    	return this.nombreEdicion;
+    }
 }

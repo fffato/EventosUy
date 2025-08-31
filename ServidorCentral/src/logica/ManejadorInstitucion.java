@@ -25,6 +25,16 @@ public class ManejadorInstitucion {
 		}
 		return dti;
 	}
+	public int getId(String nombre) {
+		
+		    for (Institucion i : instituciones.values()) {
+		        if (i.getNombre().equals(nombre)) {
+		            return i.getId();
+		        }
+		    }
+		    return -1; // si no existe
+		
+	}
 	public void Borrar(int id) {
 		instituciones.remove(id);
 	}
@@ -42,4 +52,8 @@ public class ManejadorInstitucion {
 		instituciones.put(nuevaI.getId(), nuevaI);
 		return nuevaI.getId();	
 	}
+	public void reset() {
+        instituciones.clear();
+    }
+	
 }

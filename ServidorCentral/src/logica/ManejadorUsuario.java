@@ -12,7 +12,7 @@ import java.lang.IllegalArgumentException;
 public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
-
+ 
     private ManejadorUsuario(){
         usuarios= new HashMap<>();
     }
@@ -44,6 +44,7 @@ public class ManejadorUsuario {
 
     public DTUsuario getUsuario(String nickname) {
         Usuario u= usuarios.get(nickname);
+        if (u == null) return null;
         return u.getDT();
     }
 
@@ -86,7 +87,7 @@ public class ManejadorUsuario {
 
     public void modificarDatosAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
         Usuario u= usuarios.get(nickname);
-        if (u!= null & u instanceof Asistente) {
+        if (u!= null && u instanceof Asistente) {
             Asistente o= (Asistente) u;
             o.setNickname(nickname);
             o.setNombre(nombre);
@@ -97,7 +98,7 @@ public class ManejadorUsuario {
 
     public void modificarDatosOrganizador(String nickname, String nombre, String descripcion, String webSite) {
         Usuario u= usuarios.get(nickname);
-        if (u!= null & u instanceof Organizador) {
+        if (u!= null && u instanceof Organizador) {
             Organizador o= (Organizador) u;
             o.setNickname(nickname);
             o.setNombre(nombre);

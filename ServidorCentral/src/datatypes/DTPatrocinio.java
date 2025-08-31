@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 public class DTPatrocinio {
     private int id;
     private int idInstitucion;
+    private String nombreInstitucion;
     private String nombreEdicion;
     private BigDecimal aporte;
     private String codigoPromocional;
@@ -16,7 +17,7 @@ public class DTPatrocinio {
 
     public DTPatrocinio(int id, int idInstitucion, String nombreEdicion, BigDecimal aporte,
                       String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
-                      NivelPatrocinio nivel) {
+                      NivelPatrocinio nivel,String nombreInstitucion) {
         this.id = id;
         this.idInstitucion = idInstitucion;
         this.nombreEdicion = nombreEdicion;
@@ -25,6 +26,7 @@ public class DTPatrocinio {
         this.fecha = fecha;
         this.maxEntradasPatrocinadas = maxEntradasPatrocinadas;
         this.nivel = nivel;
+        this.nombreInstitucion=nombreInstitucion;
     }
 
     public int getId() {
@@ -33,6 +35,9 @@ public class DTPatrocinio {
 
     public int getIdInstitucion() {
         return idInstitucion;
+    }
+    public String getNombreInstitucion() {
+    	return this.nombreInstitucion;
     }
 
     public String getNombreEdicion() {
@@ -57,6 +62,19 @@ public class DTPatrocinio {
 
     public NivelPatrocinio getNivel() {
         return nivel;
+    }
+    
+    public String toString() {
+        return new StringBuilder()
+            .append("Patrocinio #").append(id).append("\n")
+            .append(" Edición: ").append(nombreEdicion).append("\n")
+            .append(" Institución ID: ").append(idInstitucion).append("\n")
+            .append(" Aporte: ").append(aporte != null ? aporte.toPlainString() : "N/A").append("\n")
+            .append(" Código promocional: ").append(codigoPromocional != null ? codigoPromocional : "N/A").append("\n")
+            .append(" Fecha: ").append(fecha != null ? fecha : "N/A").append("\n")
+            .append(" Entradas patrocinadas: ").append(maxEntradasPatrocinadas).append("\n")
+            .append(" Nivel: ").append(nivel != null ? nivel : "N/A")
+            .toString();
     }
 }
 

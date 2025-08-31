@@ -21,14 +21,19 @@ class DTTipoRegistroTest {
 
     @Test
     void testToString() {
-        DTTipoRegistro dto = new DTTipoRegistro(7, "Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas 2025");
-        String s = dto.toString();
-        assertTrue(s.contains("DTTipoRegistro"));
-        assertTrue(s.contains("Estudiante"));
-        assertTrue(s.contains("id:7"));
-        assertTrue(s.contains("edicion:Jornadas 2025"));
-    }
+        DTTipoRegistro dto = new DTTipoRegistro(
+                7, "Estudiante", "Desc", new BigDecimal("500.50"), 120, "Jornadas 2025");
 
+        String s = dto.toString();
+
+        assertTrue(s.contains("#7"));
+        assertTrue(s.contains("Estudiante"));
+        assertTrue(s.contains("Desc"));
+        assertTrue(s.contains("500.50"));
+        assertTrue(s.contains("120"));
+        assertTrue(s.contains("Jornadas 2025"));
+    }
+    
     @Test
     void testEqualsMismoId() {
         DTTipoRegistro a = new DTTipoRegistro(10, "A", "DescA", new BigDecimal("1.00"), 10, "EdA");
