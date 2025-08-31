@@ -18,6 +18,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 import datatypes.DTAsistente;
+import datatypes.DTEvento;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
@@ -26,7 +27,7 @@ import logica.ControladorUsuario;
 @SuppressWarnings("serial")
 public class ConsultaDeRegistro extends JInternalFrame{
 	private ControladorUsuario ctrluser;
-	private JComboBox<DTUsuario> comboUsuarios;
+	private JComboBox<Object> comboUsuarios;
 	private JComboBox<DTRegistro> comboRegistros;
 	private JLabel lblUsuarios;
 	private JLabel lblRegistros;
@@ -57,15 +58,22 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		
 		panel.add(lblUsuarios,gridC);
 		
-		comboUsuarios = new JComboBox<DTUsuario>();
+		comboUsuarios = new JComboBox<Object>();
 		Map<String,DTUsuario> users = ctrluser.Listar();
+		comboUsuarios.removeAllItems();
+        comboUsuarios.addItem( "seleccionar usuario");
 		for(DTUsuario user: users.values()) {
 			comboUsuarios.addItem(user);
 		}
 		
+
 		comboUsuarios.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				InicializarRegistros(e);
+				Object select = comboUsuarios.getSelectedItem();
+				if(select instanceof DTUsuario ) {
+					InicializarRegistros(e);
+				}
+
 				
 			}
 		});
@@ -114,6 +122,8 @@ public class ConsultaDeRegistro extends JInternalFrame{
 	}
 	
 	private void InicializarRegistros(ActionEvent e) {
+		comboRegistros.removeAllItems();
+		areaInfoReg.setText("");
 		DTUsuario seleccionado = (DTUsuario)comboUsuarios.getSelectedItem();
 		if(seleccionado instanceof DTAsistente) {
 			List<DTRegistro> regs = ctrluser.getRegistrosAsistente(seleccionado.getNickname());
@@ -122,6 +132,9 @@ public class ConsultaDeRegistro extends JInternalFrame{
 					comboRegistros.addItem(reg);
 				}
 				
+				for (ActionListener al : comboRegistros.getActionListeners()) {
+	                comboRegistros.removeActionListener(al);
+	            }
 				comboRegistros.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent ev) {
 						MostrarInfoRegistro(ev);
@@ -142,7 +155,10 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		
 	}
 	private void MostrarInfoRegistro(ActionEvent ev) {
+		areaInfoReg.setText("");
+		
 		DTRegistro select = (DTRegistro) comboRegistros.getSelectedItem();
+		if(select!=null) {
 		StringBuilder sb = new StringBuilder();
 		sb.append(" Detalles del registo a: ").append(select.getNombreEdicion()).append("\n");
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -153,6 +169,7 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		
 	
 		areaInfoReg.setText(sb.toString());
+		}
 		
 	}
 	
