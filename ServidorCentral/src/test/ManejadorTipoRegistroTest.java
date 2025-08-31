@@ -101,4 +101,26 @@ public class ManejadorTipoRegistroTest {
         assertNull(manejador.obtener(id));
         assertEquals(0, manejador.getTodos().size());
     }
+    @Test
+    public void testObtenerPorEdicion() {
+        TipoRegistro tr1 = new TipoRegistro("General", "Acceso completo", new BigDecimal("1000.00"), 200, "Jornadas");
+        TipoRegistro tr2 = new TipoRegistro("Estudiante", "Acceso limitado", new BigDecimal("500.00"), 100, "Jornadas");
+        TipoRegistro tr3 = new TipoRegistro("VIP", "Acceso premium", new BigDecimal("2000.00"), 50, "Conf2025");
+
+        manejador.agregar(tr1);
+        manejador.agregar(tr2);
+        manejador.agregar(tr3);
+
+        var listaJornadas = manejador.obtenerPorEdicion("Jornadas");
+        assertEquals(2, listaJornadas.size());
+        assertTrue(listaJornadas.stream().anyMatch(dto -> dto.getNombre().equals("General")));
+        assertTrue(listaJornadas.stream().anyMatch(dto -> dto.getNombre().equals("Estudiante")));
+
+        var listaConf = manejador.obtenerPorEdicion("Conf2025");
+        assertEquals(1, listaConf.size());
+        assertEquals("VIP", listaConf.get(0).getNombre());
+
+        var listaInexistente = manejador.obtenerPorEdicion("NoExiste");
+        assertTrue(listaInexistente.isEmpty());
+    }
 }

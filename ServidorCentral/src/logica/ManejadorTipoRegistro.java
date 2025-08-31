@@ -3,6 +3,8 @@ package logica;
 import java.util.HashMap;
 import java.util.Map;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.ArrayList;
 
 import datatypes.DTTipoRegistro;
 
@@ -66,5 +68,16 @@ public class ManejadorTipoRegistro {
     public void clear() {
         this.tipos.clear();
     }
+    public List<DTTipoRegistro> obtenerPorEdicion(String nombreEdicion) {
+        List<DTTipoRegistro> resultado = new ArrayList<>();
+        for (TipoRegistro tr : tipos.values()) {
+            if (tr.getNombreEdicion().equals(nombreEdicion)) {
+                resultado.add(tr.getDt());
+            }
+        }
+        return resultado;
+    }
+
+
 }
 
