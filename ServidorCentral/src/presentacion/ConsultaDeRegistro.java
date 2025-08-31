@@ -19,6 +19,7 @@ import javax.swing.JTextArea;
 
 import datatypes.DTAsistente;
 import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import logica.ControladorUsuario;
 
@@ -147,7 +148,8 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 		sb.append(" Fecha : ").append(select.getFecha().format(formatter)).append("\n");
 		sb.append(" Costo : ").append(select.getCosto()).append("\n");
-		sb.append(" Tipo: ").append(select.getIdTipoRegistro());
+		DTTipoRegistro d = (DTTipoRegistro)ctrluser.ObtenerdtTipoRegistroId(select.getIdTipoRegistro());
+		sb.append(" Tipo: ").append(d.getNombre());
 		
 	
 		areaInfoReg.setText(sb.toString());

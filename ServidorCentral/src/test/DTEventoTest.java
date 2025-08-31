@@ -28,6 +28,8 @@ class DTEventoTest {
 		assertEquals(categorias, dte.getCategorias());
 		assertEquals(ediciones, dte.getEdiciones());
 		
+		assertEquals("inteligencia artificial",dte.toString());
+		
 
 	}
 	@Test
@@ -81,5 +83,6 @@ class DTEventoTest {
 	    assertEquals(hash1, hash2);
 
 	}
+	
 
 }

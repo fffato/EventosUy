@@ -2,6 +2,7 @@ package test;
 import logica.ManejadorEvento;
 import logica.ManejadorUsuario;
 import logica.ControladorEventoImpl;
+import datatypes.DTCategoria;
 import datatypes.DTEvento;
 
 
@@ -22,7 +23,9 @@ import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 
@@ -266,6 +269,68 @@ class ControladorEventoImplTest {
 	    assertEquals(2, tipos.size());
 	    assertTrue(tipos.stream().anyMatch(t -> "General".equals(t.getNombre())));
 	    assertTrue(tipos.stream().anyMatch(t -> "VIP".equals(t.getNombre())));
+	}
+	
+	@Test
+	void testObtenerEventos() {
+		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
+	    Set<String> categorias = new HashSet<>();
+	    categorias.add("cat");
+	    LocalDate fecha = LocalDate.of(2025, 4, 3);
+
+	    try {
+	        controladorEvent.AltaDeEvento("eventoEdiciones", "desc", "EDE", fecha, categorias);
+	    } catch (NombreEventoExistenteException e) {
+	        // no debería lanzar
+	    }
+	    
+	    Set<String> cate = new HashSet<>();
+	    cate.add("categoria");
+	    LocalDate fecha2 = LocalDate.of(2024, 4, 3);
+
+	    try {
+	        controladorEvent.AltaDeEvento("eventoprueba", "desc", "EVP", fecha2, cate);
+	    } catch (NombreEventoExistenteException e) {
+	        // no debería lanzar
+	    }
+	    DTEvento e= manejadorEvent.Obtener("eventoprueba");
+	    DTEvento e2 = manejadorEvent.Obtener("eventoEdiciones");
+	    Map<String,DTEvento> eventosEsperados = new HashMap<>();
+	    eventosEsperados.put("eventoprueba", e);
+	    eventosEsperados.put("eventoEdiciones", e2);
+	    assertEquals(eventosEsperados,controladorEvent.ObtenerEventos());
+
+	}
+	
+	@Test
+	void testObtenerCategorias() {
+		ControladorEventoImpl controladorEvent = new ControladorEventoImpl();
+		
+		try {
+			controladorEvent.AltaDeCategoria("categoria1");
+		}catch(NombreCategoriaExistenteException e) {
+			//no deberia lanzar exception
+		}
+		assertThrows(NombreCategoriaExistenteException.class, () -> {
+			controladorEvent.AltaDeCategoria("categoria1");
+		});
+		
+		try {
+			controladorEvent.AltaDeCategoria("categoria2");
+		}catch(NombreCategoriaExistenteException e) {
+			//no deberia lanzar exception
+		}
+		assertThrows(NombreCategoriaExistenteException.class, () -> {
+			controladorEvent.AltaDeCategoria("categoria2");
+		});
+		
+		DTCategoria c= manejadorCat.Buscar("categoria1");
+	    DTCategoria c2 = manejadorCat.Buscar("categoria2");
+	    Map<String,DTCategoria> catsEsperadas = new HashMap<>();
+	    catsEsperadas.put("categoria1", c);
+	    catsEsperadas.put("categoria2", c2);
+	    assertEquals(catsEsperadas,controladorEvent.ObtenerCategorias());
+		
 	}
 
 

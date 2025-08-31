@@ -19,6 +19,9 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	private ManejadorUsuario manejador;
 	private ManejadorRegistro manejadorRegistro;
 	private ManejadorInstitucion manejadorInstitucion;
+	
+	private ManejadorTipoRegistro manejadorTipoReg;
+	
 	public ControladorUsuarioImpl() {
 		
 	}
@@ -125,6 +128,16 @@ manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idIn
 		 manejadorInstitucion= ManejadorInstitucion.getInstance();
 		 return manejadorInstitucion.Existe(manejadorInstitucion.getId(idInstitucion));
 	}
+	
+	public DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg) {
+		DTTipoRegistro dt =null;
+		manejadorTipoReg = ManejadorTipoRegistro.getInstance();
+		if(!(manejadorTipoReg.obtener(idTipoReg)==null)) {
+			dt = manejadorTipoReg.obtener(idTipoReg);
+		}
+		return dt;
+	}
+	
 	}
 	
 
