@@ -143,6 +143,11 @@ public class ConsultaDeUsuario extends JInternalFrame{
         detalleArea.setEditable(false);
         detalleArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
         JScrollPane scrollDetalle = new JScrollPane(detalleArea);
+        panelAsistente.setVisible(false);
+        panelOrganizador.setVisible(false);
+        comboRegistrosEdiciones.setVisible(false);
+        lblRegistrosEdiciones.setVisible(false);
+        detalleArea.setVisible(false);
         
         JPanel panelDetalle= new JPanel();
         panelDetalle.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -177,11 +182,12 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	String nickname= (String) comboUsuarios.getSelectedItem();
         	if ((nickname==null)||nickname.equals("Selecciona un usuario:")){
         		limpiarCampos();
-        		panelAsistente.setVisible(false);
-        		panelOrganizador.setVisible(false);
-        		comboRegistrosEdiciones.removeAllItems();
-        		detalleArea.setText("");
-        		return;
+        	    panelAsistente.setVisible(false);
+        	    panelOrganizador.setVisible(false);
+        	    comboRegistrosEdiciones.setVisible(false);  // <-- ocultar combo
+        	    lblRegistrosEdiciones.setVisible(false);    // <-- ocultar etiqueta
+        	    detalleArea.setVisible(false);              // <-- ocultar área de detalle
+        	    return;
         	}
         	DTUsuario usuario= controlador.Leer(nickname);
         	comboRegistrosEdiciones.removeAllItems();
@@ -213,6 +219,9 @@ public class ConsultaDeUsuario extends JInternalFrame{
                 for (DTRegistro reg: registros) {
                     comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
                 }
+                comboRegistrosEdiciones.setVisible(true);
+                lblRegistrosEdiciones.setVisible(true);
+                detalleArea.setVisible(true); 
                 comboRegistrosEdiciones.setEnabled(true);
             }
             
@@ -232,6 +241,9 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	        comboRegistrosEdiciones.addItem(edic);
             	    }
             	    comboRegistrosEdiciones.setEnabled(true);
+            	    comboRegistrosEdiciones.setVisible(true);
+            	    lblRegistrosEdiciones.setVisible(true);
+            	    detalleArea.setVisible(true); 
 
              }
             	
