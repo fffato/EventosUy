@@ -52,5 +52,8 @@ public class ManejadorInstitucion {
 		instituciones.put(nuevaI.getId(), nuevaI);
 		return nuevaI.getId();	
 	}
+	public void reset() {
+        instituciones.clear();
+    }
 	
 }
