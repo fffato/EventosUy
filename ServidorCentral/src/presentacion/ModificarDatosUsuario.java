@@ -163,7 +163,15 @@ public class ModificarDatosUsuario extends JInternalFrame {
         botonAceptar.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		if (panelActual.equals("Asistente")) {
-        			
+        			if (txtNombreA.getText().trim().isEmpty() || txtApellido.getText().trim().isEmpty()) {
+                        JOptionPane.showMessageDialog(
+                            ModificarDatosUsuario.this, 
+                            "El nombre y el apellido no pueden estar vacíos.", 
+                            "Error de validación", 
+                            JOptionPane.ERROR_MESSAGE
+                        );
+                        return; 
+        			}
         			try { LocalDate fecha= LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         			controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(),txtApellido.getText(), LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         		
@@ -183,6 +191,15 @@ public class ModificarDatosUsuario extends JInternalFrame {
         btnAceptarO.addActionListener(new ActionListener(){
         	public void actionPerformed(ActionEvent e) {
         		if (panelActual.equals("Organizador")) {
+        			if (txtNombreO.getText().trim().isEmpty() || txtDescripcion.getText().trim().isEmpty()) {
+                        JOptionPane.showMessageDialog(
+                            ModificarDatosUsuario.this, 
+                            "El nombre y la descripción no pueden estar vacíos.", 
+                            "Error de validación", 
+                            JOptionPane.ERROR_MESSAGE
+                        );
+                        return; 
+        			}
     			controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), txtDescripcion.getText(), txtLink.getText());
     			JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
     			dispose();
