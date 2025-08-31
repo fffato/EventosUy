@@ -105,26 +105,30 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	}
 	
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
-			ManejadorEdicion me = ManejadorEdicion.getInstance();
-			DTEdicion dt = me.Obtener(nomEdicion);
+DTEdicionExtendido dtresu= null; 
+		
+		ManejadorEdicion me = ManejadorEdicion.getInstance();
+		DTEdicion dt = me.Obtener(nomEdicion);
+		if(dt!=null) {
+		ManejadorRegistro mr = ManejadorRegistro.getInstance();
+		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
+		
+		ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
+		
+		Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
+		List<DTTipoRegistro> tiposreg = new ArrayList<>();
+		ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
+		for(Integer id: idstpr) {
+			DTTipoRegistro dtt = mtp.obtener(id);
+			tiposreg.add(dtt);
 			
-			ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
-			List<DTRegistro> regs = manejadorRegistro.getRegistrosDeEdicion(nomEdicion);
-			
-			ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
-			List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
-			
-			Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
-			List<DTTipoRegistro> tiposreg = new ArrayList<>();
-			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
-			for(Integer id: idstpr) {
-				DTTipoRegistro dtt = mtp.obtener(id);
-				tiposreg.add(dtt);
-				
-			}
-			
-			return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
 		}
+		dtresu = new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+
+		}
+		return dtresu;
+	}
 
 	public boolean existeInstitucion(String idInstitucion) {
 		 manejadorInstitucion= ManejadorInstitucion.getInstance();
