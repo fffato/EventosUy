@@ -41,7 +41,7 @@ public interface ControladorEvento {
 	public Set<String> obtenerEdiciones(String nombreEvento);
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
 	
-    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro)
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro, LocalDateTime fechaRegistro, BigDecimal costo)
     		throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
     
     public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento();

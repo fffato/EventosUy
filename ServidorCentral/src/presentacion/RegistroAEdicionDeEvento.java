@@ -15,6 +15,7 @@ import logica.Factory;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDateTime;
 
 public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionListener {
 
@@ -167,10 +168,11 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     public void btnAceptarAction() {
     	String nicknameAsistente = ((DTAsistente) this.comboAsistentes.getSelectedItem()).getNickname();
     	String nombreEdicion = ((DTEdicion) this.comboEdiciones.getSelectedItem()).getNombre();
-    	int idTipoRegistro = ((DTTipoRegistro) this.comboTiposRegistro.getSelectedItem()).getId();
+    	DTTipoRegistro tipoRegistro = (DTTipoRegistro) this.comboTiposRegistro.getSelectedItem();
+    	int idTipoRegistro = tipoRegistro.getId();
     	
     	try {
-			this.controlador.AltaRegistroAEvento(nicknameAsistente, nombreEdicion, idTipoRegistro);
+			this.controlador.AltaRegistroAEvento(nicknameAsistente, nombreEdicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto());
 			JOptionPane.showMessageDialog(this, 
 				"El Registro a Evento se dio de alta correctamente",
 				"Registro a edicion de evento",

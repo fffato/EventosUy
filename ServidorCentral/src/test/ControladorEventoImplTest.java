@@ -297,7 +297,7 @@ public class ControladorEventoImplTest {
         	"nico@mail.com", "Dominguez", 
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
-        controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro);
+        controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto());
         
         boolean registrado = manejadorRegistro.estaRegistradoAsistenteAEdicion(asistente, edicion);
         assertTrue(registrado, "El asistente debería haber quedado registrado");
@@ -343,10 +343,10 @@ public class ControladorEventoImplTest {
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // Saturar cupo
-        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
+        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto());
 
         assertThrows(NoHayCuposTipoRegistroException.class,
-            () -> controladorEvento.AltaRegistroAEvento(asistente2, edicion, idTipoRegistro));
+            () -> controladorEvento.AltaRegistroAEvento(asistente2, edicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto()));
     }
 
     @Test
@@ -383,11 +383,11 @@ public class ControladorEventoImplTest {
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // primera vez funciona
-        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro);
+        controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto());
 
         // segunda vez debería lanzar excepcion
         assertThrows(AsistenteYaEstaRegistradoException.class,
-            () -> controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro));
+            () -> controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro, LocalDateTime.now(), tipoRegistro.getCosto()));
     }
     
     @Test

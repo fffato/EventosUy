@@ -166,7 +166,7 @@ public class ControladorEventoImpl implements ControladorEvento {
     
 	public boolean existeEvento() { return true;} //prueba para los merge)
 	
-    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro) 
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro, LocalDateTime fechaRegistro, BigDecimal costo) 
             throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
         int NO_PATROCINIO = -1;
 
