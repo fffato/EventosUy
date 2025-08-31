@@ -56,7 +56,7 @@ public class Principal {
 			Factory fabrica= Factory.getInstance();		    
 			ICE = Factory.getInstance().getControladorEventoImpl();
 			ICU= fabrica.getControladorUsuario();
-			ICPI = fabrica.getControladorPatrocinioInstitucion();   
+			ICPI = fabrica.getControladorPatrocinioInstitucion();    
 			
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
@@ -91,6 +91,17 @@ public class Principal {
 			
 			JMenu barSistema= new JMenu("Sistema");
 			menu.add(barSistema);
+			
+			JMenuItem menuSalir = new JMenuItem("Salir");
+	        menuSalir.addActionListener(new ActionListener() {
+	            public void actionPerformed(ActionEvent arg0) {
+	                // Salgo de la aplicación
+	                ventana.setVisible(false);
+	                ventana.dispose();
+	            }
+	        });
+	        barSistema.add(menuSalir);
+			
 			
 			JMenu barUsuarios = new JMenu("Usuarios");
 			menu.add(barUsuarios);
