@@ -9,24 +9,12 @@ import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
-import excepciones.NombreEdicionYaExiste;
-import excepciones.NombreEventoExistenteException;
-import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import logica.ControladorEvento;
-import logica.ControladorEventoImpl;
-import logica.ManejadorEdicion;
-import logica.ManejadorEvento;
-import logica.ManejadorTipoRegistro;
-import logica.ManejadorUsuario;
+import logica.Factory;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.Month;
-import java.util.Set;
 
 public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionListener {
 
@@ -45,9 +33,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setSize(450, 300);
         
-        // reemplazar esto por factory !!!
         obtenerControlador();
-        insertarDatosFalsos();
         this.datos = controlador.GetDatosRegistroAEdicionDeEvento();
 
         JPanel panel = new JPanel(new GridBagLayout());
@@ -282,43 +268,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     }
     
     private void obtenerControlador() {
-    	this.controlador = new ControladorEventoImpl();
+    	this.controlador = Factory.getInstance().getControladorEventoImpl();
     }
-    
-    private void insertarDatosFalsos() {
-        String edicion = "Edicion2025";
-        String asistente1 = "nico123";
-        String asistente2 = "sol12";
-        
-        ManejadorEdicion.getInstance().clear();
-        
-        ManejadorUsuario.getInstance().crearOrganizador("organizador", "Orgo", "desc", "mail", "web.com");
-        
-		ManejadorEvento.getInstance().Crear(
-    		"Evento2025", "Un evento que sucede en 2025.",
-    		"E", LocalDate.now(), Set.of("Tecnologia")
-    	);
-		
-		try {
-			controlador.AltaDeEdicion("Evento2025", "organizador", edicion, "E2025", "MVD", "UY", LocalDateTime.now(), LocalDateTime.now().plusHours(4));
-		} catch (NombreEdicionYaExiste e) {
-			e.printStackTrace();
-		}
-		
-		try {
-			controlador.AltaDeTipoDeRegistro("VIP", "Las personas VIP.", new BigDecimal("467.5"), 10, edicion);
-		} catch (NombreTipoDeRegistroParaEdicionExistenteException e) {
-			e.printStackTrace();
-		}
-        
-        ManejadorUsuario.getInstance().crearAsistente(
-        	asistente1, asistente1, 
-        	"nico@mail.com", "Dominguez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
-        
-        ManejadorUsuario.getInstance().crearAsistente(
-            asistente2, asistente2, 
-        	"sol@mail.com", "Fernandez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
-    }
+   
 }
