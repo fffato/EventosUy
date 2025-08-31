@@ -31,6 +31,7 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
 import datatypes.DTTipoRegistro;
+import datatypes.DTAltaEdicionEvento;
 import datatypes.DTAsistente;
 import datatypes.DTConsultaRegistroAEvento;
 import datatypes.DTDatosRegistroAEdicionDeEvento;
@@ -210,6 +211,13 @@ public class ControladorEventoImpl implements ControladorEvento {
             registrosDeUsuario.put(nickname, mjdrRegistros.getRegistrosDeAsistente(nickname));
 
         return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, ManejadorTipoRegistro.getInstance().getTodos());
+    }
+    
+    public DTAltaEdicionEvento GetDatosAltaEdicionEvento() {
+    	return new DTAltaEdicionEvento(
+    		ManejadorUsuario.getInstance().getOrganizadores(),
+    		ManejadorEvento.getInstance().Get()
+    	);
     }
 }
 
