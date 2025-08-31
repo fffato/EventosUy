@@ -2,10 +2,14 @@ package presentacion;
 
 import datatypes.DTTipoRegistro;
 import logica.ControladorEvento;
+import logica.ManejadorEvento;
+import logica.ManejadorUsuario;
 
 import javax.swing.*;
 import java.awt.*;
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -36,6 +40,8 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         construirUI();
         configurarEventos();
         cargarEventos(); 
+
+        
     }
 
     private void construirUI() {

@@ -33,11 +33,11 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         setSize(820, 600);
         setLayout(new GridBagLayout());
 
-        addLabeled(cboEventos, "Evento:", 0, 0, 2);
-        addLabeled(cboEdiciones, "Edición:", 0, 1, 2);
+        addToGrid(headerCombo("Evento", cboEventos),0, 0, 2, 1, 1.0, 0.0, GridBagConstraints.HORIZONTAL,new Insets(8, 10, 4, 10));
+        addToGrid(headerCombo("Edición", cboEdiciones),0, 1, 2, 1, 1.0, 0.0, GridBagConstraints.HORIZONTAL,new Insets(4, 10, 8, 10));
         addToGrid(new JScrollPane(taDetalles), 0, 2, 2, 1, 1.0, 1.0, GridBagConstraints.BOTH, new Insets(8, 10, 8, 10));
-        addLabeled(cbPatrocinios, "Patrocinio:", 0, 3, 1);
-        addLabeled(cboTipos, "Tipo de Registro:", 1, 3, 1);
+        addToGrid(headerCombo("Patrocinio", cbPatrocinios), 0, 3, 1, 1, 0.5, 0, GridBagConstraints.HORIZONTAL, new Insets(4,10,4,6));
+        addToGrid(headerCombo("Tipo de Registro", cboTipos), 1, 3, 1, 1, 0.5, 0, GridBagConstraints.HORIZONTAL, new Insets(4,6,4,10));
         addToGrid(new JScrollPane(taPatrocinio), 0, 4, 1, 1, 0.5, 1.0, GridBagConstraints.BOTH, new Insets(4, 10, 8, 5));
         addToGrid(new JScrollPane(taTipo),       1, 4, 1, 1, 0.5, 1.0, GridBagConstraints.BOTH, new Insets(4, 5, 8, 10));
         
@@ -49,8 +49,9 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         configurarRenderers();
         configurarEventos();
         cargarEventos();
-    
-}
+        
+    }
+
     
     private void configurarTextAreas() {
        taDetalles.setLineWrap(true);
@@ -69,71 +70,135 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
        taTipo.setBorder(new TitledBorder("Informacion"));
     }
     
-    private void cargarEventos() {
-    	Set<String> set = controladorE.listarEventos();
-    	setItems(cboEventos, listOf(set));
-    }
-    
     private void configurarEventos() {
-    	
-    	cboEventos.addActionListener(e -> {
-    		String ev = (String) cboEventos.getSelectedItem();
-    		if(ev==null || ev.isEmpty()) {
-    			setItems(cboEdiciones, List.of());
-    			limpiarTodo();
-    			return;
-    		}
-    		Set<String> eds = controladorE.obtenerEdiciones(ev);
-    		setItems(cboEdiciones, listOf(eds)); //listOf definida abajo para q no tire nullPointerException si eds llega a estar vacia
-    	});
-    	
-    	
-    	cboEdiciones.addActionListener(e -> {
-    		String ed = (String) cboEdiciones.getSelectedItem();
-    		if(ed==null || ed.isEmpty()) {
-    			limpiarTodo();
-    			return;
-    		}
-    		
-    		DTEdicionExtendido ext = controladorE.ObtenerDTExtendidoEdicion(ed);
-    		if (ext==null) {
-    			limpiarTodo();
-    			return;
-    		}
-    		
-    		MostrarInfo(ext);
-    		
-    		setItems(cboTipos, listOf(ext.getTiposRegistro()));
-    		setItems(cbPatrocinios, listOf(ext.getPatrocinios()));
-    		
-    		taTipo.setText("");
-    		taPatrocinio.setText("");
+        // evento seleccionado → si es null sus ediciones, carga lista vacia, si no obtiene las ediciones con el controlador
+        cboEventos.addActionListener(e -> {
+            String ev = (String) cboEventos.getSelectedItem();
+            if (ev != null && !ev.isEmpty()) {
+                Set<String> eds = controladorE.obtenerEdiciones(ev);
+                setEdiciones(eds == null ? List.of() : new ArrayList<>(eds));
+            } else {
+                setEdiciones(List.of());
+            }
         });
-    	
-    	cboTipos.addActionListener(e -> {
-    		DTTipoRegistro tr = (DTTipoRegistro) cboTipos.getSelectedItem();
-    		taTipo.setText(tr==null ? "" : tr.toString());
-    	});
-    		
-    	cbPatrocinios.addActionListener(e -> {
-    		DTPatrocinio pat = (DTPatrocinio) cbPatrocinios.getSelectedItem();
-    		taPatrocinio.setText(pat==null ? "" : pat.toString());
-    	});
-    		
-    	btnCerrar.addActionListener((e -> dispose()));
+
+        // edición seleccionada → si no esta vacia, obtengo con controlador lista de los tipos y patrocinios
+        cboEdiciones.addActionListener(e -> {
+            String ed = (String) cboEdiciones.getSelectedItem();
+            if (ed != null && !ed.isEmpty()) {
+            	
+            	DTEdicionExtendido ext = controladorE.ObtenerDTExtendidoEdicion(ed);
+            	MostrarInfo(ext);
+            	
+                List<DTTipoRegistro> tipos = safeList(controladorE.listarTiposRegistroDeEdicion(ed));
+                setTipos(tipos);
+
+                List<DTPatrocinio> pats = safeListPatrocinio(ext.getPatrocinios());
+                setPatrocinios(pats);
+                
+                mostrarTipo(null);
+                mostrarPatrocinio(null);
+            } else {
+                setTipos(List.of());
+                setPatrocinios(List.of());
+                MostrarInfo(null);
+                mostrarTipo(null);
+                mostrarPatrocinio(null);
+            }
+        });
+
+        // tipo seleccionado → si no es null, lo despliega
+        cboTipos.addActionListener(e -> {
+            DTTipoRegistro tipo = (DTTipoRegistro) cboTipos.getSelectedItem();
+            mostrarTipo(tipo);
+        });
+
+        // patrocinio seleccionado → si no es null, lo muestra en el textarea (si querés)
+        cbPatrocinios.addActionListener(e -> {
+            DTPatrocinio pat = (DTPatrocinio) cbPatrocinios.getSelectedItem();
+            mostrarPatrocinio(pat);
+        });
+
+        btnCerrar.addActionListener(e -> dispose());
+    }
+
+    // carga de datos y setters de combos
+    private void cargarEventos() {
+        Set<String> set = controladorE.listarEventos();
+        setEventos(set == null ? List.of() : new ArrayList<>(set));
+    }
+
+    private void setEventos(List<String> eventos) {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        if (eventos != null) eventos.forEach(model::addElement);
+        cboEventos.setModel(model);
+        cboEventos.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
+
+        if (model.getSize() == 0) {
+            setEdiciones(List.of());
+            setTipos(List.of());
+            setPatrocinios(List.of());
+            MostrarInfo(null);
+            mostrarTipo(null);
+            mostrarPatrocinio(null);
+        }
+    }
+
+    private void setEdiciones(List<String> ediciones) {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        if (ediciones != null) ediciones.forEach(model::addElement);
+        cboEdiciones.setModel(model);
+        cboEdiciones.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
+
+        if (model.getSize() == 0) {
+            setTipos(List.of());
+            setPatrocinios(List.of());
+            MostrarInfo(null);
+            mostrarTipo(null);
+            mostrarPatrocinio(null);
+        }
+    }
+
+    private void setTipos(List<DTTipoRegistro> tipos) {
+        DefaultComboBoxModel<DTTipoRegistro> model = new DefaultComboBoxModel<>();
+        if (tipos != null) tipos.forEach(model::addElement);
+        cboTipos.setModel(model);
+        cboTipos.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
+
+        if (model.getSize() == 0) {
+            mostrarTipo(null);
+        }
+    }
+
+    private void setPatrocinios(List<DTPatrocinio> pats) {
+        DefaultComboBoxModel<DTPatrocinio> model = new DefaultComboBoxModel<>();
+        if (pats != null) pats.forEach(model::addElement);
+        cbPatrocinios.setModel(model);
+        cbPatrocinios.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
+
+        if (model.getSize() == 0) {
+        	mostrarPatrocinio(null);
+        }
+    }
+
+    // helpers para null
+    private static List<DTTipoRegistro> safeList(List<DTTipoRegistro> in) {
+        return (in == null) ? new ArrayList<>() : in;
     }
     
-
-
-    private void configurarRenderers() {
-        // en cb tipos y cb patrocinios guardo los DT, esto es para mostrar unicamente los nombres
+    private static List<DTPatrocinio> safeListPatrocinio(Set<DTPatrocinio> in) {
+        return (in == null) ? new ArrayList<>() : new ArrayList<>(in);
+    }
+        
+    private void configurarRenderers() { 
+        // en cb tipos y cb patrocinios guardo los DT, esto es para mostrar unicamente los nombres :
         cboTipos.setRenderer((list, value, index, isSelected, cellHasFocus) ->
                 defaultRenderer(list, value == null ? "" : value.getNombre(), index, isSelected, cellHasFocus));
         cbPatrocinios.setRenderer((list, value, index, isSelected, cellHasFocus) ->
-                defaultRenderer(list, value == null ? "" : value.getNombreEdicion(), index, isSelected, cellHasFocus)); //get nombre institucion
+                defaultRenderer(list, value == null ? "" : value.getNombreInstitucion(), index, isSelected, cellHasFocus)); 
     }
     
-    private static Component defaultRenderer(JList<?> list, String text, int index, boolean isSelected, boolean cellHasFocus) {
+    private static Component defaultRenderer(JList<?> list, String text, int index, boolean isSelected, boolean cellHasFocus) { //esto si
         var r = new DefaultListCellRenderer();
         r.getListCellRendererComponent(list, text, index, isSelected, cellHasFocus);
         return r;
@@ -141,13 +206,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     
     private static Insets insets(int t, int l, int b, int r) { return new Insets(t,l,b,r); }
     
-    private static <T> void setItems(JComboBox<T> combo, List<T> items) {
-    	var model = new DefaultComboBoxModel<T>();
-    	if (items != null) items.forEach(model::addElement);
-    	combo.setModel(model);
-    	combo.setSelectedIndex(model.getSize() > 0 ? 0 : -1);
-    }
- 
+    //--- funciones de mostrar
     private void MostrarInfo(DTEdicionExtendido dt) {
         StringBuilder sb = new StringBuilder();
         if (dt == null) {
@@ -186,7 +245,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             sb.append("\nPatrocinios:\n");
             if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
                 for (DTPatrocinio pat : dt.getPatrocinios()) {
-                    sb.append(" Nombre de la Institucion patrocinadora: ").append(pat.getNombreEdicion()).append("\n"); //cambiar por get nombre institucion
+                    sb.append(" Nombre de la Institucion patrocinadora: ").append(pat.getNombreInstitucion()).append("\n"); 
                     sb.append(" Entradas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
                     sb.append(" Aporte: ").append(pat.getAporte()).append("\n");
                     sb.append(" Nivel: ").append(pat.getNivel()).append("\n");
@@ -197,19 +256,15 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
         }
         taDetalles.setText(sb.toString()); 
     }
-    
-    private static <T> List<T> listOf(Set<T> s) { return (s == null) ? new ArrayList<>() : new ArrayList<>(s); }
-    private static <T> List<T> listOf(List<T> s) { return (s == null) ? new ArrayList<>() : s; }
-    
-    
-    private void limpiarTodo() {
-    	setItems(cboTipos, List.of());
-    	setItems(cbPatrocinios, List.of());
-    	taDetalles.setText("");
-    	taTipo.setText("");
-    	taPatrocinio.setText("");
+  
+    private void mostrarTipo(DTTipoRegistro tr) {
+        taTipo.setText(tr == null ? "" : tr.toString());
     }
 
+    private void mostrarPatrocinio(DTPatrocinio p) {
+        taPatrocinio.setText(p == null ? "" : p.toString());
+    }
+    
     private void addLabeled(JComponent comp, String label, int x, int y, int w) {
     	addToGrid(new JLabel(label), x, y, 1, 1, 0, 0, GridBagConstraints.NONE, insets(6,10,4,6));
     	addToGrid(comp, x + (w==1 ? 0 : 1), y, w==1 ? 1 : w-1, 1, 1, 0,
@@ -223,6 +278,17 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     	gc.weightx = wx; gc.weighty = wy; gc.fill = fill; gc.insets = ins;
     	add(c, gc);
     }
+    
+    private JPanel headerCombo(String titulo, JComponent combo) {
+        JPanel p = new JPanel(new BorderLayout(6, 4));
+        JLabel lbl = new JLabel(titulo, JLabel.CENTER); 
+        p.add(lbl, BorderLayout.NORTH);
+        p.add(combo, BorderLayout.CENTER);
+        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 6, 0));
+        return p;
+    }
+
+
 }
 	    
 	    
