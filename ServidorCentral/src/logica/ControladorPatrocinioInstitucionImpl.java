@@ -74,6 +74,10 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
         }
         return resultado;
     }
+	public List<DTTipoRegistro> obtenerTiposRegistroPorEdicion(String nombreEdicion) {
+	    return ManejadorTipoRegistro.getInstance().obtenerPorEdicion(nombreEdicion);
+	}
+
 	
 
 }
