@@ -40,6 +40,7 @@ public class Principal {
 	private ConsultaDeTipoDeRegistro consultaTipoRegistro;
 	private ConsultaDeRegistro ConsultaRegistro;
 	private ConsultaDeEdicionDeEvento consultaEdicionEvento;
+	private AltaEdicionDeEvento altaEdicionDeEvento;
 		
 	private ControladorPatrocinioInstitucion ICPI;
 	
@@ -70,6 +71,7 @@ public class Principal {
 			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ICE);
 			ConsultaRegistro = new ConsultaDeRegistro(ICU);
 			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
+			altaEdicionDeEvento = new AltaEdicionDeEvento();
 		}
 		private void initialice() {
 		
@@ -241,9 +243,19 @@ public class Principal {
 			
 			barEventos.add(itemConsultaEdicionEvent);
 			
-		    });  
+			JMenuItem itemAltaEdicionEvento = new JMenuItem("Alta de edicion de evento");
+			itemAltaEdicionEvento.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					altaEdicionDeEvento = new AltaEdicionDeEvento();
+					escritorio.add(altaEdicionDeEvento);
+					altaEdicionDeEvento.setVisible(true);
+				}
+				
+			});
+			barEventos.add(itemAltaEdicionEvento);
+		    });
 		    
-		    
+
 		    
 		    
         
