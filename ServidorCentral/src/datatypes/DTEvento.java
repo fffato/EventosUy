@@ -52,7 +52,7 @@ public class DTEvento {
 	}
 	@Override
 	public String toString() {
-		return "DTEvento{"+ "nombre: "+nombre+" descripcion: "+descripcion+" sigla: "+sigla+" fecha de alta: "+fechaAlta+" categorias:  "+Categorias+" ediciones: "+Ediciones+"}"; 
+		return nombre; 
 	            
 	}
 	
