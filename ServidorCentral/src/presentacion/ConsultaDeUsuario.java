@@ -40,6 +40,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
     private void initComponents() {
     	setLayout(new BorderLayout());
     	JPanel panelSuperior = new JPanel(new FlowLayout());
+    	
 
         // ComboBox de usuarios: le muestro los ids y selecciona uno
         comboUsuarios = new JComboBox<>();
@@ -159,6 +160,8 @@ public class ConsultaDeUsuario extends JInternalFrame{
         
         //add(panelSuperior, BorderLayout.CEN);
         add(panelBorde, BorderLayout.SOUTH);
+        usuarioSeleccionado();
+        
     }
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
     //me devuelve el JText field creaos para esos campos que le pase
@@ -184,15 +187,46 @@ public class ConsultaDeUsuario extends JInternalFrame{
         		limpiarCampos();
         	    panelAsistente.setVisible(false);
         	    panelOrganizador.setVisible(false);
-        	    comboRegistrosEdiciones.setVisible(false);  // <-- ocultar combo
-        	    lblRegistrosEdiciones.setVisible(false);    // <-- ocultar etiqueta
-        	    detalleArea.setVisible(false);              // <-- ocultar área de detalle
+        	    comboRegistrosEdiciones.setVisible(false);
+        	    lblRegistrosEdiciones.setVisible(false);
+        	    detalleArea.setVisible(false);
+
+        	    // ocultar los JTextField
+        	    txtNickname.setVisible(false);
+        	    txtNombre.setVisible(false);
+        	    txtMail.setVisible(false);
+
+        	    // ocultar las etiquetas correspondientes
+        	    for (Component c : txtNickname.getParent().getComponents()) {
+        	        if (c instanceof JLabel) {
+        	            JLabel label = (JLabel) c;
+        	            if (label.getText().equals("Nickname") ||
+        	                label.getText().equals("Nombre:") ||
+        	                label.getText().equals("Mail:")) {
+        	                label.setVisible(false);
+        	            }
+        	        }
+        	    }
         	    return;
         	}
         	DTUsuario usuario= controlador.Leer(nickname);
         	comboRegistrosEdiciones.removeAllItems();
         	limpiarCampos();
             detalleArea.setText("");
+            txtNickname.setVisible(true);
+            txtNombre.setVisible(true);
+            txtMail.setVisible(true);
+
+            // mostrar las etiquetas
+            for (Component c : txtNickname.getParent().getComponents()) {
+                if (c instanceof JLabel) {
+                    JLabel label = (JLabel) c;
+                    if (label.getText().equals("Nickname") ||
+                        label.getText().equals("Nombre:") ||
+                        label.getText().equals("Mail:")) {
+                        label.setVisible(true);
+                    }
+                }
             
             //estos campos los muestro si o si ya que los tienen ambos
             txtNickname.setText(usuario.getNickname());
@@ -245,7 +279,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	    lblRegistrosEdiciones.setVisible(true);
             	    detalleArea.setVisible(true); 
 
-             }
+              }}
             	
             
         	
