@@ -15,10 +15,10 @@ public class DTEdicion {
     private String pais;
     private String nombreOrganizador;
     private LocalDateTime fechaCreacion;
-    private final Set<Integer> tiposRegistro = new HashSet<>();
+    private final Set<Integer> tiposRegistro;
 
     public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
+                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -27,6 +27,7 @@ public class DTEdicion {
         this.pais = pais;
         this.nombreOrganizador = nombreOrganizador;
         this.fechaCreacion = fechaCreacion;
+        this.tiposRegistro = tiposRegistro;
     }
 
     public String getNombre() { 

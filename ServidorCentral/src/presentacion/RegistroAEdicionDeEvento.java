@@ -173,16 +173,21 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     
     public void btnAceptarAction() {
     	String nicknameAsistente = ((DTAsistente) this.comboAsistentes.getSelectedItem()).getNickname();
+    	String nombreEdicion = ((DTEdicion) this.comboEdiciones.getSelectedItem()).getNombre();
+    	int idTipoRegistro = ((DTTipoRegistro) this.comboTiposRegistro.getSelectedItem()).getId();
+    	
     	try {
-			this.controlador.AltaRegistroAEvento(nicknameAsistente, TOOL_TIP_TEXT_KEY, WIDTH);
-			JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente","Alta de evento",JOptionPane.INFORMATION_MESSAGE);
-
+			this.controlador.AltaRegistroAEvento(nicknameAsistente, nombreEdicion, idTipoRegistro);
+			JOptionPane.showMessageDialog(this, 
+				"El Registro a Evento se dio de alta correctamente",
+				"Registro a edicion de evento",
+				JOptionPane.INFORMATION_MESSAGE
+			);
 		}catch(NoHayCuposTipoRegistroException ex) {
-			JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Registro a edicion de evento", JOptionPane.ERROR_MESSAGE);
 		}catch(AsistenteYaEstaRegistradoException ex) {
-			JOptionPane.showMessageDialog(this, ex.getMessage(), "Alta de evento", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Registro a edicion de evento", JOptionPane.ERROR_MESSAGE);
 		}
-
     }
 
     public JButton getBtnAceptar() { return btnAceptar; }
