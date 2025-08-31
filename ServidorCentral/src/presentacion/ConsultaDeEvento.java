@@ -7,29 +7,21 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
-import datatypes.DTEdicion;
+
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
-import datatypes.NivelPatrocinio;
-import excepciones.NombreEdicionYaExiste;
-import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import logica.ControladorEvento;
-import logica.ManejadorEvento;
-import logica.ManejadorUsuario;
-
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 import java.util.Map;
-import java.util.Set;
+
 
 import javax.swing.JComboBox;
 
@@ -40,7 +32,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JTextField txfSigla;
 	private JTextArea txAdescripcion;
 	private JTextField txffechaAlta;
-	private JComboBox<DTEvento> ComboEventos;
+	private JComboBox<Object> ComboEventos;
 	private JComboBox <String>ComboEdiciones;
 	private JLabel lblseleccionE;
 	private JLabel lblnombre;
@@ -76,15 +68,21 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridy = 0;
 		panel.add(lblseleccionE,gridC);
 		
-		ComboEventos = new JComboBox<DTEvento>();
+		ComboEventos = new JComboBox<Object>();
 		Map<String, DTEvento> eventos = ctrlEvent.ObtenerEventos(); 
+		ComboEventos.removeAllItems();
+        ComboEventos.addItem( "seleccionar evento");
 		for (DTEvento evt : eventos.values()) {
 		    ComboEventos.addItem(evt); 
 		}
+		
 		ComboEventos.addActionListener(new ActionListener () {
 			public void actionPerformed(ActionEvent e) {
-				DTEvento seleccionado = (DTEvento) ComboEventos.getSelectedItem();
-				InicializarInfo(e,seleccionado);
+				
+				Object select = ComboEventos.getSelectedItem();
+				if(select instanceof DTEvento seleccionado) {
+				InicializarInfo(e, seleccionado);
+				}
 			}
 		});
 		
@@ -242,29 +240,41 @@ public class ConsultaDeEvento extends JInternalFrame {
 	}
 	private void InicializarInfo(ActionEvent e, DTEvento seleccionado) {
 		if(seleccionado !=null) {
+			txfnombre.setText("");
+	        txAdescripcion.setText("");
+	        txfSigla.setText("");
+	        txffechaAlta.setText("");
+	        areacategorias.setText("");
+	        areaEdicion.setText("");
+			
 			txfnombre.setText(seleccionado.getNombre());
 			txAdescripcion.setText(seleccionado.getDescripcion());
 			txfSigla.setText(seleccionado.getSigla());
 			txffechaAlta.setText(seleccionado.getFechaAlta().toString());
 			
+			
 			String categoriasTexto = String.join(" , ", seleccionado.getCategorias());
-	        areacategorias.setText(categoriasTexto);		
+	        areacategorias.setText(categoriasTexto); 		
 	        
+	        for (ActionListener al : ComboEdiciones.getActionListeners()) {
+	            ComboEdiciones.removeActionListener(al);
+	        }
 	        ComboEdiciones.removeAllItems();
+	        
+	        ComboEdiciones.addItem( "seleccionar edicion");
 	        for (String edi : seleccionado.getEdiciones()) {
 	            ComboEdiciones.addItem(edi);
 	         }
 	        
-	        ComboEdiciones.addItem( "seleccionar edicion");
 	        ComboEdiciones.addActionListener(new ActionListener() {
 	        	public void actionPerformed(ActionEvent e) {
 	        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
 	        		
-	        		if(!Eseleccionada.isEmpty()) {
+	        		if(Eseleccionada != null && !Eseleccionada.isEmpty() && !Eseleccionada.equals("seleccionar edicion")) {
 	        			DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
 	        			MostrarInfo(dte);
 	        			
-	        		}
+	        		}else {areaEdicion.setText("");}
 	        	}
 	        });
 			
