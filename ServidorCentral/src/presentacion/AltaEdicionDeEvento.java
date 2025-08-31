@@ -279,8 +279,7 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 				this.siglaTextField.getText(), 
 				this.ciudadTextField.getText(),
 				this.paisTextField.getText(), 
-				inicio, 
-				fin);
+				inicio,	fin, LocalDateTime.now());
 				JOptionPane.showMessageDialog(this, 
 					"La edicion del evento fue dada de alta exitosamente",
 					"Alta de edicion de evento",

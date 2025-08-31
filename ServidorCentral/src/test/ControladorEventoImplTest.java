@@ -146,7 +146,8 @@ public class ControladorEventoImplTest {
                 "EventoTest", "organizador1", "Edicion2025", "ED25",
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
-                LocalDateTime.of(2025, 1, 2, 20, 0)
+                LocalDateTime.of(2025, 1, 2, 20, 0),
+                LocalDateTime.now()
         );
         assertTrue(manejadorEdicion.existe("Edicion2025"));
         assertTrue(manejadorEvento.Obtener("EventoTest").getEdiciones().contains("Edicion2025"));
@@ -160,14 +161,16 @@ public class ControladorEventoImplTest {
                 "EventoTest", "organizador1", "Edicion2026", "ED25",
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
-                LocalDateTime.of(2025, 1, 2, 20, 0)
+                LocalDateTime.of(2025, 1, 2, 20, 0),
+                LocalDateTime.now()
         );
         assertThrows(NombreEdicionYaExiste.class, () -> {
             controladorEvento.AltaDeEdicion(
                     "EventoTest", "organizador1", "Edicion2026", "ED25B",
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
-                    LocalDateTime.of(2025, 1, 3, 20, 0)
+                    LocalDateTime.of(2025, 1, 3, 20, 0),
+                    LocalDateTime.now()
             );
         });
     }

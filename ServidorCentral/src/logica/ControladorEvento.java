@@ -50,7 +50,7 @@ public interface ControladorEvento {
     
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
             String nombreEdicion, String sigla, String ciudad,
-            String pais, LocalDateTime inicio, LocalDateTime fin) throws NombreEdicionYaExiste;
+            String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
 	

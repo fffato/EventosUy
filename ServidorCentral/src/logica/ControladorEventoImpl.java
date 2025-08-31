@@ -137,7 +137,8 @@ public class ControladorEventoImpl implements ControladorEvento {
 
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
                               String nombreEdicion, String sigla, String ciudad,
-                              String pais, LocalDateTime inicio, LocalDateTime fin)
+                              String pais, LocalDateTime inicio, LocalDateTime fin,
+                              LocalDateTime fechaCreacion)
                               throws NombreEdicionYaExiste {
         ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
         if (manejadorEdicion.existe(nombreEdicion))
@@ -147,7 +148,7 @@ public class ControladorEventoImpl implements ControladorEvento {
             nombreEdicion, sigla, 
             inicio, fin,
             ciudad, pais,
-            nicknameOrganizador, LocalDateTime.now()
+            nicknameOrganizador, fechaCreacion
         );
 
         ManejadorEvento.getInstance().AgregarEdicionAEvento(nombreEvento, nombreEdicion);
