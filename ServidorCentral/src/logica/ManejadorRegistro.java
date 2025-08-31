@@ -76,8 +76,33 @@ public class ManejadorRegistro {
     }
 
 	public void reset() {
-		    this.registros.clear();      
-		    this.firstAvailableId = 1;    
-		}
+        this.registros.clear();      
+        this.firstAvailableId = 1;    
+    }
 		
-	}
+    public List<DTRegistro> getRegistrosPorNombreEdicionYIdTipoRegistro(String nombreEdicion, int idTipoRegistro) {
+        List<DTRegistro> resultado = new ArrayList<DTRegistro>();
+        for (Registro r : registros.values())
+            if (r.getNombreEdicion().equalsIgnoreCase(nombreEdicion) &&
+                    r.getIdTipoRegistro() == idTipoRegistro)
+                resultado.add(r.getDTRegistro());
+        return resultado;
+    }
+
+    public int getCantRegistrosPorNombreEdicionYIdTipoRegistro(String nombreEdicion, int idTipoRegistro) {
+        return this.getRegistrosPorNombreEdicionYIdTipoRegistro(nombreEdicion, idTipoRegistro).size();
+    }
+
+    public DTRegistro getRegistroPorNombreEdicionYNicknameAsistente(String nicknameAsistente, String nombreEdicion) {
+        for (Registro r : registros.values())
+            if (r.getNombreEdicion().equalsIgnoreCase(nombreEdicion) &&
+                    r.getNicknameAsistente().equalsIgnoreCase(nicknameAsistente))
+                return r.getDTRegistro();
+
+        return null;
+    }
+
+    public boolean estaRegistradoAsistenteAEdicion(String nicknameAsistente, String nombreEdicion) {
+        return this.getRegistroPorNombreEdicionYNicknameAsistente(nicknameAsistente, nombreEdicion) != null;
+    }
+}

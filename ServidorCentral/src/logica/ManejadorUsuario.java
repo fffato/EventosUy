@@ -2,12 +2,14 @@ package logica;
 import java.util.Map;
 
 import datatypes.DTUsuario;
+import datatypes.DTAsistente;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.time.LocalDate;
 import java.lang.IllegalArgumentException;
+
 
 public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
@@ -130,5 +132,17 @@ public class ManejadorUsuario {
     	return organizador;
     }
 
+    public Map<String, DTAsistente> getAsistentes() {
+        Map<String, DTAsistente> asistentes = new HashMap<>();
+        Asistente asistente;
+
+        for (Usuario u : usuarios.values())
+            if (u instanceof Asistente) {
+                asistente = (Asistente) u;
+                asistentes.put(asistente.getNickname(), asistente.getDT());
+            }
+
+        return asistentes;
+    }
 }
 

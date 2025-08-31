@@ -91,5 +91,3 @@ public class DTEdicion {
         return Objects.hash(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador,tiposRegistro);
     }
 }
-
-

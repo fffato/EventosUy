@@ -30,11 +30,7 @@ public class ManejadorTipoRegistro {
 	public int crear(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
 	    TipoRegistro tr = new TipoRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
 	    agregar(tr);                 
-	    int id = tr.getId();        
-
-	   //notificar a la edición correspondiente, comentado porque lo hago del controlador
-	   // ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
-	    return id;
+	    return tr.getId();        
 	}
 
 
@@ -62,9 +58,13 @@ public class ManejadorTipoRegistro {
 	    }
 	    return Map.copyOf(copia);
 	}
+
 	public void reset() {
         tipos.clear();
     }
-}
 
+    public void clear() {
+        this.tipos.clear();
+    }
+}
 

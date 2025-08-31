@@ -9,6 +9,7 @@ import logica.ControladorUsuario;
 
 import java.awt.*;
 import java.util.List;
+
 import java.awt.event.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -30,15 +31,13 @@ public class ModificarDatosUsuario extends JInternalFrame {
     private CardLayout cardLayout;
     private JCheckBox checkBox;
     private String panelActual= "Vacio";
-    
-
+     
     public ModificarDatosUsuario(ControladorUsuario ICU) {
         super("Modificar datos de Usuario", true, true, true, true);
         setSize(500, 300);
         getContentPane().setLayout(new BorderLayout());
     	controlador= ICU;
 
-        
         GridBagLayout gbl_panelcentral = new GridBagLayout();
         gbl_panelcentral.columnWeights = new double[]{1.0};
         JPanel panelcentral = new JPanel(gbl_panelcentral);
@@ -50,7 +49,6 @@ public class ModificarDatosUsuario extends JInternalFrame {
         //gbc_lbl.gridx = 0;
         //gbc_lbl.gridy = 0;
         //panelcentral.add(lblSeleccion, gbc_lbl);
-
         
         JComboBox<String> comboBox = new JComboBox<>();
         comboBox.addItem("Seleccionar usuario a modificar:");

@@ -38,6 +38,7 @@ class CategoriaTest {
 	Categoria c = new Categoria("categoria1");
 	assertEquals("categoria1",c.toString());
 	}
+
 	@Test
 	void testGetDt() {
 		Categoria c = new Categoria("categoria");
@@ -49,5 +50,4 @@ class CategoriaTest {
 		DTCategoria esperado = new DTCategoria("categoria",events); 
 		assertEquals(esperado,c.getDT());
 	}
-	
 }
