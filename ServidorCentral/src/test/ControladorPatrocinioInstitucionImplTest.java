@@ -1,6 +1,7 @@
 package test;
 
 import logica.ControladorPatrocinioInstitucionImpl;
+import logica.ManejadorEvento;
 import logica.ManejadorInstitucion;
 import logica.ManejadorTipoRegistro;
 import logica.ManejadorPatrocinio;
@@ -203,6 +204,29 @@ class ControladorPatrocinioInstitucionImplTest {
         var tipos = controlador.obtenerTiposRegistro();
         assertTrue(tipos.stream().anyMatch(t -> t.getId() == idTipo1));
         assertTrue(tipos.stream().anyMatch(t -> t.getId() == idTipo2));
+    }
+    @Test
+    void testListarEventosYEdiciones() throws InstitucionYaExisteExcepcion {
+        ManejadorEvento me = ManejadorEvento.getInstance();
+        me.Clear();
+        me.Crear("Evento1", "Desc1", "SIG1", java.time.LocalDate.now(), java.util.Set.of("Cat1"));
+        me.AgregarEdicionAEvento("Evento1", "EdicionA");
+        me.AgregarEdicionAEvento("Evento1", "EdicionB");
+
+        me.Crear("Evento2", "Desc2", "SIG2", java.time.LocalDate.now(), java.util.Set.of("Cat2"));
+        me.AgregarEdicionAEvento("Evento2", "EdicionX");
+
+        Map<String, java.util.List<String>> eventosYEdiciones = controlador.listarEventosYEdiciones();
+
+        
+        assertTrue(eventosYEdiciones.containsKey("Evento1"));
+        assertTrue(eventosYEdiciones.containsKey("Evento2"));
+        assertEquals(2, eventosYEdiciones.get("Evento1").size());
+        assertTrue(eventosYEdiciones.get("Evento1").contains("EdicionA"));
+        assertTrue(eventosYEdiciones.get("Evento1").contains("EdicionB"));
+
+        assertEquals(1, eventosYEdiciones.get("Evento2").size());
+        assertTrue(eventosYEdiciones.get("Evento2").contains("EdicionX"));
     }
 
 }

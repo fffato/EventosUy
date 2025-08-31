@@ -54,6 +54,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
+        setResizable(true);
+        setIconifiable(true);
 		setSize(500, 500);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();

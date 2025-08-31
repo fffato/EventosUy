@@ -63,5 +63,18 @@ public class DTPatrocinio {
     public NivelPatrocinio getNivel() {
         return nivel;
     }
+    
+    public String toString() {
+        return new StringBuilder()
+            .append("Patrocinio #").append(id).append("\n")
+            .append(" Edición: ").append(nombreEdicion).append("\n")
+            .append(" Institución ID: ").append(idInstitucion).append("\n")
+            .append(" Aporte: ").append(aporte != null ? aporte.toPlainString() : "N/A").append("\n")
+            .append(" Código promocional: ").append(codigoPromocional != null ? codigoPromocional : "N/A").append("\n")
+            .append(" Fecha: ").append(fecha != null ? fecha : "N/A").append("\n")
+            .append(" Entradas patrocinadas: ").append(maxEntradasPatrocinadas).append("\n")
+            .append(" Nivel: ").append(nivel != null ? nivel : "N/A")
+            .toString();
+    }
 }
 

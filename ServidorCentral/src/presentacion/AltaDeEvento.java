@@ -55,6 +55,9 @@ public class AltaDeEvento extends JInternalFrame {
         setTitle("Alta de Evento");
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
+        setMaximizable(true);
+        setResizable(true);
+        setIconifiable(true);
        
         setSize(550, 380);
         setLayout(new BorderLayout());

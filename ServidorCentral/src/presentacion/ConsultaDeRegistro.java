@@ -40,6 +40,8 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
+        setResizable(true);
+        setIconifiable(true);
 		setSize(350, 250);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
