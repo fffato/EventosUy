@@ -32,7 +32,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
     public ConsultaDeUsuario(ControladorUsuario ICU) {
     	super("Consulta de Usuarios", true, true, true, true);
         this.controlador = ICU;
-        setSize(550, 450);
+        setSize(600, 500);
         setLayout(new BorderLayout());
         initComponents();
         setVisible(true);
@@ -150,16 +150,11 @@ public class ConsultaDeUsuario extends JInternalFrame{
         lblRegistrosEdiciones.setVisible(false);
         detalleArea.setVisible(false);
         
-        JPanel panelDetalle= new JPanel();
-        panelDetalle.setLayout(new FlowLayout(FlowLayout.CENTER));
-        panelDetalle.add(scrollDetalle);
-        panelDetalle.setPreferredSize(new Dimension(600,80));
-        JPanel panelBorde= new JPanel(new BorderLayout());
-        panelBorde.setBorder(BorderFactory.createEmptyBorder(10,10,20,10));
-        panelBorde.add(panelDetalle,BorderLayout.CENTER);
-        
-        //add(panelSuperior, BorderLayout.CEN);
-        add(panelBorde, BorderLayout.SOUTH);
+        JPanel panelDetalle = new JPanel(new BorderLayout());
+        panelDetalle.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        panelDetalle.add(scrollDetalle, BorderLayout.CENTER);
+        panelDetalle.setPreferredSize(new Dimension(600, 150)); // altura fija, no tapa todo
+        add(panelDetalle, BorderLayout.SOUTH);
         usuarioSeleccionado();
         
     }
@@ -303,22 +298,19 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	
         	if (dt instanceof DTAsistente) {
         		try {
-        		DTRegistro registro= controlador.getRegistrobyId(Integer.parseInt(seleccionado));
-        		StringBuilder s = new StringBuilder();
+                    DTRegistro registro = controlador.getRegistrobyId(Integer.parseInt(seleccionado));
 
-        	    s.append("\n--- Detalle del Registro ---\n");
-        	    s.append("ID Registro: ").append(registro.getId()).append("\n");
-        	    s.append("ID Patrocinio: ").append(registro.getIdPatrocinio()).append("\n");
-        	    s.append("ID Tipo de Registro: ").append(registro.getIdTipoRegistro()).append("\n");
-        	    s.append("Nickname Asistente: ").append(registro.getNicknameAsistente()).append("\n");
-        	    s.append("Nombre de la Edición: ").append(registro.getNombreEdicion()).append("\n");
-        	    s.append("Costo: $").append(registro.getCosto()).append("\n");
-        	    s.append("Fecha: ").append(registro.getFecha()).append("\n");
-        	    detalleArea.setText(s.toString());
-        		} catch(NumberFormatException ex) {
-                    detalleArea.setText("Error: el id de registro no es válido.");
-                    return;
-        		}
+                    sb.append("\n--- Detalle del Registro ---\n");
+                    sb.append("ID Registro: ").append(registro.getId()).append("\n");
+                    sb.append("ID Tipo de Registro: ").append(registro.getIdTipoRegistro()).append("\n");
+                    sb.append("Nickname Asistente: ").append(registro.getNicknameAsistente()).append("\n");
+                    sb.append("Nombre de la Edición: ").append(registro.getNombreEdicion()).append("\n");
+                    sb.append("Costo: $").append(registro.getCosto()).append("\n");
+                    sb.append("Fecha: ").append(registro.getFecha()).append("\n");
+                } catch (NumberFormatException ex) {
+                    sb.append("Error: el id de registro no es válido.\n");
+                }
+        		detalleArea.setText(sb.toString());
         	}
          else if (dt instanceof DTOrganizador) {
             DTEdicionExtendido edicion = controlador.ObtenerDTExtendidoEdicion(seleccionado);
@@ -345,7 +337,8 @@ public class ConsultaDeUsuario extends JInternalFrame{
        
             sb.append("\n--- Registros ---\n");
             for (DTRegistro reg : edicion.getRegistros()) {
-                sb.append("ID: ").append(reg.getId()).append("\n");
+                sb.append("ID registro: ").append(reg.getId()).append("\n");
+                sb.append("nickname Asistente: ").append(reg.getNicknameAsistente()).append("\n");
                 sb.append("Costo: ").append(reg.getCosto()).append("\n");
                 sb.append("NombreEdicion: ").append(reg.getNombreEdicion()).append("\n");
                 sb.append("------------\n");
