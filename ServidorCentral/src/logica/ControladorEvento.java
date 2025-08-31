@@ -1,4 +1,5 @@
 package logica;
+import datatypes.DTAltaEdicionEvento;
 import datatypes.DTCategoria;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
@@ -52,4 +53,6 @@ public interface ControladorEvento {
             String pais, LocalDateTime inicio, LocalDateTime fin) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
+	
+	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
 }
