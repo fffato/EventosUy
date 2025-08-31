@@ -98,7 +98,7 @@ public class Principal {
 			JMenu barEventos = new JMenu("Eventos");
 			menu.add(barEventos);
 			
-			JMenu barOtros = new JMenu("Otros");
+			JMenu barOtros = new JMenu("Patrocinios/Instituciones");
 			menu.add(barOtros);
 			JMenuItem itemAltaInstitucion = new JMenuItem("Alta de institucion");
 			itemAltaInstitucion.addActionListener(new ActionListener() {
@@ -118,7 +118,7 @@ public class Principal {
 					
 				}
 				});
-				barEventos.add(itemAltaPatrocinio);
+				barOtros.add(itemAltaPatrocinio);
 				JMenuItem itemConsultaPatrocinio = new JMenuItem("Consulta de Patrocinio");
 				itemConsultaPatrocinio.addActionListener(new ActionListener(){
 				public void actionPerformed(ActionEvent e) {
@@ -128,7 +128,7 @@ public class Principal {
 					
 				}
 				});
-				barEventos.add(itemConsultaPatrocinio);
+				barOtros.add(itemConsultaPatrocinio);
 			JMenuItem itemAltaDeUsuario = new JMenuItem("Alta de Usuario");
 			itemAltaDeUsuario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -160,18 +160,16 @@ public class Principal {
 			});
 			barEventos.add(itemAltaDeEvento);
 			
-			
-			
-			JMenuItem itemRegAEvento = new JMenuItem("Registro a edición de evento");
-			itemRegAEvento.addActionListener(new ActionListener() {
+			JMenuItem itemAltaEdicionEvento = new JMenuItem("Alta de Edición de Evento");
+			itemAltaEdicionEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					regAEvento = new RegistroAEdicionDeEvento();
-					escritorio.add(regAEvento);
-					regAEvento.setVisible(true);
+					altaEdicionDeEvento = new AltaEdicionDeEvento();
+					escritorio.add(altaEdicionDeEvento);
+					altaEdicionDeEvento.setVisible(true);
 				}
 				
 			});
-			barUsuarios.add(itemRegAEvento);
+			barEventos.add(itemAltaEdicionEvento);
 			
 
 			JMenuItem consultarUsuario = new JMenuItem("Consulta De Usuario");
@@ -185,17 +183,6 @@ public class Principal {
 			barUsuarios.add(consultarUsuario);
 			
 
-			
-			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de evento");
-			itemConsultaEvent.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					consultaevent = new ConsultaDeEvento(ICE);
-					escritorio.add(consultaevent);
-					consultaevent.setVisible(true);
-				}
-			});
-			barEventos.add(itemConsultaEvent);
-			
 
 		    
 		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
@@ -209,6 +196,27 @@ public class Principal {
 		    });
 		    
 		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    
+		    JMenuItem itemConsultaEvent = new JMenuItem("Consulta de Evento");
+		    itemConsultaEvent.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaevent = new ConsultaDeEvento(ICE);
+		    		escritorio.add(consultaevent);
+		    		consultaevent.setVisible(true);
+		    	}
+		    });
+		    barEventos.add(itemConsultaEvent);
+		    
+		    JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
+		    itemConsultaEdicionEvent.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
+		    		escritorio.add(consultaEdicionEvento);
+		    		consultaEdicionEvento.setVisible(true);
+		    	}
+		    });
+		    
+		    barEventos.add(itemConsultaEdicionEvent);
 		    
 		    JMenuItem itemConsultaDeTipoDeRegistro = new JMenuItem("Consulta de Tipo de Registro");
 		    itemConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
@@ -232,27 +240,19 @@ public class Principal {
 			});
 			barUsuarios.add(consultaDeRegistro);
 		    
-			JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
-			itemConsultaEdicionEvent.addActionListener(new ActionListener() {
+			JMenuItem itemRegAEvento = new JMenuItem("Registro a Edición de Evento");
+			itemRegAEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
-					escritorio.add(consultaEdicionEvento);
-					consultaEdicionEvento.setVisible(true);
-				}
-			});
-			
-			barEventos.add(itemConsultaEdicionEvent);
-			
-			JMenuItem itemAltaEdicionEvento = new JMenuItem("Alta de edicion de evento");
-			itemAltaEdicionEvento.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					altaEdicionDeEvento = new AltaEdicionDeEvento();
-					escritorio.add(altaEdicionDeEvento);
-					altaEdicionDeEvento.setVisible(true);
+					regAEvento = new RegistroAEdicionDeEvento();
+					escritorio.add(regAEvento);
+					regAEvento.setVisible(true);
 				}
 				
 			});
-			barEventos.add(itemAltaEdicionEvento);
+			barUsuarios.add(itemRegAEvento);
+			
+			
+	
 		    });
 		    
 
