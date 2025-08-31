@@ -7,23 +7,21 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
-import datatypes.DTEdicion;
+
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
-import datatypes.NivelPatrocinio;
 import logica.ControladorEvento;
-
-
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.time.LocalDateTime;
+
 import java.util.Map;
+
 
 import javax.swing.JComboBox;
 
@@ -34,7 +32,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JTextField txfSigla;
 	private JTextArea txAdescripcion;
 	private JTextField txffechaAlta;
-	private JComboBox<DTEvento> ComboEventos;
+	private JComboBox<Object> ComboEventos;
 	private JComboBox <String>ComboEdiciones;
 	private JLabel lblseleccionE;
 	private JLabel lblnombre;
@@ -54,6 +52,8 @@ public class ConsultaDeEvento extends JInternalFrame {
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
+        setResizable(true);
+        setIconifiable(true);
 		setSize(500, 500);
 		JPanel panel = new JPanel(new GridBagLayout());
 		GridBagConstraints gridC = new GridBagConstraints();
@@ -68,15 +68,21 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridy = 0;
 		panel.add(lblseleccionE,gridC);
 		
-		ComboEventos = new JComboBox<DTEvento>();
+		ComboEventos = new JComboBox<Object>();
 		Map<String, DTEvento> eventos = ctrlEvent.ObtenerEventos(); 
+		ComboEventos.removeAllItems();
+        ComboEventos.addItem( "seleccionar evento");
 		for (DTEvento evt : eventos.values()) {
 		    ComboEventos.addItem(evt); 
 		}
+		
 		ComboEventos.addActionListener(new ActionListener () {
 			public void actionPerformed(ActionEvent e) {
-				DTEvento seleccionado = (DTEvento) ComboEventos.getSelectedItem();
-				InicializarInfo(e,seleccionado);
+				
+				Object select = ComboEventos.getSelectedItem();
+				if(select instanceof DTEvento seleccionado) {
+				InicializarInfo(e, seleccionado);
+				}
 			}
 		});
 		
@@ -234,29 +240,41 @@ public class ConsultaDeEvento extends JInternalFrame {
 	}
 	private void InicializarInfo(ActionEvent e, DTEvento seleccionado) {
 		if(seleccionado !=null) {
+			txfnombre.setText("");
+	        txAdescripcion.setText("");
+	        txfSigla.setText("");
+	        txffechaAlta.setText("");
+	        areacategorias.setText("");
+	        areaEdicion.setText("");
+			
 			txfnombre.setText(seleccionado.getNombre());
 			txAdescripcion.setText(seleccionado.getDescripcion());
 			txfSigla.setText(seleccionado.getSigla());
 			txffechaAlta.setText(seleccionado.getFechaAlta().toString());
 			
+			
 			String categoriasTexto = String.join(" , ", seleccionado.getCategorias());
-	        areacategorias.setText(categoriasTexto);		
+	        areacategorias.setText(categoriasTexto); 		
 	        
+	        for (ActionListener al : ComboEdiciones.getActionListeners()) {
+	            ComboEdiciones.removeActionListener(al);
+	        }
 	        ComboEdiciones.removeAllItems();
+	        
+	        ComboEdiciones.addItem( "seleccionar edicion");
 	        for (String edi : seleccionado.getEdiciones()) {
 	            ComboEdiciones.addItem(edi);
 	         }
 	        
-	        ComboEdiciones.addItem( "seleccionar edicion");
 	        ComboEdiciones.addActionListener(new ActionListener() {
 	        	public void actionPerformed(ActionEvent e) {
 	        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
 	        		
-	        		if(!Eseleccionada.isEmpty()) {
+	        		if(Eseleccionada != null && !Eseleccionada.isEmpty() && !Eseleccionada.equals("seleccionar edicion")) {
 	        			DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
 	        			MostrarInfo(dte);
 	        			
-	        		}
+	        		}else {areaEdicion.setText("");}
 	        	}
 	        });
 			
@@ -286,29 +304,30 @@ public class ConsultaDeEvento extends JInternalFrame {
 		    } else {
 		        sb.append(" (Sin registros)\n");
 		    }
-		    
+		    sb.append("\n");
 		    sb.append(" Tipos de registro de la edicion: ").append("\n");
 		    if (dt.getTiposRegistro() != null && !dt.getTiposRegistro().isEmpty()) {
 		        for (DTTipoRegistro tipo : dt.getTiposRegistro()) {
-		        
-		            sb.append("Nombre: ").append(tipo.getNombre()).append("\n");
-		            sb.append("Costo:").append(tipo.getCosto()).append("\n");
-		            sb.append("Cupos: ").append(tipo.getCupo()).append("\n");
+		        	sb.append("\n");
+		            sb.append(" Nombre: ").append(tipo.getNombre()).append("\n");
+		            sb.append(" Costo:").append(tipo.getCosto()).append("\n");
+		            sb.append(" Cupos: ").append(tipo.getCupo()).append("\n");
 		            
 		        }
 		    } else {
 		        sb.append(" (Sin tipos de registro)\n");
 		    }
+		    sb.append("\n");
 		    sb.append(" Patrocinios de la edicion: ").append("\n");
 		    if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
 		        for (DTPatrocinio tipo : dt.getPatrocinios()) {
-		        
-		            sb.append("Id del patrocinio: ").append(tipo.getId()).append("\n");
+		        	sb.append("\n");
+		            sb.append("Institucion: ").append(tipo.getNombreInstitucion()).append("\n");
 		            sb.append("Cant entradas patrocinadas : ").append(tipo.getMaxEntradasPatrocinadas()).append("\n");
 		            sb.append("Aporte del patrocinio: ").append(tipo.getAporte()).append("\n");
 		            sb.append("Nivel: ").append(tipo.getNivel()).append("\n");
 		            
-		        }
+		        } 
 		    } else {
 		        sb.append(" La edicion no tiene patrocinadores");
 		    }

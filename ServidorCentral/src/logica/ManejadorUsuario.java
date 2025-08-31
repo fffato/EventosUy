@@ -2,6 +2,8 @@ package logica;
 import java.util.Map;
 
 import datatypes.DTUsuario;
+import datatypes.DTAsistente;
+import datatypes.DTOrganizador;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,10 +11,11 @@ import java.util.List;
 import java.time.LocalDate;
 import java.lang.IllegalArgumentException;
 
+
 public class ManejadorUsuario {
     private static ManejadorUsuario instance= null;
     private Map<String, Usuario> usuarios;
-
+ 
     private ManejadorUsuario(){
         usuarios= new HashMap<>();
     }
@@ -44,6 +47,7 @@ public class ManejadorUsuario {
 
     public DTUsuario getUsuario(String nickname) {
         Usuario u= usuarios.get(nickname);
+        if (u == null) return null;
         return u.getDT();
     }
 
@@ -86,7 +90,7 @@ public class ManejadorUsuario {
 
     public void modificarDatosAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
         Usuario u= usuarios.get(nickname);
-        if (u!= null & u instanceof Asistente) {
+        if (u!= null && u instanceof Asistente) {
             Asistente o= (Asistente) u;
             o.setNickname(nickname);
             o.setNombre(nombre);
@@ -97,7 +101,7 @@ public class ManejadorUsuario {
 
     public void modificarDatosOrganizador(String nickname, String nombre, String descripcion, String webSite) {
         Usuario u= usuarios.get(nickname);
-        if (u!= null & u instanceof Organizador) {
+        if (u!= null && u instanceof Organizador) {
             Organizador o= (Organizador) u;
             o.setNickname(nickname);
             o.setNombre(nombre);
@@ -129,5 +133,28 @@ public class ManejadorUsuario {
     	return organizador;
     }
 
+    public Map<String, DTAsistente> getAsistentes() {
+        Map<String, DTAsistente> asistentes = new HashMap<>();
+        Asistente asistente;
+
+        for (Usuario u : usuarios.values())
+            if (u instanceof Asistente) {
+                asistente = (Asistente) u;
+                asistentes.put(asistente.getNickname(), asistente.getDT());
+            }
+
+        return asistentes;
+    }
+    
+    public Map<String, DTOrganizador> getOrganizadores() {
+    	Map<String, DTOrganizador> organizadores = new HashMap<>();
+    	Organizador organizador;
+    	for (Usuario u : usuarios.values())
+    		if (u instanceof Organizador) {
+    			organizador = (Organizador) u;
+    			organizadores.put(organizador.getNickname(), organizador.getDT());
+    		}
+    	return organizadores;
+    }
 }
 

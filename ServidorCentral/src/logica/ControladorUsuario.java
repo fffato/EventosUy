@@ -6,6 +6,7 @@ import java.util.Map;
 
 import datatypes.DTEdicionExtendido;
 import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
@@ -17,11 +18,12 @@ public interface ControladorUsuario {
 	     DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion);
 	 	 DTRegistro getRegistrobyId(Integer idReg) ;
 		 List<String> ListarIds();
-		 boolean existeInstitucion(int idInstitucion);
+		 boolean existeInstitucion(String idInstitucion);
 		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
 		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
 		 DTUsuario Leer(String nickname) ;
-		 void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, Integer idInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion ;
+		 void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, String nombreInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion ;
 		 void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion;	
+		 DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg);
 	}
 

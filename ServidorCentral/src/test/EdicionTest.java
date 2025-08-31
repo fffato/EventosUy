@@ -125,5 +125,4 @@ class EdicionTest {
         assertEquals(ed.getFechaCreacion(), dto.getFechaCreacion());
     }
     
-    
 }

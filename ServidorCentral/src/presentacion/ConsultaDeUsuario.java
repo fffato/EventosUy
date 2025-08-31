@@ -40,6 +40,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
     private void initComponents() {
     	setLayout(new BorderLayout());
     	JPanel panelSuperior = new JPanel(new FlowLayout());
+    	
 
         // ComboBox de usuarios: le muestro los ids y selecciona uno
         comboUsuarios = new JComboBox<>();
@@ -143,6 +144,11 @@ public class ConsultaDeUsuario extends JInternalFrame{
         detalleArea.setEditable(false);
         detalleArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
         JScrollPane scrollDetalle = new JScrollPane(detalleArea);
+        panelAsistente.setVisible(false);
+        panelOrganizador.setVisible(false);
+        comboRegistrosEdiciones.setVisible(false);
+        lblRegistrosEdiciones.setVisible(false);
+        detalleArea.setVisible(false);
         
         JPanel panelDetalle= new JPanel();
         panelDetalle.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -154,6 +160,8 @@ public class ConsultaDeUsuario extends JInternalFrame{
         
         //add(panelSuperior, BorderLayout.CEN);
         add(panelBorde, BorderLayout.SOUTH);
+        usuarioSeleccionado();
+        
     }
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
     //me devuelve el JText field creaos para esos campos que le pase
@@ -177,16 +185,48 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	String nickname= (String) comboUsuarios.getSelectedItem();
         	if ((nickname==null)||nickname.equals("Selecciona un usuario:")){
         		limpiarCampos();
-        		panelAsistente.setVisible(false);
-        		panelOrganizador.setVisible(false);
-        		comboRegistrosEdiciones.removeAllItems();
-        		detalleArea.setText("");
-        		return;
+        	    panelAsistente.setVisible(false);
+        	    panelOrganizador.setVisible(false);
+        	    comboRegistrosEdiciones.setVisible(false);
+        	    lblRegistrosEdiciones.setVisible(false);
+        	    detalleArea.setVisible(false);
+
+        	    // ocultar los JTextField
+        	    txtNickname.setVisible(false);
+        	    txtNombre.setVisible(false);
+        	    txtMail.setVisible(false);
+
+        	    // ocultar las etiquetas correspondientes
+        	    for (Component c : txtNickname.getParent().getComponents()) {
+        	        if (c instanceof JLabel) {
+        	            JLabel label = (JLabel) c;
+        	            if (label.getText().equals("Nickname") ||
+        	                label.getText().equals("Nombre:") ||
+        	                label.getText().equals("Mail:")) {
+        	                label.setVisible(false);
+        	            }
+        	        }
+        	    }
+        	    return;
         	}
         	DTUsuario usuario= controlador.Leer(nickname);
         	comboRegistrosEdiciones.removeAllItems();
         	limpiarCampos();
             detalleArea.setText("");
+            txtNickname.setVisible(true);
+            txtNombre.setVisible(true);
+            txtMail.setVisible(true);
+
+            // mostrar las etiquetas
+            for (Component c : txtNickname.getParent().getComponents()) {
+                if (c instanceof JLabel) {
+                    JLabel label = (JLabel) c;
+                    if (label.getText().equals("Nickname") ||
+                        label.getText().equals("Nombre:") ||
+                        label.getText().equals("Mail:")) {
+                        label.setVisible(true);
+                    }
+                }
             
             //estos campos los muestro si o si ya que los tienen ambos
             txtNickname.setText(usuario.getNickname());
@@ -213,6 +253,9 @@ public class ConsultaDeUsuario extends JInternalFrame{
                 for (DTRegistro reg: registros) {
                     comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
                 }
+                comboRegistrosEdiciones.setVisible(true);
+                lblRegistrosEdiciones.setVisible(true);
+                detalleArea.setVisible(true); 
                 comboRegistrosEdiciones.setEnabled(true);
             }
             
@@ -222,9 +265,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	 DTOrganizador organizador= (DTOrganizador) usuario;
             	 txtDescripcion.setText(organizador.getDescripcion());
             	 
-            	 if(organizador.getWebSite()!=null) {
-            		 txtSitioWeb.setText(organizador.getWebSite());
-            	 }
+            	 txtSitioWeb.setText(organizador.getWebSite() != null ? organizador.getWebSite() : "");
             	 //getteo las ediciones y las agrego en el combo box que cree en el principal para esto
             	    lblRegistrosEdiciones.setText("Edición:");
             	    comboRegistrosEdiciones.removeAllItems();
@@ -234,8 +275,11 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	        comboRegistrosEdiciones.addItem(edic);
             	    }
             	    comboRegistrosEdiciones.setEnabled(true);
+            	    comboRegistrosEdiciones.setVisible(true);
+            	    lblRegistrosEdiciones.setVisible(true);
+            	    detalleArea.setVisible(true); 
 
-             }
+              }}
             	
             
         	
@@ -328,7 +372,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         		txtFechadeNac.setText("");
         		txtIdInstitucion.setText("");
         		txtDescripcion.setText("");
-        		
+        		txtSitioWeb.setText("");       		
         	}
 }
     

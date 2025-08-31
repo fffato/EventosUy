@@ -27,14 +27,12 @@ public class Categoria {
 	}
 
 	
-
 	public List<String> getEventos() {
 		return new ArrayList<>(eventos);
 	}
 	
 	public void setEventos(List<String> eventos) {
 		this.eventos = new ArrayList<>(eventos);
-
 	}
 
 	public String toString() {

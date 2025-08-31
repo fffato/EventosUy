@@ -107,7 +107,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
-		ev.setSigla("IA 2.0");
+		ev.setSigla("IA 2.0"); 
 		assertEquals("IA 2.0", ev.getSigla());
 		Set<String> ediciones = new HashSet<>();
 		ediciones.add("edicion1");
@@ -135,6 +135,6 @@ class EventoTest {
 		Set<String> ediciones = new HashSet<>();
 		DTEvento dteEsperado= new DTEvento("IA", "Para aprender","IA" ,fecha, categorias,ediciones);
 		assertEquals(dte,dteEsperado);
-		}
-	
+	}
+
 }

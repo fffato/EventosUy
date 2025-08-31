@@ -17,5 +17,11 @@ public class DTUsuario {
 		public String getMail() {
 			return this.mail; 
 			}
+		
+		public String toString() {
+			return this.nickname;
+		}
+		
+		
 
 	}

@@ -1,8 +1,16 @@
-package presentacion;
-import javax.swing.JFrame;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
+    package presentacion;
+	import javax.swing.JFrame;
+	import javax.swing.JMenu;
+	import javax.swing.JMenuBar;
+	import javax.swing.JMenuItem;
+
+import logica.ControladorUsuario;
+import logica.Factory;
+
+import java.awt.Color;
+	import javax.swing.JDesktopPane;
+	import java.awt.event.ActionEvent;
+	import java.awt.event.ActionListener;
 
 import logica.ControladorEvento;
 import logica.ControladorUsuario;
@@ -16,29 +24,29 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Principal {
+    private AltaDeUsuario altaUsuario;
+    private JDesktopPane escritorio;
+    private ModificarDatosUsuario modificar;
+    private AltaDeEvento altaEvento;
+    private RegistroAEdicionDeEvento regAEvento;
+    private ControladorUsuario ICU;
 
-
-	private AltaDeUsuario altaUsuario;
-	private JDesktopPane escritorio;
-	private ModificarDatosUsuario modificar;
-	private AltaDeEvento altaEvento;
-	private AltaDeInstitucion altaInstitucion;
+    private AltaDeInstitucion altaInstitucion;
 	private AltaPatrocinio altaPatrocinio;
-	private RegistroAEdiciónDeEvento regAEvento;
 	private ConsultaPatrocinio consultaPatrocinio;
 	private AltaDeTipoDeRegistro altaTipoRegistro;
 	private ConsultaDeEvento consultaevent;
 	private ConsultaDeUsuario consultaDeUsuario;
 	private ConsultaDeTipoDeRegistro consultaTipoRegistro;
+	private ConsultaDeRegistro ConsultaRegistro;
 	private ConsultaDeEdicionDeEvento consultaEdicionEvento;
-
-	private ControladorUsuario ICU;
+	private AltaEdicionDeEvento altaEdicionDeEvento;
 		
 	private ControladorPatrocinioInstitucion ICPI;
 	
 	private ControladorEvento ICE;
 
-	private ControladorEvento ctrlevent;
+	//private ControladorEvento ctrlevent;
 
 	
 	public static void main(String[]args) {
@@ -46,34 +54,31 @@ public class Principal {
 	}
 		public Principal() {/////ES EL MAIN
 			Factory fabrica= Factory.getInstance();		    
-			ctrlevent = Factory.getInstance().getControladorEventoImpl();
+			ICE = Factory.getInstance().getControladorEventoImpl();
 			ICU= fabrica.getControladorUsuario();
 			ICPI = fabrica.getControladorPatrocinioInstitucion();   
 			
-		   		
-
 			initialice();
 			altaUsuario = new AltaDeUsuario(ICU);
 			modificar = new ModificarDatosUsuario(ICU);
-			
 			altaInstitucion = new AltaDeInstitucion(ICPI);
 			altaPatrocinio = new AltaPatrocinio(ICPI);		
-			altaEvento = new AltaDeEvento(ctrlevent);
+			altaEvento = new AltaDeEvento(ICE);
 			consultaDeUsuario = new ConsultaDeUsuario(ICU);
-			regAEvento = new RegistroAEdiciónDeEvento();
+			regAEvento = new RegistroAEdicionDeEvento();
 			consultaPatrocinio = new ConsultaPatrocinio(ICPI);
-			altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
-			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
-			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ctrlevent);
-
-
+			altaTipoRegistro = new AltaDeTipoDeRegistro(ICE);
+			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ICE);
+			ConsultaRegistro = new ConsultaDeRegistro(ICU);
+			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
+			altaEdicionDeEvento = new AltaEdicionDeEvento();
 		}
 		private void initialice() {
 		
 		    javax.swing.SwingUtilities.invokeLater(()->{
 		    JFrame ventana= new JFrame("Eventos.uy");
 		    
-		    ventana.setSize(600,500);
+		    ventana.setSize(850,700);
 		    ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			ventana.setVisible(true);
 			
@@ -148,7 +153,7 @@ public class Principal {
 			JMenuItem itemAltaDeEvento = new JMenuItem("Alta de Evento");
 			itemAltaDeEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					altaEvento = new AltaDeEvento(ctrlevent);
+					altaEvento = new AltaDeEvento(ICE);
 					escritorio.add(altaEvento);
 					altaEvento.setVisible(true);
 				}
@@ -160,7 +165,7 @@ public class Principal {
 			JMenuItem itemRegAEvento = new JMenuItem("Registro a edición de evento");
 			itemRegAEvento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					regAEvento = new RegistroAEdiciónDeEvento();
+					regAEvento = new RegistroAEdicionDeEvento();
 					escritorio.add(regAEvento);
 					regAEvento.setVisible(true);
 				}
@@ -184,7 +189,7 @@ public class Principal {
 			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de evento");
 			itemConsultaEvent.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					consultaevent = new ConsultaDeEvento(ctrlevent);
+					consultaevent = new ConsultaDeEvento(ICE);
 					escritorio.add(consultaevent);
 					consultaevent.setVisible(true);
 				}
@@ -196,7 +201,7 @@ public class Principal {
 		    JMenuItem itemAltaDeTipoDeRegistro = new JMenuItem("Alta de Tipo de Registro");
 		    itemAltaDeTipoDeRegistro.addActionListener(new ActionListener() {
 		    	public void actionPerformed(ActionEvent e) {
-		    		altaTipoRegistro = new AltaDeTipoDeRegistro(ctrlevent);
+		    		altaTipoRegistro = new AltaDeTipoDeRegistro(ICE);
 		    		escritorio.add(altaTipoRegistro);
 		    		altaTipoRegistro.setVisible(true);
 		    	}
@@ -208,26 +213,51 @@ public class Principal {
 		    JMenuItem itemConsultaDeTipoDeRegistro = new JMenuItem("Consulta de Tipo de Registro");
 		    itemConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
 		    	public void actionPerformed(ActionEvent e) {
-		    		consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ctrlevent);
+		    		consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ICE);
 		    		escritorio.add(consultaTipoRegistro);
 		    		consultaTipoRegistro.setVisible(true);
 		    	}
 		    });
 		    
 		    barEventos.add(itemConsultaDeTipoDeRegistro);
+
+		    
+		    JMenuItem consultaDeRegistro = new JMenuItem("Consulta De Registro");
+			consultaDeRegistro.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					ConsultaRegistro = new ConsultaDeRegistro(ICU);
+					escritorio.add(ConsultaRegistro);
+					ConsultaRegistro.setVisible(true);
+				}	
+			});
+			barUsuarios.add(consultaDeRegistro);
 		    
 			JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
 			itemConsultaEdicionEvent.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ctrlevent);
+					consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
 					escritorio.add(consultaEdicionEvento);
 					consultaEdicionEvento.setVisible(true);
 				}
 			});
+			
 			barEventos.add(itemConsultaEdicionEvent);
 			
-		    });  
-		}
+			JMenuItem itemAltaEdicionEvento = new JMenuItem("Alta de edicion de evento");
+			itemAltaEdicionEvento.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					altaEdicionDeEvento = new AltaEdicionDeEvento();
+					escritorio.add(altaEdicionDeEvento);
+					altaEdicionDeEvento.setVisible(true);
+				}
+				
+			});
+			barEventos.add(itemAltaEdicionEvento);
+		    });
+		    
+
+		    
+		    
+        
+		} 
 	}
-
-

@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import datatypes.DTEvento;
+import java.util.HashMap;
 
 import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
@@ -29,7 +30,14 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.NombreEdicionYaExiste;
-
+import datatypes.DTTipoRegistro;
+import datatypes.DTAltaEdicionEvento;
+import datatypes.DTAsistente;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTRegistro;
+import excepciones.NoHayCuposTipoRegistroException;
+import excepciones.AsistenteYaEstaRegistradoException;
 
 import java.util.List;
 
@@ -64,18 +72,18 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 	
 
-	public Map<String,DTEvento> ObtenerEventos(){ 
+	public Map<String,DTEvento> ObtenerEventos(){
 		ManejadorEvento m = ManejadorEvento.getInstance();
 		return m.Get() ;
 	}
 	
-	public Map<String,DTCategoria> ObtenerCategorias(){
+	public Map<String,DTCategoria> ObtenerCategorias(){ 
 		ManejadorCategoria m = ManejadorCategoria.getInstance();
 		return m.Get();
 	}
 
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
-		DTEdicionExtendido dtresu= null;
+		DTEdicionExtendido dtresu= null; 
 		
 		ManejadorEdicion me = ManejadorEdicion.getInstance();
 		DTEdicion dt = me.Obtener(nomEdicion);
@@ -112,6 +120,20 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public Set<String> obtenerEdiciones(String nombreEvento) {
 		return ManejadorEvento.getInstance().GetEdicionesDeEvento(nombreEvento);
 	}
+		
+	@Override
+	public void AltaDeTipoDeRegistro(String nombre, String descripcion,
+                                     BigDecimal costo, int cupo, 
+                                     String nombreEdicion)
+                                     throws NombreTipoDeRegistroParaEdicionExistenteException {
+        if (ManejadorEdicion.getInstance().edicionTieneTipo(nombreEdicion, nombre))
+            throw new NombreTipoDeRegistroParaEdicionExistenteException(
+                "Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'."
+            );
+
+        int id = ManejadorTipoRegistro.getInstance().crear(nombre, descripcion, costo, cupo, nombreEdicion);
+        ManejadorEdicion.getInstance().agregarTipoAEdicion(nombreEdicion, id);
+	}
 
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
                               String nombreEdicion, String sigla, String ciudad,
@@ -132,18 +154,6 @@ public class ControladorEventoImpl implements ControladorEvento {
         ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
 
     }
-    
-	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException{
-		ManejadorTipoRegistro manejadorTipoRegistro = ManejadorTipoRegistro.getInstance();
-		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
-			
-		if (!manejadorEdicion.edicionTieneTipo(nombreEdicion, nombre)) {
-			int idCreado = manejadorTipoRegistro.crear(nombre, descripcion, costo, cupo, nombreEdicion);
-			manejadorEdicion.agregarTipoAEdicion(nombreEdicion, idCreado); //notifica a la edicion correspondiente
-		}
-		else {throw new NombreTipoDeRegistroParaEdicionExistenteException("Ya existe el tipo '" + nombre + "' en la edición '" + nombreEdicion + "'.");
-		}	
-	}
 	
 	//funciones para consulta de tipo de registro: 
 
@@ -152,6 +162,62 @@ public class ControladorEventoImpl implements ControladorEvento {
         return manejadorEdicion.getTiposRegistroDeEdicion(nombreEdicion);
 
     }
+    
+	public boolean existeEvento() { return true;} //prueba para los merge)
 	
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro) 
+            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
+        int NO_PATROCINIO = -1;
+
+        ManejadorTipoRegistro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
+        ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
+
+        DTTipoRegistro tipoRegistro = mjdrTipoRegistro.obtener(idTipoRegistro);
+
+        int cantRegistrosOcupados = mjdrRegistro.getCantRegistrosPorNombreEdicionYIdTipoRegistro(nombreEdicion, idTipoRegistro);
+
+        boolean cuposSaturados = tipoRegistro.getCupo() == cantRegistrosOcupados;
+        if (cuposSaturados)
+            throw new NoHayCuposTipoRegistroException("Los cupos del tipo de registro ya estan saturados.");
+
+        boolean yaEstaRegistrado = mjdrRegistro.estaRegistradoAsistenteAEdicion(nicknameAsistente, nombreEdicion);
+        if (yaEstaRegistrado)
+            throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
+        
+        mjdrRegistro.addRegistro(
+            NO_PATROCINIO, idTipoRegistro,
+            nicknameAsistente, nombreEdicion,
+            tipoRegistro.getCosto(), LocalDateTime.now()
+        );
+    }
+
+    public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento() {
+        return new DTDatosRegistroAEdicionDeEvento(
+            ManejadorEvento.getInstance().Get(),
+            ManejadorEdicion.getInstance().getTodos(),
+            ManejadorTipoRegistro.getInstance().getTodos(),
+            ManejadorUsuario.getInstance().getAsistentes()
+        );
+    }
+
+    public DTConsultaRegistroAEvento ConsultaRegistroAEvento() {
+        ManejadorUsuario mjdrUsuarios = ManejadorUsuario.getInstance();
+        ManejadorRegistro mjdrRegistros = ManejadorRegistro.getInstance();
+
+        Map<String, DTAsistente> asistentes = mjdrUsuarios.getAsistentes();
+        Map<String, List<DTRegistro>> registrosDeUsuario = new HashMap<>();
+
+        for (String nickname : asistentes.keySet())
+            registrosDeUsuario.put(nickname, mjdrRegistros.getRegistrosDeAsistente(nickname));
+
+        return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, ManejadorTipoRegistro.getInstance().getTodos());
+    }
+    
+    public DTAltaEdicionEvento GetDatosAltaEdicionEvento() {
+    	return new DTAltaEdicionEvento(
+    		ManejadorUsuario.getInstance().getOrganizadores(),
+    		ManejadorEvento.getInstance().Get()
+    	);
+    }
 }
 

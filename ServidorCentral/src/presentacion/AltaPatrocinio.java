@@ -27,93 +27,100 @@ public class AltaPatrocinio extends JInternalFrame {
     private JTextField txtAporte, txtCantidadRegistros, txtCodigo;
 
     private ControladorPatrocinioInstitucion ICPI;
-    private List<DTInstitucion> institucionesList;  // para buscar la institución por nombre
-    private Map<String, List<String>> eventosEdiciones; // evento → lista de ediciones
+    private List<DTInstitucion> institucionesList;
+    private Map<String, List<String>> eventosEdiciones;
 
     public AltaPatrocinio(ControladorPatrocinioInstitucion ICPI) {
         super("Alta de Patrocinio", true, true, true);
         this.ICPI = ICPI;
 
-        setSize(600, 400);
+        setSize(700, 500);
         setLayout(new BorderLayout());
 
-        JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
+        // Panel de selección (arriba)
+        JPanel panelSeleccion = new JPanel(new GridLayout(0, 2, 10, 10));
 
-        // Eventos
-        panel.add(new JLabel("Evento:"));
+        // Evento
+        panelSeleccion.add(new JLabel("Evento:"));
         cbEventos = new JComboBox<>();
-        eventosEdiciones = ICPI.listarEventosYEdiciones(); // nuevo método en el controlador
+        eventosEdiciones = ICPI.listarEventosYEdiciones();
         for (String evento : eventosEdiciones.keySet()) cbEventos.addItem(evento);
-        panel.add(cbEventos);
+        panelSeleccion.add(cbEventos);
 
-        // Ediciones
-        panel.add(new JLabel("Edición:"));
-        cbEdiciones = new JComboBox<>();    
-        panel.add(cbEdiciones);
+        // Edición
+        panelSeleccion.add(new JLabel("Edición:"));
+        cbEdiciones = new JComboBox<>();
+        panelSeleccion.add(cbEdiciones);
 
         cbEventos.addActionListener(e -> {
             String eventoSeleccionado = (String) cbEventos.getSelectedItem();
             cbEdiciones.removeAllItems();
             if (eventoSeleccionado != null && eventosEdiciones.containsKey(eventoSeleccionado)) {
-                List<String> ediciones = eventosEdiciones.get(eventoSeleccionado);
-                for (String ed : ediciones) cbEdiciones.addItem(ed);
+                for (String ed : eventosEdiciones.get(eventoSeleccionado)) cbEdiciones.addItem(ed);
             }
         });
 
+        add(panelSeleccion, BorderLayout.NORTH);
+
+        // Panel de detalle (centro)
+        JPanel panelDetalle = new JPanel(new GridLayout(0, 2, 10, 10));
+
         // Instituciones
-        panel.add(new JLabel("Institución:"));
+        panelDetalle.add(new JLabel("Institución:"));
         cbInstituciones = new JComboBox<>();
         institucionesList = ICPI.obtenerInstituciones();
         for (DTInstitucion dt : institucionesList) cbInstituciones.addItem(dt.getNombre());
-        panel.add(cbInstituciones);
+        panelDetalle.add(cbInstituciones);
 
-        // Nivel de patrocinio
-        panel.add(new JLabel("Nivel de Patrocinio:"));
+        // Nivel
+        panelDetalle.add(new JLabel("Nivel de patrocinio:"));
         cbNivel = new JComboBox<>(NivelPatrocinio.values());
-        panel.add(cbNivel);
+        panelDetalle.add(cbNivel);
 
-        // Aporte económico
-        panel.add(new JLabel("Aporte económico:"));
+        // Aporte
+        panelDetalle.add(new JLabel("Aporte económico:"));
         txtAporte = new JTextField(15);
-        panel.add(txtAporte);
+        panelDetalle.add(txtAporte);
 
         // Tipo de registro
-        panel.add(new JLabel("Tipo de Registro:"));
+        panelDetalle.add(new JLabel("Tipo de registro:"));
         cbTipoRegistro = new JComboBox<>();
         List<DTTipoRegistro> tipos = ICPI.obtenerTiposRegistro();
         for (DTTipoRegistro tr : tipos) cbTipoRegistro.addItem(tr);
-        panel.add(cbTipoRegistro);
+        panelDetalle.add(cbTipoRegistro);
 
-        // Cantidad de registros gratuitos
-        panel.add(new JLabel("Cantidad de registros gratuitos:"));
+        // Cantidad
+        panelDetalle.add(new JLabel("Cantidad de registros gratuitos:"));
         txtCantidadRegistros = new JTextField(15);
-        panel.add(txtCantidadRegistros);
+        panelDetalle.add(txtCantidadRegistros);
 
-        // Código de patrocinio
-        panel.add(new JLabel("Código de patrocinio:"));
+        // Código
+        panelDetalle.add(new JLabel("Código de patrocinio:"));
         txtCodigo = new JTextField(15);
-        panel.add(txtCodigo);
+        panelDetalle.add(txtCodigo);
 
-        // Botones
+        add(panelDetalle, BorderLayout.CENTER);
+
+        // Panel de botones (abajo)
+        JPanel panelInferior = new JPanel();
         JButton btnAceptar = new JButton("Aceptar");
         btnAceptar.addActionListener(this::registrarPatrocinio);
-        panel.add(btnAceptar);
+        panelInferior.add(btnAceptar);
 
         JButton btnCancelar = new JButton("Cancelar");
         btnCancelar.addActionListener(e -> this.dispose());
-        panel.add(btnCancelar);
+        panelInferior.add(btnCancelar);
 
-        JPanel panelCentral = new JPanel(new GridBagLayout());
-        panelCentral.add(panel);
-        add(panelCentral);
-        setVisible(true);
+        add(panelInferior, BorderLayout.SOUTH);
 
-        // Inicializar ediciones
+        // Inicializar combo de ediciones
         if (!eventosEdiciones.isEmpty()) {
             String primerEvento = cbEventos.getItemAt(0);
             cbEventos.setSelectedItem(primerEvento);
             for (String ed : eventosEdiciones.get(primerEvento)) cbEdiciones.addItem(ed);
         }
+
+        setVisible(true);
     }
 
     private void registrarPatrocinio(ActionEvent e) {
