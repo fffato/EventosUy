@@ -228,5 +228,26 @@ class ControladorPatrocinioInstitucionImplTest {
         assertEquals(1, eventosYEdiciones.get("Evento2").size());
         assertTrue(eventosYEdiciones.get("Evento2").contains("EdicionX"));
     }
+    @Test
+    void testObtenerTiposRegistroPorEdicion() {
+        String edicion1 = "Edicion2025_A";
+        String edicion2 = "Edicion2025_B";
+
+        int idTipo1 = crearTipoRegistro(edicion1, new BigDecimal("50.0"));
+        int idTipo2 = crearTipoRegistro(edicion1, new BigDecimal("100.0"));
+        int idTipo3 = crearTipoRegistro(edicion2, new BigDecimal("200.0"));
+
+        var listaEdicion1 = controlador.obtenerTiposRegistroPorEdicion(edicion1);
+        assertEquals(2, listaEdicion1.size());
+        assertTrue(listaEdicion1.stream().anyMatch(t -> t.getId() == idTipo1));
+        assertTrue(listaEdicion1.stream().anyMatch(t -> t.getId() == idTipo2));
+
+        var listaEdicion2 = controlador.obtenerTiposRegistroPorEdicion(edicion2);
+        assertEquals(1, listaEdicion2.size());
+        assertEquals(idTipo3, listaEdicion2.get(0).getId());
+
+        var listaInexistente = controlador.obtenerTiposRegistroPorEdicion("NoExiste");
+        assertTrue(listaInexistente.isEmpty());
+    }
 
 }
