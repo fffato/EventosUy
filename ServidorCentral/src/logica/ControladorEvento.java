@@ -1,4 +1,5 @@
 package logica;
+import datatypes.DTAltaEdicionEvento;
 import datatypes.DTCategoria;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
@@ -21,6 +22,10 @@ import excepciones.NombreEventoExistenteException;
 
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
 
 public interface ControladorEvento {
 	
@@ -35,12 +40,19 @@ public interface ControladorEvento {
 	public Set<String> listarEventos();
 	public Set<String> obtenerEdiciones(String nombreEvento);
 	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion)throws NombreTipoDeRegistroParaEdicionExistenteException;
+	
+    public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro)
+    		throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
+    
+    public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento();
+    
+    public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
+    
+    public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
+            String nombreEdicion, String sigla, String ciudad,
+            String pais, LocalDateTime inicio, LocalDateTime fin) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
-
-	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
-            String nombreEdicion, String sigla, String ciudad,
-            String pais, LocalDateTime inicio, LocalDateTime fin)
-            throws NombreEdicionYaExiste ;
+	
+	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
 }
-

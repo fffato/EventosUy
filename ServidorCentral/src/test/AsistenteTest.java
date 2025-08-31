@@ -45,7 +45,7 @@ class AsistenteTest {
         assertEquals(LocalDate.of(2000, 1, 1), asistente.getFechaNac());
         assertEquals(99, asistente.getIdInstitucion());
     }
-
+       
     @Test
     public void testGetRegistrosAndIdsRegistros() {
         // Uso el addRegistro real de tu ManejadorRegistro
@@ -77,5 +77,4 @@ class AsistenteTest {
         assertEquals(Collections.emptyList(), dto.getRegistros());
     }
 }
-
 

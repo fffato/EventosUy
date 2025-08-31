@@ -135,6 +135,6 @@ class EventoTest {
 		Set<String> ediciones = new HashSet<>();
 		DTEvento dteEsperado= new DTEvento("IA", "Para aprender","IA" ,fecha, categorias,ediciones);
 		assertEquals(dte,dteEsperado);
-		}
-	
+	}
+
 }

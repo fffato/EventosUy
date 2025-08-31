@@ -23,7 +23,8 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	private ManejadorTipoRegistro manejadorTipoReg;
 	
 	public ControladorUsuarioImpl() {
-		
+		this.manejador = ManejadorUsuario.getInstance();
+		this.manejadorRegistro = ManejadorRegistro.getInstance();
 	}
 	
 	public Map<String, DTUsuario> Listar(){
@@ -56,31 +57,31 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	public void AltaDeAsistente(String nickname, String nombre, String mail, String apellido,
             LocalDate fechaNacimiento, String idInstitucion) 
-throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+        throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 
-manejador = ManejadorUsuario.getInstance();
-manejadorInstitucion = ManejadorInstitucion.getInstance();
+        manejador = ManejadorUsuario.getInstance();
+        manejadorInstitucion = ManejadorInstitucion.getInstance();
 
-if (manejador.existe(nickname)) {
-throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
-}
-if (manejador.existeMail(mail)) {
-throw new MailExistenteExcepcion("El mail del usuario ya esta en uso");
-}
+        if (manejador.existe(nickname)) {
+            throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
+        }
+        if (manejador.existeMail(mail)) {
+            throw new MailExistenteExcepcion("El mail del usuario ya esta en uso");
+        }
 
-int idInst = -1;
+        int idInst = -1;
 
-if (idInstitucion != null && !idInstitucion.isEmpty()) {
-// Solo se valida si realmente se ingresó un nombre de institución
-idInst = manejadorInstitucion.getId(idInstitucion);
-if (idInst == -1) {
-throw new IllegalArgumentException("No existe la institución: " + idInstitucion);
-}
-}
+        if (idInstitucion != null && !idInstitucion.isEmpty()) {
+            // Solo se valida si realmente se ingresó un nombre de institución
+            idInst = manejadorInstitucion.getId(idInstitucion);
+        if (idInst == -1) {
+            throw new IllegalArgumentException("No existe la institución: " + idInstitucion);
+            }
+        }
 
-// Crear asistente, pasando idInst = -1 si no se seleccionó institución
-manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idInst);
-}
+        // Crear asistente, pasando idInst = -1 si no se seleccionó institución
+        manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idInst);
+    }
 	
 	public void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion{
 		manejador= ManejadorUsuario.getInstance();
@@ -104,26 +105,31 @@ manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idIn
 	}
 	
 	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
-			ManejadorEdicion me = ManejadorEdicion.getInstance();
-			DTEdicion dt = me.Obtener(nomEdicion);
+DTEdicionExtendido dtresu= null; 
+		
+		ManejadorEdicion me = ManejadorEdicion.getInstance();
+		DTEdicion dt = me.Obtener(nomEdicion);
+		if(dt!=null) {
+		ManejadorRegistro mr = ManejadorRegistro.getInstance();
+		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
+		
+		ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
+		
+		Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
+		List<DTTipoRegistro> tiposreg = new ArrayList<>();
+		ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
+		for(Integer id: idstpr) {
+			DTTipoRegistro dtt = mtp.obtener(id);
+			tiposreg.add(dtt);
 			
-			ManejadorRegistro manejadorRegistro = ManejadorRegistro.getInstance();
-			List<DTRegistro> regs = manejadorRegistro.getRegistrosDeEdicion(nomEdicion);
-			
-			ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
-			List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
-			
-			Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
-			List<DTTipoRegistro> tiposreg = new ArrayList<>();
-			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
-			for(Integer id: idstpr) {
-				DTTipoRegistro dtt = mtp.obtener(id);
-				tiposreg.add(dtt);
-				
-			}
-			
-			return new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
 		}
+		dtresu = new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+
+		}
+		return dtresu;
+	}
+
 	public boolean existeInstitucion(String idInstitucion) {
 		 manejadorInstitucion= ManejadorInstitucion.getInstance();
 		 return manejadorInstitucion.Existe(manejadorInstitucion.getId(idInstitucion));
@@ -138,6 +144,5 @@ manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idIn
 		return dt;
 	}
 	
-	}
-	
+}
 

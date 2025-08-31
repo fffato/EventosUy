@@ -1,6 +1,8 @@
 package presentacion;
 
 import javax.swing.*;
+import javax.swing.event.InternalFrameAdapter;
+import javax.swing.event.InternalFrameEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.math.BigDecimal;
@@ -31,7 +33,7 @@ public class AltaPatrocinio extends JInternalFrame {
     private Map<String, List<String>> eventosEdiciones; // evento → lista de ediciones
 
     public AltaPatrocinio(ControladorPatrocinioInstitucion ICPI) {
-        super("Alta de Patrocinio", true, true, true);
+        super("Alta de Patrocinio", true, true, true, true);
         this.ICPI = ICPI;
 
         setSize(600, 400);
@@ -87,7 +89,7 @@ public class AltaPatrocinio extends JInternalFrame {
         // Cantidad de registros gratuitos
         panel.add(new JLabel("Cantidad de registros gratuitos:"));
         txtCantidadRegistros = new JTextField(15);
-        panel.add(txtCantidadRegistros);
+        panel.add(txtCantidadRegistros);    
 
         // Código de patrocinio
         panel.add(new JLabel("Código de patrocinio:"));
@@ -114,6 +116,18 @@ public class AltaPatrocinio extends JInternalFrame {
             cbEventos.setSelectedItem(primerEvento);
             for (String ed : eventosEdiciones.get(primerEvento)) cbEdiciones.addItem(ed);
         }
+
+        // 👉 Centrar automáticamente dentro del desktop cuando se abre
+        addInternalFrameListener(new InternalFrameAdapter() {
+            @Override
+            public void internalFrameOpened(InternalFrameEvent e) {
+                if (getDesktopPane() != null) {
+                    int x = (getDesktopPane().getWidth() - getWidth()) / 2;
+                    int y = (getDesktopPane().getHeight() - getHeight()) / 2;
+                    setLocation(x, y);
+                }
+            }
+        });
     }
 
     private void registrarPatrocinio(ActionEvent e) {

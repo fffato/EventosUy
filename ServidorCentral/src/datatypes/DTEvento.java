@@ -73,9 +73,5 @@ public class DTEvento {
     @Override
     public int hashCode() {
         return Objects.hash(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
-    }
-	
-
-	
-	
+    }	
 }
