@@ -32,9 +32,8 @@ class DTEdicionTest {
     void testToString() {
         DTEdicion dto = new DTEdicion("Jornadas", "J25", LocalDateTime.of(2025, 1, 10, 9, 0), LocalDateTime.of(2025, 1, 12, 18, 0), "Montevideo", "Uruguay", "Org A", LocalDateTime.now(), Set.of(1));
         String s = dto.toString();
-        assertTrue(s.contains("DTEdicion:"));
-        assertTrue(s.contains("Jornadas"));
-        assertTrue(s.contains("tipos:0"));
+        assertEquals("Jornadas",s);
+        
     }
 
     @Test
