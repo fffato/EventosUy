@@ -207,7 +207,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     private static Insets insets(int t, int l, int b, int r) { return new Insets(t,l,b,r); }
     
     //--- funciones de mostrar
-    private void MostrarInfo(DTEdicionExtendido dt) {
+    private void MostrarInfo(DTEdicionExtendido dt) { //mostrar no toda la info, comentado asi se muestra en los combos correspondientes, si no pierden la utilidad
         StringBuilder sb = new StringBuilder();
         if (dt == null) {
             sb.append("Información de la edición:\n");
@@ -234,21 +234,21 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             sb.append("\nTipos de registro:\n");
             if (dt.getTiposRegistro() != null && !dt.getTiposRegistro().isEmpty()) {
                 for (DTTipoRegistro tipo : dt.getTiposRegistro()) {
-                    sb.append(" Nombre: ").append(tipo.getNombre()).append("\n");
-                    sb.append(" Costo: ").append(tipo.getCosto()).append("\n");
-                    sb.append(" Cupos: ").append(tipo.getCupo()).append("\n");
+                    sb.append("-").append(tipo.getNombre()).append("\n");
+                    //sb.append(" Costo: ").append(tipo.getCosto()).append("\n");
+                    //sb.append(" Cupos: ").append(tipo.getCupo()).append("\n");
                 }
             } else {
                 sb.append(" (Sin tipos de registro)\n");
             }
 
-            sb.append("\nPatrocinios:\n");
+            sb.append("\nPatrocinios: (Institucion patrocinadora) \n");
             if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
                 for (DTPatrocinio pat : dt.getPatrocinios()) {
-                    sb.append(" Nombre de la Institucion patrocinadora: ").append(pat.getNombreInstitucion()).append("\n"); 
-                    sb.append(" Entradas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
-                    sb.append(" Aporte: ").append(pat.getAporte()).append("\n");
-                    sb.append(" Nivel: ").append(pat.getNivel()).append("\n");
+                    sb.append("-").append(pat.getNombreInstitucion()).append("\n"); 
+                    //sb.append(" Entradas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
+                    //sb.append(" Aporte: ").append(pat.getAporte()).append("\n");
+                    //sb.append(" Nivel: ").append(pat.getNivel()).append("\n");
                 }
             } else {
                 sb.append(" (Sin patrocinios)\n");
