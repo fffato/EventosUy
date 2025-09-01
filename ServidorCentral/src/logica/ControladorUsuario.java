@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import datatypes.DTEdicionExtendido;
+import datatypes.DTInstitucion;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
@@ -25,5 +26,6 @@ public interface ControladorUsuario {
 		 void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, String nombreInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion ;
 		 void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion;	
 		 DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg);
+		 public DTInstitucion getDTInstitucionById(int idInstitucion);
 	}
 

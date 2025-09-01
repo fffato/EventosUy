@@ -3,6 +3,7 @@ import javax.swing.*;
 
 import datatypes.DTAsistente;
 import datatypes.DTEdicionExtendido;
+import datatypes.DTInstitucion;
 import datatypes.DTOrganizador;
 import datatypes.DTPatrocinio;
 import datatypes.DTUsuario;
@@ -47,7 +48,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         comboUsuarios = new JComboBox<>();
         comboUsuarios.addItem("Selecciona un usuario:");
         List<String> usuarios = controlador.ListarIds();
-        for (String u : usuarios) {
+        for (String u : usuarios) { 
             comboUsuarios.addItem(u);
         }
 
@@ -251,13 +252,14 @@ public class ConsultaDeUsuario extends JInternalFrame{
             
             if (usuario instanceof DTAsistente) {
             	DTAsistente asistente= (DTAsistente) usuario;
+            	DTInstitucion institucion = this.controlador.getDTInstitucionById(asistente.getIdInstitucion());
             	panelAsistente.setVisible(true);
                 panelOrganizador.setVisible(false);
             	
             	txtApellido.setText(asistente.getApellido());
             	txtFechadeNac.setText(asistente.getFechaNac().toString());
             	if (asistente.getIdInstitucion()!=-1) {
-            	txtIdInstitucion.setText(asistente.getIdInstitucion().toString());
+            	txtIdInstitucion.setText(institucion.getNombre());
             	}
             	
             	lblRegistrosEdiciones.setText("Registro:");
@@ -266,7 +268,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
                 comboRegistrosEdiciones.addItem("Ver informacion:");
                 List<DTRegistro> registros= controlador.getRegistrosAsistente(asistente.getNickname());
                 for (DTRegistro reg: registros) {
-                    comboRegistrosEdiciones.addItem(Integer.toString(reg.getId()));
+                    comboRegistrosEdiciones.addItem(reg.getNombreEdicion());
                 }
                 comboRegistrosEdiciones.setVisible(true);
                 lblRegistrosEdiciones.setVisible(true);
@@ -301,13 +303,13 @@ public class ConsultaDeUsuario extends JInternalFrame{
 }
         
         private void mostrarDetalleSeleccionado() {
-        	String nickname= (String) comboUsuarios.getSelectedItem();     
+        	String nickname = (String) comboUsuarios.getSelectedItem();     
         	if (nickname==null) return;
         	
         	DTUsuario dt= controlador.Leer(nickname);
-        	String seleccionado= (String)comboRegistrosEdiciones.getSelectedItem();
-        	if (seleccionado==null)return;
-        	
+        	String seleccionado = (String) comboRegistrosEdiciones.getSelectedItem();
+        	if (seleccionado==null)
+        		return;
         	
         	if (seleccionado.equals("Ver informacion:")) {
         		detalleArea.setText("");
@@ -318,15 +320,24 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	
         	if (dt instanceof DTAsistente) {
         		try {
-                    DTRegistro registro = controlador.getRegistrobyId(Integer.parseInt(seleccionado));
-
+        			List<DTRegistro> registros = this.controlador.getRegistrosAsistente(nickname);
+        			DTRegistro registrosDeAsistenteSeleccionado = null;
+        			for (DTRegistro registro : registros)
+        				if (registro.getNombreEdicion().equalsIgnoreCase(seleccionado)) {
+        					registrosDeAsistenteSeleccionado = registro;
+        					break;
+        				}
+        			
+        			if (registrosDeAsistenteSeleccionado == null)
+        				throw new IllegalArgumentException("El registro seleccionado no existe.");
+        			
                     sb.append("\n--- Detalle del Registro ---\n");
-                    sb.append("ID Registro: ").append(registro.getId()).append("\n");
-                    sb.append("ID Tipo de Registro: ").append(registro.getIdTipoRegistro()).append("\n");
-                    sb.append("Nickname Asistente: ").append(registro.getNicknameAsistente()).append("\n");
-                    sb.append("Nombre de la Edición: ").append(registro.getNombreEdicion()).append("\n");
-                    sb.append("Costo: $").append(registro.getCosto()).append("\n");
-                    sb.append("Fecha: ").append(registro.getFecha()).append("\n");
+                    sb.append("ID Registro: ").append(registrosDeAsistenteSeleccionado.getId()).append("\n");
+                    sb.append("ID Tipo de Registro: ").append(registrosDeAsistenteSeleccionado.getIdTipoRegistro()).append("\n");
+                    sb.append("Nickname Asistente: ").append(registrosDeAsistenteSeleccionado.getNicknameAsistente()).append("\n");
+                    sb.append("Nombre de la Edición: ").append(registrosDeAsistenteSeleccionado.getNombreEdicion()).append("\n");
+                    sb.append("Costo: $").append(registrosDeAsistenteSeleccionado.getCosto()).append("\n");
+                    sb.append("Fecha: ").append(registrosDeAsistenteSeleccionado.getFecha()).append("\n");
                 } catch (NumberFormatException ex) {
                     sb.append("Error: el id de registro no es válido.\n");
                 }

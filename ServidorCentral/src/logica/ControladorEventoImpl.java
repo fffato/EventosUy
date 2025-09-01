@@ -59,9 +59,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
 	public void AltaDeCategoria(String nombre)throws NombreCategoriaExistenteException{
 		ManejadorCategoria manejadorCategoria = ManejadorCategoria.getInstance();
-		if(!manejadorCategoria.Existe(nombre)) {
-			manejadorCategoria.Crear(nombre);
-		}else {throw new NombreCategoriaExistenteException("Ya existe una categoria de nombre "+nombre);}
+		if(manejadorCategoria.Existe(nombre))
+			throw new NombreCategoriaExistenteException("Ya existe una categoria de nombre "+nombre);
+		
+		manejadorCategoria.Crear(nombre);				
 	}
 	
 	

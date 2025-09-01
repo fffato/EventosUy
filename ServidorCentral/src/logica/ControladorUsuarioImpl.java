@@ -1,6 +1,7 @@
 package logica;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
+import datatypes.DTInstitucion;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
@@ -142,6 +143,10 @@ DTEdicionExtendido dtresu= null;
 			dt = manejadorTipoReg.obtener(idTipoReg);
 		}
 		return dt;
+	}
+	
+	public DTInstitucion getDTInstitucionById(int idInstitucion) {
+		return ManejadorInstitucion.getInstance().Get(idInstitucion);
 	}
 	
 }

@@ -20,7 +20,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
     private final JComboBox<String> cboEdiciones = new JComboBox<>();
     private final JComboBox<DTTipoRegistro> cboTipos = new JComboBox<>();
 
-    private final JTextField txtId     = new JTextField();
+    private final JTextField txtDescripcion     = new JTextField();
     private final JTextField txtNombre = new JTextField();
     private final JTextField txtCosto  = new JTextField();
     private final JTextField txtCupo   = new JTextField();
@@ -65,14 +65,14 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
         gc.gridx=1; gc.gridy=r; gc.weightx=1; content.add(cboTipos, gc); r++;
 
         // campos de info (no editables)
-        txtId.setEditable(false);
+        txtDescripcion.setEditable(false);
         txtNombre.setEditable(false);
         txtCosto.setEditable(false);
         txtCupo.setEditable(false);
 
         // fila: id
-        gc.gridx=0; gc.gridy=r; gc.weightx=0; content.add(new JLabel("ID:"), gc);
-        gc.gridx=1; gc.gridy=r; gc.weightx=1; content.add(txtId, gc); r++;
+        gc.gridx=0; gc.gridy=r; gc.weightx=0; content.add(new JLabel("Descripcion:"), gc);
+        gc.gridx=1; gc.gridy=r; gc.weightx=1; content.add(txtDescripcion, gc); r++;
 
         // fila: nombre
         gc.gridx=0; gc.gridy=r; gc.weightx=0; content.add(new JLabel("Nombre:"), gc);
@@ -185,13 +185,13 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
     // mostrar info del tipo
     private void mostrar(DTTipoRegistro tr) {
         if (tr == null) {
-            txtId.setText("");
+            txtDescripcion.setText("");
             txtNombre.setText("");
             txtCosto.setText("");
             txtCupo.setText("");
             return;
         }
-        txtId.setText(String.valueOf(tr.getId()));
+        txtDescripcion.setText(String.valueOf(tr.getDescripcion()));
         txtNombre.setText(nullSafe(tr.getNombre()));
         txtCosto.setText(format(tr.getCosto()));
         txtCupo.setText(String.valueOf(tr.getCupo()));
