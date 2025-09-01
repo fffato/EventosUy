@@ -28,7 +28,7 @@ import logica.ControladorUsuario;
 public class ConsultaDeRegistro extends JInternalFrame{
 	private ControladorUsuario ctrluser;
 	private JComboBox<Object> comboUsuarios;
-	private JComboBox<DTRegistro> comboRegistros;
+	private JComboBox<Object> comboRegistros;
 	private JLabel lblUsuarios;
 	private JLabel lblRegistros;
 	private JLabel lblinfoReg;
@@ -88,7 +88,7 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		gridC.gridwidth = 2;
 		panel.add(lblRegistros,gridC);
 		
-		comboRegistros = new JComboBox<DTRegistro>();
+		comboRegistros = new JComboBox<	Object>();
 		gridC.gridy=3;
 		gridC.weightx = 1.0;
 		gridC.gridwidth=2;
@@ -125,19 +125,38 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		comboRegistros.removeAllItems();
 		areaInfoReg.setText("");
 		DTUsuario seleccionado = (DTUsuario)comboUsuarios.getSelectedItem();
+		
 		if(seleccionado instanceof DTAsistente) {
+			
 			List<DTRegistro> regs = ctrluser.getRegistrosAsistente(seleccionado.getNickname());
 			if(!regs.isEmpty()) {
+				comboRegistros.addItem( "seleccionar Registro");
 				for(DTRegistro reg: regs) {
 					comboRegistros.addItem(reg);
 				}
 				
+				
+				
+				
+				
+				
 				for (ActionListener al : comboRegistros.getActionListeners()) {
+					
 	                comboRegistros.removeActionListener(al);
 	            }
+				
+				
 				comboRegistros.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent ev) {
-						MostrarInfoRegistro(ev);
+						Object select = comboRegistros.getSelectedItem();
+	                    
+	                    if (select instanceof DTRegistro) {
+	                        MostrarInfoRegistro(ev,(DTRegistro)select);
+	                    } else {
+	                        areaInfoReg.setText(""); // Si está en "Seleccionar registro", no mostrar nada
+	                    }
+						
+						
 					}
 				});
 				
@@ -154,10 +173,10 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		}
 		
 	}
-	private void MostrarInfoRegistro(ActionEvent ev) {
+	private void MostrarInfoRegistro(ActionEvent ev, DTRegistro select) {
 		areaInfoReg.setText("");
 		
-		DTRegistro select = (DTRegistro) comboRegistros.getSelectedItem();
+		//DTRegistro select = (DTRegistro) comboRegistros.getSelectedItem();
 		if(select!=null) {
 		StringBuilder sb = new StringBuilder();
 		sb.append(" Detalles del registo a: ").append(select.getNombreEdicion()).append("\n");
