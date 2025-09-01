@@ -6,6 +6,7 @@
 
 import logica.ControladorUsuario;
 import logica.Factory;
+import persistencia.CargadorDatosPrueba;
 
 import java.awt.Color;
 	import javax.swing.JDesktopPane;
@@ -51,6 +52,8 @@ public class Principal {
 	
 	public static void main(String[]args) {
 		Principal miventana = new Principal();
+		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba();
+		datosPrueba.cargarTareaUnoEntregaTres();
 	}
 		public Principal() {/////ES EL MAIN
 			Factory fabrica= Factory.getInstance();		    
