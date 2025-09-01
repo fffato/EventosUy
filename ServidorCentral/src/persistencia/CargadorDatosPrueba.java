@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Month;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -36,50 +37,51 @@ public class CargadorDatosPrueba {
 	private String separador = ";";
 	private final Factory factory;
 	private final String prefijoTareaUno;
-	private final String PATH_INSTITUCIONES;
-	private final String PATH_CATEGORIAS;	
 	
 	private final Map<String, Map<String, String>> CATEGORIAS;
 	private final Map<String, Map<String, String>> EVENTOS;
 	private final Map<String, Map<String, String>> USUARIOS;
+	private final Map<String, Map<String, String>> ASISTENTES;
+	private final Map<String, Map<String, String>> ORGANIZADORES;
 	private final Map<String, Map<String, String>> EDICIONES;
 	private final Map<String, Map<String, String>> PATROCINIOS;
 	private final Map<String, Map<String, String>> INSTITUCIONES;
 	private final Map<String, Map<String, String>> TIPOS_REGISTRO;
 	private final Map<String, Map<String, String>> REGISTROS;
+
+
 	
 	public CargadorDatosPrueba() {
 		this.factory = Factory.getInstance();
-		this.prefijoTareaUno = "../../DatosPrueba/Tarea1/Entrega3/2025";
-		this.PATH_INSTITUCIONES = this.prefijoTareaUno + "Instituciones.csv";
-		this.PATH_CATEGORIAS = this.prefijoTareaUno + "Categorias.csv";
+		this.prefijoTareaUno = "../DatosPrueba/Tarea1/Entrega3/2025";
 		
-		this.CATEGORIAS = this.leerCSV(this.PATH_CATEGORIAS);
-		this.EVENTOS = this.leerCSV(this.prefijoTareaUno + "Ediciones.csv");
+		this.CATEGORIAS = this.leerCSV(this.prefijoTareaUno + "Categorias.csv");
+		this.EVENTOS = this.leerCSV(this.prefijoTareaUno + "Eventos.csv");
 		this.EDICIONES = this.leerCSV(this.prefijoTareaUno + "EdicionesEventos.csv");
 		this.USUARIOS = this.leerCSV(this.prefijoTareaUno + "Usuarios.csv");
+		this.ASISTENTES = this.leerCSV(this.prefijoTareaUno + "Usuarios-Asistentes.csv");
+		this.ORGANIZADORES = this.leerCSV(this.prefijoTareaUno + "Usuarios-Organizadores.csv");
 		this.PATROCINIOS = this.leerCSV(this.prefijoTareaUno + "Patrocinios.csv");
 		this.INSTITUCIONES = this.leerCSV(this.prefijoTareaUno + "Instituciones.csv");
-		this.TIPOS_REGISTRO = this.leerCSV(this.prefijoTareaUno + "TiposRegistro.csv");
+		this.TIPOS_REGISTRO = this.leerCSV(this.prefijoTareaUno + "TipoRegistro.csv");
 		this.REGISTROS = this.leerCSV(this.prefijoTareaUno + "Registros.csv");
-
 	}
 	
 	public void cargarTareaUnoEntregaTres() {
 		this.cargarCategorias();
 		this.cargarInstituciones();
 		this.cargarEventos();
-		this.cargarEdiciones();
 		this.cargarUsuarios();
+		this.cargarEdiciones();
+		this.cargarTiposRegistro();
+		this.cargarPatrocinios();
 		this.cargarRegistros();
 	}
-	
+
 	private void cargarCategorias() {
-		final String PATH = prefijoTareaUno + "2025Categorias.csv";
         final String COL_NOMBRE = "Nombre";
 
-		Map<String, Map<String, String>> archivo = leerCSV(PATH);
-		for (Map<String, String> entrada: archivo.values())
+		for (Map<String, String> entrada: this.CATEGORIAS.values())
 	        try {
 				factory.getControladorEventoImpl().AltaDeCategoria(entrada.get(COL_NOMBRE));
 			} catch (NombreCategoriaExistenteException e) {
@@ -88,21 +90,30 @@ public class CargadorDatosPrueba {
 	}
 	
 	private void cargarUsuarios() {
-		final String PATH_USUARIOS = this.prefijoTareaUno + "2025Usuarios.csv";
-		final String PATH_ASISTENTES = this.prefijoTareaUno + "2025Usuarios-Asistentes.csv";
-		final String PATH_ORGANIZADORES = this.prefijoTareaUno + "2025Usuarios-Organizadores.csv";
-
-		Map<String, Map<String, String>> usuarios = leerCSV(PATH_USUARIOS);
-		Map<String, Map<String, String>> asistentes = leerCSV(PATH_ASISTENTES);
-		Map<String, Map<String, String>> organizadores = leerCSV(PATH_ORGANIZADORES);
 		Map<String, String> usuario;
-		for (String refUsuario : usuarios.keySet()) {
-			usuario = usuarios.get(refUsuario);
-            if (usuario.get("Tipo") == "A") 
-            	cargarAsistente(usuario, asistentes.get(refUsuario));
+		for (String refUsuario : this.USUARIOS.keySet()) {
+			usuario = this.USUARIOS.get(refUsuario);
+            if (usuario.get("Tipo").equals("A"))
+            	cargarAsistente(usuario, getAtributosAsistentePorRef(refUsuario));
             else
-            	cargarOrganizador(usuario, organizadores.get(refUsuario));
+            	cargarOrganizador(usuario, getAtributosOrganizadorPorRef(refUsuario));
 		}
+	}
+	
+	private Map<String, String> getAtributosAsistentePorRef(String ref) throws IllegalArgumentException{
+		Map<String, String> atributos = this.ASISTENTES.get(ref);
+		if (atributos == null)
+			throw new IllegalArgumentException("El Asistente con ref " + ref + " no existe");
+		
+		return atributos;
+	}
+	
+	private Map<String, String> getAtributosOrganizadorPorRef(String ref) throws IllegalArgumentException{
+		Map<String, String> atributos = this.ORGANIZADORES.get(ref);
+		if (atributos == null)
+			throw new IllegalArgumentException("El Organizador con ref " + ref + " no existe");
+		
+		return atributos;
 	}
 	
 	//Debe llamarse despues de
@@ -111,8 +122,8 @@ public class CargadorDatosPrueba {
         ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
         String nombreInstitucion = null;
         
-        if (asistente.get("Institucion") != "")
-        	nombreInstitucion = asistente.get("Institucion");
+        if (atribsParticulares.get("Institucion") != "")
+        	nombreInstitucion = atribsParticulares.get("Institucion");
 
 		try {
 			controladorUsuario.AltaDeAsistente(
@@ -120,8 +131,8 @@ public class CargadorDatosPrueba {
 				asistente.get("Nombre"), 
 				asistente.get("Correo"), 
 				atribsParticulares.get("Apellido"), 
-				this.string2LocalDate(asistente.get("FechaNacimiento"), "/"),
-				nombreInstitucion
+				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
+				this.nombreInstitucionPorRef(nombreInstitucion)
 			);
 		} catch (MailExistenteExcepcion e) {
 			System.out.println(e.getMessage());
@@ -177,7 +188,7 @@ public class CargadorDatosPrueba {
 					evento.get("Nombre"),
 					evento.get("Descripcion"),
 					evento.get("Sigla"),
-					this.string2LocalDate(evento.get("FechaAlta"), "/"),
+					this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"),
 					nombreCategorias
 				);
 			} catch (NombreEventoExistenteException e) {
@@ -189,18 +200,18 @@ public class CargadorDatosPrueba {
 	
 	private void cargarEdiciones() {
 		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
-		for (Map<String, String> evento : this.EVENTOS.values())
+		for (Map<String, String> edicion : this.EDICIONES.values())
 			try {
 				contrEvento.AltaDeEdicion(
-					this.nombreEventoPorRef(evento.get("Evento")),
-					this.nicknameUsuarioPorRef(evento.get("Organizador")), 
-					evento.get("Nombre"), 
-					evento.get("Sigla"),
-					evento.get("Ciudad"), 
-					evento.get("Pais"),
-					this.string2LocalDateTime(evento.get("FechaInicio")),
-					this.string2LocalDateTime(evento.get("FechaFin")),
-					this.string2LocalDateTime(evento.get("FechaAlta"))
+					this.nombreEventoPorRef(edicion.get("Evento")), 
+					this.nicknameUsuarioPorRef(edicion.get("Organizador")), 
+					edicion.get("Nombre"), 
+					edicion.get("Sigla"),
+					edicion.get("Ciudad"), 
+					edicion.get("Pais"),
+					this.string2LocalDateTime(edicion.get("FechaInicio")),
+					this.string2LocalDateTime(edicion.get("FechaFin")),
+					this.string2LocalDateTime(edicion.get("FechaAlta"))
 				);
 			} catch (NombreEdicionYaExiste e) {
 				System.out.println(e.getMessage());
@@ -238,8 +249,8 @@ public class CargadorDatosPrueba {
 						this.string2NivelPatrocinio(patrocinio.get("Nivel")),
 						new BigDecimal(patrocinio.get("Aporte")),
 						this.idTipoRegistroPorRef(patrocinio.get("TipoRegistro")), 
-						this.string2LocalDate(patrocinio.get("fechaPatrocinio"), "-"), 
-						Integer.parseInt(patrocinio.get("cantidadRegistro")), 
+						this.string2LocalDate(patrocinio.get("fechaPatrocinio"), "-", "yyyy/mm/dd"), 
+						Integer.parseInt(patrocinio.get("cantidadRegistros")), 
 						patrocinio.get("codigoPatrocinio"), 
 						this.nombreInstitucionPorRef(patrocinio.get("Institucion")));
 			} catch (CostoExcedidoException e) {
@@ -284,13 +295,20 @@ public class CargadorDatosPrueba {
 		Map<String, Map<String, String>> archivo = new HashMap<>();
 		
 		try (BufferedReader br = new BufferedReader(new FileReader(path))) {
-            String[] cabezales = br.readLine().split(this.separador);
+            String lineaCabezales = br.readLine();
+            String[] cabezales = lineaCabezales.split(this.separador);
             
             String linea;
             String[] columnas;
             Map<String, String> entrada;
             while ((linea = br.readLine()) != null) {
-                columnas = linea.split(this.separador);
+            	if ("".equals(linea)) // aparentemente esto es null-safe
+            		break;
+            	
+            	// El -1 viene de que queremos Strings vacios en caso de que
+            	// una fila tenga un campo vacio luego de un separador
+            	// ej : a;\n -> ["a", ""]
+                columnas = linea.split(this.separador, -1);
 
                 entrada = new HashMap<>();
                 for (int i = 1; i < cabezales.length; i++)
@@ -302,22 +320,45 @@ public class CargadorDatosPrueba {
         	System.out.println("Hay problemas abriendo el archivo: " + path);
             e.printStackTrace();
         }
-
+		
 		return archivo;
 	}
 	
-	private LocalDate string2LocalDate(String fecha, String separator) {
-		String[] fechaNacimientoDescompuesto = fecha.split("/");
+	public static void printNestedMap(Map<String, Map<String, String>> data) {
+	    for (Map.Entry<String, Map<String, String>> outerEntry : data.entrySet()) {
+	        String outerKey = outerEntry.getKey();
+	        Map<String, String> innerMap = outerEntry.getValue();
+
+	        System.out.println("[" + outerKey + "]");  // clave principal
+	        for (Map.Entry<String, String> innerEntry : innerMap.entrySet()) {
+	            System.out.printf("   %-15s : %s%n", innerEntry.getKey(), innerEntry.getValue());
+	        }
+	        System.out.println(); // línea en blanco entre bloques
+	    }
+	}
+
+	
+	private LocalDate string2LocalDate(String fecha, String separator, String format) {
+		if (!format.contains("/"))
+			throw new IllegalArgumentException("El formato es invalido, puede ser {yyyy/mm/dd, dd/mm/yyyy}");
+		
+		List<String> splitFecha = Arrays.asList(fecha.split(separator));
+		List<String> splitFormat = Arrays.asList( format.split("/"));
+		
+		Integer anio = Integer.parseInt(splitFecha.get(splitFormat.indexOf("yyyy")));
+		Integer mes = Integer.parseInt(splitFecha.get(splitFormat.indexOf("mm")));
+		Integer dia = Integer.parseInt(splitFecha.get(splitFormat.indexOf("dd")));
+				
     	return LocalDate.of(
-			Integer.parseInt(fechaNacimientoDescompuesto[0]), 
-			Month.of(Integer.parseInt(fechaNacimientoDescompuesto[1])),
-			Integer.parseInt(fechaNacimientoDescompuesto[2])
+    			anio,
+    			Month.of(mes),
+    			dia
     	);
 	}
 	
 	private LocalDateTime string2LocalDateTime(String fecha) {
     	return LocalDateTime.of(
-			string2LocalDate(fecha, "/"),
+			string2LocalDate(fecha, "/", "dd/mm/yyyy"),
 			LocalTime.of(12, 0)
     	);
 	}
@@ -326,8 +367,12 @@ public class CargadorDatosPrueba {
 		return CATEGORIAS.get(ref).get("Nombre");
 	}
 	
-	private String nombreEventoPorRef(String ref) {
-		return this.EVENTOS.get(ref).get("Nombre");
+	private String nombreEventoPorRef(String ref) throws IllegalArgumentException {
+		Map<String, String> evento = this.EVENTOS.get(ref);
+		if (evento == null)
+			throw new IllegalArgumentException("No existe un evento con Ref " + ref);
+		
+		return evento.get("Nombre");
 	}
 	
 	private String nicknameUsuarioPorRef(String ref) {
@@ -349,6 +394,9 @@ public class CargadorDatosPrueba {
 	}
 	
 	private String nombreInstitucionPorRef(String ref) {
+		if (ref == null)
+			return null;
+		
 		ControladorPatrocinioInstitucion contPatInst = this.factory.getControladorPatrocinioInstitucion();
 		List<DTInstitucion> institucionesEnSistema = contPatInst.obtenerInstituciones();
 		for (DTInstitucion institucion : institucionesEnSistema)
@@ -367,6 +415,8 @@ public class CargadorDatosPrueba {
 			return NivelPatrocinio.PLATA;
 		case "Bronce":
 			return NivelPatrocinio.BRONCE;
+		case "Platino":
+			return NivelPatrocinio.PLATINO;
 		}
 		
 		throw new IllegalArgumentException("El nivel de patrocinio no existe");
@@ -382,25 +432,10 @@ public class CargadorDatosPrueba {
 		
 		List<DTTipoRegistro> tiposRegistro = contrEvento.listarTiposRegistroDeEdicion(nombreEdicion);
 		for (DTTipoRegistro tipoRegistro : tiposRegistro)
-			if (tipoRegistro.getNombre().equalsIgnoreCase(tipoRegistroCSV.get("Nombre")));
+			if (tipoRegistro.getNombre().equalsIgnoreCase(tipoRegistroCSV.get("Nombre")))
+				return tipoRegistro.getId();
 		
 		throw new IllegalArgumentException("El Tipo de Registro no esta en el sistema");
 	}
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
