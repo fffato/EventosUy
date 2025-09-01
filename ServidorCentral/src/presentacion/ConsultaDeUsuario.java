@@ -24,15 +24,16 @@ public class ConsultaDeUsuario extends JInternalFrame{
     private JLabel lblRegistrosEdiciones;
     
     //panel para asistente y organizador
-    private JPanel panelAsistente, panelOrganizador;
+    private JPanel panelAsistente, panelOrganizador, panelSur;
     //para mostrar todos los datos (excepto la info del registro y edicion em caso de ser seleccionadods)
     private JTextField txtNickname, txtNombre, txtMail, txtApellido, txtFechadeNac,txtIdInstitucion, txtDescripcion, txtSitioWeb;
     private JLabel registroUorganizador;
+    private JButton botonCancelar;
     
     public ConsultaDeUsuario(ControladorUsuario ICU) {
     	super("Consulta de Usuarios", true, true, true, true);
         this.controlador = ICU;
-        setSize(600, 500);
+        setSize(700, 600);
         setLayout(new BorderLayout());
         initComponents();
         setVisible(true);
@@ -150,12 +151,31 @@ public class ConsultaDeUsuario extends JInternalFrame{
         lblRegistrosEdiciones.setVisible(false);
         detalleArea.setVisible(false);
         
-        JPanel panelDetalle = new JPanel(new BorderLayout());
-        panelDetalle.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        panelDetalle.add(scrollDetalle, BorderLayout.CENTER);
-        panelDetalle.setPreferredSize(new Dimension(600, 150)); // altura fija, no tapa todo
-        add(panelDetalle, BorderLayout.SOUTH);
+       
+        
+    
         usuarioSeleccionado();
+        
+        panelSur= new JPanel(new BorderLayout());
+        panelSur.add(scrollDetalle,BorderLayout.CENTER);
+        panelSur.setPreferredSize(new Dimension(700,200));
+        
+        JPanel panelBotones= new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton botonCerrar= new JButton("Cerrar");
+        panelBotones.add(botonCerrar);
+        
+        panelSur.add(panelBotones,BorderLayout.SOUTH);
+        add(panelSur,BorderLayout.SOUTH);
+        
+        botonCerrar.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		dispose();
+        	}
+        });
+        
+        
+        
+        
         
     }
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
