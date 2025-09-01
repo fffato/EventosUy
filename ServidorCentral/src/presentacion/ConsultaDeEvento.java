@@ -19,7 +19,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 
@@ -290,8 +290,9 @@ public class ConsultaDeEvento extends JInternalFrame {
 			sb.append(" Informacion de la edicion: ").append("\n");
 		    sb.append(" Nombre: ").append(dt.getNombre()).append("\n");
 		    sb.append(" Sigla: ").append(dt.getSigla()).append("\n");
-		    sb.append(" Inicio: ").append(dt.getInicio()).append("\n");
-		    sb.append(" Fin: ").append(dt.getFin()).append("\n");
+		    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+		    sb.append(" Inicio: ").append(dt.getInicio().format(formatter)).append("\n");
+		    sb.append(" Fin: ").append(dt.getFin().format(formatter)).append("\n");
 		    sb.append(" Ciudad: ").append(dt.getCiudad()).append("\n");
 		    sb.append(" País: ").append(dt.getPais()).append("\n");
 		    sb.append(" Organizador: ").append(dt.getOrganizador()).append("\n");
