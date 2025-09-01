@@ -15,6 +15,7 @@ import java.awt.event.ActionListener;
 import java.text.ParseException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JComboBox;
@@ -269,8 +270,21 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 	public void aceptarAction() {
 		String nombreEvento = ((DTEvento) this.comboBoxEventos.getSelectedItem()).getNombre();
 		String nicknameOrganizador = ((DTOrganizador) this.comboBoxOrganizadores.getSelectedItem()).getNickname();
-		LocalDateTime inicio = LocalDateTime.parse(this.inicioFormattedTextField.getText(), formatter); 
-		LocalDateTime fin = LocalDateTime.parse(this.finFormattedTextField.getText(), formatter); 
+		LocalDateTime inicio;
+		try {
+		    inicio = LocalDateTime.parse(inicioFormattedTextField.getText(), formatter);
+		} catch (DateTimeParseException ex) {
+		    JOptionPane.showMessageDialog(this, "Fecha de inicio inválida.", "Error", JOptionPane.ERROR_MESSAGE);
+		    return;
+		}		
+		
+		LocalDateTime fin;
+		try {
+		    fin = LocalDateTime.parse(this.finFormattedTextField.getText(), formatter);
+		} catch (DateTimeParseException ex) {
+		    JOptionPane.showMessageDialog(this, "Fecha de fin inválida.", "Error", JOptionPane.ERROR_MESSAGE);
+		    return;
+		}
 		
 		try {
 			this.controladorEvento.AltaDeEdicion(
