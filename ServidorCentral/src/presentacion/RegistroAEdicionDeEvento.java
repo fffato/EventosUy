@@ -135,7 +135,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	if (e.getSource() == this.comboEventos)
     		comboEventosAction();
     	
-    	if (e.getSource() ==  this.comboEdiciones)
+    	if ((e.getSource() ==  this.comboEdiciones))
     		comboEdicionesAction();    	
     	
     	if (e.getSource() == this.btnAceptar)
@@ -147,6 +147,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     
     private void comboEventosAction() {
     	this.comboEdiciones.removeAllItems();
+    	this.comboTiposRegistro.removeAllItems();
+    	this.comboAsistentes.removeAllItems();
     	DTEvento eventoSeleccionado = (DTEvento) this.comboEventos.getSelectedItem();
     	for (String e : eventoSeleccionado.getEdiciones())
     		this.comboEdiciones.addItem(this.datos.getEdiciones().get(e));
@@ -154,7 +156,10 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     
     private void comboEdicionesAction() {
     	this.comboTiposRegistro.removeAllItems();
+    	this.comboAsistentes.removeAllItems();
     	DTEdicion edicionSeleccionada = (DTEdicion) this.comboEdiciones.getSelectedItem();
+    	if (edicionSeleccionada == null)
+    		return;
     	for (int idTipoRegistro : edicionSeleccionada.getTiposRegistro()) {
     		this.comboTiposRegistro.addItem(this.datos.getTiposDeRegistro().get(idTipoRegistro));
     	}

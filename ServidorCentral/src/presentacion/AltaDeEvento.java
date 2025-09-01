@@ -95,13 +95,6 @@ public class AltaDeEvento extends JInternalFrame {
        
         panel.add(new JLabel("Categorías:"));
         cat = new DefaultListModel<>();
-        try {
-        	ctrlevent.AltaDeCategoria("prueba");
-        	ctrlevent.AltaDeCategoria("prueba2");
-        	ctrlevent.AltaDeCategoria("prueba3");
-        }catch(NombreCategoriaExistenteException exe) {
-        	
-        }
         Map<String,DTCategoria> cats= ctrlevent.ObtenerCategorias();
         lCategorias = new JList<>(cat);
         for (DTCategoria categoria : cats.values()) {
@@ -131,7 +124,7 @@ public class AltaDeEvento extends JInternalFrame {
             }
         });
         panel.add(multiple);
-        
+         
 
         
         JButton bAceptar = new JButton("Aceptar");
