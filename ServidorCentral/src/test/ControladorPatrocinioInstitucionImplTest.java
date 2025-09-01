@@ -249,5 +249,4 @@ class ControladorPatrocinioInstitucionImplTest {
         var listaInexistente = controlador.obtenerTiposRegistroPorEdicion("NoExiste");
         assertTrue(listaInexistente.isEmpty());
     }
-
 }

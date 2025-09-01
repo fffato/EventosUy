@@ -119,9 +119,10 @@ public class ManejadorInstitucionTest {
         assertEquals(idCreado, idObtenido);
     }
     @Test
-    void testGetIdNombreInexistenteLanzaExcepcion() {
-        assertThrows(NullPointerException.class, () -> manejador.getId("NO_EXISTE"));
+    void testGetIdNombreInexistenteDevuelveMenosUno() {
+        assertEquals(-1, manejador.getId("NO_EXISTE"));
     }
+
 
 
 }
