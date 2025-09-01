@@ -96,7 +96,7 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	public List<DTRegistro> getRegistrosAsistente(String nickname) {
 		manejadorRegistro= ManejadorRegistro.getInstance();
-		return manejadorRegistro.getRegistrosDeAsistente(nickname);
+		return manejadorRegistro.getRegistrosDeAsistente(nickname); 
 	}
 	
 	public DTRegistro getRegistrobyId(Integer idReg) {

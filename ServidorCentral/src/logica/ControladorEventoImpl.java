@@ -168,7 +168,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
     public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro, LocalDateTime fechaRegistro, BigDecimal costo) 
             throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
-        int NO_PATROCINIO = -1;
+        int NO_PATROCINIO = -1; 
 
         ManejadorTipoRegistro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
         ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
@@ -186,9 +186,9 @@ public class ControladorEventoImpl implements ControladorEvento {
             throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
         
         mjdrRegistro.addRegistro(
-            NO_PATROCINIO, idTipoRegistro,
+            NO_PATROCINIO, idTipoRegistro, 
             nicknameAsistente, nombreEdicion,
-            tipoRegistro.getCosto(), LocalDateTime.now()
+            tipoRegistro.getCosto(), fechaRegistro
         );
     }
 

@@ -138,7 +138,7 @@ public class ConsultaDeRegistro extends JInternalFrame{
 				
 				
 				
-				
+		
 				
 				for (ActionListener al : comboRegistros.getActionListeners()) {
 					

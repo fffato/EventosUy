@@ -20,7 +20,7 @@ public class ManejadorRegistro {
         this.registros = new HashMap<>();
         this.firstAvailableId = 1;
     }
-
+ 
     public static ManejadorRegistro getInstance() {
         if (instance == null) {
             instance = new ManejadorRegistro();
