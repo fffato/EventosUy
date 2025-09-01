@@ -347,7 +347,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
            
             sb.append("\n--- Patrocinios ---\n");
             for (DTPatrocinio pat : edicion.getPatrocinios()) {
-                sb.append("Id institucion: ").append(pat.getIdInstitucion()).append("\n");
+                sb.append("Nombre institucion: ").append(pat.getNombreInstitucion()).append("\n");
                 sb.append("Nivel: ").append(pat.getNivel()).append("\n");
                 sb.append("Aporte: ").append(pat.getAporte()).append("\n");
                 sb.append("Entradas patrocinadas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
