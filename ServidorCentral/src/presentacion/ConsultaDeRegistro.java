@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
@@ -34,6 +35,7 @@ public class ConsultaDeRegistro extends JInternalFrame{
 	private JLabel lblinfoReg;
 	private JTextArea areaInfoReg;
 	private JScrollPane scrollarea;
+	private JButton BotonCerrar;
 	
 	
 	public ConsultaDeRegistro(ControladorUsuario ctrlu) {
@@ -114,6 +116,24 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		gridd.weighty = 0.75;
 		gridd.fill = GridBagConstraints.BOTH;
 		panel.add(areaInfoReg, gridd);
+		
+		GridBagConstraints gridboton = new GridBagConstraints();
+		gridboton.insets = new Insets(5,5,5,5);
+		gridboton.gridy = 5;
+		gridboton.gridwidth = 2;
+		gridboton.weightx = 1.0;
+		gridboton.anchor = GridBagConstraints.CENTER;
+		gridboton.fill = GridBagConstraints.NONE;
+		BotonCerrar = new JButton("Cerrar");
+        gridC.weightx = 1.0;
+		panel.add(BotonCerrar,gridboton);
+		
+		BotonCerrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+			}
+		});
+		
 	
 		
 		add(panel);

@@ -22,7 +22,7 @@ import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
-
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 
 @SuppressWarnings("serial")
@@ -45,6 +45,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JScrollPane scrollcategorias;
 	private JTextArea areacategorias;
 	private JTextArea areaEdicion;
+	private JButton BotonCancelar;
 	
 	public ConsultaDeEvento(ControladorEvento ctrlE) {
 		ctrlEvent = ctrlE;
@@ -94,17 +95,17 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.weightx = 1.0;
 		panel.add(ComboEventos,gridC);
 		
-		GridBagConstraints gridInfo = new GridBagConstraints();
-		gridInfo.insets = new Insets(5,5,5,5);
-		gridInfo.gridy = 1;
-		gridInfo.gridwidth = 2;
-		gridInfo.weightx = 1.0;
-		gridInfo.anchor = GridBagConstraints.CENTER;
-		gridInfo.fill = GridBagConstraints.NONE;
+		GridBagConstraints gridb = new GridBagConstraints();
+		gridb.insets = new Insets(5,5,5,5);
+		gridb.gridy = 1;
+		gridb.gridwidth = 2;
+		gridb.weightx = 1.0;
+		gridb.anchor = GridBagConstraints.CENTER;
+		gridb.fill = GridBagConstraints.NONE;
 		lblinfoevento = new JLabel("Informacion del evento:");
 		
         gridC.weightx = 1.0;
-		panel.add(lblinfoevento,gridInfo);
+		panel.add(lblinfoevento,gridb);
 		
 		lblnombre = new JLabel("Nombre: ");
 		gridC.weightx = 0;
@@ -233,6 +234,27 @@ public class ConsultaDeEvento extends JInternalFrame {
 
 		
 		panel.add(scrollEdicion, grida);
+		
+		GridBagConstraints gridboton = new GridBagConstraints();
+		gridboton.insets = new Insets(5,5,5,5);
+		gridboton.gridy = 9;
+		gridboton.gridwidth = 2;
+		gridboton.weightx = 1.0;
+		gridboton.anchor = GridBagConstraints.CENTER;
+		gridboton.fill = GridBagConstraints.NONE;
+		BotonCancelar = new JButton("Cerrar");
+		
+       
+		panel.add(BotonCancelar,gridboton);
+		
+		
+		
+		BotonCancelar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+			}
+		});
+		
 	
 		add(panel);
 		setVisible(true);
