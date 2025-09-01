@@ -33,15 +33,13 @@ class ControladorPatrocinioInstitucionImplTest {
     }
 
     private int crearTipoRegistro(String nombreEdicion, BigDecimal costo) {
-        ManejadorTipoRegistro.getInstance().crear(
+        return ManejadorTipoRegistro.getInstance().crear(
                 "General_" + System.nanoTime(),
                 "Entrada general",
                 costo,
                 100,
                 nombreEdicion
         );
-        Map<Integer, DTTipoRegistro> todos = ManejadorTipoRegistro.getInstance().getTodos();
-        return todos.keySet().stream().reduce((first, second) -> second).orElseThrow();
     }
 
     @Test
