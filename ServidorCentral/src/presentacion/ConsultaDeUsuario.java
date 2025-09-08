@@ -94,7 +94,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
-        panelInfo.setPreferredSize(new Dimension(900, 300));
+      
         
         //creo nomas para ambos
         txtNickname= crearCampo(panelInfo,gbc, "Nickname", 0);
@@ -270,25 +270,23 @@ public class ConsultaDeUsuario extends JInternalFrame{
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
     //me devuelve el JText field creaos para esos campos que le pase
     private JTextField crearCampo(JPanel panel,GridBagConstraints gbc, String labelTexto, int fila) {
-    	gbc.gridx = 0; 
+    	gbc.gridx = 0;
         gbc.gridy = fila;
-        gbc.weightx = 0; // etiqueta no se expande
-        gbc.fill = GridBagConstraints.NONE; // no se estira
+        gbc.weightx = 0;
+        gbc.fill = GridBagConstraints.NONE;
 
         JLabel label = new JLabel(labelTexto);
-        label.setFont(new Font("Arial", Font.PLAIN, 14)); // fuente consistente
-        label.setPreferredSize(new Dimension(120, 25));    // ancho fijo para todas las etiquetas
+        label.setFont(new Font("Arial", Font.PLAIN, 14));
         panel.add(label, gbc);
-        
+
         gbc.gridx = 1;
-        gbc.weightx = 1.0; // el JTextField sí ocupa todo el espacio
-        gbc.fill = GridBagConstraints.HORIZONTAL; // se estira horizontalmente
-        JTextField campo = new JTextField(25);
+        gbc.weightx = 1.0; // ocupa todo el espacio horizontal
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        JTextField campo = new JTextField(); // sin ancho fijo
         campo.setEditable(false);
         panel.add(campo, gbc);
-        
+
         return campo;
-    
     }
     
         private void usuarioSeleccionado() {
