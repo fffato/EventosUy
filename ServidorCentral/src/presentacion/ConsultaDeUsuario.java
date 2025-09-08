@@ -13,6 +13,7 @@ import logica.ControladorUsuario;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ConsultaDeUsuario extends JInternalFrame{
@@ -21,20 +22,45 @@ public class ConsultaDeUsuario extends JInternalFrame{
     private JComboBox<String> comboUsuarios;
     //para mostrar los ids de los registros o ids d ediciones dependiendo que DT sea
     private JComboBox<String> comboRegistrosEdiciones;
-    private JTextArea detalleArea;
     private JLabel lblRegistrosEdiciones;
     
     //panel para asistente y organizador
-    private JPanel panelAsistente, panelOrganizador, panelSur;
+    private JPanel panelAsistente, panelOrganizador;
     //para mostrar todos los datos (excepto la info del registro y edicion em caso de ser seleccionadods)
-    private JTextField txtNickname, txtNombre, txtMail, txtApellido, txtFechadeNac,txtIdInstitucion, txtDescripcion, txtSitioWeb;
+    private JTextField txtNickname, txtNombre, txtMail, txtApellido, txtFechadeNac,txtIdInstitucion, txtSitioWeb;
+    private JTextArea txtDescripcion;
+    private JScrollPane scrollDescripcion;
     private JLabel registroUorganizador;
     private JButton botonCancelar;
+    private JTextField txtRegID, txtRegTipo, txtRegNombreEd, txtRegCosto, txtRegFecha;
+    private JTextField txtEdNombre, txtEdSigla, txtEdInicio, txtEdFin, txtEdCiudad, txtEdPais;
+    private JPanel panelSur;
+    private JPanel panelDetalleRegistro;
+    private JPanel panelDetalleEdicion;
+    private JPanel panelEdicionDetalle;
+    private JPanel panelTiposRegistro;
+    private JPanel panelRegistros;
+    private JPanel panelPatrocinios;
+    private List<JTextField> tipoNombreFields = new ArrayList<>();
+    private List<JTextField> tipoCostoFields = new ArrayList<>();
+    private List<JTextField> tipoCupoFields = new ArrayList<>();
+
+    // Registros
+    private List<JTextField> regIDFields = new ArrayList<>();
+    private List<JTextField> regNickFields = new ArrayList<>();
+    private List<JTextField> regCostoFields = new ArrayList<>();
+    private List<JTextField> regNombreEdFields = new ArrayList<>();
+
+    // Patrocinios
+    private List<JTextField> patNombreFields = new ArrayList<>();
+    private List<JTextField> patNivelFields = new ArrayList<>();
+    private List<JTextField> patAporteFields = new ArrayList<>();
+    private List<JTextField> patEntradasFields = new ArrayList<>();
     
     public ConsultaDeUsuario(ControladorUsuario ICU) {
     	super("Consulta de Usuarios", true, true, true, true);
         this.controlador = ICU;
-        setSize(700, 600);
+        setSize(900, 800);
         setLayout(new BorderLayout());
         initComponents();
         setVisible(true);
@@ -68,6 +94,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.weightx = 1.0;
+        panelInfo.setPreferredSize(new Dimension(900, 300));
         
         //creo nomas para ambos
         txtNickname= crearCampo(panelInfo,gbc, "Nickname", 0);
@@ -98,7 +125,27 @@ public class ConsultaDeUsuario extends JInternalFrame{
         gbcO.weightx = 1.0;
 
         //ahora al panel que cree de organizador le agrego sus respectivos campos (Text fields con sus nombres al lado, para rellenarlos con la info)
-        txtDescripcion = crearCampo(panelOrganizador, gbcO, "Descripción:", 0);
+        gbcO.gridx = 0;
+        gbcO.gridy = 0;
+        gbcO.weightx = 0;
+        gbcO.fill = GridBagConstraints.NONE;
+        panelOrganizador.add(new JLabel("Descripción:"), gbcO);
+
+        // JTextArea con Scroll
+        txtDescripcion = new JTextArea(15, 30); // 4 filas, 25 columnas
+        txtDescripcion.setLineWrap(true);
+        txtDescripcion.setWrapStyleWord(true);
+        txtDescripcion.setEditable(false); // solo lectura
+
+        scrollDescripcion = new JScrollPane(txtDescripcion);
+        scrollDescripcion.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+
+        gbcO.gridx = 1;
+        gbcO.gridy = 0;
+        gbcO.weightx = 1.0;
+        gbcO.weighty = 1.0;
+        gbcO.fill = GridBagConstraints.BOTH; // que se expanda vertical y horizontal
+        panelOrganizador.add(scrollDescripcion, gbcO);
         txtSitioWeb= crearCampo(panelOrganizador, gbcO, "WebSite", 1);
 
         gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
@@ -135,65 +182,113 @@ public class ConsultaDeUsuario extends JInternalFrame{
         });
         gbc.gridx = 1; gbc.weightx = 1.0;
         panelInfo.add(comboRegistrosEdiciones, gbc);
-
-        // Inicialmente lo dejamos deshabilitado
-        comboRegistrosEdiciones.setEnabled(false);
        
-        
-        
-        //y esta es la parte donde mostrare la info
-        detalleArea = new JTextArea(10,50);
-        detalleArea.setEditable(false);
-        detalleArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        JScrollPane scrollDetalle = new JScrollPane(detalleArea);
-        panelAsistente.setVisible(false);
-        panelOrganizador.setVisible(false);
-        comboRegistrosEdiciones.setVisible(false);
-        lblRegistrosEdiciones.setVisible(false);
-        detalleArea.setVisible(false);
-        
        
         
     
         usuarioSeleccionado();
         
-        panelSur= new JPanel(new BorderLayout());
-        panelSur.add(scrollDetalle,BorderLayout.CENTER);
-        panelSur.setPreferredSize(new Dimension(700,200));
+ 
+        panelSur = new JPanel(new CardLayout());
+        JPanel panelVacio = new JPanel();
+        panelSur.add(panelVacio, "Vacio");
+
+     // --- Panel Detalle Registro ---
+     panelDetalleRegistro = new JPanel(new GridBagLayout());
+     GridBagConstraints gbcc = new GridBagConstraints();
+     gbcc.insets = new Insets(3,3,3,3);
+     gbcc.fill = GridBagConstraints.HORIZONTAL;
+     gbcc.weightx = 1.0;
+
+     txtRegID = crearCampo(panelDetalleRegistro, gbcc, "ID Registro:", 0);
+     txtRegTipo = crearCampo(panelDetalleRegistro, gbcc, "Tipo Registro:", 1);
+     txtRegNombreEd = crearCampo(panelDetalleRegistro, gbcc, "Nombre Edición:", 2);
+     txtRegCosto = crearCampo(panelDetalleRegistro, gbcc, "Costo:", 3);
+     txtRegFecha = crearCampo(panelDetalleRegistro, gbcc, "Fecha:", 4);
+
+     panelSur.add(panelDetalleRegistro, "Registro");
+
+     // --- Panel Detalle Edición (con toda la info: campos básicos, tipos, registros y patrocinios) ---
+     panelEdicionDetalle = new JPanel(new GridLayout(4,1)); // 4 filas: campos, tipos, registros, patrocinios
+
+     panelDetalleEdicion = new JPanel(new GridBagLayout());
+     gbcc.insets = new Insets(3,3,3,3);
+     gbcc.fill = GridBagConstraints.HORIZONTAL;
+     gbcc.weightx = 1.0;
+
+     txtEdNombre = crearCampo(panelDetalleEdicion, gbcc, "Nombre Edición:", 0);
+     txtEdSigla = crearCampo(panelDetalleEdicion, gbcc, "Sigla:", 1);
+     txtEdInicio = crearCampo(panelDetalleEdicion, gbcc, "Inicio:", 2);
+     txtEdFin = crearCampo(panelDetalleEdicion, gbcc, "Fin:", 3);
+     txtEdCiudad = crearCampo(panelDetalleEdicion, gbcc, "Ciudad:", 4);
+     txtEdPais = crearCampo(panelDetalleEdicion, gbcc, "País:", 5);
+
+    
+     panelTiposRegistro = new JPanel(new GridBagLayout());
+     panelRegistros = new JPanel(new GridBagLayout());
+     panelPatrocinios = new JPanel(new GridBagLayout());
+
+     // Agregar todas las filas al panel principal de edición
+     panelEdicionDetalle.add(panelDetalleEdicion);  // fila 1
+     panelEdicionDetalle.add(panelTiposRegistro);   // fila 2
+     panelEdicionDetalle.add(panelRegistros);       // fila 3
+     panelEdicionDetalle.add(panelPatrocinios);     // fila 4
+
+     // Agregar al CardLayout
+     panelSur.add(panelEdicionDetalle, "Edicion");
+
+     // --- Agregar panelSur al layout principal ---
+     add(panelSur, BorderLayout.SOUTH);
+     panelSur.setPreferredSize(new Dimension(700, 460));
+     }
+
+     // Función para limpiar campos de registro
+     private void limpiarCamposRegistro() {
+         txtRegID.setText("");
+         txtRegTipo.setText("");
+         txtRegNombreEd.setText("");
+         txtRegCosto.setText("");
+         txtRegFecha.setText("");
+     }
+  // Función para limpiar campos de edición
+     private void limpiarCamposEdicion() {
+         txtEdNombre.setText("");
+         txtEdSigla.setText("");
+         txtEdInicio.setText("");
+         txtEdFin.setText("");
+         txtEdCiudad.setText("");
+         txtEdPais.setText("");
+     }
+
         
-        JPanel panelBotones= new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton botonCerrar= new JButton("Cerrar");
-        panelBotones.add(botonCerrar);
-        
-        panelSur.add(panelBotones,BorderLayout.SOUTH);
-        add(panelSur,BorderLayout.SOUTH);
-        
-        botonCerrar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent e) {
-        		dispose();
-        	}
-        });
         
         
         
         
         
-    }
+    
     //funcion para cada vez que quiera crear un cada uno de los JText fields, le paso el nombre de la etiqeuta, fila en la que lo pondre y voy agregando los Jtext fields y sus Jlabels
     //me devuelve el JText field creaos para esos campos que le pase
-    private JTextField crearCampo(JPanel panel,GridBagConstraints gbc, String label, int fila) {
-    	gbc.gridx = 0; gbc.gridy = fila;
+    private JTextField crearCampo(JPanel panel,GridBagConstraints gbc, String labelTexto, int fila) {
+    	gbc.gridx = 0; 
+        gbc.gridy = fila;
         gbc.weightx = 0; // etiqueta no se expande
-        panel.add(new JLabel(label), gbc);
+        gbc.fill = GridBagConstraints.NONE; // no se estira
+
+        JLabel label = new JLabel(labelTexto);
+        label.setFont(new Font("Arial", Font.PLAIN, 14)); // fuente consistente
+        label.setPreferredSize(new Dimension(120, 25));    // ancho fijo para todas las etiquetas
+        panel.add(label, gbc);
         
         gbc.gridx = 1;
         gbc.weightx = 1.0; // el JTextField sí ocupa todo el espacio
+        gbc.fill = GridBagConstraints.HORIZONTAL; // se estira horizontalmente
         JTextField campo = new JTextField(25);
         campo.setEditable(false);
-        gbc.fill = GridBagConstraints.HORIZONTAL; // rellena horizontalmente
         panel.add(campo, gbc);
         
         return campo;
+    
     }
     
         private void usuarioSeleccionado() {
@@ -205,7 +300,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	    panelOrganizador.setVisible(false);
         	    comboRegistrosEdiciones.setVisible(false);
         	    lblRegistrosEdiciones.setVisible(false);
-        	    detalleArea.setVisible(false);
+        	    
 
         	    // ocultar los JTextField
         	    txtNickname.setVisible(false);
@@ -228,7 +323,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	DTUsuario usuario= controlador.Leer(nickname);
         	comboRegistrosEdiciones.removeAllItems();
         	limpiarCampos();
-            detalleArea.setText("");
+         
             txtNickname.setVisible(true);
             txtNombre.setVisible(true);
             txtMail.setVisible(true);
@@ -272,7 +367,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
                 }
                 comboRegistrosEdiciones.setVisible(true);
                 lblRegistrosEdiciones.setVisible(true);
-                detalleArea.setVisible(true); 
+               
                 comboRegistrosEdiciones.setEnabled(true);
             }
             
@@ -294,8 +389,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             	    comboRegistrosEdiciones.setEnabled(true);
             	    comboRegistrosEdiciones.setVisible(true);
             	    lblRegistrosEdiciones.setVisible(true);
-            	    detalleArea.setVisible(true); 
-
+            	  
               }}
             	
             
@@ -308,18 +402,19 @@ public class ConsultaDeUsuario extends JInternalFrame{
         	
         	DTUsuario dt= controlador.Leer(nickname);
         	String seleccionado = (String) comboRegistrosEdiciones.getSelectedItem();
-        	if (seleccionado==null)
-        		return;
-        	
-        	if (seleccionado.equals("Ver informacion:")) {
-        		detalleArea.setText("");
-        		return;
+        	if (seleccionado==null|| seleccionado.equals("Ver informacion:")) {
+                ((CardLayout)panelSur.getLayout()).show(panelSur, "Vacio"); // Por defecto
+                limpiarCamposRegistro();
+                limpiarCamposEdicion();
+                return;
         	}
         	
-        	StringBuilder sb= new StringBuilder();
+     
         	
         	if (dt instanceof DTAsistente) {
+        		limpiarCamposRegistro();
         		try {
+        			
         			List<DTRegistro> registros = this.controlador.getRegistrosAsistente(nickname);
         			DTRegistro registrosDeAsistenteSeleccionado = null;
         			for (DTRegistro registro : registros)
@@ -331,63 +426,116 @@ public class ConsultaDeUsuario extends JInternalFrame{
         			if (registrosDeAsistenteSeleccionado == null)
         				throw new IllegalArgumentException("El registro seleccionado no existe.");
         			
-                    sb.append("\n--- Detalle del Registro ---\n");
-                    sb.append("ID Registro: ").append(registrosDeAsistenteSeleccionado.getId()).append("\n");
-                    sb.append("ID Tipo de Registro: ").append(registrosDeAsistenteSeleccionado.getIdTipoRegistro()).append("\n");
-                    sb.append("Nickname Asistente: ").append(registrosDeAsistenteSeleccionado.getNicknameAsistente()).append("\n");
-                    sb.append("Nombre de la Edición: ").append(registrosDeAsistenteSeleccionado.getNombreEdicion()).append("\n");
-                    sb.append("Costo: $").append(registrosDeAsistenteSeleccionado.getCosto()).append("\n");
-                    sb.append("Fecha: ").append(registrosDeAsistenteSeleccionado.getFecha()).append("\n");
-                } catch (NumberFormatException ex) {
-                    sb.append("Error: el id de registro no es válido.\n");
+        			txtRegID.setText(String.valueOf(registrosDeAsistenteSeleccionado.getId()));
+                    txtRegTipo.setText(String.valueOf(registrosDeAsistenteSeleccionado.getIdTipoRegistro()));
+                    txtRegNombreEd.setText(registrosDeAsistenteSeleccionado.getNombreEdicion());
+                    txtRegCosto.setText("$" + registrosDeAsistenteSeleccionado.getCosto());
+                    txtRegFecha.setText(registrosDeAsistenteSeleccionado.getFecha().toString());
+
+                    // Mostrar panel registro
+                    ((CardLayout) panelSur.getLayout()).show(panelSur, "Registro");
+
+        		} catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this, "Error al obtener el registro: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 }
-        		detalleArea.setText(sb.toString());
+
+        		
         	}
          else if (dt instanceof DTOrganizador) {
-            DTEdicionExtendido edicion = controlador.ObtenerDTExtendidoEdicion(seleccionado);
-            if (edicion==null) {
-            	detalleArea.setText("No se encontró información para la edición seleccionada.");
-            }
-            sb.append("\n--- Detalle Edicion ---\n");
-            sb.append("Nombre: ").append(edicion.getNombre()).append("\n");
-            sb.append("Sigla: ").append(edicion.getSigla()).append("\n");
-            sb.append("Inicio: ").append(edicion.getInicio()).append("\n");
-            sb.append("Fin: ").append(edicion.getFin()).append("\n");
-            sb.append("Ciudad: ").append(edicion.getCiudad()).append("\n");
-            sb.append("Pais: ").append(edicion.getPais()).append("\n");
-            sb.append("Organizador: ").append(edicion.getOrganizador()).append("\n");
+        	 DTEdicionExtendido edicion = controlador.ObtenerDTExtendidoEdicion(seleccionado);
+        	    if (edicion == null) {
+        	        JOptionPane.showMessageDialog(this, "No se encontró información para la edición seleccionada.", "Error", JOptionPane.ERROR_MESSAGE);
+        	        return;
+        	    }
 
-            
-            sb.append("\n--- Tipos de Registro (nicknames) ---\n");
-            for (DTTipoRegistro tipo : edicion.getTiposRegistro()) {
-            	sb.append("Nombre: ").append(tipo.getNombre()).append("\n");
-                sb.append("Costo: ").append(tipo.getCosto()).append("\n");
-                sb.append("Cupos: ").append(tipo.getCupo()).append("\n");
-                sb.append("------------\n");
-            }
+        	    // Limpiar panelEdicionDetalle
+        	    panelEdicionDetalle.removeAll();
+
+        	    // --- Panel Edición ---
+        	    JPanel panelInfoEdicion = new JPanel();
+        	    panelInfoEdicion.setLayout(new BoxLayout(panelInfoEdicion, BoxLayout.Y_AXIS));
+        	    panelInfoEdicion.setBorder(BorderFactory.createTitledBorder("Edición"));
+        	    JTextArea areaEdicion = new JTextArea(
+        	        "Nombre: " + edicion.getNombre() + "\n" +
+        	        "Sigla: " + edicion.getSigla() + "\n" +
+        	        "Periodo: " + edicion.getInicio() + " - " + edicion.getFin() + "\n" +
+        	        "Ubicación: " + edicion.getCiudad() + ", " + edicion.getPais()
+        	    );
+        	    areaEdicion.setEditable(false);
+        	    areaEdicion.setLineWrap(true);
+        	    areaEdicion.setWrapStyleWord(true);
+        	    panelInfoEdicion.add(areaEdicion);
+
+        	    // --- Panel Patrocinios ---
+        	    JPanel panelPat = new JPanel();
+        	    panelPat.setLayout(new BoxLayout(panelPat, BoxLayout.Y_AXIS));
+        	    panelPat.setBorder(BorderFactory.createTitledBorder("Patrocinios"));
+        	    for (DTPatrocinio pat : edicion.getPatrocinios()) {
+        	        JTextArea areaPat = new JTextArea(
+        	            "Institución: " + pat.getNombreInstitucion() + "\n" +
+        	            "Nivel: " + pat.getNivel() + "\n" +
+        	            "Aporte: " + pat.getAporte() + "\n" +
+        	            "Entradas: " + pat.getMaxEntradasPatrocinadas()
+        	        );
+        	        areaPat.setEditable(false);
+        	        areaPat.setLineWrap(true);
+        	        areaPat.setWrapStyleWord(true);
+        	        panelPat.add(areaPat);
+        	        panelPat.add(Box.createVerticalStrut(5)); // separación entre patrocinios
+        	    }
+
+        	    // --- Panel Registros ---
+        	    JPanel panelRegs = new JPanel();
+        	    panelRegs.setLayout(new BoxLayout(panelRegs, BoxLayout.Y_AXIS));
+        	    panelRegs.setBorder(BorderFactory.createTitledBorder("Registros"));
+        	    for (DTRegistro reg : edicion.getRegistros()) {
+        	        JTextArea areaReg = new JTextArea(
+        	            "ID: " + reg.getId() + "\n" +
+        	            "Asistente: " + reg.getNicknameAsistente() + "\n" +
+        	            "Costo: $" + reg.getCosto() + "\n" +
+        	            "Edición: " + reg.getNombreEdicion()
+        	        );
+        	        areaReg.setEditable(false);
+        	        areaReg.setLineWrap(true);
+        	        areaReg.setWrapStyleWord(true);
+        	        panelRegs.add(areaReg);
+        	        panelRegs.add(Box.createVerticalStrut(5));
+        	    }
+
+        	    // --- Panel Tipos de Registro ---
+        	    JPanel panelTipos = new JPanel();
+        	    panelTipos.setLayout(new BoxLayout(panelTipos, BoxLayout.Y_AXIS));
+        	    panelTipos.setBorder(BorderFactory.createTitledBorder("Tipos de Registro"));
+        	    for (DTTipoRegistro tipo : edicion.getTiposRegistro()) {
+        	        JTextArea areaTipo = new JTextArea(
+        	            "Nombre: " + tipo.getNombre() + "\n" +
+        	            "Costo: $" + tipo.getCosto() + "\n" +
+        	            "Cupo: " + tipo.getCupo()
+        	        );
+        	        areaTipo.setEditable(false);
+        	        areaTipo.setLineWrap(true);
+        	        areaTipo.setWrapStyleWord(true);
+        	        panelTipos.add(areaTipo);
+        	        panelTipos.add(Box.createVerticalStrut(5));
+        	    }
+        	    panelInfoEdicion.setMaximumSize(new Dimension(Integer.MAX_VALUE, panelInfoEdicion.getPreferredSize().height));
+        	    panelPat.setMaximumSize(new Dimension(Integer.MAX_VALUE, panelPat.getPreferredSize().height));
+        	    panelRegs.setMaximumSize(new Dimension(Integer.MAX_VALUE, panelRegs.getPreferredSize().height));
+        	    panelTipos.setMaximumSize(new Dimension(Integer.MAX_VALUE, panelTipos.getPreferredSize().height));
+        	    // --- Agregar todos los paneles al panelEdicionDetalle ---
+        	    panelEdicionDetalle.setLayout(new BoxLayout(panelEdicionDetalle, BoxLayout.Y_AXIS));
+        	    panelEdicionDetalle.add(panelInfoEdicion);
+        	    panelEdicionDetalle.add(panelPat);
+        	    panelEdicionDetalle.add(panelRegs);
+        	    panelEdicionDetalle.add(panelTipos);
+
+        	    // Refrescar y mostrar
+        	    panelEdicionDetalle.revalidate();
+        	    panelEdicionDetalle.repaint();
+        	    ((CardLayout) panelSur.getLayout()).show(panelSur, "Edicion");}
        
-            sb.append("\n--- Registros ---\n");
-            for (DTRegistro reg : edicion.getRegistros()) {
-                sb.append("ID registro: ").append(reg.getId()).append("\n");
-                sb.append("nickname Asistente: ").append(reg.getNicknameAsistente()).append("\n");
-                sb.append("Costo: ").append(reg.getCosto()).append("\n");
-                sb.append("NombreEdicion: ").append(reg.getNombreEdicion()).append("\n");
-                sb.append("------------\n");
-            }
-
-           
-            sb.append("\n--- Patrocinios ---\n");
-            for (DTPatrocinio pat : edicion.getPatrocinios()) {
-                sb.append("Nombre institucion: ").append(pat.getNombreInstitucion()).append("\n");
-                sb.append("Nivel: ").append(pat.getNivel()).append("\n");
-                sb.append("Aporte: ").append(pat.getAporte()).append("\n");
-                sb.append("Entradas patrocinadas: ").append(pat.getMaxEntradasPatrocinadas()).append("\n");
-                sb.append("------------\n");
-            }
-            detalleArea.setText(sb.toString());
-
         }
-        }
+        
         	private void limpiarCampos() {
         		txtNickname.setText("");
         		txtNombre.setText("");
