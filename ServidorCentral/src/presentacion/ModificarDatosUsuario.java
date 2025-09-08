@@ -27,7 +27,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
     private JTextField txtMail;
     private JTextField txtNickname2;
     private JTextField txtMail2;
-    private JTextField txtDescripcion;
+    private JTextArea txtDescripcion;
     private JTextField txtLink;
     private JPanel panelContenedor;
     private CardLayout cardLayout;
@@ -128,8 +128,11 @@ public class ModificarDatosUsuario extends JInternalFrame {
         panelOrganizador.add(txtNombreO);
 
         panelOrganizador.add(new JLabel("Descripción:"));
-        txtDescripcion = new JTextField();
-        panelOrganizador.add(txtDescripcion);
+        txtDescripcion = new JTextArea(10,20);
+        txtDescripcion.setLineWrap(true);
+        txtDescripcion.setWrapStyleWord(true);
+        JScrollPane scrollParaLaDescripcion = new JScrollPane(txtDescripcion);
+        panelOrganizador.add(scrollParaLaDescripcion);
 
         panelOrganizador.add(new JLabel("Sitio Web:"));
         txtLink = new JTextField();
