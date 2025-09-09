@@ -1,47 +1,30 @@
 package logica;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import datatypes.DTAltaEdicionEvento;
+import datatypes.DTAsistente;
 import datatypes.DTCategoria;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import datatypes.DTEvento;
-import java.util.HashMap;
-
-import excepciones.NombreCategoriaExistenteException;
-import excepciones.NombreEventoExistenteException;
-import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
-import datatypes.DTTipoRegistro;
-
-
-import java.util.Map;
-import java.math.BigDecimal;
-
-
-import excepciones.NombreCategoriaExistenteException;
-import excepciones.NombreEventoExistenteException;
-import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
-import excepciones.NombreEdicionYaExiste;
-import datatypes.DTTipoRegistro;
-import datatypes.DTAltaEdicionEvento;
-import datatypes.DTAsistente;
-import datatypes.DTConsultaRegistroAEvento;
-import datatypes.DTDatosRegistroAEdicionDeEvento;
-import datatypes.DTRegistro;
-import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.AsistenteYaEstaRegistradoException;
-
-import java.util.List;
-
-
+import excepciones.NoHayCuposTipoRegistroException;
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEdicionYaExiste;
+import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
 public class ControladorEventoImpl implements ControladorEvento {
 
