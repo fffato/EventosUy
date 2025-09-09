@@ -1,37 +1,42 @@
 package test;
-import logica.ManejadorEvento;
-import logica.ManejadorUsuario;
-import logica.ControladorEventoImpl;
-import datatypes.DTCategoria;
-
-import datatypes.DTAsistente;
-import datatypes.DTConsultaRegistroAEvento;
-import datatypes.DTDatosRegistroAEdicionDeEvento;
-import datatypes.DTEvento;
-import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
-import excepciones.*;
-import logica.*;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import datatypes.DTAsistente;
+import datatypes.DTCategoria;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTEvento;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEdicionYaExiste;
+import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+import logica.ControladorEventoImpl;
+import logica.ManejadorCategoria;
+import logica.ManejadorEdicion;
+import logica.ManejadorEvento;
+import logica.ManejadorRegistro;
+import logica.ManejadorTipoRegistro;
+import logica.ManejadorUsuario;
 
 public class ControladorEventoImplTest {
 
@@ -170,6 +175,20 @@ public class ControladorEventoImplTest {
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
                     LocalDateTime.of(2025, 1, 3, 20, 0),
+                    LocalDateTime.now()
+            );
+        });
+    }
+
+    @Test
+    void testAltaDeEdicionFinAntesDeInicio() throws Exception {
+        inicializarTestsAltaDeEdicion();
+        assertThrows(IllegalArgumentException.class, () -> {
+            controladorEvento.AltaDeEdicion(
+                    "EventoTest", "organizador1", "Edicion2026", "ED25B",
+                    "Montevideo", "Uruguay",
+                    LocalDateTime.of(2025, 1, 2, 10, 0),
+                    LocalDateTime.of(2025, 1, 1, 20, 0),
                     LocalDateTime.now()
             );
         });
