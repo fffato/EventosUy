@@ -128,6 +128,9 @@ public class ControladorEventoImpl implements ControladorEvento {
         if (manejadorEdicion.existe(nombreEdicion))
             throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
 
+        if (inicio.compareTo(fin) > 0)
+            throw new IllegalArgumentException("La fecha de inicio debe ser anterior a la de fin");
+
         manejadorEdicion.crear(
             nombreEdicion, sigla, 
             inicio, fin,
