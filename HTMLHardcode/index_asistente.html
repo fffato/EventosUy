@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Eventos UY</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Eventos UY</a>
+
+            <!-- Estas son la tres rayitas que aparecen cuando la pantalla es pequeña-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Eventos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ediciones</a>
+                    </li>
+                </ul>
+                <!--Barra de busqueda-->
+                <div class="d-flex mx-auto">
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Eventos, ediciones..." aria-label="Search"/>
+                        <button class="btn btn-outline-success" type="submit">Buscar</button>
+
+                        
+                        
+                    </form>
+
+                </div>
+
+                 <!--dropdown usuario-->
+              <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                         <img src="./img/IMG-US01.jpg" alt="Perfil" class="rounded-circle" style="width: 30px; height: 30px;">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Mi perfil</a></li>
+                        <li><a class="dropdown-item" href="paginas_registros_asistente.html">Mis registros</a></li><!-- agregar a todas las versiones de asistente-->
+                        <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="row gy-3 col-3">
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Categorias</li>
+                    <a href="#" class="list-group-item list-group-item-action active">Todos</a>
+                    <a href="#" class="list-group-item list-group-item-action">Tecnologia</a>
+                    <a href="#" class="list-group-item list-group-item-action">Innovación</a>
+                    <a href="#" class="list-group-item list-group-item-action">Deporte</a>
+                    <a href="#" class="list-group-item list-group-item-action">Salud</a>
+
+                </ul>
+
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Top 3 Eventos</li>
+                    <a href="#" class="list-group-item list-group-item-action">Ingenieria de Muestra</a>
+                    <a href="#" class="list-group-item list-group-item-action">Feria del libro</a>
+                    <a href="#" class="list-group-item list-group-item-action">Maraton de Montevideo</a>
+                </ul>
+            </div>
+            <!--Contenido central aqui-->
+            <div class="col-6 p-2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <h1 class="fs-1 fw-bold">Eventos</h1>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="./img/montevideo_rock.png" class="img-fluid rounded-start" alt="Logo montevideo rock">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <a href="">
+                                    <h5 class="card-title">Montevideo Rock (MONROCK)</h5>
+                                </a>
+                                <p class="card-text">Festival de rock con artistas nacionales e internacionales</p>
+                                <p class="card-text">
+                                    <small class="text-body-secondary">Cultura, Música</small><br>
+                                    <small class="text-body-secondary">Creado el 01-01-2022</small>
+                                </p>
+                                <p class="card-text"></p>
+                                <p class="d-inline-flex gap-1">
+                                    <a class="btn btn-primary" data-bs-toggle="collapse" href="#edicionesMontevideoRock" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                        Ver ediciones
+                                    </a>
+                                
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            
+                        </div>
+                        <div class="collapse" id="edicionesMontevideoRock">
+                            <div class="container mb-3">
+                                <div class="row g-2">
+                                    <div class="col">
+                                        <div class="card" style="width: 18rem;">
+                                            <img src="./img/montevideo_rock_2025.jpeg" class="card-img-top img-thumbnail">
+                                            <div class="card-body">
+                                                <a href="consulta_de_edicion.html">
+                                                    <h5 class="card-title">Montevideo Rock 2025 (MONROCK2025)</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="./img/maraton_montevideo.png" class="img-fluid rounded-start" alt="Logo montevideo rock">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <a href="">
+                                    <h5 class="card-title">Maraton de Montevideo (MARATON)</h5>
+                                </a>
+                                <p class="card-text">Competencia deportiva anual en la capital</p>
+                                <p class="card-text">
+                                    <small class="text-body-secondary">Salud, Deporte</small><br>
+                                    <small class="text-body-secondary">Creado el 01-01-2022</small>
+                                </p>
+                                <p class="card-text"></p>
+                                <p class="d-inline-flex gap-1">
+                                    <a class="btn btn-primary" data-bs-toggle="collapse" href="#edicionesMaratonMontevideo" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                        Ver ediciones
+                                    </a>
+                                   
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            
+                        </div>
+                        <div class="collapse" id="edicionesMaratonMontevideo">
+                            <div class="container mb-3">
+                                <div class="row g-2">
+
+
+                                    <div class="col">
+                                        <div class="card" style="width: 18rem;">
+                                        <img src="./img/maraton_montevideo_2022.jpeg" class="card-img-top img-thumbnail">
+                                            <div class="card-body">
+                                                <a href="#">
+                                                    <h5 class="card-title">Maratón de Montevideo 2022 (MARATON22)</h5>
+                                                </a>
+                                            </div>
+                                        </div>             
+                                    </div>
+
+
+                                    <div class="col">
+                                        <div class="card" style="width: 18rem;">
+                                            <img src="./img/maraton_montevideo_2024.jpg" class="card-img-top img-thumbnail">
+                                            <div class="card-body">
+                                                <a href="#">
+                                                    <h5 class="card-title">Maratón de Montevideo 2024 (MARATON24)</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col">
+                                        <div class="card" style="width: 18rem;">
+                                            <img src="./img/maraton_montevideo_2025.jpeg" class="card-img-top img-thumbnail">
+                                            <div class="card-body">
+                                                <a href="#">
+                                                    <h5 class="card-title">Maratón de Montevideo 2025 (MARATON25)</h5>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-3">
+                
+                <div class="text-bg-dark p-3 h-100">COLUMNA IZQUIERDA AQUI</div> <!--Borrame-->
+                
+            </div>
+        </div>
+    </div>
+
+
+     <!-- Modal de inisio de sesión -->
+    <div class="modal fade" id="modalInicioDeSesion" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Inicio de Sesión</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+
+                    <form id="InicioSesionForm" novalidate>
+                        <!-- Nickname /email  -->
+                        <div class="mb-3">
+                            <label for="nickame_email" class="form-label">Ingresar nickname o email</label>
+                            <input type="text" class="form-control" id="nickame_email" name="nickameEmail" required placeholder="Nickname / email">
+                            
+                        </div>
+
+
+                        <!-- Contraseña -->
+                        <div class="mb-3">
+                        <label for="contraseña" class="form-label" >Contraseña</label>
+                        <input type="password" class="form-control" id="contraseña" name="contraseña"  required>
+                        </div>
+
+
+                        <!-- confirmacion -->
+                        <div class="mb-3">
+                            <label for="confirmacionContraseña" class="form-label">Confirmacón</label>
+                            <input type="password" class="form-control" id="confirmacionContraseña">
+                            <div class="invalid-feedback">Por favor confirme la contraseña.</div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary" id="toastCreacionExitosaBtn">Aceptar</button>
+                        </div>
+                    </form>
+                
+              </div>
+          </div>
+        </div>
+    </div>
+
+
+
+
+
+</body>
+</html>
