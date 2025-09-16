@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+  <!-- Esta es la consulta del asistente a la edicion EDEV08 a la que NO esta registrado-->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,23 +31,25 @@
                     </li>
                 </ul>
                 <!--Barra de busqueda-->
-                 <div class="d-flex mx-auto">
-                        <form class="d-flex" role="search">
-                            <input class="form-control me-2" type="search" placeholder="Eventos, ediciones..." aria-label="Search"/>
-                            <button class="btn btn-outline-success" type="submit">Buscar</button>
-                       </form>
-                 </div>
-                 <!-- dropdown del usuario-->
+                <div class="d-flex mx-auto">
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Eventos, ediciones..." aria-label="Search"/>
+                        <button class="btn btn-outline-success" type="submit">Buscar</button>
+                    </form>
+                </div>
+
+                 <!--dropdown usuario-->
               <div class="dropdown">
                     <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                         <img src="./img/FotoPerfil.jpg" alt="Perfil" class="rounded-circle" style="width: 30px; height: 30px;">
+                         <img src="./img/IMG-US01.jpg" alt="Perfil" class="rounded-circle" style="width: 30px; height: 30px;">
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="#">Mi perfil</a></li>
-                        <li><a class="dropdown-item" href="paginas_registros_asistente.html">Mis registros</a></li>
+                        <li><a class="dropdown-item" href="paginas_registros_asistente.html">Mis registros</a></li><!-- agregar a todas las versiones de asistente-->
                         <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
                     </ul>
                 </div>
+
 
             </div>
         </div>
@@ -59,8 +62,10 @@
                     <li class="list-group-item fw-medium fs-5">Categorias</li>
                     <a href="#" class="list-group-item list-group-item-action active">Todos</a>
                     <a href="#" class="list-group-item list-group-item-action">Tecnologia</a>
+                    <a href="#" class="list-group-item list-group-item-action">Innovación</a>
                     <a href="#" class="list-group-item list-group-item-action">Deporte</a>
-                    <a href="#" class="list-group-item list-group-item-action">Comics</a>
+                    <a href="#" class="list-group-item list-group-item-action">Salud</a>
+
                 </ul>
 
                 <ul class="list-group">
@@ -74,34 +79,34 @@
 
               <div class="container py-4">
   <div class="row g-4 align-items-start">
-    <!-- Imagen -->
-    <div class="col-md-4">
-      <img src="./img/montevideo_rock_2025.jpeg" class="card-img-top img-thumbnail">
-    </div>
+    <!-- Imagen, comentada esta la imagen vacia por si queremos agregarla  -->
+    <!-- <div class="col-md-4"> -->
+     <!-- <img src="./img/noimage.jpg" class="card-img-top img-thumbnail">-->
+    <!-- </div>  -->
 
     <!-- Texto y datos -->
     <div class="col-md-8">
-      <h2 class="mb-3">Montevideo Rock 2025</h2>
+      <h2 class="mb-3">Tecnología Punta del Este 2026</h2>
 
       <!-- Datos como pares etiqueta/valor -->
       <dl class="row mb-0">
         <dt class="col-sm-3">Ciudad</dt>
-        <dd class="col-sm-9">Montevideo</dd>
+        <dd class="col-sm-9">Punta del Este</dd>
 
         <dt class="col-sm-3">País</dt>
         <dd class="col-sm-9">Uruguay</dd>
 
         <dt class="col-sm-3">Sigla</dt>
-        <dd class="col-sm-9">""</dd>
+        <dd class="col-sm-9">CONFTECH26</dd>
 
         <dt class="col-sm-3">Fecha inicio</dt>
-        <dd class="col-sm-9">2025-01-10</dd>
+        <dd class="col-sm-9">06/04/2026</dd>
 
         <dt class="col-sm-3">Fecha fin</dt>
-        <dd class="col-sm-9">2025-01-12</dd>
+        <dd class="col-sm-9">10/04/2026</dd>
 
         <dt class="col-sm-3">Fecha alta</dt>
-        <dd class="col-sm-9">2024-12-01</dd>
+        <dd class="col-sm-9">01/08/2025</dd>
       </dl>
        
        <button type="button" class="btn btn-primary fw-semibold ms-2 mt-4" data-bs-toggle="modal" data-bs-target="#modalRegistroAedicion" >
@@ -197,8 +202,8 @@
   <div class="mb-3">
     <div class="fw-bold small text-uppercase text-muted">Evento</div>
     <div class="d-flex align-items-center mt-2">
-   <img src="./img/montevideo_rock.png" alt="Evento" class="rounded me-2" width="48" height="48">
-    <div>Montevideo Rock</div>
+   <img src="./img/noimage.jpg" alt="Evento" class="rounded me-2" width="48" height="48">
+    <div>Conferencia de Tecnología</div>
     </div>
   </div>
 
@@ -206,8 +211,8 @@
   <div class="mb-3">
     <div class="fw-bold small text-uppercase text-muted">Organizador</div>
     <div class="d-flex align-items-center mt-2">
-      <img src="./img/imm.jpg" alt="Organizador" class="rounded me-2" width="48" height="48">
-      <div>Intendencia de Montevideo</div>
+      <img src="./img/noimage.jpg" alt="Organizador" class="rounded me-2" width="48" height="48">
+      <div>US10</div>
     </div>
   </div>
 

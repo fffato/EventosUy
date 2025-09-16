@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Esta es la consulta del asistente a la edicion EDEV10 a la que esta registrado-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Eventos UY</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Eventos UY</a>
+
+            <!-- Estas son la tres rayitas que aparecen cuando la pantalla es pequeña-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Eventos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ediciones</a>
+                    </li>
+                </ul>
+                <!--Barra de busqueda-->
+                <div class="d-flex mx-auto">
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Eventos, ediciones..." aria-label="Search"/>
+                        <button class="btn btn-outline-success" type="submit">Buscar</button>
+                    </form>
+                </div>
+
+                 <!--dropdown usuario-->
+              <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                         <img src="./img/IMG-US01.jpg" alt="Perfil" class="rounded-circle" style="width: 30px; height: 30px;">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Mi perfil</a></li>
+                        <li><a class="dropdown-item" href="paginas_registros_asistente.html">Mis registros</a></li><!-- agregar a todas las versiones de asistente-->
+                        <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="row gy-3 col-3">
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Categorias</li>
+                    <a href="#" class="list-group-item list-group-item-action active">Todos</a>
+                    <a href="#" class="list-group-item list-group-item-action">Tecnologia</a>
+                    <a href="#" class="list-group-item list-group-item-action">Innovación</a>
+                    <a href="#" class="list-group-item list-group-item-action">Deporte</a>
+                    <a href="#" class="list-group-item list-group-item-action">Salud</a>
+
+                </ul>
+
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Top 3 Eventos</li>
+                    <a href="#" class="list-group-item list-group-item-action">Ingenieria de Muestra</a>
+                    <a href="#" class="list-group-item list-group-item-action">Feria del libro</a>
+                    <a href="#" class="list-group-item list-group-item-action">Maraton de Montevideo</a>
+                </ul>
+            </div>
+    <div class="col-6">
+
+    <div class="container py-4">
+  <div class="row g-4 align-items-start">
+    <!-- Imagen, comentada esta la imagen vacia por si queremos agregarla  -->
+    <!-- <div class="col-md-4"> -->
+     <!-- <img src="./img/noimage.jpg" class="card-img-top img-thumbnail">-->
+    <!-- </div>  -->
+
+    <!-- Texto y datos -->
+    <div class="col-md-8">
+      <h2 class="mb-3">Web Summit 2026</h2>
+
+      <!-- Datos como pares etiqueta/valor -->
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Ciudad</dt>
+        <dd class="col-sm-9">Lisboa</dd>
+
+        <dt class="col-sm-3">País</dt>
+        <dd class="col-sm-9">Portugal</dd>
+
+        <dt class="col-sm-3">Sigla</dt>
+        <dd class="col-sm-9">WS26</dd>
+
+        <dt class="col-sm-3">Fecha inicio</dt>
+        <dd class="col-sm-9">13/01/2026</dd>
+
+        <dt class="col-sm-3">Fecha fin</dt>
+        <dd class="col-sm-9">01/02/2026</dd>
+
+        <dt class="col-sm-3">Fecha alta</dt>
+        <dd class="col-sm-9">04/06/2025</dd>
+      </dl>
+
+       <button class="btn btn-secondary fw-semibold ms-2 mt-4"type="button"data-bs-toggle="collapse"data-bs-target="#detallesDeRegistro"aria-expanded="false"aria-controls="detallesDeRegistro">
+            Ver detalles del registro
+        </button>
+
+        <div class="collapse mt-3" id="detallesDeRegistro">
+        <div class="p-3 border rounded bg-light">
+            <p class="mb-2"><strong>Fecha de registro:</strong> 21/08/2025</p>
+            <p class="mb-2">
+            <strong>Tipo de registro:</strong> Estudiante<br>
+            <small class="text-body-secondary">Acceso para estudiantes</small>
+            </p>
+            <p class="mb-2"><strong>Costo:</strong> $300</p>
+            <p class="mb-0"><strong>Cupos:</strong> 1</p>
+        </div>
+        </div>
+    </div>
+
+  </div>
+</div>          
+</div>
+
+           
+<div class="col-3">
+                
+<aside class="p-3 border rounded bg-light h-100">
+  
+
+  <!-- Evento -->
+  <div class="mb-3">
+    <div class="fw-bold small text-uppercase text-muted">Evento</div>
+    <div class="d-flex align-items-center mt-2">
+   <img src="./img/noimage.jpg" alt="Evento" class="rounded me-2" width="48" height="48">
+    <div>Conferencia de Tecnología</div>
+    </div>
+  </div>
+
+  <!-- Organizador -->
+  <div class="mb-3">
+    <div class="fw-bold small text-uppercase text-muted">Organizador</div>
+    <div class="d-flex align-items-center mt-2">
+      <img src="./img/noimage.jpg" alt="Organizador" class="rounded me-2" width="48" height="48">
+      <div>US05</div>
+    </div>
+  </div>
+
+  <hr class="my-3">
+  
+
+  <!-- Tipos de registro -->
+  <h6 class="mb-2">Tipos de registro</h6>
+  <div class="list-group mb-3">
+    <!-- General -->
+    <a class="list-group-item list-group-item-action"
+       data-bs-toggle="collapse" href="#tr-general" role="button"
+       aria-expanded="false" aria-controls="tr-general">
+      General
+    </a>
+    <div class="collapse" id="tr-general">
+      <div id="car-tr-general" class="carousel slide mt-2" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active p-2">
+            <div class="card card-body">
+              <h6 class="mb-1">General</h6>  <!-- Tipos de registro puse toda la info media cualquiera hay que cambiar esto -->
+              <p class="mb-1"><strong>Costo:</strong> $$$</p>
+              <p class="mb-1"><strong>Cupo:</strong> 5.000</p>
+              <p class="mb-0"><strong>Descripción:</strong> Acceso 2 días.</p>
+            </div>
+          </div>
+          <div class="carousel-item p-2">
+            <img src="htmlhardcode/img/tr_general.jpg" class="d-block w-100 rounded" alt="General">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#car-tr-general" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#car-tr-general" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Otro tipo de registro -->
+    <a class="list-group-item list-group-item-action"
+       data-bs-toggle="collapse" href="#tr-vip" role="button"
+       aria-expanded="false" aria-controls="tr-vip">
+      Otro
+    </a>
+    <div class="collapse" id="tr-vip">
+      <div id="car-tr-vip" class="carousel slide mt-2" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active p-2">
+            <div class="card card-body">
+              <h6 class="mb-1">Otro/h6>
+              <p class="mb-1"><strong>Costo:</strong> $$$</p>
+              <p class="mb-1"><strong>Cupo:</strong> 500</p>
+              <p class="mb-0"><strong>Descripción:</strong> Zona preferencial y fast track.</p>
+            </div>
+          </div>
+          <div class="carousel-item p-2">
+            <img src="htmlhardcode/img/tr_vip.jpg" class="d-block w-100 rounded" alt="VIP">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#car-tr-vip" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#car-tr-vip" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patrocinios tambien todo cualquiera, despues lo cambio con los datos hardcodeados de los datos de prueba-->
+  <h6 class="mb-2">Patrocinios</h6>
+  <div class="list-group">
+    <!-- Antel -->
+    <a class="list-group-item list-group-item-action"
+       data-bs-toggle="collapse" href="#pat-antel" role="button"
+       aria-expanded="false" aria-controls="pat-antel">
+      Antel
+    </a>
+    <div class="collapse" id="pat-antel">
+      <div id="car-pat-antel" class="carousel slide mt-2" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active p-2">
+            <div class="card card-body">
+              <h6 class="mb-1">Antel</h6>
+              <p class="mb-1"><strong>Aporte:</strong> $X</p>
+              <p class="mb-0"><strong>Tipo:</strong> Principal</p>
+            </div>
+          </div>
+          <div class="carousel-item p-2">
+            <img src="htmlhardcode/img/patrocinios/antel.png" class="d-block w-100 rounded" alt="Antel">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#car-pat-antel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#car-pat-antel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Otro patrocinio -->
+    <a class="list-group-item list-group-item-action"
+       data-bs-toggle="collapse" href="#pat-imm" role="button"
+       aria-expanded="false" aria-controls="pat-imm">
+      Intendencia de Montevideo
+    </a>
+    <div class="collapse" id="pat-imm">
+      <div id="car-pat-imm" class="carousel slide mt-2" data-bs-ride="false">
+        <div class="carousel-inner">
+          <div class="carousel-item active p-2">
+            <div class="card card-body">
+              <h6 class="mb-1">Intendencia de Montevideo</h6>
+              <p class="mb-1"><strong>Aporte:</strong> $Y</p>
+              <p class="mb-0"><strong>Tipo:</strong> Institucional</p>
+            </div>
+          </div>
+          <div class="carousel-item p-2">
+            <img src="htmlhardcode/img/patrocinios/imm.png" class="d-block w-100 rounded" alt="IMM">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#car-pat-imm" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#car-pat-imm" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+                
+</div>
+ </div>
+    </div>
+   
+  
+</body>
+</html>
