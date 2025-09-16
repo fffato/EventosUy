@@ -134,8 +134,8 @@
                     <label for="tipoRegistro" class="form-label">Tipo de registro</label>
                     <select class="form-select" id="tipoRegistro" required>
                         <option value="" selected disabled>Elige una opción</option>
-                        <option value="estudiante">General</option>
-                        <option value="docente">Full</option>
+                        <option value="estudiante">Estudiante</option>
+                        
                        
                     </select>
 
@@ -148,13 +148,9 @@
 
                         select.addEventListener("change", function() {
                             if (this.value === "estudiante") {
-                            info.textContent = "Costo: $500, incluye acceso 2 días.";
-                           
-                            } 
-                            else if (this.value === "docente") {
-                            info.textContent = "Costo: $900,incluye acceso todos los dias.";
-                            } 
-                           
+                            info.textContent = "Costo: $1000, Acceso para estudiantes.";
+                             
+                            }    
                         });
                     </script>
 
