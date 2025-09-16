@@ -17,7 +17,7 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="alta_de_evento.html">Inicio</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Eventos</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Ediciones</a></li>
         </ul>
@@ -29,12 +29,12 @@
         </div>
         <div class="dropdown">
           <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-            <img src="./img/default.png" alt="Perfil" class="rounded-circle" style="width:30px;height:30px;">
+            <img src="./img/IMG-US04.jpeg" alt="Perfil" class="rounded-circle" style="width:30px;height:30px;">
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item" href="#">Mi perfil</a></li>
             <li><a class="dropdown-item" href="#">Mis registros</a></li>
-            <li><a class="dropdown-item" href="#">Cerrar sesión</a></li>
+            <li><a class="dropdown-item" href="index_visitante.html">Cerrar sesión</a></li>
           </ul>
         </div>
       </div>
@@ -47,45 +47,55 @@
     <form id="editOrganizadorForm">
       <!-- Imagen de perfil -->
       <div class="mb-3 text-center">
-        <img id="profilePreview" src="./img/default.png" alt="Foto de perfil" class="rounded-circle border"
+        <img id="profilePreview" src="./img/IMG-US04.jpeg" alt="Foto de perfil" class="rounded-circle border"
              style="width:150px;height:150px;object-fit:cover;">
         <div class="mt-2">
-          <input type="file" id="profileImage" class="form-control" accept="image/*">
+          <input type="file" id="profileImage" class="form-control" accept="image/*" disabled>
         </div>
       </div>
 
       <!-- Nombre -->
       <div class="mb-3">
         <label for="nombre" class="form-label">Nombre</label>
-        <input type="text" class="form-control" id="nombre" value="Carlos">
+        <input type="text" class="form-control" id="nombre" value="MisEventos" disabled>
       </div>
 
       <!-- Descripción -->
       <div class="mb-3">
         <label for="descripcion" class="form-label">Descripción</label>
-        <textarea class="form-control" id="descripcion" rows="3">Organizador de eventos tecnológicos</textarea>
+        <textarea class="form-control" id="descripcion" rows="3" disabled>Organizador de eventos tecnológicos</textarea>
       </div>
 
       <!-- Sitio web -->
       <div class="mb-3">
         <label for="webSite" class="form-label">Sitio Web</label>
-        <input type="url" class="form-control" id="webSite" value="https://www.carlosruizevents.com">
+        <input type="url" class="form-control" id="webSite" value="https://miseventos.com" disabled>
       </div>
 
       <!-- Contraseña -->
       <div class="mb-3">
         <label for="password" class="form-label">Nueva Contraseña</label>
-        <input type="password" class="form-control" id="password" placeholder="Dejar vacío para no cambiar">
+        <input type="password" class="form-control" id="password" placeholder="Dejar vacío para no cambiar" disabled>
       </div>
 
-      <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      <!-- Botones -->
+      <div id="buttonsContainer">
+        <button type="button" id="editBtn" class="btn btn-secondary">Modificar datos  </button>
+        <button type="submit" id="saveBtn" class="btn btn-primary d-none">Guardar cambios</button>
+        <button type="button" id="cancelBtn" class="btn btn-outline-danger d-none">Cancelar</button>
+      </div>
     </form>
   </div>
 
   <script>
     const profileImage = document.getElementById('profileImage');
     const profilePreview = document.getElementById('profilePreview');
+    const editBtn = document.getElementById('editBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const inputs = document.querySelectorAll('#editOrganizadorForm input, #editOrganizadorForm textarea');
 
+    // Previsualización de imagen
     profileImage.addEventListener('change', function() {
       const file = this.files[0];
       if(file) {
@@ -95,6 +105,23 @@
       }
     });
 
+    // Modo edición
+    editBtn.addEventListener('click', () => {
+      inputs.forEach(input => input.disabled = false);
+      editBtn.classList.add('d-none');
+      saveBtn.classList.remove('d-none');
+      cancelBtn.classList.remove('d-none');
+    });
+
+    // Cancelar edición
+    cancelBtn.addEventListener('click', () => {
+      inputs.forEach(input => input.disabled = true);
+      editBtn.classList.remove('d-none');
+      saveBtn.classList.add('d-none');
+      cancelBtn.classList.add('d-none');
+    });
+
+    // Guardar cambios
     document.getElementById('editOrganizadorForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const userData = {
@@ -104,7 +131,13 @@
         password: document.getElementById('password').value
       };
       console.log("Datos actualizados (Organizador):", userData);
-      alert("Perfil actualizado correctamente (simulación).");
+      alert("Perfil actualizado correctamente.");
+
+      // Volver a modo lectura
+      inputs.forEach(input => input.disabled = true);
+      editBtn.classList.remove('d-none');
+      saveBtn.classList.add('d-none');
+      cancelBtn.classList.add('d-none');
     });
   </script>
 </body>
