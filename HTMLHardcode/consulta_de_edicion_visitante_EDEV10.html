@@ -142,145 +142,50 @@
   <hr class="my-3">
   
 
-  <!-- Tipos de registro -->
+   <!-- Tipos de registro -->
   <h6 class="mb-2">Tipos de registro</h6>
   <div class="list-group mb-3">
-    <!-- General -->
+    <!-- Estudiante -->
     <a class="list-group-item list-group-item-action"
-       data-bs-toggle="collapse" href="#tr-general" role="button"
+       data-bs-toggle="collapse" 
+       href="#tr-general"
+       role="button"
        aria-expanded="false" aria-controls="tr-general">
-      General
+      Estudiante
     </a>
-    <div class="collapse" id="tr-general">
-      <div id="car-tr-general" class="carousel slide mt-2" data-bs-ride="false">
-        <div class="carousel-inner">
-          <div class="carousel-item active p-2">
-            <div class="card card-body">
-              <h6 class="mb-1">General</h6>  <!-- Tipos de registro puse toda la info media cualquiera hay que cambiar esto -->
-              <p class="mb-1"><strong>Costo:</strong> $$$</p>
-              <p class="mb-1"><strong>Cupo:</strong> 5.000</p>
-              <p class="mb-0"><strong>Descripción:</strong> Acceso 2 días.</p>
+    <div class="collapse mt-2" id="tr-general">
+      <div class= "card shadow-sm">
+      <div class= "card-body">
+            <h4 class="card-title mb-1">Estudiante</h4>
+            <h6 class="card-subtitle text-body-secondary mb-3">Acceso para estudiantes</h6>
+            
+            <div class="row g-3">
+            <div class="col-sm-6">
+            <span class="fw-semibold">Costo</span>
+            <span> $300</span>
+            </div>
+            <div class= "col-sm-6">
+            <span class="fw-semibold">Cupo:</span>
+            <span>1</span>
             </div>
           </div>
           <div class="carousel-item p-2">
             <img src="htmlhardcode/img/tr_general.jpg" class="d-block w-100 rounded" alt="General">
           </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#car-tr-general" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#car-tr-general" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
       </div>
-    </div>
-
-    <!-- Otro tipo de registro -->
-    <a class="list-group-item list-group-item-action"
-       data-bs-toggle="collapse" href="#tr-vip" role="button"
-       aria-expanded="false" aria-controls="tr-vip">
-      Otro
-    </a>
-    <div class="collapse" id="tr-vip">
-      <div id="car-tr-vip" class="carousel slide mt-2" data-bs-ride="false">
-        <div class="carousel-inner">
-          <div class="carousel-item active p-2">
-            <div class="card card-body">
-              <h6 class="mb-1">Otro/h6>
-              <p class="mb-1"><strong>Costo:</strong> $$$</p>
-              <p class="mb-1"><strong>Cupo:</strong> 500</p>
-              <p class="mb-0"><strong>Descripción:</strong> Zona preferencial y fast track.</p>
-            </div>
-          </div>
-          <div class="carousel-item p-2">
-            <img src="htmlhardcode/img/tr_vip.jpg" class="d-block w-100 rounded" alt="VIP">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#car-tr-vip" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#car-tr-vip" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </div>
+    </div> <!-- aca termina la descripcion de el tipo de registro general -->
+ 
   </div>
-
-  <!-- Patrocinios tambien todo cualquiera, despues lo cambio con los datos hardcodeados de los datos de prueba-->
+<!-- Patrocinios tambien todo cualquiera, despues lo cambio con los datos hardcodeados de los datos de prueba-->
   <h6 class="mb-2">Patrocinios</h6>
-  <div class="list-group">
-    <!-- Antel -->
-    <a class="list-group-item list-group-item-action"
-       data-bs-toggle="collapse" href="#pat-antel" role="button"
-       aria-expanded="false" aria-controls="pat-antel">
-      Antel
-    </a>
-    <div class="collapse" id="pat-antel">
-      <div id="car-pat-antel" class="carousel slide mt-2" data-bs-ride="false">
-        <div class="carousel-inner">
-          <div class="carousel-item active p-2">
-            <div class="card card-body">
-              <h6 class="mb-1">Antel</h6>
-              <p class="mb-1"><strong>Aporte:</strong> $X</p>
-              <p class="mb-0"><strong>Tipo:</strong> Principal</p>
-            </div>
-          </div>
-          <div class="carousel-item p-2">
-            <img src="htmlhardcode/img/patrocinios/antel.png" class="d-block w-100 rounded" alt="Antel">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#car-pat-antel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#car-pat-antel" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Otro patrocinio -->
-    <a class="list-group-item list-group-item-action"
-       data-bs-toggle="collapse" href="#pat-imm" role="button"
-       aria-expanded="false" aria-controls="pat-imm">
-      Intendencia de Montevideo
-    </a>
-    <div class="collapse" id="pat-imm">
-      <div id="car-pat-imm" class="carousel slide mt-2" data-bs-ride="false">
-        <div class="carousel-inner">
-          <div class="carousel-item active p-2">
-            <div class="card card-body">
-              <h6 class="mb-1">Intendencia de Montevideo</h6>
-              <p class="mb-1"><strong>Aporte:</strong> $Y</p>
-              <p class="mb-0"><strong>Tipo:</strong> Institucional</p>
-            </div>
-          </div>
-          <div class="carousel-item p-2">
-            <img src="htmlhardcode/img/patrocinios/imm.png" class="d-block w-100 rounded" alt="IMM">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#car-pat-imm" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-          <span class="visually-hidden">Anterior</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#car-pat-imm" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-          <span class="visually-hidden">Siguiente</span>
-        </button>
-      </div>
-    </div>
-  </div>
 </aside>
 
                 
 </div>
  </div>
     </div>
+   
    
      <!-- Modal de inicio de sesion -->
     <div class="modal fade" id="modalInicioDeSesion" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
