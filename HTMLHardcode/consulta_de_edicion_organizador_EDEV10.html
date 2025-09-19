@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- Esta es la consulta del asistente a la edicion EDEV10 a la que esta registrado-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/css/bootstrap-select.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/js/bootstrap-select.min.js"></script>
+    <title>Eventos UY</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Eventos UY</a>
+
+            <!-- Estas son la tres rayitas que aparecen cuando la pantalla es pequeña-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Eventos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ediciones</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="instituciones_organizadores.html">Instituciones</a> <!--agregar esto al nav de todas las que sean de organizador-->
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="consulta_usuario_organizador.html">Usuarios</a> <!--agregar esto al nav de todas las que sean de organizador-->
+                    </li>
+
+
+                </ul>
+                <!--Barra de busqueda-->
+                <div class="d-flex mx-auto">
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Eventos, ediciones..." aria-label="Search"/>
+                        <button class="btn btn-outline-success" type="submit">Buscar</button>
+
+                        
+                        
+                    </form>
+
+                </div>
+
+                <!--dropdown usuario-->
+              <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                         <img src="./img/IMG-US04.jpeg" alt="Perfil" class="rounded-circle" style="width: 30px; height: 30px;">
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Mi perfil</a></li>
+                        <li><a class="dropdown-item" href="pagina_registros_organizador.html">Mis registros</a></li><!--cambiar a pagina de registros del organizador-->
+                        <li><a class="dropdown-item" href="index_visitante.html">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class=" gy-3 col-3">
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Categorias</li>
+                    <a href="#" class="list-group-item list-group-item-action active">Todos</a>
+                    <a href="#" class="list-group-item list-group-item-action">Tecnologia</a>
+                    <a href="#" class="list-group-item list-group-item-action">Innovación</a>
+                    <a href="#" class="list-group-item list-group-item-action">Deporte</a>
+                    <a href="#" class="list-group-item list-group-item-action">Salud</a>
+
+                </ul><br>
+
+                <ul class="list-group">
+                    <li class="list-group-item fw-medium fs-5">Top 3 Eventos</li>
+                    <a href="#" class="list-group-item list-group-item-action">Ingenieria de Muestra</a>
+                    <a href="#" class="list-group-item list-group-item-action">Feria del libro</a>
+                    <a href="#" class="list-group-item list-group-item-action">Maraton de Montevideo</a>
+                </ul>
+            </div>
+    <div class="col-6">
+
+    <div class="container py-4">
+  <div class="row g-4 align-items-start">
+    <!-- Imagen, comentada esta la imagen vacia por si queremos agregarla  -->
+     <div class="col-md-4"> 
+     <img src="./img/noimage.png" class="card-img-top img-thumbnail">
+    </div> 
+
+    <!-- Texto y datos -->
+    <div class="col-md-8">
+      <h2 class="mb-3">Web Summit 2026</h2>
+
+      <!-- Datos como pares etiqueta/valor -->
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Ciudad</dt>
+        <dd class="col-sm-9">Lisboa</dd>
+
+        <dt class="col-sm-3">País</dt>
+        <dd class="col-sm-9">Portugal</dd>
+
+        <dt class="col-sm-3">Sigla</dt>
+        <dd class="col-sm-9">WS26</dd>
+
+        <dt class="col-sm-3">Fecha inicio</dt>
+        <dd class="col-sm-9">13/01/2026</dd>
+
+        <dt class="col-sm-3">Fecha fin</dt>
+        <dd class="col-sm-9">01/02/2026</dd>
+
+        <dt class="col-sm-3">Fecha alta</dt>
+        <dd class="col-sm-9">04/06/2025</dd>
+      </dl>
+
+    </div>
+
+  </div>
+</div>          
+</div>
+
+           
+<div class="col-3">
+                
+<aside class="p-3 border rounded bg-light h-100">
+  
+
+  <!-- Evento -->
+  <div class="mb-3">
+    <div class="fw-bold small text-uppercase text-muted">Evento</div>
+    <div class="d-flex align-items-center mt-2">
+   <img src="./img/noimage.png" alt="Evento" class="rounded me-2" width="30" height="30">
+    <div>Conferencia de Tecnología</div>
+    </div>
+  </div>
+
+  <!-- Organizador -->
+  <div class="mb-3">
+    <div class="fw-bold small text-uppercase text-muted">Organizador</div>
+    <div class="d-flex align-items-center mt-2">
+      <img src="./img/IMG-US04.jpeg" alt="Organizador" class="rounded me-2" width="48" height="48">
+      <div>us04</div>
+    </div>
+  </div>
+
+  <hr class="my-3">
+  <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#miModal">
+  Agregar nuevo tipo de Registro
+</button>
+  
+
+   <!-- Tipos de registro -->
+  <h6 class="mb-2">Tipos de registro</h6>
+  <div class="list-group mb-3">
+    <!-- Estudiante -->
+    <a class="list-group-item list-group-item-action"
+       data-bs-toggle="collapse" 
+       href="#tr-general"
+       role="button"
+       aria-expanded="false" aria-controls="tr-general">
+      Estudiante
+    </a>
+    <div class="collapse mt-2" id="tr-general">
+      <div class= "card shadow-sm">
+      <div class= "card-body">
+            <h4 class="card-title mb-1">Estudiante</h4>
+            <h6 class="card-subtitle text-body-secondary mb-3">Acceso para estudiantes</h6>
+            
+            <div class="row g-3">
+            <div class="col-sm-6">
+            <span class="fw-semibold">Costo</span>
+            <span> $300</span>
+            </div>
+            <div class= "col-sm-6">
+            <span class="fw-semibold">Cupo:</span>
+            <span>1</span>
+            </div>
+          </div>
+          <div class="carousel-item p-2">
+            <img src="htmlhardcode/img/tr_general.jpg" class="d-block w-100 rounded" alt="General">
+          </div>
+        </div>
+      </div>
+    </div> <!-- aca termina la descripcion de el tipo de registro general -->
+ 
+  </div>
+  <button type="button" class="btn btn-primary mb-3 mt-2" data-bs-toggle="modal" data-bs-target="#modalAltaPatrocinio">
+     Agregar nuevo patrocinio
+  </button>
+<!-- Patrocinios tambien todo cualquiera, despues lo cambio con los datos hardcodeados de los datos de prueba-->
+  <h6 class="mb-2">Patrocinios</h6>
+</aside>
+
+                
+</div>
+ </div>
+    </div>
+     <div class="modal fade" id="miModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nuevo tipo de Registro</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+      <form id= "formAltaTipoRegistro" novalidate>
+      
+  <div class= "mb-3">
+  
+    <label for="Nombre:" class="form-label">Nombre:</label>
+    <input type="text" class="form-control" id="nombre" placeholder="Ingresa el nombre del tipo de registro" required>
+    <div class="invalid-feedback">
+      El nombre no puede estar vacio.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="Descripcion:" class="form-label">Descripcion:</label>
+    <textarea class="form-control" id="descripcion" rows="3" placeholder="Ingresa el detalle" required></textarea>
+    <div class="invalid-feedback">
+      La descripcion no puede estar vacia.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="costo" class="form-label">Costo:</label>
+      <input type="number" class="form-control" id="costo" placeholder="Ingresa el costo" min= "0" step="0.01" required>
+      <div class="invalid-feedback">
+        Ingrese un costo valido.
+      </div>
+    </div>
+  <div class="mb-3">
+    <label for="cupo" class="form-label">Cupo:</label>
+    <input type="number" class="form-control" id="cupo" placeholder="Ingresa los cupos disponibles" min="1" step="1" required>
+    <div class="invalid-feedback">
+      Ingrese un cupo valido.
+    </div>
+    </div>
+    </form>
+  </div>
+      <div class="modal-footer">
+        <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" form="formAltaTipoRegistro" class="btn btn-primary">Dar de Alta</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  
+  <script>
+    (() => {
+      'use strict';
+      const forms = document.querySelectorAll('form');
+
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  </script>
+  <!-- Modal alta de patrocinio -->
+    <div class="modal fade" id="modalAltaPatrocinio" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Nuevo Patrocinio</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+
+                <form id="altaPatrocinio" novalidate>
+                    <!-- Desplegable con opciones para seleccionar uno -->
+                    <label for="institucionPatrocinadora" class="form-label"> Seleccionar una  institución patrocinadora</label>
+
+                     <select class="selectpicker w-100" id="institucionPatrocinadora" required data-live-search="true" data-width="100%">
+                      <option value="" selected disabled>Elige una opción</option>
+                      <option value="fcIng"data-content='<img src="img/noimage.png" width="20"> Facultad de Ingenieria' >Facultad de ingeniería </option>
+                      
+                    </select><br>
+
+                    <label for="tipoRegistro" class="form-label">Tipo de registro</label>
+                    <select class="form-select" id="tipoderegistro" required>
+                        <option value="" selected disabled>Elige una opción</option>
+                        <option value="general">Estudiante (costo: $1000)</option>
+                        
+                       
+                    </select><br>
+
+                    <label for="nivel" class="form-label">Nivel de patrocinio</label><br>
+                    <select class="selectpicker" id="nivelP" required>
+                      <option data-content='<img src="img/medalla-de-platino.png" width="20"> Platino'>Platino</option>
+                      <option data-content='<img src="img/medalla-de-oro.png" width="20"> Oro'>Oro</option>
+                      <option data-content='<img src="img/medalla-de-plata.png" width="20"> Plata'>Plata</option>
+                      <option data-content='<img src="img/medalla-de-bronce.png" width="20"> Bronce'>Bronce</option>
+                    </select><br>
+
+
+                    <label for="aporte" class="form-label">Ingresar aporte </label>
+                    <input type="number" class="form-control" id="aporteeconomico" name="aporteeconomico" required placeholder="Aporte:"><br>
+
+                    <label for="aporte" class="form-label">Ingresar cantidad de cupos gratuitos </label>
+                    <input type="number" class="form-control" id="cuposGratis" name="cuposgratis" required placeholder="Cupos:"><br>
+                        
+                    <label for="nombre" class="form-label">Codigo de patrocinio </label>
+                    <input type="text" class="form-control" id="nickame_email" name="nickameEmail" required placeholder="Código:"><br>
+                       
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="toastCreacionExitosaBtn">Aceptar</button>
+                    </div>
+                     </form>
+                     </div>
+              </div>
+
+        </div>
+            </div>
+  
+</body>
+</html>
