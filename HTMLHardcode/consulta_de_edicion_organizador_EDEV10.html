@@ -4,8 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/css/bootstrap-select.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/js/bootstrap-select.min.js"></script>
     <title>Eventos UY</title>
 </head>
 <body>
@@ -69,7 +72,7 @@
 
     <div class="container">
         <div class="row">
-            <div class="row gy-3 col-3">
+            <div class=" gy-3 col-3">
                 <ul class="list-group">
                     <li class="list-group-item fw-medium fs-5">Categorias</li>
                     <a href="#" class="list-group-item list-group-item-action active">Todos</a>
@@ -78,7 +81,7 @@
                     <a href="#" class="list-group-item list-group-item-action">Deporte</a>
                     <a href="#" class="list-group-item list-group-item-action">Salud</a>
 
-                </ul>
+                </ul><br>
 
                 <ul class="list-group">
                     <li class="list-group-item fw-medium fs-5">Top 3 Eventos</li>
@@ -283,9 +286,9 @@
                     <!-- Desplegable con opciones para seleccionar uno -->
                     <label for="institucionPatrocinadora" class="form-label"> Seleccionar una  institución patrocinadora</label>
 
-                    <select class="selectpicker w-100" id="institucionPatrocinadora" required data-live-search="true" data-width="100%">
+                     <select class="selectpicker w-100" id="institucionPatrocinadora" required data-live-search="true" data-width="100%">
                       <option value="" selected disabled>Elige una opción</option>
-                      <option value="fcIng" >Facultad de ingeniería </option>
+                      <option value="fcIng"data-content='<img src="img/noimage.png" width="20"> Facultad de Ingenieria' >Facultad de ingeniería </option>
                       
                     </select><br>
 
@@ -297,14 +300,12 @@
                        
                     </select><br>
 
-                    <label for="nivel" class="form-label">Nivel de patrocinio</label>
-                    <select class="form-select" id="nivelP" required>
-                        <option value="" selected disabled>Elige una opción</option>
-                        <option value="platino">Platino</option>
-                        <option value="Oro">Oro</option>
-                        <option value="Plata">Plata</option>
-                        <option value="Bronce">Bronce</option>
-                       
+                    <label for="nivel" class="form-label">Nivel de patrocinio</label><br>
+                    <select class="selectpicker" id="nivelP" required>
+                      <option data-content='<img src="img/medalla-de-platino.png" width="20"> Platino'>Platino</option>
+                      <option data-content='<img src="img/medalla-de-oro.png" width="20"> Oro'>Oro</option>
+                      <option data-content='<img src="img/medalla-de-plata.png" width="20"> Plata'>Plata</option>
+                      <option data-content='<img src="img/medalla-de-bronce.png" width="20"> Bronce'>Bronce</option>
                     </select><br>
 
 
