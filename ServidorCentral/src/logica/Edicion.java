@@ -8,6 +8,7 @@ import java.util.Set;
 
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 
 public class Edicion {
     private String nombre;
@@ -19,11 +20,12 @@ public class Edicion {
     private String nombreOrganizador;
     private LocalDateTime fechaCreacion;
     private final Set<Integer> tiposRegistro = new HashSet<>();
-
+    private EstadoEdicion estado;
+    
     public Edicion(String nombre, String sigla,
                    LocalDateTime inicio, LocalDateTime fin,
                    String ciudad, String pais,
-                   String nombreOrganizador, LocalDateTime fechaCreacion) {
+                   String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -32,6 +34,7 @@ public class Edicion {
         this.pais = pais;
         this.nombreOrganizador = nombreOrganizador;
         this.fechaCreacion = fechaCreacion;
+        this.estado = estado;
     }
 
     public boolean agregarTipoRegistroId(int idTipo) { 
@@ -118,11 +121,19 @@ public class Edicion {
     }
     
 	public DTEdicion getDt() {
-		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro);
+		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro, this.estado);
 	}
 
     public LocalDateTime getFechaCreacion() {
         return this.fechaCreacion;
     }
+
+	public EstadoEdicion getEstado() {
+		return estado;
+	}
+
+	public void setEstado(EstadoEdicion estado) {
+		this.estado = estado;
+	}
 }
 
