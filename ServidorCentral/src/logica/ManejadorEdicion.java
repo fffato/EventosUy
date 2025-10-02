@@ -8,6 +8,8 @@ import java.util.Set;
 import java.util.List;
 import java.util.ArrayList;
 
+import datatypes.EstadoEdicion;
+
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
 
@@ -32,7 +34,7 @@ public class ManejadorEdicion {
     
     public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
             String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
-    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion);
+	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, EstadoEdicion.INGRESADA);
     	agregar(edi);
     }
 
