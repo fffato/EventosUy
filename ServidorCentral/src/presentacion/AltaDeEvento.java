@@ -17,7 +17,9 @@ import javax.swing.SpinnerDateModel;
 import datatypes.DTCategoria;
 
 import java.awt.BorderLayout;
+import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
@@ -49,83 +51,116 @@ public class AltaDeEvento extends JInternalFrame {
     private JList<DTCategoria> lCategorias;
     private DefaultListModel<DTCategoria> cat;
     private JCheckBox multiple;
-
-    public AltaDeEvento(ControladorEvento ctrl) {
-    	ctrlevent = ctrl;
+    
+    public AltaDeEvento(ControladorEvento ctrl) { 
+        ctrlevent = ctrl;
         setTitle("Alta de Evento");
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
         setMaximizable(true);
         setResizable(true);
         setIconifiable(true);
-       
-        setSize(550, 380);
+
+        setSize(550, 400);
         setLayout(new BorderLayout());
         setVisible(true);
 
-        JPanel panel = new JPanel(new GridLayout(0, 2, 10, 10));
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(5, 10, 5, 10);
+        c.fill = GridBagConstraints.BOTH;
 
+        
         JLabel nombre = new JLabel("Nombre:");
         tNombre = new JTextField(20);
-        panel.add(nombre);
-        panel.add(tNombre);
+        c.anchor = GridBagConstraints.EAST;
+        
+        c.gridx = 0; c.gridy = 0;
+        c.weightx = 0; c.weighty = 0;
+        panel.add(nombre, c);
+        
+        c.gridx = 1; c.gridy = 0;
+        c.weightx = 1;c.weighty = 0.10;
+        c.anchor = GridBagConstraints.WEST; 
+        panel.add(tNombre, c);
 
+       
         JLabel descripcion = new JLabel("Descripción:");
-        tDescripcion = new JTextArea(4, 20);
+        tDescripcion = new JTextArea(5, 40);
         tDescripcion.setLineWrap(true);
         tDescripcion.setWrapStyleWord(true);
         JScrollPane spDescripcion = new JScrollPane(tDescripcion,
                 JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
                 JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        panel.add(descripcion);
-        panel.add(spDescripcion);
 
-        //(dd/mm/yyyy)
+        c.gridx = 0; c.gridy = 1;
+        c.weightx = 0; c.weighty = 0.5;
+        c.anchor = GridBagConstraints.EAST;
+        panel.add(descripcion, c);
+
+        c.gridx = 1; c.gridy = 1;
+        c.weightx = 1; c.weighty = 0.30; // que se expanda verticalmente
+        c.anchor = GridBagConstraints.WEST; 
+        panel.add(spDescripcion, c);
+
+        
         JLabel fecha = new JLabel("Fecha de alta:");
         sFechaAlta = new JSpinner(new SpinnerDateModel(new Date(), null, null, java.util.Calendar.DAY_OF_MONTH));
         sFechaAlta.setEditor(new JSpinner.DateEditor(sFechaAlta, "dd/MM/yyyy"));
-        panel.add(fecha);
-        panel.add(sFechaAlta);
 
+        c.gridx = 0; c.gridy = 2;
+        c.weightx = 0; c.weighty = 0;
+        c.anchor = GridBagConstraints.EAST;
+        panel.add(fecha, c);
+
+        c.gridx = 1; c.gridy = 2;
+        c.weightx = 1;c.weighty = 0.05;
+        c.anchor = GridBagConstraints.WEST; 
+        panel.add(sFechaAlta, c);
+
+       
         JLabel sigla = new JLabel("Sigla:");
         tSigla = new JTextField(12);
-        panel.add(sigla);
-        panel.add(tSigla);
+        
+        c.gridx = 0; c.gridy = 3;
+        c.anchor = GridBagConstraints.EAST;
+        panel.add(sigla, c);
 
-       
-        panel.add(new JLabel("Categorías:"));
+        c.gridx = 1; c.gridy = 3;
+        c.anchor = GridBagConstraints.WEST; 
+        panel.add(tSigla, c);
+
+    
+        JLabel lblCategorias = new JLabel("Categorías:");
         cat = new DefaultListModel<>();
-        Map<String,DTCategoria> cats= ctrlevent.ObtenerCategorias();
+        Map<String, DTCategoria> cats = ctrlevent.ObtenerCategorias();
         lCategorias = new JList<>(cat);
         for (DTCategoria categoria : cats.values()) {
-        	cat.addElement(categoria);   // cat es el DefaultListModel
+            cat.addElement(categoria);
         }
-        
-        
-       
-       
-       
         lCategorias.setVisibleRowCount(5);
-
-        // Por defecto uno solo
-        lCategorias.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-
+        lCategorias.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         JScrollPane spCategorias = new JScrollPane(lCategorias);
-        panel.add(spCategorias);
 
-        panel.add(new JLabel("Selección de multiples categorias:"));
-        JCheckBox multiple = new JCheckBox("Si");
-        multiple.addActionListener(e -> {
-            if (multiple.isSelected()) {
-            	// Con ctrl se pueden seleccionar mas de 1, hay que ver si encontramos manera mas sencilla para el administrador, pero con JList se puede hacer esto al menos.
-            	lCategorias.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-            } else {
-            	lCategorias.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-            }
-        });
-        panel.add(multiple);
-         
+        c.gridx = 0; c.gridy = 4;
+        c.weighty = 0;
+        c.anchor = GridBagConstraints.EAST;
+        panel.add(lblCategorias, c);
 
+        c.gridx = 1; c.gridy = 4;
+        c.weightx = 1; c.weighty = 0.5; // ocupa más espacio
+        c.anchor = GridBagConstraints.WEST; 
+        panel.add(spCategorias, c);
+        
+        
+        GridBagConstraints gridboton = new GridBagConstraints();
+		gridboton.insets = new Insets(5,5,5,5);
+		gridboton.gridy = 6;
+		gridboton.gridx = 0;
+		gridboton.weightx = 1.0;
+		gridboton.anchor = GridBagConstraints.CENTER; 
+		gridboton.fill = GridBagConstraints.NONE;
+        
         
         JButton bAceptar = new JButton("Aceptar");
         bAceptar.addActionListener(new ActionListener() {
@@ -134,21 +169,30 @@ public class AltaDeEvento extends JInternalFrame {
             }
         });
         
+        panel.add(bAceptar, gridboton);
+        
+        gridboton.gridx = 1; c.gridy = 6;
+        c.weightx = 1.0;
+        gridboton.anchor = GridBagConstraints.CENTER; 
+        gridboton.fill = GridBagConstraints.NONE;
+
         JButton bCancelar = new JButton("Cancelar");
         bCancelar.addActionListener(new ActionListener() {
-        	public void actionPerformed(ActionEvent ev) {
-        		limpiarFormulario();
-        		setVisible(false);
-        	}
+            public void actionPerformed(ActionEvent ev) {
+                limpiarFormulario();
+                setVisible(false);
+            }
         });
-        panel.add(bAceptar);
-        panel.add(bCancelar);
+        panel.add(bCancelar, gridboton);
+        
+        
+        
+        
 
-        JPanel panelCentral = new JPanel(new GridBagLayout());
-        panelCentral.add(panel);
-        add(panelCentral, BorderLayout.CENTER);
+
+        add(panel, BorderLayout.CENTER);
     }
-    
+
     
 	protected void Alta(ActionEvent e) {
 		String nombre = tNombre.getText();
@@ -185,8 +229,8 @@ public class AltaDeEvento extends JInternalFrame {
 		String nombre = tNombre.getText();
 		String descripcion = tDescripcion.getText();
 		String sigla = tSigla.getText();
-		if(nombre.isEmpty()|| descripcion.isEmpty()|| sigla.isEmpty()) {
-			 JOptionPane.showMessageDialog(this, "No puede haber campos vacios","Alta de evento", JOptionPane.WARNING_MESSAGE);
+		if(nombre.isEmpty()) {
+			 JOptionPane.showMessageDialog(this, "Por favor, ingrese un nombre de evento","Alta de evento", JOptionPane.WARNING_MESSAGE);
 		      cumple = false; // sale del método sin hacer nada más
 		}
 		

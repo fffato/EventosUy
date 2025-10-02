@@ -24,6 +24,7 @@ import java.util.Map;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JDesktopPane;
 
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
@@ -214,7 +215,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridx=1;
 		panel.add(ComboEdiciones,gridC);
 		
-		areaEdicion = new JTextArea(4, 20); 
+		/*areaEdicion = new JTextArea(4, 20); 
 		areaEdicion.setLineWrap(true);      
 		areaEdicion.setWrapStyleWord(true);
 		areaEdicion.setEditable(false);
@@ -233,7 +234,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		grida.fill = GridBagConstraints.BOTH; // ocupa todo el espacio disponible
 
 		
-		panel.add(scrollEdicion, grida);
+		panel.add(scrollEdicion, grida);*/
 		
 		GridBagConstraints gridboton = new GridBagConstraints();
 		gridboton.insets = new Insets(5,5,5,5);
@@ -267,7 +268,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	        txfSigla.setText("");
 	        txffechaAlta.setText("");
 	        areacategorias.setText("");
-	        areaEdicion.setText("");
+	      //  areaEdicion.setText("");
 			
 			txfnombre.setText(seleccionado.getNombre());
 			txAdescripcion.setText(seleccionado.getDescripcion());
@@ -290,11 +291,19 @@ public class ConsultaDeEvento extends JInternalFrame {
 	        
 	        ComboEdiciones.addActionListener(new ActionListener() {
 	        	public void actionPerformed(ActionEvent e) {
+	        		
+	        		
 	        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
 	        		
 	        		if(Eseleccionada != null && !Eseleccionada.isEmpty() && !Eseleccionada.equals("seleccionar edicion")) {
-	        			DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
-	        			MostrarInfo(dte);
+	        			JDesktopPane desktop = getDesktopPane();
+	        			
+	        			ConsultaDeEdicionDeEvento nuevo = new ConsultaDeEdicionDeEvento(ctrlEvent);
+	        			desktop.add(nuevo);
+	        			nuevo.setVisible(true);
+	        	        nuevo.toFront();
+	        			//DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
+	        			//MostrarInfo(dte);
 	        			
 	        		}else {areaEdicion.setText("");}
 	        	}
@@ -303,7 +312,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		}
 		
 	}
-	private void MostrarInfo(DTEdicionExtendido dt) {
+	/*private void MostrarInfo(DTEdicionExtendido dt) {
 		StringBuilder sb = new StringBuilder();
 		if(dt == null) {
 			sb.append(" Informacionde la edicion: ").append("\n");
@@ -360,6 +369,6 @@ public class ConsultaDeEvento extends JInternalFrame {
 		areaEdicion.setText(sb.toString());
 		
 		
-	}
+	}*/
 	
 }
