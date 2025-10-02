@@ -16,9 +16,10 @@ public class DTEdicion {
     private String nombreOrganizador;
     private LocalDateTime fechaCreacion;
     private final Set<Integer> tiposRegistro;
+    private EstadoEdicion estado;
 
     public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro) {
+                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -90,4 +91,8 @@ public class DTEdicion {
     public int hashCode() {
         return Objects.hash(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador,tiposRegistro);
     }
+
+	public EstadoEdicion getEstado() {
+		return estado;
+	}
 }

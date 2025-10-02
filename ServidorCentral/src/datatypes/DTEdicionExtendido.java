@@ -18,21 +18,27 @@ public class DTEdicionExtendido {
     private List<DTTipoRegistro> tiposRegistro ;
     private List<DTRegistro> registros;
     private List<DTPatrocinio> patrocinios;
+    private EstadoEdicion estado;
     
-    public DTEdicionExtendido(DTEdicion dt,List<DTTipoRegistro> tiposreg, List<DTRegistro> regs, List<DTPatrocinio> patrocinios) {
-    	this.nombre = dt.getNombre();
-    	this.sigla = dt.getSigla();
-    	this.inicio = dt.getInicio();
-    	this.fin = dt.getFin();
-    	this.ciudad = dt.getCiudad();
-    	this.pais = dt.getPais();
-    	this.nomorganizador = dt.getNombreOrganizador();
+    public DTEdicionExtendido(DTEdicion edicionSimple, List<DTTipoRegistro> tiposreg, List<DTRegistro> regs, List<DTPatrocinio> patrocinios) {
+    	this.nombre = edicionSimple.getNombre();
+    	this.sigla = edicionSimple.getSigla();
+    	this.inicio = edicionSimple.getInicio();
+    	this.fin = edicionSimple.getFin();
+    	this.ciudad = edicionSimple.getCiudad();
+    	this.pais = edicionSimple.getPais();
+    	this.nomorganizador = edicionSimple.getNombreOrganizador();
     	this.tiposRegistro = new ArrayList<>(tiposreg);
     	this.registros =  new ArrayList<>(regs); 
     	this.patrocinios = new ArrayList<>(patrocinios);
+    	this.estado = edicionSimple.getEstado();
     }
     
-    public String getNombre() {
+    public EstadoEdicion getEstado() {
+		return estado;
+	}
+
+	public String getNombre() {
     	return nombre;
     }
     public String getSigla() {
