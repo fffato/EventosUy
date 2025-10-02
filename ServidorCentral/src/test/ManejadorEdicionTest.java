@@ -5,6 +5,8 @@ import logica.Edicion;
 import logica.ManejadorEdicion;
 import logica.ManejadorTipoRegistro;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +32,7 @@ public class ManejadorEdicionTest {
     }
 
     private Edicion nuevaEdicion() {
-        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA);
     }
 
     @Test
@@ -147,7 +149,7 @@ public class ManejadorEdicionTest {
         int idGeneral = mTR.crear("General", "Acceso a charlas", new BigDecimal("1000.00"), 200, "Jornadas 2025");
         int idVip = mTR.crear("VIP", "Acceso completo", new BigDecimal("3000.00"), 50, "Jornadas 2025");
 
-        Edicion ed = new Edicion("Jornadas 2025", "J25",LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now());
+        Edicion ed = new Edicion("Jornadas 2025", "J25",LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA);
         ed.agregarTipoRegistroId(idGeneral);
         ed.agregarTipoRegistroId(idVip);
         manejador.borrar("Jornadas 2025"); // reemplazo por la edición con tipos

@@ -5,6 +5,8 @@ import logica.ManejadorTipoRegistro;
 import logica.TipoRegistro;
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
+
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -21,7 +23,7 @@ class EdicionTest {
         LocalDateTime fin    = LocalDateTime.of(2025, 5, 12, 18, 0);
         LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A", fechaCreacion);
+        Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A", fechaCreacion, EstadoEdicion.INGRESADA);
 
         assertEquals("Jornadas 2025", ed.getNombre());
         assertEquals("J25", ed.getSigla());
@@ -38,7 +40,7 @@ class EdicionTest {
         LocalDateTime inicio = LocalDateTime.of(2025, 6, 1, 9, 0);
         LocalDateTime fin    = LocalDateTime.of(2025, 6, 3, 18, 0);
 
-        Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A", LocalDateTime.now());
+        Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A", LocalDateTime.now(), EstadoEdicion.INGRESADA);
         
         ed.setNombre("Nueva");
         ed.setSigla("N25");
@@ -60,7 +62,7 @@ class EdicionTest {
 
     @Test
     void testToString() {
-        Edicion ed = new Edicion("Conf 2025", "C25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"MVD", "UY", "Org X", LocalDateTime.now());
+        Edicion ed = new Edicion("Conf 2025", "C25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"MVD", "UY", "Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA);
 
         String s = ed.toString();
         assertTrue(s.contains("Edicion"));
@@ -71,7 +73,7 @@ class EdicionTest {
 
     @Test
     void testIDs() {
-        Edicion ed = new Edicion("Evento X", "X1",LocalDateTime.now(), LocalDateTime.now().plusDays(1),"Ciudad", "Pais", "Org X", LocalDateTime.now());
+        Edicion ed = new Edicion("Evento X", "X1",LocalDateTime.now(), LocalDateTime.now().plusDays(1),"Ciudad", "Pais", "Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA);
 
         assertTrue(ed.agregarTipoRegistroId(10));
         assertTrue(ed.agregarTipoRegistroId(20));
@@ -84,7 +86,7 @@ class EdicionTest {
     void testGetTiposRegistroIdsValidos() {
         var mt = ManejadorTipoRegistro.getInstance();
 
-        Edicion ed = new Edicion("Jornadas", "J25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"Montevideo", "Uruguay", "Org J", LocalDateTime.now());
+        Edicion ed = new Edicion("Jornadas", "J25",LocalDateTime.now(), LocalDateTime.now().plusDays(2),"Montevideo", "Uruguay", "Org J", LocalDateTime.now(), EstadoEdicion.INGRESADA);
 
         TipoRegistro trG = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
         mt.agregar(trG);
@@ -110,7 +112,7 @@ class EdicionTest {
         LocalDateTime fin = LocalDateTime.of(2025, 1, 12, 18, 0);
         LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        Edicion ed = new Edicion("Jornadas de Software","JS25",inicio,fin,"Montevideo","Uruguay","Org JS", fechaCreacion);
+        Edicion ed = new Edicion("Jornadas de Software","JS25",inicio,fin,"Montevideo","Uruguay","Org JS", fechaCreacion, EstadoEdicion.INGRESADA);
 
         DTEdicion dto = ed.getDt();
 

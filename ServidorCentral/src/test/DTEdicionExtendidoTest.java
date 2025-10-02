@@ -14,6 +14,7 @@ import datatypes.DTEdicionExtendido;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 import datatypes.NivelPatrocinio;
 
 class DTEdicionExtendidoTest {
@@ -24,7 +25,7 @@ class DTEdicionExtendidoTest {
         LocalDateTime cre = LocalDateTime.of(2024, 12, 1, 8, 0);
         Set<Integer> idsTipos = new HashSet<>(Set.of(1, 2, 3));
 
-        return new DTEdicion("NombreEdicion","NE2025",ini,fin,"Montevideo","Uruguay","OrgUY",cre,idsTipos);
+        return new DTEdicion("NombreEdicion","NE2025",ini,fin,"Montevideo","Uruguay","OrgUY",cre,idsTipos, EstadoEdicion.INGRESADA);
     }
 
     private DTTipoRegistro tr(int id, String nombre) {
@@ -147,7 +148,7 @@ class DTEdicionExtendidoTest {
         assertEquals(a.hashCode(), b.hashCode());
 
         // deben ser distintos
-        DTEdicion base3 = new DTEdicion("OtraEdicion","OE2025",base1.getInicio(),base1.getFin(),base1.getCiudad(),base1.getPais(),base1.getNombreOrganizador(),  base1.getFechaCreacion(),base1.getTiposRegistro());
+        DTEdicion base3 = new DTEdicion("OtraEdicion","OE2025",base1.getInicio(),base1.getFin(),base1.getCiudad(),base1.getPais(),base1.getNombreOrganizador(),  base1.getFechaCreacion(),base1.getTiposRegistro(), EstadoEdicion.INGRESADA);
 
         DTEdicionExtendido c = new DTEdicionExtendido(base3, tiposAB, regsAB, patsAB);
         assertNotEquals(a, c);
