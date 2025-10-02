@@ -9,8 +9,8 @@ public class DTOrganizador extends DTUsuario{
 		private List<String> nombreEdiciones;
 
 
-		public DTOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite,List<String> nombreEdiciones) {
-			super(nickname, nombre, mail);
+		public DTOrganizador(String nickname, String nombre, String mail,String contrasena ,String descripcion, String webSite,List<String> nombreEdiciones) {
+			super(nickname, nombre, mail,contrasena);
 			this.descripcion= descripcion;
 			this.webSite= webSite;
 			this.nombreEdiciones= nombreEdiciones;

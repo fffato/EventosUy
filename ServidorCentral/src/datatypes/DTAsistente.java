@@ -10,8 +10,8 @@ public class DTAsistente extends DTUsuario{
 		private int idInstitucion;
 		private List<Integer> idRegistros;
 		
-		public DTAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion, List<Integer> idRegistros) {
-			super(nickname, nombre, mail);
+		public DTAsistente(String nickname, String nombre, String mail,String contrasena ,String apellido, LocalDate fechaNac, int idInstitucion, List<Integer> idRegistros) {
+			super(nickname, nombre, mail,contrasena);
 			this.apellido= apellido;
 			this.fechaNac= fechaNac;
 			this.idInstitucion= idInstitucion;

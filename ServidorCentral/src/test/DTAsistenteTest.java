@@ -17,7 +17,7 @@ class DTAsistenteTest {
     	// creo una lista de registros para el constructor
     	List<Integer> registros = Arrays.asList(100,200,300);
 
-        DTAsistente asistenteDTO = new DTAsistente("asist002","Lucia","lucia@mail.com","Fernandez", LocalDate.of(2000, 3, 15), 5,registros);
+        DTAsistente asistenteDTO = new DTAsistente("asist002","Lucia","lucia@mail.com","123","Fernandez", LocalDate.of(2000, 3, 15), 5,registros);
 
         assertEquals("asist002", asistenteDTO.getNickname(), "El nickname esta mal");
         assertEquals("Lucia", asistenteDTO.getNombre(), "El nombre esta mal");

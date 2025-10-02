@@ -15,8 +15,8 @@ public class Asistente extends Usuario{
 	private int idInstitucion;
 	//private List<Integer> idRegistros;
 	
-	public Asistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion) {
-		super(nickname,nombre,mail);
+	public Asistente(String nickname, String nombre, String mail,String contrasena, String apellido, LocalDate fechaNac, int idInstitucion) {
+		super(nickname,nombre,mail,contrasena);
 		this.apellido= apellido;
 		this.fechaNac= fechaNac;
 		this.idInstitucion= idInstitucion; 
@@ -58,7 +58,7 @@ public class Asistente extends Usuario{
 	}
 	
 	public DTAsistente getDT() {
-		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
+		return new DTAsistente(this.nickname, this.nombre, this.mail, this.contrasena, this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
     }
 	
 }

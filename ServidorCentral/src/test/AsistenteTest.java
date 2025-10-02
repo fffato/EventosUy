@@ -22,7 +22,7 @@ class AsistenteTest {
     private ManejadorRegistro manejador;
     @BeforeEach 
     public void setUp() {
-        asistente = new Asistente("nick123","Juan","juan@test.com","Pérez",LocalDate.of(1990, 5, 15),42);
+        asistente = new Asistente("nick123","Juan","juan@test.com","123","Pérez",LocalDate.of(1990, 5, 15),42);
         manejador = ManejadorRegistro.getInstance();
         manejador.clear(); 
     }

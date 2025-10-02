@@ -15,7 +15,7 @@ class OrganizadorTest {
     @Test
     void TestConstructorSettersyGetters() {
         
-    	Organizador organizadorEjemplo = new Organizador("organizador1","Organizador1","organizador@org.com","Descripcion para testear","www.organizador1.com");
+    	Organizador organizadorEjemplo = new Organizador("organizador1","Organizador1","organizador@org.com","123","Descripcion para testear","www.organizador1.com");
     	
     	//getters
         assertEquals("organizador1", organizadorEjemplo.getNickname(), "El nickname no coincide");

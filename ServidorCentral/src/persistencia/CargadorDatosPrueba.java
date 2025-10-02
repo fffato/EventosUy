@@ -130,6 +130,7 @@ public class CargadorDatosPrueba {
 				asistente.get("Nickname"), 
 				asistente.get("Nombre"), 
 				asistente.get("Correo"), 
+				asistente.get(contrasena),
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
 				this.nombreInstitucionPorRef(nombreInstitucion)

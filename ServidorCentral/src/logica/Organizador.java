@@ -9,8 +9,8 @@ public class Organizador extends Usuario{
     private String webSite;
     private List<String> nombreEdiciones;
 
-    public Organizador(String nickname, String nombre, String mail, String descripcion, String webSite) {
-        super(nickname, nombre, mail);
+    public Organizador(String nickname, String nombre, String mail,String contrasena, String descripcion, String webSite) {
+        super(nickname, nombre, mail,contrasena);
         this.descripcion= descripcion;
         this.webSite= webSite;
         this.nombreEdiciones= new ArrayList<>();
@@ -47,7 +47,7 @@ public class Organizador extends Usuario{
     public DTOrganizador getDT() {
         return new DTOrganizador(
             this.nickname, this.nombre,
-            this.mail, this.descripcion,
+            this.mail,this.contrasena, this.descripcion,
             this.webSite, this.getEdiciones()
         );
     }

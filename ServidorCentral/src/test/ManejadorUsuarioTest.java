@@ -29,7 +29,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testCrearYObtenerAsistente() {
-        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com","123", "Perez", LocalDate.of(1990, 5, 15), 1);
 
         assertTrue(manejador.existe("asist1"));
         assertTrue(manejador.existeMail("ana@mail.com"));
@@ -45,7 +45,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testCrearYObtenerOrganizador() {
-        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com","123", "Desc", "www.web.com");
 
         assertTrue(manejador.existe("org1"));
         assertTrue(manejador.existeMail("juan@mail.com"));
@@ -61,7 +61,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testModificarDatosAsistente() {
-        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com","123", "Perez", LocalDate.of(1990, 5, 15), 1);
 
         manejador.modificarDatosAsistente("asist1", "AnaMod", "PerezMod", LocalDate.of(1991, 6, 20));
 
@@ -76,7 +76,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testModificarDatosOrganizador() {
-        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com","123","Desc", "www.web.com");
 
         manejador.modificarDatosOrganizador("org1", "JuanMod", "DescMod", "www.mod.com");
 
@@ -91,7 +91,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testBorrarUsuario() {
-        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com","123","Perez", LocalDate.of(1990, 5, 15), 1);
 
         manejador.borrarUsuario("asist1");
 
@@ -101,8 +101,8 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testGetUsuarios() {
-        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
-        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com","123","Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com","123","Desc", "www.web.com");
 
         Map<String, DTUsuario> usuarios = manejador.getUsuarios();
 
@@ -112,8 +112,8 @@ public class ManejadorUsuarioTest {
     }
     @Test
     public void testSetUsuarios() {
-        Asistente asistente = new Asistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
-        Organizador organizador = new Organizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        Asistente asistente = new Asistente("asist1", "Ana", "ana@mail.com","123", "Perez", LocalDate.of(1990, 5, 15), 1);
+        Organizador organizador = new Organizador("org1", "Juan", "juan@mail.com","123" ,"Desc", "www.web.com");
 
     
         Map<String, Usuario> mapaUsuarios = new HashMap<>();
@@ -141,7 +141,7 @@ public class ManejadorUsuarioTest {
     @Test
     public void testSetUsuario() {
     
-        Asistente asistente = new Asistente("asist2", "Luis", "luis@mail.com", "Gomez", LocalDate.of(1985, 3, 10), 2);
+        Asistente asistente = new Asistente("asist2", "Luis", "luis@mail.com","123", "Gomez", LocalDate.of(1985, 3, 10), 2);
 
  
         manejador.setUsuario(asistente);
@@ -156,8 +156,8 @@ public class ManejadorUsuarioTest {
     }
     @Test
     public void testListarSoloNombres() {
-        manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "Perez", LocalDate.of(1990, 5, 15), 1);
-        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        manejador.crearAsistente("asist1", "Ana", "ana@mail.com","123", "Perez", LocalDate.of(1990, 5, 15), 1);
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "123","Desc", "www.web.com");
 
         List<String> nombres = manejador.getIdUsuarios();
 
@@ -168,7 +168,7 @@ public class ManejadorUsuarioTest {
     
     @Test
     public void testAgregarEdicionAOrganizador() {
-    	manejador.crearOrganizador("org1", "Juan", "j@gmail.com", "Descripcion", "www.j.com");
+    	manejador.crearOrganizador("org1", "Juan", "j@gmail.com","123","Descripcion", "www.j.com");
     	manejador.agregarEdicionAOrganizador("org1", "Edicion1");
     	Organizador org = manejador.getOrganizador("org1");
     	assertTrue(org.getEdiciones().contains("Edicion1"));
@@ -184,7 +184,7 @@ public class ManejadorUsuarioTest {
 
     @Test
     public void testGetOrganizadorExistente() {
-        manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "Desc", "www.web.com");
+        manejador.crearOrganizador("org1", "Juan", "juan@mail.com","123", "Desc", "www.web.com");
 
         Organizador org = manejador.getOrganizador("org1");
         assertNotNull(org);
