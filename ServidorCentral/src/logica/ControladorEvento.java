@@ -1,9 +1,11 @@
 package logica;
+
 import datatypes.DTAltaEdicionEvento;
 import datatypes.DTCategoria;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -57,6 +59,12 @@ public interface ControladorEvento {
 	
 	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
 	
-	public Map<String,DTEdicion> getEdiciones(String nombre);
-	
+	/**
+	 * Actualiza el estado de una Edicion.
+	 *
+	 * @param edicion Nombre de la edicion.
+	 * @param nuevoEstado El nuevo estado.
+	 */
+	public void ActualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado);
+
 }
