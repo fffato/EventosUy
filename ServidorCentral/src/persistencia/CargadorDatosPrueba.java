@@ -128,9 +128,9 @@ public class CargadorDatosPrueba {
 		try {
 			controladorUsuario.AltaDeAsistente(
 				asistente.get("Nickname"), 
-				asistente.get("Nombre"), 
+				asistente.get("Nombre"),
+				"123",
 				asistente.get("Correo"), 
-				asistente.get(contrasena),
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
 				this.nombreInstitucionPorRef(nombreInstitucion)
@@ -150,8 +150,9 @@ public class CargadorDatosPrueba {
 			controladorUsuario.AltaDeOrganizador(
 				organizador.get("Nickname"),
 				organizador.get("Nombre"),
-				organizador.get("Correo"), 
-				atribsParticulares.get("Descripcion"), 
+				organizador.get("Correo"),
+				"1234",
+				atribsParticulares.get("Descripcion"),
 				atribsParticulares.get("SitioWeb")
 			);
 		} catch (MailExistenteExcepcion e) {
