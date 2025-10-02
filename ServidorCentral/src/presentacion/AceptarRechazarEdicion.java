@@ -7,19 +7,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Map;
 
-import javax.swing.DefaultListModel;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JDesktopPane;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-import javax.swing.JList;
+
 import javax.swing.JPanel;
-import javax.swing.JSpinner;
 
-
-import datatypes.DTCategoria;
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import logica.ControladorEvento;
@@ -33,6 +27,7 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	private JComboBox <Object>ComboEdiciones;
 	private JButton BtnRechazar;
 	private JButton BtnAceptar;
+	private DTEvento eventoSeleccionado;
 	
 	
 	public AceptarRechazarEdicion(ControladorEvento ctrlE) {
@@ -43,7 +38,7 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	        setMaximizable(true);
 	        setResizable(true);
 	        setIconifiable(true);
-			setSize(400, 300);
+			setSize(400, 200);
 			
 			JPanel panel = new JPanel(new GridBagLayout());
 			GridBagConstraints gridC = new GridBagConstraints();
@@ -65,18 +60,23 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			    ComboEventos.addItem(evt); 
 			}
 			
+			for (ActionListener al : ComboEventos.getActionListeners()) {
+			    ComboEventos.removeActionListener(al);
+			}
+			
 			ComboEventos.addActionListener(new ActionListener () {
 				public void actionPerformed(ActionEvent e) {
 					
 					Object select = ComboEventos.getSelectedItem();
 					if(select instanceof DTEvento seleccionado) {
-					CargarEdiciones(e, seleccionado);
+					eventoSeleccionado = seleccionado;
+					CargarEdiciones( eventoSeleccionado);
 					}
 				}
 			});
 			
 			gridC.gridwidth = 1;
-			
+			gridC.gridwidth = 2;
 			gridC.fill = GridBagConstraints.HORIZONTAL;
 			gridC.gridx = 0;
 			gridC.gridy = 1;
@@ -92,41 +92,37 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			
 			ComboEdiciones = new JComboBox<Object>();
 			gridC.fill = GridBagConstraints.HORIZONTAL;
-			
+			gridC.gridwidth = 2;
 			gridC.weightx = 2;
 			gridC.gridy = 3;
 			gridC.gridx=0;
 			panel.add(ComboEdiciones,gridC);
 			
-			
+			GridBagConstraints grid = new GridBagConstraints();
 			BtnAceptar = new JButton("Aceptar");
-			gridC.weightx = 1.0;
-			gridC.gridy = 4;
-			gridC.gridx=0;
-			panel.add(BtnAceptar,gridC);
+			grid.weightx = 1.0;
+			grid.gridy = 4;
+			grid.gridx=0;
+			panel.add(BtnAceptar,grid);
 			BtnAceptar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					
+					AceptarEdicion();
 				}
 			});
 			
 			BtnRechazar = new JButton("Rechazar");
-			gridC.weightx = 1.0;
-			gridC.gridy = 4;
-			gridC.gridx=1;
-			panel.add(BtnRechazar,gridC);
-			BtnAceptar.addActionListener(new ActionListener() {
+			grid.weightx = 1.0;
+			grid.gridy = 4;
+			grid.gridx=1;
+			panel.add(BtnRechazar,grid);
+			BtnRechazar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					
+					RechazarEdicion();
 				}
 			});
 			
 			
-			
-			
-			
 		
-			
 			
 			
 			add(panel);
@@ -134,47 +130,50 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			
 			
 	}
-	private void CargarEdiciones(ActionEvent e, DTEvento seleccionado) {
+	private void CargarEdiciones( DTEvento seleccionado) {
 		if(seleccionado !=null) {
 			
-			
-			for (ActionListener al : ComboEdiciones.getActionListeners()) {
-	            ComboEdiciones.removeActionListener(al);
-	        }
-	        ComboEdiciones.removeAllItems();
+		
 	        
-	        Map<String, DTEdicion> ediciones = ctrlEvent.getEdiciones(seleccionado.getNombre());
 			ComboEdiciones.removeAllItems();
+	        Map<String, DTEdicion> ediciones = ctrlEvent.getEdiciones(seleccionado.getNombre());
+	        
 	        ComboEdiciones.addItem( "seleccionar edición");
 			for (DTEdicion ed : ediciones.values()) {
 				
-				if(ediciones.getEstado()==INGRESADA) {
-			    ComboEventos.addItem(ed); 
+				
+				if(ed.getEstado()== EstadoEdicion.INGRESADA) {
+			    ComboEdiciones.addItem(ed); 
 			    }
 				
 			}
-			
-			 ComboEdiciones.addActionListener(new ActionListener() {
-		        	public void actionPerformed(ActionEvent e) {
-		        		
-		        		
-		        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
-		        		
-		        		if(Eseleccionada != null && !Eseleccionada.isEmpty() && !Eseleccionada.equals("seleccionar edicion")) {
-		        			JDesktopPane desktop = getDesktopPane();
-		        			
-		        			
-		        			
-		        			
-		        		}
-		        	}
-		        });
-	        
-	       
-	        
-	        
+		 
 		}
 		
+	}
+	
+	private void AceptarEdicion() {
+		Object seleccionado = ComboEdiciones.getSelectedItem();
+		if (seleccionado instanceof DTEdicion edicion) {
+            
+            ctrlEvent.ActualizarEstadoEdicion( edicion.getNombre(), EstadoEdicion.ACEPTADA);
+            if (eventoSeleccionado != null) {
+                CargarEdiciones(eventoSeleccionado);
+            }
+            
+        } 
+	}
+	
+	private void RechazarEdicion() {
+		Object seleccionado = ComboEdiciones.getSelectedItem();
+		if (seleccionado instanceof DTEdicion edicion) {
+            
+            ctrlEvent.ActualizarEstadoEdicion( edicion.getNombre(), EstadoEdicion.RECHAZADA);
+            if (eventoSeleccionado != null) {
+                CargarEdiciones(eventoSeleccionado);
+            }
+            
+        } 
 	}
 	
 	

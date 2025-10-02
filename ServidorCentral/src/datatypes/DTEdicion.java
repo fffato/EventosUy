@@ -29,6 +29,7 @@ public class DTEdicion {
         this.nombreOrganizador = nombreOrganizador;
         this.fechaCreacion = fechaCreacion;
         this.tiposRegistro = tiposRegistro;
+        this.estado=estado;
     }
 
     public String getNombre() { 
