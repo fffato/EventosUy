@@ -220,6 +220,21 @@ public class ControladorEventoImpl implements ControladorEvento {
     		ManejadorUsuario.getInstance().getOrganizadores(),
     		ManejadorEvento.getInstance().Get()
     	);
+    	
+   
+    }
+    
+    public Map<String,DTEdicion> getEdiciones(String nombre){
+    	ManejadorEvento mjdrEvent = ManejadorEvento.getInstance();
+    	ManejadorEdicion mjdrEdi = ManejadorEdicion.getInstance();
+    	DTEvento event = mjdrEvent.Obtener(nombre);
+    	Map<String,DTEdicion> ediciones = new HashMap<>();
+    	Set<String> edis = event.getEdiciones();
+    	for(String ed:edis) {
+    		DTEdicion edi = mjdrEdi.Obtener(ed);
+    		ediciones.put(ed, edi);
+    	}
+    	return ediciones;
     }
 }
 

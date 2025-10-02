@@ -42,6 +42,7 @@ public class Principal {
 	private ConsultaDeRegistro ConsultaRegistro;
 	private ConsultaDeEdicionDeEvento consultaEdicionEvento;
 	private AltaEdicionDeEvento altaEdicionDeEvento;
+	private AceptarRechazarEdicion aceptarRechazar;
 		
 	private ControladorPatrocinioInstitucion ICPI;
 	
@@ -75,6 +76,7 @@ public class Principal {
 			ConsultaRegistro = new ConsultaDeRegistro(ICU);
 			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
 			altaEdicionDeEvento = new AltaEdicionDeEvento();
+			aceptarRechazar = new AceptarRechazarEdicion(ICE);
 		}
 		private void initialice() {
 		
@@ -264,6 +266,17 @@ public class Principal {
 				
 			});
 			barUsuarios.add(itemRegAEvento);
+			
+			JMenuItem itemAceptarRechazar = new JMenuItem("Aceptar/Rechazar Edicion");
+		    itemAceptarRechazar.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		aceptarRechazar = new AceptarRechazarEdicion(ICE);
+		    		escritorio.add(aceptarRechazar);
+		    		aceptarRechazar.setVisible(true);
+		    	}
+		    });
+		    
+		    barEventos.add(itemAceptarRechazar);
 			
 			
 	

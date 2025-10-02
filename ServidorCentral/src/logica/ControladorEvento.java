@@ -24,6 +24,7 @@ import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
 import datatypes.DTConsultaRegistroAEvento;
 import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTEdicion;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 
@@ -55,4 +56,7 @@ public interface ControladorEvento {
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
 	
 	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
+	
+	public Map<String,DTEdicion> getEdiciones(String nombre);
+	
 }
