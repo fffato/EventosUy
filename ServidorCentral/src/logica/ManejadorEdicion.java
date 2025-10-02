@@ -34,7 +34,7 @@ public class ManejadorEdicion {
     
     public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
             String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
-	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, EstadoEdicion.INGRESADA);
+    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, EstadoEdicion.INGRESADA);
     	agregar(edi);
     }
 
@@ -92,6 +92,20 @@ public class ManejadorEdicion {
         
         return tipos;
 
+    }
+    
+    /**
+     * Actualiza el estado de una Edicion.
+     * 
+     * @param edicion Nombre de la edicion.
+     * @param estado Nuevo estado de la edicion.
+     * @throws IllegalArgumentException Si la edicion no existe.
+     */
+    public void setEstadoEdicion(String edicion, EstadoEdicion estado) throws IllegalArgumentException {
+    	if (!this.ediciones.containsKey(edicion))
+    		throw new IllegalArgumentException("La edicion " + edicion + "no existe.");
+    	
+    	this.ediciones.get(edicion).setEstado(estado);
     }
 
 }
