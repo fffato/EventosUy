@@ -6,6 +6,7 @@ import datatypes.DTEvento;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -236,5 +237,15 @@ public class ControladorEventoImpl implements ControladorEvento {
     	}
     	return ediciones;
     }
+
+	@Override
+	public void ActualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado) {
+		try {
+			ManejadorEdicion.getInstance().setEstadoEdicion(edicion, nuevoEstado);
+		} catch (IllegalArgumentException e) {
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
+	}
 }
 
