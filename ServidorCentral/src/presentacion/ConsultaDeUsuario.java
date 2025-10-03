@@ -350,6 +350,7 @@ public class ConsultaDeUsuario extends JInternalFrame{
             }
             sb.append("\n--- Detalle Edicion ---\n");
             sb.append("Nombre: ").append(edicion.getNombre()).append("\n");
+            sb.append("Estado: ").append(edicion.getEstado()).append("\n");
             sb.append("Sigla: ").append(edicion.getSigla()).append("\n");
             sb.append("Inicio: ").append(edicion.getInicio()).append("\n");
             sb.append("Fin: ").append(edicion.getFin()).append("\n");
