@@ -1,6 +1,7 @@
 package presentacion;
 
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTEdicionExtendido;
@@ -90,14 +91,23 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
             	DTEdicionExtendido ext = controladorE.ObtenerDTExtendidoEdicion(ed);
             	MostrarInfo(ext);
             	
-                List<DTTipoRegistro> tipos = safeList(controladorE.listarTiposRegistroDeEdicion(ed));
-                setTipos(tipos);
+            	if (ext != null && ext.getEstado() == EstadoEdicion.ACEPTADA) {
+                    // Sólo si está aceptada cargo tipos y patrocinios
+                    List<DTTipoRegistro> tipos = safeList(controladorE.listarTiposRegistroDeEdicion(ed));
+                    setTipos(tipos);
 
-                List<DTPatrocinio> pats = safeListPatrocinio(ext.getPatrocinios());
-                setPatrocinios(pats);
-                
+                    List<DTPatrocinio> pats = safeListPatrocinio(ext.getPatrocinios());
+                    setPatrocinios(pats);
+
+                } else {
+                    // Si no está aceptada, vaciamos
+                    setTipos(List.of());
+                    setPatrocinios(List.of());
+                }
+
                 mostrarTipo(null);
                 mostrarPatrocinio(null);
+
             } else {
                 setTipos(List.of());
                 setPatrocinios(List.of());
@@ -209,9 +219,12 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
     //--- funciones de mostrar
     private void MostrarInfo(DTEdicionExtendido dt) { //mostrar no toda la info, comentado asi se muestra en los combos correspondientes, si no pierden la utilidad
         StringBuilder sb = new StringBuilder();
-        if (dt == null) {
-            sb.append("Información de la edición:\n");
-            sb.append(" No hay información de la edición seleccionada");
+        if (dt== null || dt.getEstado()!= EstadoEdicion.ACEPTADA ) {
+        	
+        	if(dt!=null) {
+            sb.append("La edicion esta en estado: ").append(dt.getEstado());
+        	}
+            
         } else {
             sb.append("Información de la edición:\n");
             sb.append(" Nombre: ").append(dt.getNombre()).append("\n");

@@ -32,7 +32,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     public RegistroAEdicionDeEvento() {
         super("Registro a edición de evento", true, true, true, true);
         setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
-        setSize(450, 300);
+        setSize(750, 350);
         
         obtenerControlador();
         this.datos = controlador.GetDatosRegistroAEdicionDeEvento();

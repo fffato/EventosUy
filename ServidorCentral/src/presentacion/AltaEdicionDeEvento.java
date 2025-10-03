@@ -54,21 +54,21 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 
 	public AltaEdicionDeEvento() {
         super("Alta edicion de evento", true, true, true, true);
-        setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
-        setSize(450, 300);
+        
+        setSize(750, 500);
         
 		Factory factory = Factory.getInstance();
 		this.controladorEvento = factory.getControladorEventoImpl();
 		
 		this.datos = controladorEvento.GetDatosAltaEdicionEvento();
 		
-		setBounds(100, 100, 450, 300);
-		GridBagLayout gridBagLayout = new GridBagLayout();
-		gridBagLayout.columnWidths = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0};
-		gridBagLayout.rowHeights = new int[]{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-		gridBagLayout.columnWeights = new double[]{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE};
-		gridBagLayout.rowWeights = new double[]{1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.MIN_VALUE};
-		getContentPane().setLayout(gridBagLayout);
+		
+		GridBagLayout layout = new GridBagLayout();
+		layout.columnWidths = new int[]{0, 0};
+		layout.rowHeights = new int[11];
+		layout.columnWeights = new double[]{0.0, 1.0};
+		layout.rowWeights = new double[11];
+		getContentPane().setLayout(layout);
 		
 		JLabel lblEventos = new JLabel("Eventos:");
 		GridBagConstraints gbc_lblEventos = new GridBagConstraints();
