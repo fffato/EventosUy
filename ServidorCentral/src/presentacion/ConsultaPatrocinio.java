@@ -8,6 +8,8 @@ import java.util.Map;
 
 import logica.ControladorPatrocinioInstitucion;
 import datatypes.DTPatrocinio;
+import datatypes.DTEdicion;
+import datatypes.EstadoEdicion;
 import datatypes.DTInstitucion;
 
 public class ConsultaPatrocinio extends JInternalFrame {
@@ -87,7 +89,13 @@ public class ConsultaPatrocinio extends JInternalFrame {
             if (eventoSeleccionado != null) {
                 List<String> ediciones = eventosYEdiciones.get(eventoSeleccionado);
                 if (ediciones != null) {
-                    for (String ed : ediciones) cbEdiciones.addItem(ed);
+                    for (String ed : ediciones) {
+                    	DTEdicion dted = ICPI.obtenerDTEdicion(ed);
+                    	if (dted.getEstado()==EstadoEdicion.ACEPTADA) {
+                    	cbEdiciones.addItem(ed);
+                    	}
+                    }
+                    	
                 }
             }
         });
