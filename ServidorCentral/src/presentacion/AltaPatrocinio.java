@@ -12,6 +12,8 @@ import logica.ControladorPatrocinioInstitucion;
 import datatypes.NivelPatrocinio;
 import datatypes.DTTipoRegistro;
 import datatypes.DTInstitucion;
+import datatypes.DTEdicion;
+import datatypes.EstadoEdicion;
 import excepciones.CostoExcedidoException;
 import excepciones.PatrocinioYaExiste;
 
@@ -123,7 +125,10 @@ public class AltaPatrocinio extends JInternalFrame {
         cbEdiciones.removeAllItems();
         if (eventoSeleccionado != null && eventosEdiciones.containsKey(eventoSeleccionado)) {
             for (String ed : eventosEdiciones.get(eventoSeleccionado)) {
-                cbEdiciones.addItem(ed);
+                DTEdicion dted = ICPI.obtenerDTEdicion(ed);
+                if (dted.getEstado()==ACEPTADA) {
+                	cbEdiciones.addItem(ed);
+                }
             }
             if (cbEdiciones.getItemCount() > 0) {
                 cbEdiciones.setSelectedIndex(0);
