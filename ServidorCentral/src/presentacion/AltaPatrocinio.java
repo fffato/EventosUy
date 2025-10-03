@@ -126,7 +126,7 @@ public class AltaPatrocinio extends JInternalFrame {
         if (eventoSeleccionado != null && eventosEdiciones.containsKey(eventoSeleccionado)) {
             for (String ed : eventosEdiciones.get(eventoSeleccionado)) {
                 DTEdicion dted = ICPI.obtenerDTEdicion(ed);
-                if (dted.getEstado()==ACEPTADA) {
+                if (dted.getEstado() == EstadoEdicion.ACEPTADA) {
                 	cbEdiciones.addItem(ed);
                 }
             }

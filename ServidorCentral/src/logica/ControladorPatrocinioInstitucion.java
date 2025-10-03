@@ -7,6 +7,7 @@ import datatypes.DTPatrocinio;
 import excepciones.CostoExcedidoException;
 import excepciones.InstitucionYaExisteExcepcion;
 import excepciones.PatrocinioYaExiste;
+import datatypes.DTEdicion;
 import datatypes.DTInstitucion;
 import java.util.Map;
 import datatypes.DTTipoRegistro;

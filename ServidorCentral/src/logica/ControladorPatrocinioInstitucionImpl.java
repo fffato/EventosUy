@@ -14,6 +14,7 @@ import excepciones.PatrocinioYaExiste;
 import datatypes.NivelPatrocinio;
 import datatypes.DTTipoRegistro;
 import datatypes.DTPatrocinio;
+import datatypes.DTEdicion;
 import datatypes.DTInstitucion;
 
 public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocinioInstitucion {
@@ -78,8 +79,8 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	    return ManejadorTipoRegistro.getInstance().obtenerPorEdicion(nombreEdicion);
 	}
 	public DTEdicion obtenerDTEdicion(String nombreEdicion) {
-		manejadorEdicion me = ManejadorEdicion.getInstance();
-		return mi.Obtener(nombreEdicion);
+		ManejadorEdicion me = ManejadorEdicion.getInstance();
+		return me.Obtener(nombreEdicion);
 	}
 
 }
