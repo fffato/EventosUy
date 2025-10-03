@@ -7,6 +7,7 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 import logica.ControladorEvento;
@@ -158,8 +159,15 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	this.comboTiposRegistro.removeAllItems();
     	this.comboAsistentes.removeAllItems();
     	DTEdicion edicionSeleccionada = (DTEdicion) this.comboEdiciones.getSelectedItem();
-    	if (edicionSeleccionada == null)
+    	if (edicionSeleccionada == null || edicionSeleccionada.getEstado()!= EstadoEdicion.ACEPTADA) {
+    		if(edicionSeleccionada!=null) {
+	    		JOptionPane.showMessageDialog(this, 
+	    				"La edicion se encuentra en estado " +edicionSeleccionada.getEstado().toString(),"Estado de edición",
+	    				JOptionPane.INFORMATION_MESSAGE
+	    			);    	
+    		 }
     		return;
+    	}
     	for (int idTipoRegistro : edicionSeleccionada.getTiposRegistro()) {
     		this.comboTiposRegistro.addItem(this.datos.getTiposDeRegistro().get(idTipoRegistro));
     	}
