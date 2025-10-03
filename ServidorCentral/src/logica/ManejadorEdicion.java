@@ -107,6 +107,13 @@ public class ManejadorEdicion {
     	
     	this.ediciones.get(edicion).setEstado(estado);
     }
+    
+    public boolean EsAceptada(String edicion) throws IllegalArgumentException {
+    	if (!this.ediciones.containsKey(edicion))
+    		throw new IllegalArgumentException("La edicion " + edicion + "no existe.");
+
+    	return this.ediciones.get(edicion).getEstado() == EstadoEdicion.ACEPTADA;
+    }
 
 }
 

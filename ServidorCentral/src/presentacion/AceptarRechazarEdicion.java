@@ -31,7 +31,7 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	
 	
 	public AceptarRechazarEdicion(ControladorEvento ctrlE) {
-			ctrlEvent=ctrlE;
+			ctrlEvent = ctrlE;
 			setTitle("Aceptar/RechazarEdicion");
 			setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
 	        setClosable(true);
@@ -56,21 +56,19 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			Map<String, DTEvento> eventos = ctrlEvent.ObtenerEventos(); 
 			ComboEventos.removeAllItems();
 	        ComboEventos.addItem( "seleccionar evento");
-			for (DTEvento evt : eventos.values()) {
+			for (DTEvento evt : eventos.values()) 
 			    ComboEventos.addItem(evt); 
-			}
-			
-			for (ActionListener al : ComboEventos.getActionListeners()) {
+			 
+			for (ActionListener al : ComboEventos.getActionListeners()) 
 			    ComboEventos.removeActionListener(al);
-			}
 			
 			ComboEventos.addActionListener(new ActionListener () {
 				public void actionPerformed(ActionEvent e) {
-					
 					Object select = ComboEventos.getSelectedItem();
+					
 					if(select instanceof DTEvento seleccionado) {
-					eventoSeleccionado = seleccionado;
-					CargarEdiciones( eventoSeleccionado);
+						eventoSeleccionado = seleccionado;
+						CargarEdiciones( eventoSeleccionado);
 					}
 				}
 			});
@@ -95,15 +93,16 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			gridC.gridwidth = 2;
 			gridC.weightx = 2;
 			gridC.gridy = 3;
-			gridC.gridx=0;
+			gridC.gridx = 0;
 			panel.add(ComboEdiciones,gridC);
 			
 			GridBagConstraints grid = new GridBagConstraints();
 			BtnAceptar = new JButton("Aceptar");
 			grid.weightx = 1.0;
 			grid.gridy = 4;
-			grid.gridx=0;
+			grid.gridx = 0;
 			panel.add(BtnAceptar,grid);
+			
 			BtnAceptar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					AceptarEdicion();
@@ -113,7 +112,7 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 			BtnRechazar = new JButton("Rechazar");
 			grid.weightx = 1.0;
 			grid.gridy = 4;
-			grid.gridx=1;
+			grid.gridx = 1;
 			panel.add(BtnRechazar,grid);
 			BtnRechazar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
@@ -121,33 +120,22 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 				}
 			});
 			
-			
-		
-			
-			
 			add(panel);
 			setVisible(true);
 			
-			
 	}
-	private void CargarEdiciones( DTEvento seleccionado) {
-		if(seleccionado !=null) {
+	private void CargarEdiciones(DTEvento seleccionado) {
+		if(seleccionado != null) {
 			
-		
-	        
 			ComboEdiciones.removeAllItems();
-	        Map<String, DTEdicion> ediciones = ctrlEvent.getEdiciones(seleccionado.getNombre());
-	        
+	        Map<String,DTEdicion> ediciones = ctrlEvent.getEdiciones(seleccionado.getNombre());
 	        ComboEdiciones.addItem( "seleccionar edición");
-			for (DTEdicion ed : ediciones.values()) {
+	        
+			for (DTEdicion ed : ediciones.values()) 
 				
-				
-				if(ed.getEstado()== EstadoEdicion.INGRESADA) {
-			    ComboEdiciones.addItem(ed); 
-			    }
-				
-			}
-		 
+				if(ed.getEstado() == EstadoEdicion.INGRESADA) 
+					ComboEdiciones.addItem(ed); 
+			
 		}
 		
 	}
@@ -155,11 +143,9 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	private void AceptarEdicion() {
 		Object seleccionado = ComboEdiciones.getSelectedItem();
 		if (seleccionado instanceof DTEdicion edicion) {
-            
             ctrlEvent.ActualizarEstadoEdicion( edicion.getNombre(), EstadoEdicion.ACEPTADA);
-            if (eventoSeleccionado != null) {
+            if (eventoSeleccionado != null)
                 CargarEdiciones(eventoSeleccionado);
-            }
             
         } 
 	}
@@ -167,14 +153,12 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	private void RechazarEdicion() {
 		Object seleccionado = ComboEdiciones.getSelectedItem();
 		if (seleccionado instanceof DTEdicion edicion) {
-            
             ctrlEvent.ActualizarEstadoEdicion( edicion.getNombre(), EstadoEdicion.RECHAZADA);
-            if (eventoSeleccionado != null) {
+            
+            if (eventoSeleccionado != null)
                 CargarEdiciones(eventoSeleccionado);
-            }
             
         } 
 	}
-	
 	
 }

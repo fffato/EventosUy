@@ -95,8 +95,8 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
             String ev = getEventoSeleccionado();
             
             if (ev != null && !ev.isEmpty()) {
-                Set<String> eds = controlador.obtenerEdiciones(ev);
-                setEdiciones(eds == null ? List.of() : new ArrayList<>(eds)); //si el set esta vacio, settea lista vacia, si no lista con lo que obtuvo controlador
+                Set<String> ediciones = controlador.ObtenerEdicionesAceptadas(ev);
+                setEdiciones(ediciones == null ? List.of() : new ArrayList<>(ediciones)); //si el set esta vacio, settea lista vacia, si no lista con lo que obtuvo controlador
             } else {
                 setEdiciones(List.of());
             }

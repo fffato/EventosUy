@@ -10,19 +10,16 @@ import logica.Factory;
 import persistencia.CargadorDatosPrueba;
 
 import java.awt.Color;
+
 import javax.swing.JDesktopPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import logica.ControladorEvento;
-import logica.ControladorUsuario;
+
 import logica.ControladorPatrocinioInstitucion;
 
-import logica.Factory;
-import java.awt.Color;
-import javax.swing.JDesktopPane;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+
 
 public class Principal{
 	private AltaDeUsuario altaUsuario;
@@ -56,36 +53,35 @@ public class Principal{
 		datosPrueba.cargarTareaUnoEntregaTres();
 	}
 
-	public Principal() {///// ES EL MAIN
-		Factory fabrica = Factory.getInstance();
-		ICE = Factory.getInstance().getControladorEventoImpl();
-		ICU = fabrica.getControladorUsuario();
-		ICPI = fabrica.getControladorPatrocinioInstitucion();
-
-		initialice();
-		altaUsuario = new AltaDeUsuario(ICU);
-		modificar = new ModificarDatosUsuario(ICU);
-		altaInstitucion = new AltaDeInstitucion(ICPI);
-		altaPatrocinio = new AltaPatrocinio(ICPI);
-		altaEvento = new AltaDeEvento(ICE);
-		consultaDeUsuario = new ConsultaDeUsuario(ICU);
-		regAEvento = new RegistroAEdicionDeEvento();
-		consultaPatrocinio = new ConsultaPatrocinio(ICPI);
-		altaTipoRegistro = new AltaDeTipoDeRegistro(ICE);
-		consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ICE);
-		ConsultaRegistro = new ConsultaDeRegistro(ICU);
-		consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
-		altaEdicionDeEvento = new AltaEdicionDeEvento();
-		aceptarRechazar = new AceptarRechazarEdicion(ICE);
-	}
-
-	private void initialice() {
-
-		javax.swing.SwingUtilities.invokeLater(() -> {
-			JFrame ventana = new JFrame("Eventos.uy");
-
-			ventana.setSize(850, 700);
-			ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		public Principal() {/////ES EL MAIN
+			Factory fabrica= Factory.getInstance();		    
+			ICE = Factory.getInstance().getControladorEventoImpl();
+			ICU= fabrica.getControladorUsuario();
+			ICPI = fabrica.getControladorPatrocinioInstitucion();    
+			
+			initialice();
+			altaUsuario = new AltaDeUsuario(ICU);
+			modificar = new ModificarDatosUsuario(ICU);
+			altaInstitucion = new AltaDeInstitucion(ICPI);
+			altaPatrocinio = new AltaPatrocinio(ICPI);		
+			altaEvento = new AltaDeEvento(ICE);
+			consultaDeUsuario = new ConsultaDeUsuario(ICU);
+			regAEvento = new RegistroAEdicionDeEvento();
+			consultaPatrocinio = new ConsultaPatrocinio(ICPI);
+			altaTipoRegistro = new AltaDeTipoDeRegistro(ICE);
+			consultaTipoRegistro = new ConsultaDeTipoDeRegistro(ICE);
+			ConsultaRegistro = new ConsultaDeRegistro(ICU);
+			consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE,null,null);
+			altaEdicionDeEvento = new AltaEdicionDeEvento();
+			aceptarRechazar = new AceptarRechazarEdicion(ICE);
+		}
+		private void initialice() {
+		
+		    javax.swing.SwingUtilities.invokeLater(()->{
+		    JFrame ventana= new JFrame("Eventos.uy");
+		    
+		    ventana.setSize(850,700);
+		    ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			ventana.setVisible(true);
 
 			escritorio = new JDesktopPane();
@@ -206,28 +202,29 @@ public class Principal{
 
 			});
 
-			barEventos.add(itemAltaDeTipoDeRegistro);
-
-			JMenuItem itemConsultaEvent = new JMenuItem("Consulta de Evento");
-			itemConsultaEvent.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					consultaevent = new ConsultaDeEvento(ICE);
-					escritorio.add(consultaevent);
-					consultaevent.setVisible(true);
-				}
-			});
-			barEventos.add(itemConsultaEvent);
-
-			JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
-			itemConsultaEdicionEvent.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE);
-					escritorio.add(consultaEdicionEvento);
-					consultaEdicionEvento.setVisible(true);
-				}
-			});
-
-			barEventos.add(itemConsultaEdicionEvent);
+		    barEventos.add(itemAltaDeTipoDeRegistro);
+		    
+		    JMenuItem itemConsultaEvent = new JMenuItem("Consulta de Evento");
+		    itemConsultaEvent.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaevent = new ConsultaDeEvento(ICE);
+		    		escritorio.add(consultaevent);
+		    		consultaevent.setVisible(true);
+		    	}
+		    });
+		    barEventos.add(itemConsultaEvent);
+		    
+		    JMenuItem itemConsultaEdicionEvent = new JMenuItem("Consulta de Edición de Evento");
+		    itemConsultaEdicionEvent.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		consultaEdicionEvento = new ConsultaDeEdicionDeEvento(ICE,null,null);
+		    		escritorio.add(consultaEdicionEvento);
+		    		consultaEdicionEvento.setVisible(true);
+		    	}
+		    });
+		    
+		    barEventos.add(itemConsultaEdicionEvent);
+		    
 
 			JMenuItem itemConsultaDeTipoDeRegistro = new JMenuItem("Consulta de Tipo de Registro");
 			itemConsultaDeTipoDeRegistro.addActionListener(new ActionListener() {
@@ -261,18 +258,22 @@ public class Principal{
 			});
 			barUsuarios.add(itemRegAEvento);
 
+			
 			JMenuItem itemAceptarRechazar = new JMenuItem("Aceptar/Rechazar Edicion");
-			itemAceptarRechazar.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					aceptarRechazar = new AceptarRechazarEdicion(ICE);
-					escritorio.add(aceptarRechazar);
-					aceptarRechazar.setVisible(true);
-				}
-			});
-
-			barEventos.add(itemAceptarRechazar);
-
-		});
+		    itemAceptarRechazar.addActionListener(new ActionListener() {
+		    	public void actionPerformed(ActionEvent e) {
+		    		aceptarRechazar = new AceptarRechazarEdicion(ICE);
+		    		escritorio.add(aceptarRechazar);
+		    		aceptarRechazar.setVisible(true);
+		    	}
+		    });
+		    
+		    barEventos.add(itemAceptarRechazar);
+			
+		    });
+		    
+		} 
 
 	}
-}
+
+

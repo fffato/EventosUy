@@ -151,7 +151,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	this.comboTiposRegistro.removeAllItems();
     	this.comboAsistentes.removeAllItems();
     	DTEvento eventoSeleccionado = (DTEvento) this.comboEventos.getSelectedItem();
-    	for (String e : eventoSeleccionado.getEdiciones())
+    	for (String e : this.controlador.ObtenerEdicionesAceptadas(eventoSeleccionado.getNombre()))
     		this.comboEdiciones.addItem(this.datos.getEdiciones().get(e));
     }
     
@@ -159,15 +159,9 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
     	this.comboTiposRegistro.removeAllItems();
     	this.comboAsistentes.removeAllItems();
     	DTEdicion edicionSeleccionada = (DTEdicion) this.comboEdiciones.getSelectedItem();
-    	if (edicionSeleccionada == null || edicionSeleccionada.getEstado()!= EstadoEdicion.ACEPTADA) {
-    		if(edicionSeleccionada!=null) {
-	    		JOptionPane.showMessageDialog(this, 
-	    				"La edicion se encuentra en estado " +edicionSeleccionada.getEstado().toString(),"Estado de edición",
-	    				JOptionPane.INFORMATION_MESSAGE
-	    			);    	
-    		 }
+    	if (edicionSeleccionada == null) 
     		return;
-    	}
+   
     	for (int idTipoRegistro : edicionSeleccionada.getTiposRegistro()) {
     		this.comboTiposRegistro.addItem(this.datos.getTiposDeRegistro().get(idTipoRegistro));
     	}

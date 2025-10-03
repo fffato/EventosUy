@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -232,4 +233,17 @@ public class ControladorEventoImpl implements ControladorEvento {
 			e.printStackTrace();
 		}
 	}
+
+	@Override
+	public Set<String> ObtenerEdicionesAceptadas(String nombreEvento) throws IllegalArgumentException {
+		Set<String> ediciones = ManejadorEvento.getInstance().GetEdicionesDeEvento(nombreEvento);
+		Set<String> resultado = new HashSet<String>();
+	
+		for (String edicion : ediciones)
+			if (ManejadorEdicion.getInstance().EsAceptada(edicion))
+				resultado.add(edicion);
+		 
+		return resultado;
+	}
+	
 }

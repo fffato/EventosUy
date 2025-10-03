@@ -18,7 +18,6 @@ import datatypes.DTCategoria;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
-import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -50,7 +49,6 @@ public class AltaDeEvento extends JInternalFrame {
     private JTextField tSigla;
     private JList<DTCategoria> lCategorias;
     private DefaultListModel<DTCategoria> cat;
-    private JCheckBox multiple;
     
     public AltaDeEvento(ControladorEvento ctrl) { 
         ctrlevent = ctrl;
@@ -89,10 +87,7 @@ public class AltaDeEvento extends JInternalFrame {
         tDescripcion = new JTextArea(5, 40);
         tDescripcion.setLineWrap(true);
         tDescripcion.setWrapStyleWord(true);
-        JScrollPane spDescripcion = new JScrollPane(tDescripcion,
-                JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
-                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-
+        JScrollPane spDescripcion = new JScrollPane(tDescripcion,JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         c.gridx = 0; c.gridy = 1;
         c.weightx = 0; c.weighty = 0.5;
         c.anchor = GridBagConstraints.EAST;
@@ -101,8 +96,7 @@ public class AltaDeEvento extends JInternalFrame {
         c.gridx = 1; c.gridy = 1;
         c.weightx = 1; c.weighty = 0.30; // que se expanda verticalmente
         c.anchor = GridBagConstraints.WEST; 
-        panel.add(spDescripcion, c);
-
+        panel.add(spDescripcion,c);
         
         JLabel fecha = new JLabel("Fecha de alta:");
         sFechaAlta = new JSpinner(new SpinnerDateModel(new Date(), null, null, java.util.Calendar.DAY_OF_MONTH));
@@ -111,12 +105,12 @@ public class AltaDeEvento extends JInternalFrame {
         c.gridx = 0; c.gridy = 2;
         c.weightx = 0; c.weighty = 0;
         c.anchor = GridBagConstraints.EAST;
-        panel.add(fecha, c);
+        panel.add(fecha,c);
 
         c.gridx = 1; c.gridy = 2;
         c.weightx = 1;c.weighty = 0.05;
         c.anchor = GridBagConstraints.WEST; 
-        panel.add(sFechaAlta, c);
+        panel.add(sFechaAlta,c);
 
        
         JLabel sigla = new JLabel("Sigla:");
@@ -124,20 +118,20 @@ public class AltaDeEvento extends JInternalFrame {
         
         c.gridx = 0; c.gridy = 3;
         c.anchor = GridBagConstraints.EAST;
-        panel.add(sigla, c);
+        panel.add(sigla,c);
 
         c.gridx = 1; c.gridy = 3;
         c.anchor = GridBagConstraints.WEST; 
-        panel.add(tSigla, c);
+        panel.add(tSigla,c);
 
     
         JLabel lblCategorias = new JLabel("Categorías:");
         cat = new DefaultListModel<>();
         Map<String, DTCategoria> cats = ctrlevent.ObtenerCategorias();
         lCategorias = new JList<>(cat);
-        for (DTCategoria categoria : cats.values()) {
+        for (DTCategoria categoria : cats.values()) 
             cat.addElement(categoria);
-        }
+        
         lCategorias.setVisibleRowCount(5);
         lCategorias.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         JScrollPane spCategorias = new JScrollPane(lCategorias);

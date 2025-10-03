@@ -1,25 +1,17 @@
 package presentacion;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-
-
-import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
-import datatypes.DTPatrocinio;
-import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
 import logica.ControladorEvento;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -45,7 +37,6 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JLabel lblcategorias;
 	private JScrollPane scrollcategorias;
 	private JTextArea areacategorias;
-	private JTextArea areaEdicion;
 	private JButton BotonCancelar;
 	
 	public ConsultaDeEvento(ControladorEvento ctrlE) {
@@ -165,10 +156,6 @@ public class ConsultaDeEvento extends JInternalFrame {
 		txAdescripcion.setWrapStyleWord(true);
 		txAdescripcion.setEditable(false);
 
-		
-		JScrollPane scrolldesc = new JScrollPane(txAdescripcion);
-
-		// 3. GridBagConstraints para que ocupe espacio
 		GridBagConstraints gridd = new GridBagConstraints();
 		gridd.insets = new Insets(5,5,5,5);
 		gridd.gridy = 5;
@@ -215,27 +202,6 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridC.gridx=1;
 		panel.add(ComboEdiciones,gridC);
 		
-		/*areaEdicion = new JTextArea(4, 20); 
-		areaEdicion.setLineWrap(true);      
-		areaEdicion.setWrapStyleWord(true);
-		areaEdicion.setEditable(false);
-
-		
-		JScrollPane scrollEdicion = new JScrollPane(areaEdicion);
-
-		
-		GridBagConstraints grida = new GridBagConstraints();
-		grida.insets = new Insets(5,5,5,5);
-		grida.gridy = 8;
-		grida.gridx = 0;
-		grida.gridwidth = 2;
-		grida.weightx = 1.0;
-		grida.weighty = 0.75;
-		grida.fill = GridBagConstraints.BOTH; // ocupa todo el espacio disponible
-
-		
-		panel.add(scrollEdicion, grida);*/
-		
 		GridBagConstraints gridboton = new GridBagConstraints();
 		gridboton.insets = new Insets(5,5,5,5);
 		gridboton.gridy = 9;
@@ -244,11 +210,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 		gridboton.anchor = GridBagConstraints.CENTER;
 		gridboton.fill = GridBagConstraints.NONE;
 		BotonCancelar = new JButton("Cerrar");
-		
-       
 		panel.add(BotonCancelar,gridboton);
-		
-		
 		
 		BotonCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -268,8 +230,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	        txfSigla.setText("");
 	        txffechaAlta.setText("");
 	        areacategorias.setText("");
-	      //  areaEdicion.setText("");
-			
+	      
 			txfnombre.setText(seleccionado.getNombre());
 			txAdescripcion.setText(seleccionado.getDescripcion());
 			txfSigla.setText(seleccionado.getSigla());
@@ -284,91 +245,29 @@ public class ConsultaDeEvento extends JInternalFrame {
 	        }
 	        ComboEdiciones.removeAllItems();
 	        
-	        ComboEdiciones.addItem( "seleccionar edicion");
+	        ComboEdiciones.addItem("seleccionar edicion");
 	        for (String edi : seleccionado.getEdiciones()) {
 	            ComboEdiciones.addItem(edi);
 	         }
 	        
 	        ComboEdiciones.addActionListener(new ActionListener() {
 	        	public void actionPerformed(ActionEvent e) {
-	        		
-	        		
 	        		String Eseleccionada = (String) ComboEdiciones.getSelectedItem();   
 	        		
 	        		if(Eseleccionada != null && !Eseleccionada.isEmpty() && !Eseleccionada.equals("seleccionar edicion")) {
 	        			JDesktopPane desktop = getDesktopPane();
 	        			
-	        			ConsultaDeEdicionDeEvento nuevo = new ConsultaDeEdicionDeEvento(ctrlEvent);
+	        			ConsultaDeEdicionDeEvento nuevo = new ConsultaDeEdicionDeEvento(ctrlEvent,seleccionado.getNombre(),Eseleccionada);
 	        			desktop.add(nuevo);
 	        			nuevo.setVisible(true);
 	        	        nuevo.toFront();
-	        			//DTEdicionExtendido dte = ctrlEvent.ObtenerDTExtendidoEdicion(Eseleccionada);
-	        			//MostrarInfo(dte);
-	        			
-	        		}else {areaEdicion.setText("");}
+	        		}
 	        	}
 	        });
 			
 		}
 		
 	}
-	/*private void MostrarInfo(DTEdicionExtendido dt) {
-		StringBuilder sb = new StringBuilder();
-		if(dt == null) {
-			sb.append(" Informacionde la edicion: ").append("\n");
-			sb.append(" No hay informacion de la edicion seleccionada");
-		}else {
-			sb.append(" Informacion de la edicion: ").append("\n");
-		    sb.append(" Nombre: ").append(dt.getNombre()).append("\n");
-		    sb.append(" Sigla: ").append(dt.getSigla()).append("\n");
-		    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-		    sb.append(" Inicio: ").append(dt.getInicio().format(formatter)).append("\n");
-		    sb.append(" Fin: ").append(dt.getFin().format(formatter)).append("\n");
-		    sb.append(" Ciudad: ").append(dt.getCiudad()).append("\n");
-		    sb.append(" País: ").append(dt.getPais()).append("\n");
-		    sb.append(" Organizador: ").append(dt.getOrganizador()).append("\n");
-		    
-		    sb.append(" Asistentes registrados: ").append("\n");
-		    if (dt.getRegistros() != null && !dt.getRegistros().isEmpty()) {
-		        for (DTRegistro reg : dt.getRegistros()) {
-		            sb.append(" - ").append(reg.getNicknameAsistente()).append("\n");
-		        }
-		    } else {
-		        sb.append(" (Sin registros)\n");
-		    }
-		    sb.append("\n");
-		    sb.append(" Tipos de registro de la edicion: ").append("\n");
-		    if (dt.getTiposRegistro() != null && !dt.getTiposRegistro().isEmpty()) {
-		        for (DTTipoRegistro tipo : dt.getTiposRegistro()) {
-		        	sb.append("\n");
-		            sb.append(" Nombre: ").append(tipo.getNombre()).append("\n");
-		            sb.append(" Costo:").append(tipo.getCosto()).append("\n");
-		            sb.append(" Cupos: ").append(tipo.getCupo()).append("\n");
-		            
-		        }
-		    } else {
-		        sb.append(" (Sin tipos de registro)\n");
-		    }
-		    sb.append("\n");
-		    sb.append(" Patrocinios de la edicion: ").append("\n");
-		    if (dt.getPatrocinios() != null && !dt.getPatrocinios().isEmpty()) {
-		        for (DTPatrocinio tipo : dt.getPatrocinios()) {
-		        	sb.append("\n");
-		            sb.append("Institucion: ").append(tipo.getNombreInstitucion()).append("\n");
-		            sb.append("Cant entradas patrocinadas : ").append(tipo.getMaxEntradasPatrocinadas()).append("\n");
-		            sb.append("Aporte del patrocinio: ").append(tipo.getAporte()).append("\n");
-		            sb.append("Nivel: ").append(tipo.getNivel()).append("\n");
-		            
-		        } 
-		    } else {
-		        sb.append(" La edicion no tiene patrocinadores");
-		    }
-		    
-		    
-		}
-		areaEdicion.setText(sb.toString());
-		
-		
-	}*/
+	
 	
 }

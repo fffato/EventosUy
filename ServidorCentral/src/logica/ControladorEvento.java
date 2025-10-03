@@ -67,6 +67,8 @@ public interface ControladorEvento {
 
 	public Map<String, DTEdicion> getEdiciones(String nombre);
 	
+	public Set<String> ObtenerEdicionesAceptadas(String nombreEvento) throws IllegalArgumentException;
+	
 	/**
 	 * Actualiza el estado de una Edicion.
 	 * 
