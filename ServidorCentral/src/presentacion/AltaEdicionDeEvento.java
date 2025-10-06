@@ -310,7 +310,11 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 		} catch (NombreEdicionYaExiste e) {
 			JOptionPane.showMessageDialog(this, e.getMessage(), 
 					"Alta de edicion", JOptionPane.ERROR_MESSAGE);
+		} catch (IllegalArgumentException e) {
+			JOptionPane.showMessageDialog(this, e.getMessage(), 
+					"Alta de edicion", JOptionPane.ERROR_MESSAGE);
 		}
+		
 	}
 
 
