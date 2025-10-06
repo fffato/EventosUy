@@ -191,13 +191,13 @@ public class AltaDeUsuario extends JInternalFrame {
     			JOptionPane.showMessageDialog(this, "El Nickname, Nombre y mail son campos obligatorios.", "Error", JOptionPane.ERROR_MESSAGE);
     			return;
     		}
-    		
+
     		String emailFormato = "^[\\w.-]+@[\\w-]+(\\.[a-zA-Z]{2,})+$";
     		if (!mail.matches(emailFormato)) {
     		    JOptionPane.showMessageDialog(this, "El mail ingresado no tiene un formato valido", "Error", JOptionPane.ERROR_MESSAGE);
     		    return;
     		}
-    		
+
     		if(botonAsistente.isSelected()) {
     		    String apellido= txtApellido.getText();
     		    String fechaNacString= txtFechaNac.getText();    		    
