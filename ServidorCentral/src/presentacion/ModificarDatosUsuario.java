@@ -134,6 +134,9 @@ public class ModificarDatosUsuario extends JInternalFrame {
         JScrollPane scrollParaLaDescripcion = new JScrollPane(txtDescripcion);
         panelOrganizador.add(scrollParaLaDescripcion);
 
+
+
+
         panelOrganizador.add(new JLabel("Sitio Web:"));
         txtLink = new JTextField();
         panelOrganizador.add(txtLink);
