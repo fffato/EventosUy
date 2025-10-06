@@ -418,3 +418,12 @@ public class ConsultaDeUsuario extends JInternalFrame{
 
 
 
+
+
+
+    
+
+
+
+
+
