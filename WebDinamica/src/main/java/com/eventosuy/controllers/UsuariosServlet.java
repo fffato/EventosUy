@@ -26,7 +26,7 @@ public class UsuariosServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
+		request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp");
 		response.getWriter().append("Served at: ").append(request.getContextPath());
 	}
 
