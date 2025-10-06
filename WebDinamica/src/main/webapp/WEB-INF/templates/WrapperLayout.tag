@@ -18,11 +18,11 @@
 <title>Eventos UY</title>
 </head>
 <body>
-	<jsp:include page="/WEB-INF/template/nav.jsp" />
+	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	<div class="container">
 		<div class="row">
 			<div class=" gy-3 col-3">
-				<jsp:include page="/WEB-INF/template/SelectorCategoria.jsp" />
+				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
 				<br>
 
 				<!-- TODO: HACER QUE ESTO FUNCIONE O BORRARLO -->
