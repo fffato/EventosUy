@@ -10,7 +10,7 @@ public class DTCategoria {
 	
 	public DTCategoria(String nombre, List<String> events) {
 		this.nombre= nombre;
-		this.eventos = new ArrayList<>(events); 
+		this.eventos = new ArrayList<>(events);
 	}
 	
 	public String getNombre() {

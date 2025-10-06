@@ -76,5 +76,11 @@ public interface ControladorEvento {
 	 * @param nuevoEstado El nuevo estado.
 	 */
 	public void ActualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado);
+	
+	/**
+	 * 
+	 * @return Lista de categorias en el sistema.
+	 */
+	public List<String> GetCategorias();
 
 }

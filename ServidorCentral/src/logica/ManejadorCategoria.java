@@ -1,5 +1,6 @@
 package logica;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,8 +75,8 @@ public class ManejadorCategoria {
 	 public void clear() {
 		 Categorias.clear();
 	 }
-	 
-	 
-	
-	
+
+	 public List<String> GetNombres() {
+		return new ArrayList<>(this.Categorias.keySet());
+	 }
 }

@@ -245,5 +245,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 		 
 		return resultado;
 	}
+
+	@Override
+	public List<String> GetCategorias() {
+		return ManejadorCategoria.getInstance().GetNombres();
+	}
 	
 }
