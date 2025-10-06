@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -27,8 +26,6 @@ import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
-
-
 
 public class ControladorEventoImpl implements ControladorEvento {
 
@@ -131,6 +128,9 @@ public class ControladorEventoImpl implements ControladorEvento {
         ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
         if (manejadorEdicion.existe(nombreEdicion))
             throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
+
+        if (inicio.compareTo(fin) > 0)
+            throw new IllegalArgumentException("La fecha de inicio debe ser anterior a la de fin");
 
         manejadorEdicion.crear(
             nombreEdicion, sigla, 
