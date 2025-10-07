@@ -3,6 +3,7 @@ package logica;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.math.BigDecimal;
@@ -85,5 +86,15 @@ public class ManejadorPatrocinio {
     public void clear() {
     	this.patrocinioMap.clear();
     }
+    
+    public List<DTPatrocinio> getPatrocinios() {
+    	return this.patrocinioMap.values().stream().map(p -> p.getDt()).toList();
+    }
+    
+    public DTPatrocinio getPatrocinioPorId(int idPatrocinio) throws IllegalArgumentException {
+    	if (!this.patrocinioMap.containsKey(idPatrocinio)) 
+    		throw new IllegalArgumentException("No existe un patrocinio con id " + idPatrocinio);
+    	
+    	return this.patrocinioMap.get(idPatrocinio).getDt();
+    }
 }
-
