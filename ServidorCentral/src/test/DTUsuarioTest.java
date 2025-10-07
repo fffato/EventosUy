@@ -9,7 +9,7 @@ class DTUsuarioTest {
     @Test
     void verificarConstructorYGetters() {
         
-        DTUsuario usuarioDTO = new DTUsuario("usuario123", "Valeria", "valeria@mail.com");
+        DTUsuario usuarioDTO = new DTUsuario("usuario123", "Valeria", "valeria@mail.com","contr");
 
         
         assertEquals("usuario123", usuarioDTO.getNickname(), "El nickname no coincide");
