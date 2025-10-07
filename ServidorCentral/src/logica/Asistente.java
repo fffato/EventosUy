@@ -13,10 +13,11 @@ public class Asistente extends Usuario{
 	private String apellido;
 	private LocalDate fechaNac;
 	private int idInstitucion;
+	private String password;
 	//private List<Integer> idRegistros;
 	
-	public Asistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion) {
-		super(nickname,nombre,mail);
+	public Asistente(String nickname, String nombre, String mail, String password, String apellido, LocalDate fechaNac, int idInstitucion) {
+		super(nickname,nombre,mail, password);
 		this.apellido= apellido;
 		this.fechaNac= fechaNac;
 		this.idInstitucion= idInstitucion; 
@@ -58,7 +59,7 @@ public class Asistente extends Usuario{
 	}
 	
 	public DTAsistente getDT() {
-		return new DTAsistente(this.nickname, this.nombre, this.mail,  this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
+		return new DTAsistente(this.nickname, this.nombre, this.mail, this.password, this.apellido, this.fechaNac, this.idInstitucion, this.getIdsRegistros());
     }
 	
 }
