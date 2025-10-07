@@ -20,14 +20,25 @@ import javax.swing.JTextArea;
 
 import datatypes.DTAsistente;
 import datatypes.DTEvento;
+import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
+import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
+import logica.Factory;
 
 @SuppressWarnings("serial")
 public class ConsultaDeRegistro extends JInternalFrame{
 	private ControladorUsuario ctrluser;
+	private ControladorPatrocinioInstitucion ctrlPatrInst;
+	
+	/**
+	 * Este es el id de patrocinio que se usa en caso de que NO
+	 * exista un patrocinio.
+	 */
+	private final int NO_PATROCINIO = -1;
+	
 	private JComboBox<Object> comboUsuarios;
 	private JComboBox<Object> comboRegistros;
 	private JLabel lblUsuarios;
@@ -40,6 +51,7 @@ public class ConsultaDeRegistro extends JInternalFrame{
 	
 	public ConsultaDeRegistro(ControladorUsuario ctrlu) {
 		ctrluser = ctrlu;
+		this.ctrlPatrInst = Factory.getInstance().getControladorPatrocinioInstitucion();
 		setTitle("Consulta de registro");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);
         setClosable(true);
@@ -194,23 +206,27 @@ public class ConsultaDeRegistro extends JInternalFrame{
 		
 	}
 	private void MostrarInfoRegistro(ActionEvent ev, DTRegistro select) {
+		if(select == null)
+			return;
+		
 		areaInfoReg.setText("");
 		
-		//DTRegistro select = (DTRegistro) comboRegistros.getSelectedItem();
-		if(select!=null) {
 		StringBuilder sb = new StringBuilder();
 		sb.append(" Detalles del registo a: ").append(select.getNombreEdicion()).append("\n");
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 		sb.append(" Fecha : ").append(select.getFecha().format(formatter)).append("\n");
 		sb.append(" Costo : ").append(select.getCosto()).append("\n");
 		DTTipoRegistro d = (DTTipoRegistro)ctrluser.ObtenerdtTipoRegistroId(select.getIdTipoRegistro());
-		sb.append(" Tipo: ").append(d.getNombre());
+		sb.append(" Tipo: ").append(d.getNombre() + "\n");
 		
-	
-		areaInfoReg.setText(sb.toString());
+		if (select.getIdPatrocinio() != this.NO_PATROCINIO) {
+			DTPatrocinio patrocinio = this.ctrlPatrInst.ObtenerPatrocinioPorId(select.getIdPatrocinio());
+			String infoPatrocinio = "El asistnete esta usando un patrocionio con nivel " + patrocinio.getNivel().toString() 
+					+ " de la institucion " + patrocinio.getNombreInstitucion();
+			
+			sb.append(infoPatrocinio);
 		}
 		
-	}
-	
-	
+		areaInfoReg.setText(sb.toString());	
+	}	
 }
