@@ -6,13 +6,23 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Map;
+
+import datatypes.DTUsuario;
+import logica.Factory;
+import persistencia.CargadorDatosPrueba;
+import logica.ControladorUsuario;
 
 /**
  * Servlet implementation class UsuariosServlet
  */
-@WebServlet("/UsuariosServlet")
+@WebServlet("/usuarios")
 public class UsuariosServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+	private Factory factory = Factory.getInstance();
+	ControladorUsuario cu = factory.getControladorUsuario();
+
+	
        
     /**
      * @see HttpServlet#HttpServlet()
@@ -26,8 +36,11 @@ public class UsuariosServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp");
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025",true);
+		datos.cargarTareaUnoEntregaTres();
+		Map<String,DTUsuario> usuarios = cu.Listar();
+		request.setAttribute("usuarios", usuarios);
+		request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
 	}
 
 	/**
