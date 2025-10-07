@@ -33,6 +33,7 @@ public interface ControladorPatrocinioInstitucion {
 	public List<DTTipoRegistro> obtenerTiposRegistroPorEdicion(String nombreEdicion);
 
 	public DTEdicion obtenerDTEdicion(String nombreEdicion);
+
 	
 	/**
 	 * Retorna la lista completa de patrocinios en el sistema,
@@ -63,4 +64,10 @@ public interface ControladorPatrocinioInstitucion {
 	 * @throws IllegalArgumentException si la institucion no patrocina la edicion.
 	 */
 	public DTPatrocinio ObtenerPatrocinioPorInstitucionEvento(int idInstitucion, String nombreEdicion) throws IllegalArgumentException;
-}
+
+	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id);
+	}
+
+
+
+

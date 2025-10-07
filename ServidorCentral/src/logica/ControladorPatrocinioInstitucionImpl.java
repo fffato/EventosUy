@@ -102,6 +102,13 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		
 		return patrocinio;
 	}
+	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id) {
+		ManejadorPatrocinio m = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = m.getPatrociniosPorIdInstitucion(id);
+		
+		return patrocinios;
+	}
+	
 
 }
 
