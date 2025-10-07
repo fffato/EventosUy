@@ -7,10 +7,11 @@ import java.util.ArrayList;
 public class Organizador extends Usuario{
     private String descripcion;
     private String webSite;
+    private String password;
     private List<String> nombreEdiciones;
 
-    public Organizador(String nickname, String nombre, String mail, String descripcion, String webSite) {
-        super(nickname, nombre, mail);
+    public Organizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite) {
+        super(nickname, nombre, mail, password);
         this.descripcion= descripcion;
         this.webSite= webSite;
         this.nombreEdiciones= new ArrayList<>();
@@ -23,7 +24,7 @@ public class Organizador extends Usuario{
     public String getDescripcion() {
         return this.descripcion;
     }
-
+    
     public void setWebSite(String webSite) {
         this.webSite=webSite;
     }
@@ -45,10 +46,7 @@ public class Organizador extends Usuario{
     }
 
     public DTOrganizador getDT() {
-        return new DTOrganizador(
-            this.nickname, this.nombre,
-            this.mail, this.descripcion,
-            this.webSite, this.getEdiciones()
+        return new DTOrganizador(this.nickname, this.nombre,this.mail, this.password, this.descripcion, this.webSite, this.getEdiciones()
         );
     }
 
