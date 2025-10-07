@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <t:WrapperLayout>
   <jsp:attribute name="centerColumn">
@@ -61,14 +63,6 @@
   </jsp:attribute>
 
 
-
-
-
-
-
-
-
-
   <jsp:attribute name="rightColumn">
     <aside class="p-3 border rounded bg-light h-100">
 
@@ -93,56 +87,74 @@
       </div>
 
       <hr class="my-3">
+      
+       <!-- Botón para abrir el modal de alta -->
+      <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
+        Agregar nuevo tipo de Registro
+      </button>
 
       <!-- tipos de registro -->
       <h6 class="mb-2">Tipos de registro</h6>
-      <div class="list-group mb-3">
-        <!-- corredor 21K -->
+
+<div class="list-group mb-3">
+  <c:choose>
+    <c:when test="${empty tipos}">
+      <div class="text-body-secondary small">
+        No hay tipos de registro para esta edición.
+      </div>
+    </c:when>
+
+    <c:otherwise>
+      <c:forEach var="t" items="${tipos}" varStatus="st">
+        <!-- Link que abre/cierra el collapse -->
         <a class="list-group-item list-group-item-action"
            data-bs-toggle="collapse"
-           href="#tr-general"
-           role="button"
-           aria-expanded="false"
-           aria-controls="tr-general">
-          Corredor 21K
+           href="#tr-${st.index}"
+           aria-expanded="false">
+          ${t.nombre}
         </a>
-        <div class="collapse mt-2" id="tr-general">
+
+        <!-- Panel colapsable con detalles -->
+        <div class="collapse mt-2" id="tr-${st.index}">
           <div class="card shadow-sm">
             <div class="card-body">
-              <h4 class="card-title mb-1">Corredor 21K</h4>
+              <h4 class="card-title mb-1">${t.nombre}</h4>
               <h6 class="card-subtitle text-body-secondary mb-3">
-                Inscripción a la media maratón
+                ${t.descripcion}
               </h6>
 
               <div class="row g-3">
                 <div class="col-sm-6">
                   <span class="fw-semibold">Costo</span>
-                  <span> $500</span>
+                  <span>
+                    $<fmt:formatNumber value="${t.costo}" type="number"/>
+                  </span>
                 </div>
                 <div class="col-sm-6">
                   <span class="fw-semibold">Cupo:</span>
-                  <span>500</span>
+                  <span>${t.cupo}</span>
                 </div>
-              </div>
-
-              <div class="mt-3">
-                <img src="${pageContext.request.contextPath}/htmlhardcode/img/tr_general.jpg"
-                     class="d-block w-100 rounded" alt="General">
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </c:forEach>
+    </c:otherwise>
+  </c:choose>
+</div>
 
       <!-- patrocinios -->
       <h6 class="mb-2">Patrocinios</h6>
       <!-- logica para obtener patrocinios -->
 
     </aside>
-  </jsp:attribute>
 
-  <jsp:attribute name="modals">
-    <!-- modales -->
-  </jsp:attribute>
-</t:WrapperLayout>
+ </jsp:attribute><jsp:attribute name="modals">
+  <jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
+    <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones/${sigla}/tipos" />
+    <jsp:param name="sigla"      value="${sigla}" />
+    <jsp:param name="nombre"     value="${nombre}" />
+  </jsp:include>
+</jsp:attribute><jsp:body/></t:WrapperLayout>
+
 
