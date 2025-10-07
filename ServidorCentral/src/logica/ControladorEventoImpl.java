@@ -277,4 +277,19 @@ public class ControladorEventoImpl implements ControladorEvento {
 		
 	}
 	
+	@Override
+	public String obtenerNombreEventoDeEdicion(String nombreEdicion) {
+	    if (nombreEdicion == null || nombreEdicion.isBlank()) return null;
+
+	    ManejadorEvento me = ManejadorEvento.getInstance();
+
+	    for (String nombreEvento : me.Get().keySet()) {
+
+	        Set<String> ediciones = me.GetEdicionesDeEvento(nombreEvento);
+	        if (ediciones != null && ediciones.contains(nombreEdicion)) {
+	            return nombreEvento; 
+	        }
+	    }
+	    return null; // no se encontró ningún evento que tenga esa edición
+	}
 }
