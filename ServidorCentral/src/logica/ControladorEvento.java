@@ -82,5 +82,7 @@ public interface ControladorEvento {
 	 * @return Lista de categorias en el sistema.
 	 */
 	public List<String> GetCategorias();
+	
+	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
 }
