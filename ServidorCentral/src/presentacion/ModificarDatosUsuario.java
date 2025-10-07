@@ -32,13 +32,16 @@ public class ModificarDatosUsuario extends JInternalFrame {
     private JPanel panelContenedor;
     private CardLayout cardLayout;
     private String panelActual = "Vacio";
+    private JCheckBox chkCambiarPassA, chkCambiarPassO;
+    private JPasswordField txtPassA, txtPassConfA, txtPassO, txtPassConfO;
+    private JPanel filaPassA1, filaPassA2, filaPassO1, filaPassO2;
 
     // Lista con todos los usuarios (para filtrar)
     private List<String> todosLosUsuarios;
 
     public ModificarDatosUsuario(ControladorUsuario ICU) {
         super("Modificar datos de Usuario", true, true, true, true);
-        setSize(500, 300);
+        setSize(700, 600);
         getContentPane().setLayout(new BorderLayout());
         controlador = ICU;
 
@@ -105,6 +108,39 @@ public class ModificarDatosUsuario extends JInternalFrame {
         panelAsistente.add(new JLabel("Fecha de Nacimiento:"));
         txtFechaNac = new JTextField();
         panelAsistente.add(txtFechaNac);
+     // ===== Cambiar contraseña (ASISTENTE) =====
+        chkCambiarPassA = new JCheckBox("Cambiar contraseña");
+        panelAsistente.add(chkCambiarPassA);
+        panelAsistente.add(new JLabel()); // celda vacía para cuadrar grid
+
+        filaPassA1 = new JPanel(new GridLayout(1, 2, 10, 10));
+        filaPassA1.add(new JLabel("Nueva contraseña:"));
+        txtPassA = new JPasswordField();
+        filaPassA1.add(txtPassA);
+
+        filaPassA2 = new JPanel(new GridLayout(1, 2, 10, 10));
+        filaPassA2.add(new JLabel("Confirmar contraseña:"));
+        txtPassConfA = new JPasswordField();
+        filaPassA2.add(txtPassConfA);
+
+        // Por defecto oculto
+        filaPassA1.setVisible(false);
+        filaPassA2.setVisible(false);
+
+        // Insertar filas en el grid
+        panelAsistente.add(filaPassA1);
+        panelAsistente.add(new JLabel()); // relleno
+        panelAsistente.add(filaPassA2);
+        panelAsistente.add(new JLabel()); // relleno
+
+        // Toggle visibilidad
+        chkCambiarPassA.addActionListener(e -> {
+            boolean on = chkCambiarPassA.isSelected();
+            filaPassA1.setVisible(on);
+            filaPassA2.setVisible(on);
+            panelAsistente.revalidate();
+            panelAsistente.repaint();
+        });
 
         botonAceptar = new JButton("Aceptar");
         botonCancelar = new JButton("Cancelar");
@@ -140,6 +176,36 @@ public class ModificarDatosUsuario extends JInternalFrame {
         panelOrganizador.add(new JLabel("Sitio Web:"));
         txtLink = new JTextField();
         panelOrganizador.add(txtLink);
+     // ===== Cambiar contraseña (ORGANIZADOR) =====
+        chkCambiarPassO = new JCheckBox("Cambiar contraseña");
+        panelOrganizador.add(chkCambiarPassO);
+        panelOrganizador.add(new JLabel()); // relleno
+
+        filaPassO1 = new JPanel(new GridLayout(1, 2, 10, 10));
+        filaPassO1.add(new JLabel("Nueva contraseña:"));
+        txtPassO = new JPasswordField();
+        filaPassO1.add(txtPassO);
+
+        filaPassO2 = new JPanel(new GridLayout(1, 2, 10, 10));
+        filaPassO2.add(new JLabel("Confirmar contraseña:"));
+        txtPassConfO = new JPasswordField();
+        filaPassO2.add(txtPassConfO);
+
+        filaPassO1.setVisible(false);
+        filaPassO2.setVisible(false);
+
+        panelOrganizador.add(filaPassO1);
+        panelOrganizador.add(new JLabel()); // relleno
+        panelOrganizador.add(filaPassO2);
+        panelOrganizador.add(new JLabel()); // relleno
+
+        chkCambiarPassO.addActionListener(e -> {
+            boolean on = chkCambiarPassO.isSelected();
+            filaPassO1.setVisible(on);
+            filaPassO2.setVisible(on);
+            panelOrganizador.revalidate();
+            panelOrganizador.repaint();
+        });
 
         JButton btnAceptarO = new JButton("Aceptar");
         JButton btnCancelarO = new JButton("Cancelar");
@@ -173,13 +239,31 @@ public class ModificarDatosUsuario extends JInternalFrame {
                 }
                 try {
                     LocalDate fecha = LocalDate.parse(txtFechaNac.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                    controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(), txtApellido.getText(), fecha);
-
+                    String nuevaPass = null;
+                    if (chkCambiarPassA.isSelected()) {
+                        String p1 = new String(txtPassA.getPassword());
+                        String p2 = new String(txtPassConfA.getPassword());
+                        if (p1.isEmpty() || p2.isEmpty()) {
+                            JOptionPane.showMessageDialog(this, "Debe ingresar y confirmar la nueva contraseña.", "Error", JOptionPane.ERROR_MESSAGE);
+                            return;
+                        }
+                        if (!p1.equals(p2)) {
+                            JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.", "Error", JOptionPane.ERROR_MESSAGE);
+                            return;
+                        }
+                        if (p1.length() < 6) {
+                            JOptionPane.showMessageDialog(this, "La contraseña debe tener al menos 6 caracteres.", "Error", JOptionPane.ERROR_MESSAGE);
+                            return;
+                        }
+                        nuevaPass = p1;
+                    }
+                    controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(), nuevaPass, txtApellido.getText(), fecha);
                     JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
                     dispose();
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "La fecha ingresada debe estar en formato dd/MM/yyyy, y ser una fecha real.", "Error en fecha", JOptionPane.ERROR_MESSAGE);
                 }
+                
             }
         });
 
@@ -196,7 +280,26 @@ public class ModificarDatosUsuario extends JInternalFrame {
                     );
                     return;
                 }
-                controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), txtDescripcion.getText(), txtLink.getText());
+                String nuevaPass = null;
+                if (chkCambiarPassO.isSelected()) {
+                    String p1 = new String(txtPassO.getPassword());
+                    String p2 = new String(txtPassConfO.getPassword());
+                    if (p1.isEmpty() || p2.isEmpty()) {
+                        JOptionPane.showMessageDialog(this, "Debe ingresar y confirmar la nueva contraseña.", "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if (!p1.equals(p2)) {
+                        JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.", "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    if (p1.length() < 6) {
+                        JOptionPane.showMessageDialog(this, "La contraseña debe tener al menos 6 caracteres.", "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                    nuevaPass = p1;
+                }
+
+                controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), nuevaPass, txtDescripcion.getText(), txtLink.getText());
                 JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
                 dispose();
             }
