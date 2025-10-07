@@ -109,4 +109,7 @@ public interface ControladorEvento {
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
 
+	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
+
+
 }
