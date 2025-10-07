@@ -5,11 +5,13 @@ public abstract class Usuario {
 		protected String nickname;
 		protected String nombre;
 		protected String mail;
+		protected String password;
 
-		public Usuario(String nickname, String nombre, String mail) {
+		public Usuario(String nickname, String nombre, String mail, String password) {
 			this.nickname= nickname;
 			this.nombre= nombre;
 			this.mail= mail;
+			this.password=password;
 		}
 		
 		public String getNickname(){
@@ -36,9 +38,16 @@ public abstract class Usuario {
 		public void setMail(String mail) {
 			this.mail=mail;
 		}
+		public void setPassword( String password) {
+			this.password= password;
+		}
+		
+		public String getPassword() {
+			return password;
+		}
 		
 		public DTUsuario getDT() {
-			return new DTUsuario(nickname, nombre, mail);
+			return new DTUsuario(nickname, nombre, mail, password);
 		}
 	}
 
