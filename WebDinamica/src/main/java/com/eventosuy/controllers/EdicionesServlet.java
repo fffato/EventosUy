@@ -46,10 +46,8 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-<<<<<<< HEAD
-
-		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		//datos.cargarTareaUnoEntregaTres();
+		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		datos.cargarTareaUnoEntregaTres();
 		
 		String nomEdicion = request.getParameter("ed"); 
 		nomEdicion = "Web Summit 2026"; //prueba
@@ -186,6 +184,7 @@ public class EdicionesServlet extends HttpServlet {
 	    }
 
 	    }
+
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
