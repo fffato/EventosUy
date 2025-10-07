@@ -111,5 +111,4 @@ public interface ControladorEvento {
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
-
 }
