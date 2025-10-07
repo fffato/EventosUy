@@ -134,6 +134,7 @@ public class CargadorDatosPrueba {
 				asistente.get("Nickname"), 
 				asistente.get("Nombre"), 
 				asistente.get("Correo"), 
+				"contr",
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
 				this.nombreInstitucionPorRef(nombreInstitucion)
@@ -154,6 +155,7 @@ public class CargadorDatosPrueba {
 				organizador.get("Nickname"),
 				organizador.get("Nombre"),
 				organizador.get("Correo"), 
+				"contr",
 				atribsParticulares.get("Descripcion"), 
 				atribsParticulares.get("SitioWeb")
 			);
