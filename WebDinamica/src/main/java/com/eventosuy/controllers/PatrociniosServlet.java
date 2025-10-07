@@ -29,7 +29,7 @@ public class PatrociniosServlet extends HttpServlet {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		Factory factory = Factory.getInstance();
-		CargadorDatosPrueba cargador = new CargadorDatosPrueba("2025",true);
+		CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025",true);
 		cargador.cargarTareaUnoEntregaTres();
 		ControladorEvento cont = factory.getControladorEventoImpl();
 		List<String> categorias = cont.GetCategorias();
