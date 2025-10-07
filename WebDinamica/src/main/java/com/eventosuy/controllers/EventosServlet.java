@@ -10,7 +10,7 @@ import java.io.IOException;
 /**
  * Servlet implementation class EventosServlet
  */
-@WebServlet("/EventosServlet")
+@WebServlet("/eventos")
 public class EventosServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
