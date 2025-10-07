@@ -83,6 +83,27 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		return me.Obtener(nombreEdicion);
 	}
 
+	@Override
+	public List<DTPatrocinio> ObtenerPatrocinios() {
+		return ManejadorPatrocinio.getInstance().getPatrocinios();
+	}
+
+	@Override
+	public DTPatrocinio ObtenerPatrocinioPorId(int idPatrocinio) {
+		return ManejadorPatrocinio.getInstance().getPatrocinioPorId(idPatrocinio);
+	}
+
+	@Override
+	public DTPatrocinio ObtenerPatrocinioPorInstitucionEvento(int idInstitucion, String nombreEdicion)
+			throws IllegalArgumentException {
+		DTPatrocinio patrocinio = ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion);
+		
+		if (patrocinio == null)
+			throw new IllegalArgumentException("La institucion " + idInstitucion + "no patrocina la edicion " + nombreEdicion);
+		
+		return patrocinio;
+	}
+
 }
 
 
