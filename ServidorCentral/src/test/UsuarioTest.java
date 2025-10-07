@@ -10,14 +10,14 @@ class UsuarioTest {
 	
 
     static class UsuarioEjemplo extends Usuario {
-        public UsuarioEjemplo(String nickname, String nombre, String mail) {
-            super(nickname, nombre, mail);
+        public UsuarioEjemplo(String nickname, String nombre, String mail, String password) {
+            super(nickname, nombre, mail, password);
         }
     }
     @Test
 	 void TestConstructorSettersyDestructor() {
   
-     Usuario usuario1 = new UsuarioEjemplo("usuario1", "Lucia", "lucia@mail.com");
+     Usuario usuario1 = new UsuarioEjemplo("usuario1", "Lucia", "lucia@mail.com","contr");
     
      // getters y constructor
      
