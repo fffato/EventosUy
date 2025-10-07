@@ -83,6 +83,7 @@ public interface ControladorEvento {
 	 */
 	public List<String> GetCategorias();
 	
+<<<<<<< HEAD
 	/**
 	 * Registra a un asistente en una edición de evento patrocinado, validando previamente la disponibilidad de cupos
 	 * para el tipo de registro y evitando registros duplicados del mismo asistente en la misma edición.
