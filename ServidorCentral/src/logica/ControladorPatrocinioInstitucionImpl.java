@@ -124,6 +124,11 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	    throw new IllegalArgumentException("No existe un patrocinio con código " + code);
 	}
 
+	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id) {
+		ManejadorPatrocinio m = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = m.getPatrociniosPorIdInstitucion(id);
+		
+		return patrocinios;
+	}
+	
 }
-
-

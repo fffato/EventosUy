@@ -1,6 +1,5 @@
 package datatypes;
 
-import datatypes.NivelPatrocinio;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 
