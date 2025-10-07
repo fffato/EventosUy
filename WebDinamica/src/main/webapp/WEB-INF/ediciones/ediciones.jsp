@@ -5,36 +5,38 @@
   <jsp:attribute name="centerColumn">
     <div class="py-4">
       <div class="row g-4 align-items-start">
-        <!-- Imagen -->
+        <!-- Imagen, falta esto -->
         <div class="col-md-4">
           <img src="${pageContext.request.contextPath}/img/IMG-EDEV03.jpeg"
                class="card-img-top img-thumbnail" alt="Imagen de la edición">
         </div>
 
-        <!-- Texto y datos -->
+        <!-- Texto y datos funcionan menos fecha alta-->
         <div class="col-md-8">
-          <h2 class="mb-3">Maratón de Montevideo 2024</h2>
+          <h2 class="mb-3">${nombre}</h2>
 
           <dl class="row mb-0">
             <dt class="col-sm-3">Ciudad</dt>
-            <dd class="col-sm-9">Montevideo</dd>
+            <dd class="col-sm-9">${ciudad}</dd>
 
             <dt class="col-sm-3">País</dt>
-            <dd class="col-sm-9">Uruguay</dd>
+            <dd class="col-sm-9">${pais}</dd>
 
             <dt class="col-sm-3">Sigla</dt>
-            <dd class="col-sm-9">MARATON24</dd>
+            <dd class="col-sm-9">${sigla}</dd>
 
             <dt class="col-sm-3">Fecha inicio</dt>
-            <dd class="col-sm-9">14/09/2024</dd>
+            <dd class="col-sm-9">${inicio}</dd>
 
             <dt class="col-sm-3">Fecha fin</dt>
-            <dd class="col-sm-9">14/09/2024</dd>
+            <dd class="col-sm-9">${fin}</dd>
 
+<!-- Resolver fecha alta -->
             <dt class="col-sm-3">Fecha alta</dt>
             <dd class="col-sm-9">21/04/2024</dd>
           </dl>
 
+<!-- Resolver  -->
           <button class="btn btn-secondary fw-semibold ms-2 mt-4"
                   type="button"
                   data-bs-toggle="collapse"
@@ -72,29 +74,29 @@
   <jsp:attribute name="rightColumn">
     <aside class="p-3 border rounded bg-light h-100">
 
-      <!-- evento -->
+      <!-- evento funciona -->
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
           <img src="${pageContext.request.contextPath}/img/IMG-EDEV04.jpeg"
                alt="Evento" class="rounded me-2" width="48" height="48">
-          <div>Maratón de Montevideo</div>
+          <div>${evento}</div>
         </div>
       </div>
 
-      <!-- organizador -->
+      <!-- organizador funciona -->
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
           <img src="${pageContext.request.contextPath}/img/IMG-US04.jpeg"
                alt="Organizador" class="rounded me-2" width="48" height="48">
-          <div>US04</div>
+          <div>${organizador}</div>
         </div>
       </div>
 
       <hr class="my-3">
 
-      <!-- tipos de registro -->
+      <!-- tipos de registro  -->
       <h6 class="mb-2">Tipos de registro</h6>
       <div class="list-group mb-3">
         <!-- corredor 21K -->
