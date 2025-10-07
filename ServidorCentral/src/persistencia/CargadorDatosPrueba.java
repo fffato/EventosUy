@@ -17,7 +17,9 @@ import java.util.Map;
 import java.util.Set;
 
 import datatypes.DTInstitucion;
+import datatypes.DTPatrocinio;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 import datatypes.NivelPatrocinio;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.CostoExcedidoException;
@@ -134,7 +136,7 @@ public class CargadorDatosPrueba {
 				asistente.get("Nickname"), 
 				asistente.get("Nombre"), 
 				asistente.get("Correo"), 
-				"contr",
+				asistente.get("Contraseña"),
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
 				this.nombreInstitucionPorRef(nombreInstitucion)
@@ -155,7 +157,7 @@ public class CargadorDatosPrueba {
 				organizador.get("Nickname"),
 				organizador.get("Nombre"),
 				organizador.get("Correo"), 
-				"contr",
+                organizador.get("Contraseña"),
 				atribsParticulares.get("Descripcion"), 
 				atribsParticulares.get("SitioWeb")
 			);
@@ -219,6 +221,12 @@ public class CargadorDatosPrueba {
 					this.string2LocalDateTime(edicion.get("FechaFin")),
 					this.string2LocalDateTime(edicion.get("FechaAlta"))
 				);
+
+                // El estado por defecto es Ingresada
+                if (edicion.get("Estado") == "Aceptada") 
+                    contrEvento.ActualizarEstadoEdicion(edicion.get("Nombre"), EstadoEdicion.ACEPTADA);
+                else if (edicion.get("Estado") == "Rechazada")
+                    contrEvento.ActualizarEstadoEdicion(edicion.get("Nombre"), EstadoEdicion.RECHAZADA);
 			} catch (NombreEdicionYaExiste e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
@@ -255,7 +263,7 @@ public class CargadorDatosPrueba {
 						this.string2NivelPatrocinio(patrocinio.get("Nivel")),
 						new BigDecimal(patrocinio.get("Aporte")),
 						this.idTipoRegistroPorRef(patrocinio.get("TipoRegistro")), 
-						this.string2LocalDate(patrocinio.get("fechaPatrocinio"), "-", "yyyy/mm/dd"), 
+						this.string2LocalDate(patrocinio.get("fechaPatrocinio"), "/", "dd/mm/yyyy"), 
 						Integer.parseInt(patrocinio.get("cantidadRegistros")), 
 						patrocinio.get("codigoPatrocinio"), 
 						this.nombreInstitucionPorRef(patrocinio.get("Institucion")));
@@ -272,14 +280,24 @@ public class CargadorDatosPrueba {
 		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> registro : this.REGISTROS.values())
 			try {
-				contrEvento.AltaRegistroAEvento(
-					this.nicknameUsuarioPorRef(
-						registro.get("Usuario")), 
-					this.nombreEdicionPorRef(registro.get("EdicionEvento")), 
-					this.idTipoRegistroPorRef(registro.get("TipoRegistro")), 
-					this.string2LocalDateTime(registro.get("FechaRegistro")), 
-					new BigDecimal(registro.get("Costo"))
-				);
+				if (registro.get("Patrocinio") == "")
+					contrEvento.AltaRegistroAEvento(
+						this.nicknameUsuarioPorRef(registro.get("Usuario")), 
+						this.nombreEdicionPorRef(registro.get("EdicionEvento")), 
+						this.idTipoRegistroPorRef(registro.get("TipoRegistro")), 
+						this.string2LocalDateTime(registro.get("FechaRegistro")), 
+						new BigDecimal(registro.get("Costo"))
+					);
+				else {
+					contrEvento.AltaRegistroAEventoPatrocinado(
+						this.nicknameUsuarioPorRef(registro.get("Usuario")), 
+						this.nombreEdicionPorRef(registro.get("EdicionEvento")), 
+						this.idTipoRegistroPorRef(registro.get("TipoRegistro")), 
+						this.string2LocalDateTime(registro.get("FechaRegistro")), 
+						new BigDecimal(registro.get("Costo")),
+						this.idPatrocinioPorRef(registro.get("Patrocinio"))
+					);
+				}
 			} catch (NoHayCuposTipoRegistroException e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
@@ -287,6 +305,17 @@ public class CargadorDatosPrueba {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
 			}
+	}
+
+	private int idPatrocinioPorRef(String refPatrocinio) {
+		Map<String, String> entradaPatrocinio = this.PATROCINIOS.get(refPatrocinio);
+		ControladorPatrocinioInstitucion contrPatrInst = Factory.getInstance().getControladorPatrocinioInstitucion();
+		DTPatrocinio patrocinio = contrPatrInst.ObtenerPatrocinioPorInstitucionEvento(
+			this.idInstitucionPorRef(entradaPatrocinio.get("Institucion")), 
+			this.nombreEdicionPorRef(entradaPatrocinio.get("EdicionEvento"))
+		);
+		
+		return patrocinio.getId();
 	}
 
 	private Set<String> nombreCategoriasFromRefList(String refs) {
@@ -393,6 +422,8 @@ public class CargadorDatosPrueba {
 	}
 	
 	private String nombreEdicionPorRef(String ref) {
+		if (!this.EDICIONES.containsKey(ref))
+			throw new IllegalArgumentException("La edicion de ref " + ref + " no existe.");
 		return this.EDICIONES.get(ref).get("Nombre");
 	}
 	
@@ -417,7 +448,6 @@ public class CargadorDatosPrueba {
 				return institucion.getNombre();
 		
 		throw new IllegalArgumentException("La institucion no esta registrada en el sistema.");
-
 	}
 	
 	private NivelPatrocinio string2NivelPatrocinio(String nivel) throws IllegalArgumentException {
