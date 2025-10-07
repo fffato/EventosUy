@@ -83,6 +83,15 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		return me.Obtener(nombreEdicion);
 	}
 
+	@Override
+	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id) {
+		ManejadorPatrocinio m = ManejadorPatrocinio.getInstance();
+		List<DTPatrocinio> patrocinios = m.getPatrociniosPorIdInstitucion(id);
+		
+		return patrocinios;
+	}
+	
+
 }
 
 
