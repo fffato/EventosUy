@@ -2,6 +2,8 @@ package persistencia;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -48,12 +50,14 @@ public class CargadorDatosPrueba {
 	private final Map<String, Map<String, String>> INSTITUCIONES;
 	private final Map<String, Map<String, String>> TIPOS_REGISTRO;
 	private final Map<String, Map<String, String>> REGISTROS;
+	private boolean callAsLibrary;
 
 
 	
-	public CargadorDatosPrueba() {
+	public CargadorDatosPrueba(String prefijo, boolean callAsLibrary) {
+		this.callAsLibrary = callAsLibrary;
 		this.factory = Factory.getInstance();
-		this.prefijoTareaUno = "../DatosPrueba/Tarea1/Entrega3/2025";
+		this.prefijoTareaUno = prefijo;
 		
 		this.CATEGORIAS = this.leerCSV(this.prefijoTareaUno + "Categorias.csv");
 		this.EVENTOS = this.leerCSV(this.prefijoTareaUno + "Eventos.csv");
@@ -293,8 +297,15 @@ public class CargadorDatosPrueba {
 	
 	private Map<String, Map<String, String>> leerCSV(String path) {
 		Map<String, Map<String, String>> archivo = new HashMap<>();
+		BufferedReader br;
 		
-		try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+		try {
+			if (this.callAsLibrary) {
+				InputStream is = CargadorDatosPrueba.class.getResourceAsStream(path);
+				br = new BufferedReader(new InputStreamReader(is));
+			} else {
+				br = new BufferedReader(new FileReader(path));
+			}
             String lineaCabezales = br.readLine();
             String[] cabezales = lineaCabezales.split(this.separador);
             
