@@ -34,7 +34,6 @@
 			<div class=" gy-3 col-3">
 				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
 			</div>
-
 			<div class="col-6 p-2">
 				<!--Contenido central aqui-->
 				<div class="container">
