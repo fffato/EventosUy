@@ -31,13 +31,13 @@ public class ManejadorUsuario {
         usuarios.put(Usuario.getNickname(),Usuario);
     }
 
-    public void crearOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite) {
-        Organizador organizador= new Organizador(nickname, nombre, mail, descripcion, webSite);
+    public void crearOrganizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite) {
+        Organizador organizador= new Organizador(nickname, nombre, mail, password, descripcion, webSite);
         agregarUsuario(organizador);
     }
 
-    public void crearAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNac, int idInstitucion) {
-        Asistente asistente= new Asistente(nickname, nombre, mail, apellido, fechaNac, idInstitucion);
+    public void crearAsistente(String nickname, String nombre, String mail, String password, String apellido, LocalDate fechaNac, int idInstitucion) {
+        Asistente asistente= new Asistente(nickname, nombre, mail, password, apellido, fechaNac, idInstitucion);
         agregarUsuario(asistente);
     }
 
@@ -88,7 +88,7 @@ public class ManejadorUsuario {
         usuarios.clear(); 
     }
 
-    public void modificarDatosAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
+    public void modificarDatosAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento) {
         Usuario u= usuarios.get(nickname);
         if (u!= null && u instanceof Asistente) {
             Asistente o= (Asistente) u;
@@ -96,10 +96,11 @@ public class ManejadorUsuario {
             o.setNombre(nombre);
             o.setApellido(apellido);
             o.setFechaNac(fechaNacimiento);
+            o.setPassword(password);
         }
     }
 
-    public void modificarDatosOrganizador(String nickname, String nombre, String descripcion, String webSite) {
+    public void modificarDatosOrganizador(String nickname, String nombre, String password, String descripcion, String webSite) {
         Usuario u= usuarios.get(nickname);
         if (u!= null && u instanceof Organizador) {
             Organizador o= (Organizador) u;
@@ -107,6 +108,7 @@ public class ManejadorUsuario {
             o.setNombre(nombre);
             o.setDescripcion(descripcion);
             o.setWebSite(webSite);
+            o.setPassword(password);
         }
     }
 
