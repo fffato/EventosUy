@@ -38,14 +38,14 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return manejador.getIdUsuarios();	
 		}
 	
-	public void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
+	public void ModificarAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento) {
 		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosAsistente(nickname, nombre, apellido, fechaNacimiento);
+		manejador.modificarDatosAsistente(nickname, nombre, password, apellido, fechaNacimiento);
 	}
 	
-	public void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite) {
+	public void ModificarOrganizador(String nickname, String nombre, String password, String descripcion, String webSite) {
 		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosOrganizador(nickname, nombre, descripcion, webSite);
+		manejador.modificarDatosOrganizador(nickname, nombre, password, descripcion, webSite);
 	}
 	
 	
@@ -56,7 +56,7 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 	
 	}	
 	
-	public void AltaDeAsistente(String nickname, String nombre, String mail, String apellido,
+	public void AltaDeAsistente(String nickname, String nombre, String mail, String password, String apellido,
             LocalDate fechaNacimiento, String idInstitucion) 
         throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 
@@ -81,10 +81,10 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
         }
 
         // Crear asistente, pasando idInst = -1 si no se seleccionó institución
-        manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idInst);
+        manejador.crearAsistente(nickname, nombre, mail, password, apellido, fechaNacimiento, idInst);
     }
 	
-	public void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion{
+	public void AltaDeOrganizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion{
 		manejador= ManejadorUsuario.getInstance();
 		if (manejador.existe(nickname)) {
 			throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
@@ -92,7 +92,7 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		if (manejador.existeMail(mail)) {
 			throw new MailExistenteExcepcion("El mail del usuario ya esta en uso.");
 		}
-		manejador.crearOrganizador(nickname, nombre, mail, descripcion, webSite);
+		manejador.crearOrganizador(nickname, nombre, mail, password, descripcion, webSite);
 	}
 	
 	public List<DTRegistro> getRegistrosAsistente(String nickname) {
