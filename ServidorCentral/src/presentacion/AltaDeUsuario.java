@@ -9,6 +9,7 @@ import excepciones.UsuarioExistenteExcepcion;
 import logica.ControladorUsuario;
 
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.awt.GridBagLayout;
 import java.awt.event.ActionEvent;
+
 
 public class AltaDeUsuario extends JInternalFrame {
 	private ControladorUsuario controlador;
@@ -40,9 +42,12 @@ public class AltaDeUsuario extends JInternalFrame {
 	private Integer institucion;
 	private JLabel labelInstitucion;
 	private LocalDate fechaNac;
+	private JPasswordField txtPassword;
+	private JPasswordField txtConfirmPassword;
+	
     public AltaDeUsuario(ControladorUsuario ICU) {
         super("Alta de Usuario", true, true, true);
-        setSize(500, 400);
+        setSize(600, 500);
         setLayout(new BorderLayout());
         setVisible(true);
         controlador= ICU;	
@@ -77,6 +82,20 @@ public class AltaDeUsuario extends JInternalFrame {
         gbc.gridx = 1;
         text3 = new JTextField(15);
         panel.add(text3, gbc);
+        
+     // Contraseña
+        gbc.gridx = 0; gbc.gridy++;
+        panel.add(new JLabel("Contraseña:"), gbc);
+        gbc.gridx = 1;
+        txtPassword = new JPasswordField(15);
+        panel.add(txtPassword, gbc);
+
+        // Confirmar contraseña
+        gbc.gridx = 0; gbc.gridy++;
+        panel.add(new JLabel("Confirmar contraseña:"), gbc);
+        gbc.gridx = 1;
+        txtConfirmPassword = new JPasswordField(15);
+        panel.add(txtConfirmPassword, gbc);
        
 
         
@@ -197,6 +216,21 @@ public class AltaDeUsuario extends JInternalFrame {
     		    JOptionPane.showMessageDialog(this, "El mail ingresado no tiene un formato valido", "Error", JOptionPane.ERROR_MESSAGE);
     		    return;
     		}
+    		String password = new String(txtPassword.getPassword());
+    		String confirmPassword = new String(txtConfirmPassword.getPassword());
+
+    		if (password.isEmpty() || confirmPassword.isEmpty()) {
+    		    JOptionPane.showMessageDialog(this, "Debe ingresar y confirmar la contraseña.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    return;
+    		}
+    		if (!password.equals(confirmPassword)) {
+    		    JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    return;
+    		}
+    		if (password.length() < 6) {
+    		    JOptionPane.showMessageDialog(this, "La contraseña debe tener al menos 6 caracteres.", "Error", JOptionPane.ERROR_MESSAGE);
+    		    return;
+    		}
 
     		if(botonAsistente.isSelected()) {
     		    String apellido= txtApellido.getText();
@@ -224,11 +258,11 @@ public class AltaDeUsuario extends JInternalFrame {
     		                return;
     		            }
     		            // ahora guardamos el nombre de la institución
-    		            controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, nombreInstitucion);
+    		            controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, nombreInstitucion);
     		        }
     		    } else {
     		        // si no pertenece a institución, mandamos null o string vacío
-    		        controlador.AltaDeAsistente(nickname, nombre, mail, apellido, fechaNac, null);
+    		        controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, null);
     		    
     		}
     		}
@@ -241,7 +275,7 @@ public class AltaDeUsuario extends JInternalFrame {
     				return;
     			}
     			
-    			controlador.AltaDeOrganizador(nickname, nombre, mail, descripcion, web);
+    			controlador.AltaDeOrganizador(nickname, nombre, mail, password, descripcion, web);
     			
     		}
     		else { JOptionPane.showMessageDialog(this, "Debe seleccionar un tipo de usuario.", "Error",JOptionPane.ERROR_MESSAGE);
