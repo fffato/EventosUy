@@ -1,6 +1,8 @@
-<%@ tag language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"
-	Description="Envoltorio general para toda la pagina"%>
+<%@ tag language="java" pageEncoding="UTF-8" body-content="scriptless"%>
+<%@ attribute name="rightColumn" fragment="true" required="false" %>
+<%@ attribute name="modals" fragment="true" required="false" %>
+<%@ attribute name="centerColumn" fragment="true" required="false" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +24,7 @@
 	<div class="container">
 		<div class="row">
 			<div class=" gy-3 col-3">
-				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
+				 <jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" /> 
 				<br>
 
 				<!-- TODO: HACER QUE ESTO FUNCIONE O BORRARLO -->
@@ -40,7 +42,7 @@
 
 			<!--Contenido central aqui-->
 			<div class="col-6 p-2">
-				<jsp:doBody />
+				<jsp:invoke fragment="centerColumn" />
 			</div>
 
 			<!--CONTENIDO DE LA COLUMNA DERECHA VA ACÁ-->
