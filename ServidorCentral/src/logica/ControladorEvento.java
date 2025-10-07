@@ -108,11 +108,10 @@ public interface ControladorEvento {
 			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
-
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
 	public BigDecimal obtenerCostoTipoRegistro(int id);
 	
 	public DTEdicion obtenerDTEdicion(String nombreEdicion);
-
+	
 }
