@@ -141,7 +141,7 @@ public class ControladorEventoImplTest {
 
     private void inicializarTestsAltaDeEdicion() {
         manejadorEvento.Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
-        manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "Desc", "website.com");
+        manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "contrasena", "Desc", "website.com");
     }
 
     @Test
@@ -292,7 +292,7 @@ public class ControladorEventoImplTest {
         String edicion = "Edicion2025";
         String asistente = "nico123";
         
-        manejadorUsuario.crearOrganizador("asistente", "Asistente", "asis@tente.com", "desc", "web.com");
+        manejadorUsuario.crearOrganizador("asistente", "Asistente", "asis@tente.com","contr", "desc", "web.com");
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
@@ -313,7 +313,7 @@ public class ControladorEventoImplTest {
         
         manejadorUsuario.crearAsistente(
         	asistente, asistente, 
-        	"nico@mail.com", "Dominguez", 
+        	"nico@mail.com", "contr", "Dominguez", 
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro, LocalDateTime.now(), new BigDecimal("467.5"));
@@ -329,7 +329,7 @@ public class ControladorEventoImplTest {
         String asistente2 = "sol12";
         
         manejadorUsuario.crearOrganizador(
-        	"asistente", "Asistente", 
+        	"asistente", "Asistente", "contr",
         	"asis@tente.com", "desc", 
         	"web.com"
         );
@@ -353,12 +353,12 @@ public class ControladorEventoImplTest {
         
         manejadorUsuario.crearAsistente(
         	asistente1, asistente1, 
-        	"nico@mail.com", "Dominguez", 
+        	"nico@mail.com", "contr", "Dominguez", 
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
         
         manejadorUsuario.crearAsistente(
             asistente2, asistente2, 
-        	"sol@mail.com", "Fernandez", 
+        	"sol@mail.com", "contr","Fernandez", 
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // Saturar cupo
@@ -375,7 +375,7 @@ public class ControladorEventoImplTest {
         
         manejadorUsuario.crearOrganizador(
         	"asistente", "Asistente", 
-        	"asis@tente.com", "desc", 
+        	"asis@tente.com",  "contr", "desc", 
         	"web.com"
         );
 
@@ -398,7 +398,7 @@ public class ControladorEventoImplTest {
         
         manejadorUsuario.crearAsistente(
         	asistente1, asistente1, 
-        	"nico@mail.com", "Dominguez", 
+        	"nico@mail.com", "contr", "Dominguez", 
         	LocalDate.of(2004, Month.DECEMBER, 12), -1);
 
         // primera vez funciona
@@ -413,7 +413,7 @@ public class ControladorEventoImplTest {
     void testGetDatosRegistroAEdicionDeEvento() {
         manejadorUsuario.crearOrganizador(
             	"asistente", "Asistente", 
-            	"asis@tente.com", "desc", 
+            	"asis@tente.com", "contr", "desc", 
             	"web.com"
             );
 
@@ -421,7 +421,7 @@ public class ControladorEventoImplTest {
 	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"));
 	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now());
 	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
-	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "Pérez", LocalDate.now(), 1);
+	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "contr", "Pérez", LocalDate.now(), 1);
 
 	    // Act
 	    DTDatosRegistroAEdicionDeEvento datos = controladorEvento.GetDatosRegistroAEdicionDeEvento();
@@ -436,7 +436,7 @@ public class ControladorEventoImplTest {
     @Test
     void testConsultaRegistroAEvento() {
         ManejadorUsuario.getInstance().crearAsistente(
-            "pepe", "Pepe", "pepe@mail.com", "Pérez",
+            "pepe", "Pepe", "pepe@mail.com","contr", "Pérez",
             LocalDate.of(2000, 1, 1), 1
         );
 
