@@ -60,10 +60,19 @@
     </div>
   </jsp:attribute>
 
+
+
+
+
+
+
+
+
+
   <jsp:attribute name="rightColumn">
     <aside class="p-3 border rounded bg-light h-100">
 
-      <!-- Evento -->
+      <!-- evento -->
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
@@ -73,7 +82,7 @@
         </div>
       </div>
 
-      <!-- Organizador -->
+      <!-- organizador -->
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
@@ -85,10 +94,10 @@
 
       <hr class="my-3">
 
-      <!-- Tipos de registro -->
+      <!-- tipos de registro -->
       <h6 class="mb-2">Tipos de registro</h6>
       <div class="list-group mb-3">
-        <!-- Corredor 21K -->
+        <!-- corredor 21K -->
         <a class="list-group-item list-group-item-action"
            data-bs-toggle="collapse"
            href="#tr-general"
@@ -125,15 +134,15 @@
         </div>
       </div>
 
-      <!-- Patrocinios (placeholder) -->
+      <!-- patrocinios -->
       <h6 class="mb-2">Patrocinios</h6>
-      <!-- Aquí después agregan cards/lista -->
+      <!-- logica para obtener patrocinios -->
 
     </aside>
   </jsp:attribute>
 
   <jsp:attribute name="modals">
-    <!-- Agregar modales aquí si los necesitan -->
+    <!-- modales -->
   </jsp:attribute>
 </t:WrapperLayout>
 
