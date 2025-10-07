@@ -49,7 +49,7 @@ public class Principal{
 
 	public static void main(String[] args) {
 		Principal miventana = new Principal();
-		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba();
+		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba("../DatosPrueba/Tarea1/Entrega3/2025", false);
 		datosPrueba.cargarTareaUnoEntregaTres();
 	}
 
