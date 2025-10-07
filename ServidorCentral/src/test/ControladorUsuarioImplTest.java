@@ -55,10 +55,10 @@ class ControladorUsuarioImplTest {
     void testAltaAsistenteYOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
 
-        controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com", "contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
 
-        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
+        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com","contr", "Descripcion", "www.org.com");
 
         DTUsuario u = controlador.Leer("asistente1");
         assertNotNull(u);
@@ -73,7 +73,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testAltaAsistenteSinInstitucion() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        controlador.AltaDeAsistente("asistente2", "Luis", "luis@mail.com", "Lopez",
+        controlador.AltaDeAsistente("asistente2", "Luis", "luis@mail.com","contr", "Lopez",
                 LocalDate.of(1992, 7, 20), null);
 
         DTUsuario u = controlador.Leer("asistente2");
@@ -86,11 +86,11 @@ class ControladorUsuarioImplTest {
     void testUsuarioExistenteException() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
 
-        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
 
         UsuarioExistenteExcepcion ex = assertThrows(UsuarioExistenteExcepcion.class, () ->
-                controlador.AltaDeAsistente("user1", "Pedro", "pedro@mail.com", "Gomez",
+                controlador.AltaDeAsistente("user1", "Pedro", "pedro@mail.com","contr", "Gomez",
                         LocalDate.of(1995, 3, 20), "Facultad")
         );
         assertEquals("El nombre del usuario ya esta en uso.", ex.getMessage());
@@ -100,11 +100,11 @@ class ControladorUsuarioImplTest {
     void testMailExistenteException() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
 
-        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
 
         MailExistenteExcepcion ex = assertThrows(MailExistenteExcepcion.class, () ->
-                controlador.AltaDeAsistente("user2", "Pedro", "juan@mail.com", "Gomez",
+                controlador.AltaDeAsistente("user2", "Pedro", "juan@mail.com","contr", "Gomez",
                         LocalDate.of(1995, 3, 20), "Facultad")
         );
         assertEquals("El mail del usuario ya esta en uso", ex.getMessage());
@@ -113,18 +113,18 @@ class ControladorUsuarioImplTest {
     @Test
     void testModificarAsistente() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
-        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
 
-        controlador.ModificarAsistente("user1", "Carlos", "Gomez", LocalDate.of(1985, 3, 20));
+        controlador.ModificarAsistente("user1", "Carlos","contr", "Gomez", LocalDate.of(1985, 3, 20));
         DTUsuario dt = controlador.Leer("user1");
         assertEquals("Carlos", dt.getNombre());
     }
 
     @Test
     void testModificarOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
-        controlador.ModificarOrganizador("org1", "Ana", "Nueva descripcion", "www.nuevo.com");
+        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com","contr", "Descripcion", "www.org.com");
+        controlador.ModificarOrganizador("org1", "Ana", "contr", "Nueva descripcion", "www.nuevo.com");
         DTUsuario dt = controlador.Leer("org1");
         assertEquals("Ana", dt.getNombre());
     }
@@ -132,9 +132,9 @@ class ControladorUsuarioImplTest {
     @Test
     void testListarUsuarios() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
-        controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("asistente1", "Juan","contr", "juan@mail.com", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
-        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
+        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "contr","Descripcion", "www.org.com");
 
         Map<String, DTUsuario> usuarios = controlador.Listar();
         assertEquals(2, usuarios.size());
@@ -151,9 +151,9 @@ class ControladorUsuarioImplTest {
     @Test
     void testListarIdUsuarios() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
-        controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com", "Perez",
+        controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad");
-        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "Descripcion", "www.org.com");
+        controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com","contr", "Descripcion", "www.org.com");
 
         List<String> usuarios = controlador.ListarIds();
         assertEquals(2, usuarios.size());
@@ -186,7 +186,7 @@ class ControladorUsuarioImplTest {
     @Test
     void testAltaAsistenteInstitucionInexistente() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
-                controlador.AltaDeAsistente("pedro", "Pedro", "pedro@mail.com", "P.",
+                controlador.AltaDeAsistente("pedro", "Pedro", "pedro@mail.com", "contr", "P.",
                         LocalDate.now(), "NoExiste")
         );
         assertEquals("No existe la institución: NoExiste", ex.getMessage());
