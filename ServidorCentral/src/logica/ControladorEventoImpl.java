@@ -208,8 +208,6 @@ public class ControladorEventoImpl implements ControladorEvento {
     		ManejadorUsuario.getInstance().getOrganizadores(),
     		ManejadorEvento.getInstance().Get()
     	);
-    	
-   
     }
     
     public Map<String,DTEdicion> getEdiciones(String nombre){
@@ -250,6 +248,33 @@ public class ControladorEventoImpl implements ControladorEvento {
 	@Override
 	public List<String> GetCategorias() {
 		return ManejadorCategoria.getInstance().GetNombres();
+	}
+
+	@Override
+	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
+			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
+			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
+        ManejadorTipoRegistro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
+        ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
+
+        DTTipoRegistro tipoRegistro = mjdrTipoRegistro.obtener(idTipoRegistro);
+
+        int cantRegistrosOcupados = mjdrRegistro.getCantRegistrosPorNombreEdicionYIdTipoRegistro(nombreEdicion, idTipoRegistro);
+
+        boolean cuposSaturados = tipoRegistro.getCupo() == cantRegistrosOcupados;
+        if (cuposSaturados)
+            throw new NoHayCuposTipoRegistroException("Los cupos del tipo de registro ya estan saturados.");
+
+        boolean yaEstaRegistrado = mjdrRegistro.estaRegistradoAsistenteAEdicion(nicknameAsistente, nombreEdicion);
+        if (yaEstaRegistrado)
+            throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
+        
+        mjdrRegistro.addRegistro(
+            idPatrocinio, idTipoRegistro, 
+            nicknameAsistente, nombreEdicion,
+            tipoRegistro.getCosto(), fechaRegistro
+        );
+		
 	}
 	
 }

@@ -82,5 +82,31 @@ public interface ControladorEvento {
 	 * @return Lista de categorias en el sistema.
 	 */
 	public List<String> GetCategorias();
+	
+	/**
+	 * Registra a un asistente en una edición de evento patrocinado, validando previamente la disponibilidad de cupos
+	 * para el tipo de registro y evitando registros duplicados del mismo asistente en la misma edición.
+	 *
+	 * <p>El método realiza las siguientes validaciones:
+	 * <ul>
+	 *   <li>Verifica que el tipo de registro especificado no haya alcanzado su límite de cupos.</li>
+	 *   <li>Comprueba que el asistente no esté ya registrado en la edición dada.</li>
+	 * </ul>
+	 * Si alguna de estas condiciones no se cumple, se lanzará la excepción correspondiente.</p>
+	 *
+	 * @param nicknameAsistente el nickname del asistente que se desea registrar
+	 * @param nombreEdicion el nombre de la edición del evento a la cual se registrará el asistente
+	 * @param idTipoRegistro el identificador del tipo de registro que se desea utilizar
+	 * @param fechaRegistro la fecha y hora en la que se realiza el registro
+	 * @param costo el costo asociado al registro (aunque el método utiliza el costo definido en el tipo de registro)
+	 * @param idPatrocinio el identificador del patrocinio asociado al registro
+	 *
+	 * @throws NoHayCuposTipoRegistroException si el tipo de registro no tiene cupos disponibles
+	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra registrado en la edición indicada
+	 */
+	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
+			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
+			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
+
 
 }
