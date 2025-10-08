@@ -72,29 +72,30 @@
           </div>
 
           <div class="mb-3">
-            <label for="idTipoRegistro" class="form-label">Tipo de registro</label>
-            <select class="form-select" id="idTipoRegistro" name="idTipoRegistro" <%= hayTipos ? "" : "disabled" %> required>
-              <option value="" selected disabled><%= hayTipos ? "Elige una opción" : "No hay tipos disponibles" %></option>
-              <%
-                if (hayTipos) {
-                  for (DTTipoRegistro tr : tiposList) {
-                    String optVal;
-                    try {
-                      java.lang.reflect.Method idTipo = tr.getClass().getMethod("getId");
-                      Object id = idTipo.invoke(tr);
-                      optVal = (id == null) ? tr.getNombre() : String.valueOf(id);
-                    } catch (Exception e) {
-                      optVal = tr.getNombre();
-                    }
-              %>
-                <option value="<%= optVal %>"><%= tr.getNombre() %></option>
-              <%
-                  }
-                }
-              %>
-            </select>
-            <div class="invalid-feedback">Seleccioná un tipo de registro.</div>
-          </div>
+  <label for="idTipoRegistro" class="form-label">Tipo de registro</label>
+  <select class="form-select" id="idTipoRegistro" name="idTipoRegistro" <%= hayTipos ? "" : "disabled" %> required>
+    <option value="" selected disabled><%= hayTipos ? "Elige una opción" : "No hay tipos disponibles" %></option>
+    <%
+      if (hayTipos) {
+        for (DTTipoRegistro tr : tiposList) {
+          String optVal;
+          try {
+            java.lang.reflect.Method idTipo = tr.getClass().getMethod("getId");
+            Object id = idTipo.invoke(tr);
+            optVal = (id == null) ? tr.getNombre() : String.valueOf(id);
+          } catch (Exception e) {
+            optVal = tr.getNombre();
+          }
+          String costoStr = (tr.getCosto() != null) ? tr.getCosto().toPlainString() : "";
+    %>
+      <option value="<%= optVal %>" data-costo="<%= costoStr %>"><%= tr.getNombre() %></option>
+    <%
+        }
+      }
+    %>
+  </select>
+  <div class="invalid-feedback">Seleccioná un tipo de registro.</div>
+</div>
 
           <div class="mb-3">
             <label for="nivel" class="form-label">Nivel de patrocinio</label>
@@ -131,7 +132,7 @@
           <div class="mb-3">
             <label for="entradasGratis" class="form-label">Cupos gratuitos</label>
             <input type="number" class="form-control" id="entradasGratis" name="entradasGratis" placeholder="Cupos" min="0" step="1" required>
-            <div class="invalid-feedback">Ingresá una cantidad válida.</div>
+            <div class="invalid-feedback" id="msgCuposInvalidos">Ingresá una cantidad válida.</div>
           </div>
 
           <div class="mb-3">
@@ -153,11 +154,53 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('formAltaPatrocinio');
+  const form         = document.getElementById('formAltaPatrocinio');
+  const aporteInput  = document.getElementById('aporte');
+  const gratisInput  = document.getElementById('entradasGratis');
+  const tipoSelect   = document.getElementById('idTipoRegistro');
+  const codigoInput  = document.getElementById('codigo');
+
   if (!form) return;
+
+  const clearCustom = () => { if (gratisInput) gratisInput.setCustomValidity(''); };
+  [aporteInput, gratisInput, tipoSelect].forEach(el => {
+    if (!el) return;
+    el.addEventListener('input', clearCustom);
+    el.addEventListener('change', clearCustom);
+  });
+
   form.addEventListener('submit', (ev) => {
-    const codigo = document.getElementById('codigo');
-    if (codigo) codigo.value = codigo.value.trim();
+    if (codigoInput) codigoInput.value = codigoInput.value.trim();
+
+    // Validación del 20 porcitneto
+    if (gratisInput) gratisInput.setCustomValidity('');
+
+    const aporte = aporteInput ? parseFloat(String(aporteInput.value).replace(',', '.')) : NaN;
+    const gratis = gratisInput ? parseInt(gratisInput.value, 10) : NaN;
+
+    let costo = NaN;
+    if (tipoSelect && tipoSelect.selectedIndex > 0) {
+      const opt = tipoSelect.options[tipoSelect.selectedIndex];
+      const raw = opt.getAttribute('data-costo') || '';
+      costo = raw ? parseFloat(String(raw).replace(',', '.')) : NaN;
+    }
+
+    if (Number.isFinite(aporte) && Number.isFinite(gratis) && Number.isFinite(costo)) {
+      const totalGratis = gratis * costo;   
+      const maxGratis   = aporte * 0.20; 
+      if (totalGratis > maxGratis) {
+    	  const msg = `El valor total de los cupos gratuitos ($${totalGratis.toFixed(2)}) supera el 20 % del aporte ($${maxGratis.toFixed(2)}).`;
+    	  if (gratisInput) {
+    	    gratisInput.setCustomValidity(msg);
+    	    const feedback = document.getElementById('msgCuposInvalidos');
+    	    if (feedback) feedback.textContent = msg;
+    	  }
+    	} else {
+    	  const feedback = document.getElementById('msgCuposInvalidos');
+    	  if (feedback) feedback.textContent = 'Ingresá una cantidad válida.';
+    	}
+    }
+
     if (!form.checkValidity()) {
       ev.preventDefault();
       ev.stopPropagation();
@@ -166,4 +209,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+
 
