@@ -14,10 +14,10 @@
       action="${param.postAction}"
       novalidate>
 
-  <!-- acción que espera el servlet -->
+  <!-- PARA PODER PONER EN EL SWITCH SEGUN QUE ACTION QUIERO QUE HAGA EL SERVLET, EN ESTE CASO SI LO LLAMO DESDE ACA SERIA ALTATIPOREGISTRO -->
   <input type="hidden" name="action" value="altaTipoRegistro">
 
-  <!-- nombre de la edición (lo mandamos desde el include) -->
+  <!-- nombre de la edición en la que estamos -->
   <input type="hidden" name="nombreEdicion" value="${param.nombreEdicion}">
 			
 			<div class="modal-body">

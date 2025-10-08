@@ -119,9 +119,6 @@ public class EdicionesServlet extends HttpServlet {
 	  }
 	}
 
-	/* ===========================
-	 * Handler: altaTipoRegistro
-	 * =========================== */
 	private void handleAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
 	    throws Exception {
 
@@ -155,13 +152,9 @@ public class EdicionesServlet extends HttpServlet {
 	    return;
 	  }
 
-	  // ✅ PRG: redirige a la misma página (GET) con ok=1
 	  redirectOk(request, response, nombreEdicion, null);
 	}
 
-	/* ===========================
-	 * Helpers
-	 * =========================== */
 	private boolean isBlank(String... xs) {
 	  for (String s : xs) if (s == null || s.isBlank()) return true;
 	  return false;
