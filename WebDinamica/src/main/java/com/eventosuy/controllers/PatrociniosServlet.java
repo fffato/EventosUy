@@ -26,14 +26,20 @@ public class PatrociniosServlet extends HttpServlet {
     
     public PatrociniosServlet() {
         super();
+        CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025",true);
+        cargador.cargarTareaUnoEntregaTres();
         // TODO Auto-generated constructor stub
     }
 
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String accion = request.getParameter("accion");
+		if("altaInstitucion".equals(accion))
+		{
+			System.out.println("volvi al servlet con la accion");
+		}else {
 		Factory factory = Factory.getInstance();
-		CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025",true);
-		cargador.cargarTareaUnoEntregaTres();
+	
 		ControladorEvento cont = factory.getControladorEventoImpl();
 		List<String> categorias = cont.GetCategorias();
 		request.setAttribute("categorias", categorias);
@@ -52,6 +58,7 @@ public class PatrociniosServlet extends HttpServlet {
 		request.setAttribute("instituciones",instituciones);
 		request.getRequestDispatcher("/WEB-INF/instituciones/instituciones.jsp").forward(request, response);
 		//}
+		}
 	}
 
 	
