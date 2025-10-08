@@ -74,11 +74,7 @@
   <jsp:attribute name="rightColumn">
     <aside class="p-3 border rounded bg-light h-100">
 
-<<<<<<< HEAD
       <!-- evento funciona -->
-=======
-      <!-- evento -->
->>>>>>> e2f8d1c (fix)
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
@@ -88,11 +84,7 @@
         </div>
       </div>
 
-<<<<<<< HEAD
       <!-- organizador funciona -->
-=======
-      <!-- organizador -->
->>>>>>> e2f8d1c (fix)
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
@@ -104,11 +96,7 @@
 
       <hr class="my-3">
 
-<<<<<<< HEAD
       <!-- tipos de registro  -->
-=======
-      <!-- tipos de registro -->
->>>>>>> e2f8d1c (fix)
       <h6 class="mb-2">Tipos de registro</h6>
       <div class="list-group mb-3">
         <!-- corredor 21K -->
@@ -159,5 +147,3 @@
     <!-- modales -->
   </jsp:attribute>
 </t:WrapperLayout>
-
-
