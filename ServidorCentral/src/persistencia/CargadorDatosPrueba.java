@@ -223,9 +223,9 @@ public class CargadorDatosPrueba {
 				);
 
                 // El estado por defecto es Ingresada
-                if (edicion.get("Estado") == "Aceptada") 
+                if ("Aceptada".equals(edicion.get("Estado"))) 
                     contrEvento.ActualizarEstadoEdicion(edicion.get("Nombre"), EstadoEdicion.ACEPTADA);
-                else if (edicion.get("Estado") == "Rechazada")
+                else if ("Rechazada".equals(edicion.get("Estado")))
                     contrEvento.ActualizarEstadoEdicion(edicion.get("Nombre"), EstadoEdicion.RECHAZADA);
 			} catch (NombreEdicionYaExiste e) {
 				System.out.println(e.getMessage());
