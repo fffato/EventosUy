@@ -35,6 +35,8 @@ public class EdicionesServlet extends HttpServlet {
      */
     public EdicionesServlet() {
         super();
+        CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		datos.cargarTareaUnoEntregaTres();
         // TODO Auto-generated constructor stub
         CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025", true);
         datos.cargarTareaUnoEntregaTres();  
