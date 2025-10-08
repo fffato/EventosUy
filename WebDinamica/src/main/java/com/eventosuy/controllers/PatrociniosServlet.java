@@ -6,9 +6,12 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import datatypes.DTInstitucion;
+import datatypes.DTPatrocinio;
 import logica.Factory;
 import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
@@ -36,8 +39,16 @@ public class PatrociniosServlet extends HttpServlet {
 		request.setAttribute("categorias", categorias);
 		
 		ControladorPatrocinioInstitucion controladorP = factory.getControladorPatrocinioInstitucion();
+		
 		//if(request.getAttribute("action") == "consultarEdiciones") {
 		List<DTInstitucion> instituciones = controladorP.obtenerInstituciones();
+		Map<Integer,List<DTPatrocinio>> mapInstitucionesPatrocinios = new HashMap<Integer,List<DTPatrocinio>>();
+		for(DTInstitucion dtinstitucion: instituciones) {
+			int id = dtinstitucion.getId();
+			List<DTPatrocinio> patrocinios = controladorP.obtenerPatrociniosIdInstitucion(id);
+			mapInstitucionesPatrocinios.put(id, patrocinios);
+		}
+		request.setAttribute("mapPatrocinios",mapInstitucionesPatrocinios);
 		request.setAttribute("instituciones",instituciones);
 		request.getRequestDispatcher("/WEB-INF/instituciones/instituciones.jsp").forward(request, response);
 		//}
