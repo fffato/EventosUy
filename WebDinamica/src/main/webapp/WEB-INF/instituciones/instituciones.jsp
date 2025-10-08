@@ -1,109 +1,164 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
-<%@ taglib uri="jakarta.tags.core" prefix="c" %>
-<%@ page import="logica.ControladorPatrocinioInstitucion" %>>
-<%@ page import="logica.Factory" %>>
+<%@ page import="logica.ControladorPatrocinioInstitucion" %>
+<%@ page import="logica.Factory" %>
+<%@ page import="java.util.List" %>
+<%@ page import="datatypes.DTInstitucion" %>
+<%@ page import="datatypes.DTPatrocinio" %>
+<%@ page import="java.util.Map" %>
 
-
-<t:WrapperLayout>
-  <jsp:attribute name="centerColumn">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous">
+    </script>
+    <title>Eventos UY</title>
+</head>
+<body>
+    <jsp:include page="/WEB-INF/templates/nav.jsp" />
     <div class="container">
-      <div class="row">
-        <div class="col">
-          <h1 class="fs-1 fw-bold">Instituciones</h1>
-        </div>
-        <div class="col d-flex justify-content-end align-self-center">
-          <button type="button" class="btn btn-outline-secondary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAltaInstitucion">
-            + Institución
-          </button>
-        </div>
-      </div>
+        <div class="row">
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="gy-3 col-3">
+                <jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
+            </div>
 
-      <c:forEach var="institucion" items="${instituciones}">
-       	<div class="card mb-3">
-        	<div class="row g-0 align-items-center">
-                     <%--   <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
-                            <img src="./img/noimage.png" class="img-thumbnail w-25">
-                        </div> --%>
-                        
-                        <div class="col-md-8">
-                            <div class="card-body">
-                                <a href="">
-                                    <h5 class="card-title">${institucion.nombre}</h5>
-                                </a>
-                                <p class="card-text">${institucion.descripcion}</p>
-                                <p class="card-text">
-                                    <small class="text-body-secondary">Sitio: <a href="">${ institucion.website}</a></small><br>
-                                   
-                                </p>
-                                <p class="d-inline-flex gap-1">
-			                        <a class="btn btn-primary" data-bs-toggle="collapse" 
-			                           href="#patrociniosInstitucion${institucion.id}" 
-			                           role="button" aria-expanded="false" 
-			                           aria-controls="patrociniosInstitucion${institucion.id}">
-			                            Ver Patrocinios
-			                        </a>
-                    			</p>
-                               
-                            </div>
+            <!-- COLUMNA CENTRAL -->
+            <div class="col-6 p-2">
+                <div class="container">
+                    <div class="row">
+                        <div class="col">
+                            <h1 class="fs-1 fw-bold">Instituciones</h1>
                         </div>
-                        <div class="collapse" id="patrociniosInstitucion">
-                        
-                        
-                    
-                            <div class="container mb-3">
-                                <div class="row g-2">
-                                    <div class="accordion accordion-flush" id="accordionUsuarios">
-                                        <div class="accordion-item">
-	                                            <h2 class="accordion-header" id="heading1">
-	                                            
-		                                            <button class="accordion-button collapsed" type="button"
-		                                                    data-bs-toggle="collapse" data-bs-target="#user1"
-		                                                    aria-expanded="false" aria-controls="user1">
-		                                                <img src="./media/medalla-de-oro.png" alt="nivel oro" width="32" height="32" class="me-2">
-		                                                Tecnologia punta del este 2026
-		                                            </button>
-	                                            </h2>
-	                                            <div id="user1" class="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#accordionUsuarios">
-	                                                <div class="accordion-body">
-	                                                    <div class="row row-cols-2">
+                        <div class="col d-flex justify-content-end align-self-center">
+                            <button type="button" class="btn btn-outline-secondary fw-semibold"
+                                    data-bs-toggle="modal" data-bs-target="#modalAltaInstitucion">
+                                + Institución
+                            </button>
+                        </div>
+                    </div>
 
-	                                             
-	                                                        <div class="col"><p><strong>Aporte:</strong> $2000</p></div>
-	                                                        <div class="col"><p><strong>Codigo de patrocinio:</strong> TECHUDELAR</p></div>
-	                                                        <div class="col"><p><strong>Entradas regaladas:</strong>4</p></div>
-	                                                    </div>
-	                                                    
-	                                                </div>
-	                                            </div>
-                                       </div>
+                    <%
+                        List<DTInstitucion> instituciones = (List<DTInstitucion>) request.getAttribute("instituciones");
+                        Map<Integer, List<DTPatrocinio>> patrociniosinsti = 
+                            (Map<Integer, List<DTPatrocinio>>) request.getAttribute("mapPatrocinios");
 
-                                        
-                                    </div>
-                                    
+                        if (instituciones != null && !instituciones.isEmpty()) {
+                            for (DTInstitucion institucion : instituciones) {
+                                String idInstitucion = String.valueOf(institucion.getId());
+                    %>
 
-                                    
-
+                    <div class="card mb-3">
+                        <div class="row g-0 align-items-center">
+                            <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
+                                <img src="./media/noimage.png" class="img-thumbnail w-25">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <a href="">
+                                        <h5 class="card-title"><%= institucion.getNombre() %></h5>
+                                    </a>
+                                    <p class="card-text"><%= institucion.getDescripcion() %></p>
+                                    <p class="card-text">
+                                        <small class="text-body-secondary">
+                                            Sitio: <a href=""><%= institucion.getWebsite() %></a>
+                                        </small>
+                                    </p>
+                                    <p class="d-inline-flex gap-1">
+                                        <a class="btn btn-primary" data-bs-toggle="collapse"
+                                           href="#patrociniosInstitucion<%= idInstitucion %>"
+                                           role="button" aria-expanded="false"
+                                           aria-controls="patrociniosInstitucion<%= idInstitucion %>">
+                                            Ver Patrocinios
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
-                         
-                            
-                            
-                            
+
+                            <!-- Collapse de Patrocinios -->
+                            <div class="collapse" id="patrociniosInstitucion<%= idInstitucion %>">
+                                <div class="container mb-3">
+                                    <div class="row g-2">
+                                        <div class="accordion accordion-flush" id="accordionInstitucion<%= idInstitucion %>">
+                                            <%
+                                                List<DTPatrocinio> patrocinios = patrociniosinsti.get(institucion.getId());
+                                                if (patrocinios != null && !patrocinios.isEmpty()) {
+                                                    for (DTPatrocinio patrocinio : patrocinios) {
+                                                        int idPatrocinio = patrocinio.getId();
+                                            %>
+
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="heading<%= idInstitucion %>_<%= idPatrocinio %>">
+                                                    <button class="accordion-button collapsed" type="button"
+                                                            data-bs-toggle="collapse"
+                                                            data-bs-target="#insti<%= idInstitucion %>_<%= idPatrocinio %>"
+                                                            aria-expanded="false"
+                                                            aria-controls="insti<%= idInstitucion %>_<%= idPatrocinio %>">
+                                                        	<img src="./media/medalla-<%= patrocinio.getNivel().name().toLowerCase() %>.png" 
+		    													alt="nivel <%= patrocinio.getNivel().name().toLowerCase() %>" 
+		     													width="32" height="32" class="me-2">
+     																				
+                                                        <%= patrocinio.getNombreEdicion() %>
+                                                    </button>
+                                                </h2>
+                                                <div id="insti<%= idInstitucion %>_<%= idPatrocinio %>"
+                                                     class="accordion-collapse collapse"
+                                                     aria-labelledby="heading<%= idInstitucion %>_<%= idPatrocinio %>"
+                                                     data-bs-parent="#accordionInstitucion<%= idInstitucion %>">
+                                                    <div class="accordion-body">
+                                                        <div class="row row-cols-2">
+                                                            <div class="col">
+                                                                <p><strong>Aporte:</strong> <%= patrocinio.getAporte() %></p>
+                                                            </div>
+                                                            <div class="col">
+                                                                <p><strong>Código de patrocinio:</strong> <%= patrocinio.getCodigoPromocional() %></p>
+                                                            </div>
+                                                            <div class="col">
+                                                                <p><strong>Entradas regaladas:</strong> <%= patrocinio.getMaxEntradasPatrocinadas() %></p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <%
+                                                    } // fin for patrocinios
+                                                } // fin if patrocinios
+                                            %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- fin collapse patrocinios -->
+
                         </div>
-
                     </div>
+
+                    <%
+                            } // fin for instituciones
+                        } // fin if instituciones
+                    %>
+
                 </div>
-       
-     
-      </c:forEach>
-      
-      
+            </div>
+
+            <!-- COLUMNA DERECHA -->
+            <div class="col-3">
+                <!-- CONTENIDO DERECHA -->
+            </div>
+        </div>
     </div>
-  </jsp:attribute>
-</t:WrapperLayout>
-	
-
-
-
+	<%-- ----------Modals------------- --%>
+	 <jsp:include page="/WEB-INF/templates/modals/AltaInstitucion.jsp" />
+</body>
+</html>
 
