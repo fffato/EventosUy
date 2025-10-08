@@ -9,10 +9,7 @@
 					aria-label="Cerrar"></button>
 			</div>
 			
-			<form id="formAltaTipoRegistro"
-      method="post"
-      action="${param.postAction}"
-      novalidate>
+			<form id="formAltaTipoRegistro" method="post" action="${param.postAction}" novalidate>
 
   <!-- PARA PODER PONER EN EL SWITCH SEGUN QUE ACTION QUIERO QUE HAGA EL SERVLET, EN ESTE CASO SI LO LLAMO DESDE ACA SERIA ALTATIPOREGISTRO -->
   <input type="hidden" name="action" value="altaTipoRegistro">
