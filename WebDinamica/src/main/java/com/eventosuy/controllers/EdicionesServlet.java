@@ -28,6 +28,8 @@ public class EdicionesServlet extends HttpServlet {
      */
     public EdicionesServlet() {
         super();
+        CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		datos.cargarTareaUnoEntregaTres();
         // TODO Auto-generated constructor stub
     }
 
@@ -38,8 +40,8 @@ public class EdicionesServlet extends HttpServlet {
 		// TODO Auto-generated method stub
 
 		
-		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		datos.cargarTareaUnoEntregaTres();
+		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		//datos.cargarTareaUnoEntregaTres();
 		
 		String nomEdicion = request.getParameter("ed"); 
 		nomEdicion = "Web Summit 2026"; //prueba
@@ -103,7 +105,7 @@ public class EdicionesServlet extends HttpServlet {
 	  try {
 	    switch (action) {
 	      case "altaTipoRegistro": {
-	        handleAltaTipoRegistro(request, response);
+	        darDeAltaTipoRegistro(request, response);
 	        return;
 	      }
 
@@ -119,7 +121,7 @@ public class EdicionesServlet extends HttpServlet {
 	  }
 	}
 
-	private void handleAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
+	private void darDeAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
 	    throws Exception {
 
 	  String nombreEdicion = request.getParameter("nombreEdicion");
