@@ -159,6 +159,7 @@
     </div>
 	<%-- ----------Modals------------- --%>
 	 <jsp:include page="/WEB-INF/templates/modals/AltaInstitucion.jsp" />
+	 <jsp:include page="/WEB-INF/templates/modals/InicioSesion.jsp" />
 </body>
 </html>
 
