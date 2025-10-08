@@ -1,4 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.util.*" %>
+<%@ page import="datatypes.DTTipoRegistro" %>
+<%@ page import="java.util.*" %>
+<%@ page import="java.math.BigDecimal" %>
+<%@ page import="java.text.NumberFormat" %>
+<%@ page import="java.util.Locale" %>
+<%@ page import="datatypes.DTTipoRegistro" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -108,46 +115,87 @@
       </div>
 
       <hr class="my-3">
+     <!-- Botón para abrir el modal de alta -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
+        Agregar nuevo tipo de Registro
+      </button>
 
       <!-- tipos de registro  -->
-      <h6 class="mb-2">Tipos de registro</h6>
-      <div class="list-group mb-3">
-        <!-- corredor 21K -->
-        <a class="list-group-item list-group-item-action"
-           data-bs-toggle="collapse"
-           href="#tr-general"
-           role="button"
-           aria-expanded="false"
-           aria-controls="tr-general">
-          Corredor 21K
-        </a>
-        <div class="collapse mt-2" id="tr-general">
-          <div class="card shadow-sm">
-            <div class="card-body">
-              <h4 class="card-title mb-1">Corredor 21K</h4>
-              <h6 class="card-subtitle text-body-secondary mb-3">
-                Inscripción a la media maratón
-              </h6>
+  <%!
+// Helpers
+String s(Object o) { return (o == null) ? "" : o.toString(); }
 
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <span class="fw-semibold">Costo</span>
-                  <span> $500</span>
-                </div>
-                <div class="col-sm-6">
-                  <span class="fw-semibold">Cupo:</span>
-                  <span>500</span>
-                </div>
-              </div>
+String money(Object o) {
+  if (o == null) return "";
+  try {
+    NumberFormat nf = NumberFormat.getNumberInstance(new Locale("es","UY"));
+    if (o instanceof BigDecimal bd) return nf.format(bd);
+    return nf.format(new BigDecimal(o.toString()));
+  } catch (Exception e) {
+    return o.toString();
+  }
+}
+%>
 
-              <div class="mt-3">
-                <img src="${pageContext.request.contextPath}/htmlhardcode/img/tr_general.jpg"
-                     class="d-block w-100 rounded" alt="General">
-              </div>
-            </div>
+<!-- Tipos de registro -->
+<h6 class="mb-2">Tipos de registro</h6>
+
+<div class="list-group mb-3">
+<%
+  List<DTTipoRegistro> tipos = (List<DTTipoRegistro>) request.getAttribute("tipos");
+
+  if (tipos == null || tipos.isEmpty()) {
+%>
+  <div class="text-body-secondary small">
+    No hay tipos de registro para esta edición.
+  </div>
+<%
+  } else {
+    for (int i = 0; i < tipos.size(); i++) {
+      DTTipoRegistro t = tipos.get(i);
+      String collapseId = "tr-" + i;  // igual que con st.index
+%>
+  <!-- Link que abre/cierra el collapse -->
+  <a class="list-group-item list-group-item-action"
+     data-bs-toggle="collapse"
+     href="#<%= collapseId %>"
+     aria-expanded="false">
+    <%= s(t.getNombre()) %>
+  </a>
+
+  <!-- Panel colapsable con detalles -->
+  <div class="collapse mt-2" id="<%= collapseId %>">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-1"><%= s(t.getNombre()) %></h4>
+        <h6 class="card-subtitle text-body-secondary mb-3">
+          <%= s(t.getDescripcion()) %>
+        </h6>
+
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <span class="fw-semibold">Costo</span>
+            <span> $<%= money(t.getCosto()) %></span>
+          </div>
+          <div class="col-sm-6">
+            <span class="fw-semibold">Cupo:</span>
+            <span><%= t.getCupo() %></span>
           </div>
         </div>
+
+        <!-- Imagen opcional (igual que tu estático) -->
+        <div class="mt-3">
+          <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
+               class="d-block w-100 rounded" alt="<%= s(t.getNombre()) %>">
+        </div>
       </div>
+    </div>
+  </div>
+<%
+    } // for
+  } // else
+%>
+</div>
 
       <!-- patrocinios -->
       <h6 class="mb-2">Patrocinios</h6>
@@ -158,6 +206,10 @@
 		</div>
 	</div>
 	<!-- contenido de los modals aca -->>
+<!-- ===== Modals ===== -->
+<jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
+  <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
+  <jsp:param name="nombreEdicion" value="${nombre}" />
+</jsp:include>
 </body>
 </html>
-

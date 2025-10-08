@@ -6,6 +6,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 import logica.Factory;
 import persistencia.CargadorDatosPrueba;
@@ -64,7 +67,10 @@ public class EdicionesServlet extends HttpServlet {
 	        
 	        request.setAttribute("evento", eve);
 	        
-	        request.setAttribute("tipos", edx.getTiposRegistro());      // List<DTTipoRegistro>
+	        Set<DTTipoRegistro> setTipos = edx.getTiposRegistro(); // viene como Set
+	        List<DTTipoRegistro> listaTipos = new ArrayList<>();
+	        if (setTipos != null) listaTipos.addAll(setTipos);  
+	        request.setAttribute("tipos", listaTipos);// List<DTTipoRegistro>
 	        request.setAttribute("registros", edx.getRegistros());      // List<DTRegistro>
 	        request.setAttribute("patrocinios", edx.getPatrocinios());  // List<DTPatrocinio>
 
@@ -82,9 +88,103 @@ public class EdicionesServlet extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+	    throws ServletException, IOException {
+
+	  request.setCharacterEncoding("UTF-8");
+
+	  String action = request.getParameter("action");
+	  if (action == null || action.isBlank()) {
+	    response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta 'action'");
+	    return;
+	  }
+
+	  try {
+	    switch (action) {
+	      case "altaTipoRegistro": {
+	        handleAltaTipoRegistro(request, response);
+	        return;
+	      }
+
+	      default: {
+	        response.sendError(HttpServletResponse.SC_NOT_FOUND,
+	            "Acción POST no soportada: " + action);
+	        return;
+	      }
+	    }
+	  } catch (Exception ex) {
+	    log("Error en doPost(action=" + action + ")", ex);
+	    response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error procesando la acción");
+	  }
+	}
+
+	/* ===========================
+	 * Handler: altaTipoRegistro
+	 * =========================== */
+	private void handleAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
+	    throws Exception {
+
+	  String nombreEdicion = request.getParameter("nombreEdicion");
+	  String nombre        = request.getParameter("nombre");
+	  String descripcion   = request.getParameter("descripcion");
+	  String costoStr      = request.getParameter("costo");
+	  String cupoStr       = request.getParameter("cupo");
+
+	  if (isBlank(nombreEdicion, nombre, descripcion, costoStr, cupoStr)) {
+	    redirectError(request, response, nombreEdicion, "Todos los campos son obligatorios");
+	    return;
+	  }
+
+	  java.math.BigDecimal costo;
+	  int cupo;
+	  try {
+	    costo = new java.math.BigDecimal(costoStr.replace(",", "."));
+	    cupo  = Integer.parseInt(cupoStr);
+	  } catch (NumberFormatException nfe) {
+	    redirectError(request, response, nombreEdicion, "Formato de número inválido en costo o cupo");
+	    return;
+	  }
+
+	  var ctrl = Factory.getInstance().getControladorEventoImpl();
+	  try {
+	    ctrl.AltaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
+	  } catch (excepciones.NombreTipoDeRegistroParaEdicionExistenteException e) {
+	    redirectError(request, response, nombreEdicion,
+	        "Ya existe un tipo de registro con ese nombre para la edición");
+	    return;
+	  }
+
+	  // ✅ PRG: redirige a la misma página (GET) con ok=1
+	  redirectOk(request, response, nombreEdicion, null);
+	}
+
+	/* ===========================
+	 * Helpers
+	 * =========================== */
+	private boolean isBlank(String... xs) {
+	  for (String s : xs) if (s == null || s.isBlank()) return true;
+	  return false;
+	}
+
+	private void redirectOk(HttpServletRequest req, HttpServletResponse resp,
+	                        String nombreEdicion, String msg) throws IOException {
+	  String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
+	  String qs = (msg == null || msg.isBlank()) ? "ok=1" : "ok=1&msg=" + encode(msg);
+	  resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&" + qs);
+	}
+
+	private void redirectError(HttpServletRequest req, HttpServletResponse resp,
+	                           String nombreEdicion, String msg) throws IOException {
+	  String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
+	  String em = (msg == null) ? "" : encode(msg);
+	  // openModal=1 sirve para reabrir el modal y mostrar validaciones
+	  resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&err=" + em + "&openModal=1");
+	}
+
+	private String encode(String s) {
+	  return java.net.URLEncoder.encode(s, java.nio.charset.StandardCharsets.UTF_8);
 	}
 
 }
+
