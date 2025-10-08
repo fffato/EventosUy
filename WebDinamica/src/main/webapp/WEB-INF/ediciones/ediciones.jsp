@@ -6,7 +6,6 @@
 <%@ page import="java.util.Locale" %>
 <%@ page import="datatypes.DTRegistro" %>
 <%@ page import="datatypes.DTPatrocinio" %>
-<%@ page import="datatypes.DTInstitucion" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -207,6 +206,7 @@ String money(Object o) {
 }
 %>
 
+<<<<<<< HEAD
 <!-- Tipos de registro -->
 <h6 class="mb-2">Tipos de registro</h6>
 
@@ -348,7 +348,14 @@ String money(Object o) {
           </div>
           
         </div>
+
+        <!-- Imagen opcional (igual que tu estático) -->
+        <div class="mt-3">
+          <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
+               class="d-block w-100 rounded" alt="<%= s(t.getNombre()) %>">
+        </div>
       </div>
+<<<<<<< HEAD
     </div>
   </div>
 <%
