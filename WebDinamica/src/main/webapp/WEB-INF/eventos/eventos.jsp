@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+	<%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
 <%@ page import="datatypes.DTEvento"%>
@@ -92,7 +92,7 @@
 										aria-expanded="false"> Ver ediciones </a>
 									<button class="btn btn-outline-secondary fw-semibold"
 										data-bs-toggle="modal" data-bs-target="#modalEdicion"
-										data-event-id="MONROCK" data-event-nombre="Montevideo Rock">
+										data-evento-nombre="<%=evento.getNombre()%>">
 										+ Edición</button>
 								</p>
 							</div>
@@ -165,41 +165,41 @@
                 <div class="modal-body">
                     
 
-                <form action="eventos" method="post" id="altaEventoForm" novalidate>
-                	<input type="hidden" name="accion" value="altaEvento" />
+                <form action="eventos" method="post" id="altaEventoForm" class="needs-validation" novalidate>
+                	<input type="hidden" name="accion" value="altaEvento" required/>
                     <!-- Nombre (único en la plataforma) -->
                     <div class="mb-3">
                         <label for="nombre" class="form-label">Nombre <span class="text-danger">(único)</span></label>
-                        <input type="text" class="form-control" id="nombre" name="nombre" required minlength="2" placeholder="Nombre único en la plataforma">
-                        <div class="invalid-feedback" id="nombreFeedback">Debe ingresar un nombre válido.</div>
-                        <div class="form-text" id="nombreCheckText">Comprobando disponibilidad...</div>
+                        <input type="text" class="form-control" id="nombreEvento" name="nombre" required minlength="2" placeholder="Nombre único en la plataforma">
+                        <div class="invalid-feedback" id="nombreEventoFeedback">El nombre no puede ser vacio.</div>
                     </div>
 
 
                     <!-- Sigla -->
                     <div class="mb-3">
                     <label for="sigla" class="form-label">Sigla</label>
-                    	<input type="text" class="form-control" id="sigla" name="sigla" placeholder="Sigla (ej: ABC)">
+                    	<input type="text" class="form-control" id="siglaEvento" name="sigla" placeholder="Sigla (ej: ABC)" required />
+						<div class="invalid-feedback">La sigla no puede ser vacia.</div>
                     </div>
 
 
                     <!-- Descripción -->
                     <div class="mb-3">
-                    <label for="descripcion" class="form-label">Descripción</label>
-                    <textarea class="form-control" id="descripcion" name="descripcion" rows="4" placeholder="Descripción breve..." required></textarea>
-                    <div class="invalid-feedback">La descripción es obligatoria.</div>
+                    	<label for="descripcion" class="form-label">Descripción</label>
+                    	<textarea class="form-control" id="descripcionEvento" name="descripcion" rows="4" placeholder="Descripción breve..." required></textarea>
+                    	<div class="invalid-feedback">La descripcion no puede ser vacia.</div>
                     </div>
 
 
                     <!-- Categorías (al menos una) -->
-                    <fieldset class="mb-3">
+                    <fieldset id="fieldsetCategoriasEvento" class="mb-3">
                         <legend class="col-form-label">Categorías <span class="text-danger">(elige al menos una)</span></legend>
                         <div class="d-grid gap-2 overflow-auto pe-2" style="grid-template-columns: repeat(2, 1fr); max-height: 15rem;">
 	                        <%
 	                        for (String categoria : (List<String>) request.getAttribute("categorias")) {
 	                        %>
 		                        <div class="form-check">
-		                            <input class="form-check-input categoria" type="checkbox" value="educacion" id="cat-educacion" name="categorias">
+		                            <input class="form-check-input categoria" type="checkbox" value="<%= categoria.toString() %>" id="cat-educacion" name="categorias">
 		                            <label class="form-check-label" for="cat-educacion"><%= categoria.toString() %></label>
 		                        </div>
 	                        <%
@@ -230,6 +230,217 @@
             </div>
         </div>
     </div>
+    
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="mainToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        <%= request.getAttribute("toastMessage") != null ? request.getAttribute("toastMessage") : "" %>
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+<% if ("organizador".equals(request.getAttribute("rol"))) { %>
+        <!-- MODAL de alta de edicion -->
+    <div class="modal fade" id="modalEdicion" tabindex="-1" aria-labelledby="modalEdicionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form class="modal-content needs-validation" action="eventos" method="post" id="formEdicion" novalidate>
+        	<input type="hidden" name="accion" value="altaEdicion"/>
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEdicionLabel">Crear edición</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+<!--                 Contexto del evento -->
+                <div class="mb-3">
+                	<label class="form-label">Evento</label>
+	                <input type="text" class="form-control" name="eventoNombre" id="eventoNombre" readonly>
+	                <input type="hidden" id="eventoId">
+                </div>
+                
+				<!-- Campos de la edición  -->
+                <div class="row g-2">
+                <div class="col-8">
+                    <label class="form-label">Nombre edición <span class="text-danger">(único)</span></label>
+                    <input type="text" class="form-control" name="nombreEdicion" id="nombreEdicion" placeholder="Nombre único en la plataforma" required>
+                    <div class="invalid-feedback" id="nombreFeedback">Debe ingresar un nombre no vacio.</div>
+                </div>
+
+                <div class="col-4">
+                    <label class="form-label">Sigla</label>
+                    <input type="text" class="form-control" name="sigla" id="sigla" placeholder="Sigla (ej: ABC)" required>
+                    <div class="invalid-feedback" id="siglaFeedback">Debe ingresar una sigla no vacia.</div>
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label">Inicio</label>
+                    <input type="date" class="form-control" name="inicio" id="inicio" required>
+                    <div class="invalid-feedback" id="siglaFeedback">Debe ingresar una fecha de inicio no vacia y anterior a la de fin.</div>
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label">Fin</label>
+                    <input type="date" class="form-control" name="fin" id="fin" required>
+                    <div class="invalid-feedback" id="siglaFeedback">Debe ingresar una fecha de fin no vacia y posterior a la de inicio.</div>
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label">Ciudad</label>
+                    <input type="text" class="form-control" name="ciudad" id="ciudad" required>
+                    <div class="invalid-feedback" id="siglaFeedback">Ingrese una ciudad.</div>
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label">País</label>
+                    <input type="text" class="form-control" name="pais" id="pais" required>
+                    <div class="invalid-feedback" id="siglaFeedback">Ingrese un pais.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="imagen" class="form-label">Imagen (opcional)</label>
+                    <input class="form-control" type="file" id="imagen" name="imagen" accept="image/*">
+                    <div class="form-text">Formatos admitidos: JPG/PNG. Máx: 1MB.</div>
+                    <div class="col-8">
+                        <img id="preview" class="img-preview d-none rounded border" alt="Vista previa de la imagen">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="toastCreacionExitosaBtn">Aceptar</button>
+            </div>
+            </div>
+
+        </form>
+    </div>
+    </div>
+
+<% } %>
+
+
+	<script>
+		  document.addEventListener("DOMContentLoaded", () => {
+		    const message = "<%= request.getAttribute("toastMessage")%>";
+		    const type = "<%= request.getAttribute("toastType")%>";
 		
+		    if (message && message.trim() !== "null") {
+		      const toastEl = document.getElementById("mainToast");
+		      const toastBody = toastEl.querySelector(".toast-body");
+		
+		      if (type === "success") toastEl.classList.add("bg-success");
+		      else if (type === "error") toastEl.classList.add("bg-danger");
+		      else if (type === "warning") toastEl.classList.add("bg-warning", "text-dark");
+		      else toastEl.classList.add("bg-secondary");
+		
+		      const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+		      toast.show();
+		    }
+		  });
+		  
+		  const modalEdicion = document.getElementById('modalEdicion');
+		  modalEdicion.addEventListener('show.bs.modal', event => {
+		      const button = event.relatedTarget;
+		      const nombre = button.getAttribute('data-evento-nombre');
+		      modalEdicion.querySelector('#eventoNombre').value = nombre;
+		  });
+		  
+		  document.addEventListener("DOMContentLoaded", () => {
+
+			  const forms = document.querySelectorAll('.needs-validation');
+			  Array.from(forms).forEach(form => {
+			    form.addEventListener('submit', event => {
+			      validarCategorias(event);
+			      validarFechas(event);
+
+			      if (!form.checkValidity()) {
+			        event.preventDefault();
+			        event.stopPropagation();
+			      }
+
+			      form.classList.add('was-validated');
+			    }, false);
+			  });
+
+
+			  function validarCategorias(event) {
+			    const fieldset = document.getElementById("fieldsetCategoriasEvento");
+			    if (!fieldset) return; // no aplica en formEdicion
+
+			    const checkboxes = fieldset.querySelectorAll(".categoria");
+			    const feedback = document.getElementById("categoriasFeedback");
+
+			    const algunaMarcada = Array.from(checkboxes).some(chk => chk.checked);
+
+			    if (!algunaMarcada) {
+			      event.preventDefault();
+			      event.stopPropagation();
+			      feedback.style.display = "block";
+			      fieldset.classList.add("is-invalid");
+			    } else {
+			      feedback.style.display = "none";
+			      fieldset.classList.remove("is-invalid");
+			    }
+			  }
+
+			  function validarFechas(event) {
+			    const inicio = document.getElementById("inicio");
+			    const fin = document.getElementById("fin");
+
+			    if (!inicio || !fin) return; // no aplica al altaEvento
+
+			    if (inicio.value && fin.value) {
+			      const startDate = new Date(inicio.value);
+			      const endDate = new Date(fin.value);
+
+			      if (startDate >= endDate) {
+			        event.preventDefault();
+			        event.stopPropagation();
+			        fin.classList.add("is-invalid");
+
+			        // Eliminar feedback duplicado si ya existe
+			        if (!fin.nextElementSibling || !fin.nextElementSibling.classList.contains("invalid-feedback")) {
+			          const fb = document.createElement("div");
+			          fb.classList.add("invalid-feedback");
+			          fb.textContent = "La fecha de fin debe ser posterior a la de inicio.";
+			          fin.insertAdjacentElement("afterend", fb);
+			        }
+			      } else {
+			        fin.classList.remove("is-invalid");
+			        if (fin.nextElementSibling && fin.nextElementSibling.classList.contains("invalid-feedback")) {
+			          fin.nextElementSibling.remove();
+			        }
+			      }
+			    }
+			  }
+
+			  // === MANEJO DEL MODAL DE EDICIÓN ===
+			  const modalEdicion = document.getElementById('modalEdicion');
+			  if (modalEdicion) {
+			    modalEdicion.addEventListener('show.bs.modal', event => {
+			      const button = event.relatedTarget;
+			      const nombre = button.getAttribute('data-evento-nombre');
+			      modalEdicion.querySelector('#eventoNombre').value = nombre;
+			    });
+
+			    const formEdicion = document.getElementById("formEdicion");
+			    formEdicion.addEventListener("submit", (event) => {
+			      validarFechas(event);
+			      if (!fechasValidas || !formEdicion.checkValidity()) {
+			        event.preventDefault();
+			        event.stopPropagation();
+			      }
+			      formEdicion.classList.add("was-validated");
+			    });
+			  }
+
+			});
+
+		  
+		  
+	</script>
 </body>
 </html>

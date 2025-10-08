@@ -276,5 +276,10 @@ public class ControladorEventoImpl implements ControladorEvento {
         );
 		
 	}
+
+	@Override
+	public List<DTEdicion> ObtenerEdiciones() {
+		return ManejadorEdicion.getInstance().ObtenerEdiciones();
+	}
 	
 }

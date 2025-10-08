@@ -114,6 +114,10 @@ public class ManejadorEdicion {
 
     	return this.ediciones.get(edicion).getEstado() == EstadoEdicion.ACEPTADA;
     }
+    
+    public List<DTEdicion> ObtenerEdiciones() {
+    	return this.ediciones.values().stream().map(e -> e.getDt()).toList();
+    }
 
 }
 
