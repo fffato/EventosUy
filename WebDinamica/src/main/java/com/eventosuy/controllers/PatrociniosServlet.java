@@ -6,6 +6,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -73,9 +75,16 @@ public class PatrociniosServlet extends HttpServlet {
 			String descripcion = request.getParameter("descripcion");
 			try {
 				controladorP.AltaInstitucion(nombre, sitio, descripcion);
+				HttpSession sesion = request.getSession(true);
+				sesion.setAttribute("toastMessage", "✅ Institucion creada exitosamente.");
+				sesion.setAttribute("toastType", "success");
 				response.sendRedirect(request.getContextPath()+"/PatrociniosServlet");
 				return;
 			} catch (InstitucionYaExisteExcepcion e) {
+			
+				HttpSession sesion = request.getSession(true);
+				sesion.setAttribute("toastMessage", "Ya existe una institucion con ese nombre");
+				sesion.setAttribute("toastType", "error");
 				
 			    response.sendRedirect(request.getContextPath()+"/PatrociniosServlet");
 			}
