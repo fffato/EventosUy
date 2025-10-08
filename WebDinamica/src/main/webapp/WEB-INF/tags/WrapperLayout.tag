@@ -27,10 +27,10 @@
 			</div>
 
 			<div class="col-3">
-			<!--CONTENIDO DE LA COLUMNA DERECHA VA ACÁ-->
+			<!--CONTENIDO DE LA COLUMNA DERECHA VA ACÃ-->
 			</div>
 		</div>
 	</div>
-	<!-- contenido de los modals aca -->>
+	<!-- contenido de los modals aca -->
 </body>
 </html>

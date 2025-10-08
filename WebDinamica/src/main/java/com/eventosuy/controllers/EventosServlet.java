@@ -5,9 +5,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
+import datatypes.DTEvento;
+import logica.ControladorEvento;
 import logica.Factory;
 import persistencia.CargadorDatosPrueba;
 
@@ -23,19 +28,24 @@ public class EventosServlet extends HttpServlet {
      */
     public EventosServlet() {
         super();
-        // TODO Auto-generated constructor stub
+        CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025", true);
+		datos.cargarTareaUnoEntregaTres();    
     }
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		List<String> categorias = null;
-		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		datos.cargarTareaUnoEntregaTres();
+		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 		
-		categorias = Factory.getInstance().getControladorEventoImpl().GetCategorias();
+		List<String> categorias = controladorEvento.GetCategorias();
+		Map<String, DTEvento> eventos = controladorEvento.ObtenerEventos();
+		
 		request.setAttribute("categorias", categorias);
+		request.setAttribute("eventos", eventos);
+		request.setAttribute("ediciones", controladorEvento.ObtenerEdiciones());
+		request.setAttribute("rol", "rol_aqui");
+		
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
 
@@ -43,7 +53,20 @@ public class EventosServlet extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
+		System.out.println("RECIBI UN POST");
+		String accion = (String) request.getParameter("accion");
+		if (accion == null) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'accion'");
+            return;
+        }
+
+		switch (accion) {
+			case "altaEvento":
+				
+				break;
+			default:
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Acción desconocida: " + accion);
+		}
 		doGet(request, response);
 	}
 
