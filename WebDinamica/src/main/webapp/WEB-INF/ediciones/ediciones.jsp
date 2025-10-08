@@ -115,14 +115,13 @@
       </div>
 
       <hr class="my-3">
-     <!-- Botón para abrir el modal de alta -->
+     <!-- Botón para abrir el modal de alta tipo de registro -->
 <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
         Agregar nuevo tipo de Registro
       </button>
 
-      <!-- tipos de registro  -->
   <%!
-// Helpers
+// Helpers para usar en el tipo de registro (que viene ahora)
 String s(Object o) { return (o == null) ? "" : o.toString(); }
 
 String money(Object o) {
@@ -153,9 +152,9 @@ String money(Object o) {
   } else {
     for (int i = 0; i < tipos.size(); i++) {
       DTTipoRegistro t = tipos.get(i);
-      String collapseId = "tr-" + i;  // igual que con st.index
+      String collapseId = "tr-" + i;  
 %>
-  <!-- Link que abre/cierra el collapse -->
+  <!-- Link que abre o cierra el collapse -->
   <a class="list-group-item list-group-item-action"
      data-bs-toggle="collapse"
      href="#<%= collapseId %>"
@@ -197,19 +196,30 @@ String money(Object o) {
 %>
 </div>
 
-      <!-- patrocinios -->
+      <!-- Botón para abrir el modal de Alta de Patrocinio (falta conectarlo con la logica para que realmente se haga el alta de ese patrocinio) -->
+<button type="button"
+        class="btn btn-primary mb-3 w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#modalAltaPatrocinio">
+  Agregar patrocinio
+</button>
       <h6 class="mb-2">Patrocinios</h6>
-      <!-- logica para obtener patrocinios -->
+      <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
 
     </aside>
 			</div>
 		</div>
 	</div>
 	<!-- contenido de los modals aca -->>
-<!-- ===== Modals ===== -->
+<!--modal Alta Tipo de Registro-->
 <jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
   <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
   <jsp:param name="nombreEdicion" value="${nombre}" />
+</jsp:include>
+<!--  Modal Alta Patrocinio OJO ACA NO LLAMA A /EDICIONES, DEBE REDIRECCIONAR A LA PAGE DE SERVLET PATROCINIO Y HAY QUE VER COMO MANEJAR BIEN AHI EL LINK   -->
+<jsp:include page="/WEB-INF/templates/modals/AltaPatrocinio.jsp">
+<jsp:param name="postAction" value="${pageContext.request.contextPath}/patrocinios" />
+  <jsp:param name="nombreEdicion"  value="${nombre}" />
 </jsp:include>
 </body>
 </html>
