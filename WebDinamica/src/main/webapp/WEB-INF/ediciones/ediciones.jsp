@@ -115,6 +115,7 @@
       </div>
 
       <hr class="my-3">
+      <!-- IF ES ORGANIZADOR Y A SU VEZ ESTA CONSULTANDO SU PROPIA EDICION MUESTRO ESTE BOTON, SINO NO -->
      <!-- Botón para abrir el modal de alta tipo de registro -->
 <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
         Agregar nuevo tipo de Registro
@@ -150,9 +151,9 @@ String money(Object o) {
   </div>
 <%
   } else {
-    for (int i = 0; i < tipos.size(); i++) {
-      DTTipoRegistro t = tipos.get(i);
-      String collapseId = "tr-" + i;  
+    for (int recorrer = 0; recorrer < tipos.size(); recorrer++) {
+      DTTipoRegistro t = tipos.get(recorrer);
+      String collapseId = "tr-" + recorrer;  
 %>
   <!-- Link que abre o cierra el collapse -->
   <a class="list-group-item list-group-item-action"
@@ -182,7 +183,7 @@ String money(Object o) {
           </div>
         </div>
 
-        <!-- Imagen opcional (igual que tu estático) -->
+        <!-- Imagen opcional -->
         <div class="mt-3">
           <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
                class="d-block w-100 rounded" alt="<%= s(t.getNombre()) %>">
@@ -195,7 +196,7 @@ String money(Object o) {
   } // else
 %>
 </div>
-
+       <!-- IF ES ORGANIZADOR MUESTRO ESTO (ESTE CONSULTANDO LA EDICION QUE SEA) -->
       <!-- Botón para abrir el modal de Alta de Patrocinio (falta conectarlo con la logica para que realmente se haga el alta de ese patrocinio) -->
 <button type="button"
         class="btn btn-primary mb-3 w-100"
