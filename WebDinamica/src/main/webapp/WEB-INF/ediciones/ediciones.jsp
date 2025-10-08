@@ -1,11 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*" %>
 <%@ page import="datatypes.DTTipoRegistro" %>
-<%@ page import="java.util.*" %>
 <%@ page import="java.math.BigDecimal" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
-<%@ page import="datatypes.DTTipoRegistro" %>
+<%@ page import="datatypes.DTRegistro" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -65,30 +64,71 @@
             <dd class="col-sm-9">21/04/2024</dd>
           </dl>
 
-<!-- Resolver  -->
-          <button class="btn btn-secondary fw-semibold ms-2 mt-4"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#detallesDeRegistro"
-                  aria-expanded="false"
-                  aria-controls="detallesDeRegistro">
-            Ver detalles del registro
-          </button>
+		<%
+		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
+		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
+		  
+		  @SuppressWarnings("unchecked")
+		  List<DTRegistro> registros = (List<DTRegistro>) request.getAttribute("registros");
+		  DTRegistro miRegistro = (DTRegistro) request.getAttribute("miRegistro");
+		%>
 
-          <div class="collapse mt-3" id="detallesDeRegistro">
-            <div class="p-3 border rounded bg-light">
-              <p class="mb-2"><strong>Fecha de registro:</strong> 30/07/2024</p>
-              <p class="mb-2">
-                <strong>Tipo de registro:</strong> Corredor 21K<br>
-                <small class="text-body-secondary">Inscripción a la media maratón</small>
-              </p>
-              <p class="mb-2"><strong>Costo:</strong> $500</p>
-              <p class="mb-0"><strong>Cupos:</strong> 500</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
+		<% if (listarRegistros) { %>
+		  <button class="btn btn-secondary fw-semibold ms-2 mt-4"
+		          type="button"
+		          data-bs-toggle="collapse"
+		          data-bs-target="#listadoRegistros"
+		          aria-expanded="false"
+		          aria-controls="listadoRegistros">
+		    Ver listado de registros
+		  </button>
+
+		<div class="collapse mt-3" id="listadoRegistros">
+		  <div class="p-3 border rounded bg-light">
+		    <% if (registros == null || registros.isEmpty()) { %>
+		      <p class="mb-0 text-body-secondary">No hay registros en esta edición.</p>
+		    <% } else { %>
+		      <ul class="list-group">
+		        <% for (DTRegistro r : registros) { %>
+		          <li class="list-group-item">
+		            <div><strong>Usuario:</strong> <%= r.getNicknameAsistente() %></div>
+		            <div><strong>Tipo:</strong> <%= r.getIdTipoRegistro() %></div>
+		            <div><strong>Fecha:</strong> <%= r.getFecha() %></div>
+		          </li>
+		        <% } %>  
+		      </ul>
+		    <% } %>    
+		  </div>
+		</div>
+		<% } %>
+
+
+
+		<% if (detallarRegistro && miRegistro != null) { %>
+		  <button class="btn btn-secondary fw-semibold ms-2 mt-4"
+		          type="button"
+		          data-bs-toggle="collapse"
+		          data-bs-target="#detalleMiRegistro"
+		          aria-expanded="false"
+		          aria-controls="detalleMiRegistro">
+		    Detalles del registro
+		  </button>
+		
+		  <div class="collapse mt-3" id="detalleMiRegistro">
+		    <div class="p-3 border rounded bg-light">
+		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
+		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha() %></p>
+		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= miRegistro.getIdTipoRegistro() %></p>
+		      <p class="mb-0"><strong>Costo:</strong> <%= miRegistro.getCosto() %></p>
+		    </div>
+		  </div>
+		<% } %>
+
+  
+	        </div>
+	      </div>
+	    </div>
 			</div>
 
 			<div class="col-3">
@@ -211,6 +251,7 @@ String money(Object o) {
 			</div>
 		</div>
 	</div>
+	
 	<!-- contenido de los modals aca -->>
 <!--modal Alta Tipo de Registro-->
 <jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
