@@ -41,12 +41,16 @@
 						<div class="col">
 							<h1 class="fs-1 fw-bold">Eventos</h1>
 						</div>
+						<%
+						if (request.getSession(false) != null && "organizador".equals(request.getSession(false).getAttribute("rol"))) {
+						%>
 						<div class="col d-flex justify-content-end align-self-center">
 							<button type="button"
 								class="btn btn-outline-secondary fw-semibold"
 								data-bs-toggle="modal" data-bs-target="#modalAltaEvento">
 								+ Evento</button>
 						</div>
+						<% } %>
 					</div>
 				</div>
 
@@ -89,10 +93,13 @@
 									<a class="btn btn-primary" data-bs-toggle="collapse"
 										href="#ediciones<%=evento.getSigla()%>" role="button"
 										aria-expanded="false"> Ver ediciones </a>
-									<button class="btn btn-outline-secondary fw-semibold"
-										data-bs-toggle="modal" data-bs-target="#modalEdicion"
-										data-evento-nombre="<%=evento.getNombre()%>">
-										+ Edición</button>
+										<%if (request.getSession(false) != null && "organizador".equals(request.getSession(false).getAttribute("rol"))) { %>
+											<button class="btn btn-outline-secondary fw-semibold"
+												data-bs-toggle="modal" data-bs-target="#modalEdicion"
+												data-evento-nombre="<%=evento.getNombre()%>">
+												+ Edición
+											</button>
+										<% } %>
 								</p>
 							</div>
 						</div>
@@ -120,11 +127,16 @@
 													class="img-thumbnail w-50" alt="No imagen">
 											</div>
 											<div class="card-body">
-												<a href="consulta_de_edicion_asistente.html">
-													<h5 class="card-title"><%=edicion.getNombre()%>
-														(<%=edicion.getSigla()%>) <%= edicion.getEstado().toString() %>
+												<form action="eventos" method="post">
+													<input type="hidden" name="accion" value="consultarEdicion" required/>
+													<input type="hidden" name="edicion" value="<%= edicion.getNombre() %>" required/>
+
+													<h5 class="card-title">
+								                        <button type="submit" class="btn btn-outline-dark" id="toastCreacionExitosaBtn">
+															<%= edicion.getNombre()%> (<%= edicion.getSigla()%>) <%= edicion.getEstado().toString() %>
+								                        </button>
 													</h5>
-												</a>
+												</form>
 											</div>
 										</div>
 									</div>
@@ -153,6 +165,8 @@
 		</div>
 		<!-- contenido de los modals aca -->
 		
+	<% if (request.getSession(false) != null && "organizador".equals(request.getSession(false).getAttribute("rol"))) { %>
+		
 	<!-- Modal Alta de evento aqui -->
     <div class="modal fade" id="modalAltaEvento" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -164,7 +178,7 @@
                 <div class="modal-body">
                     
 
-                <form action="eventos" method="post" id="altaEventoForm" class="needs-validation" novalidate>
+                <form action="eventos" method="post" id="altaEventoForm" class="needs-validation">
                 	<input type="hidden" name="accion" value="altaEvento" required/>
                     <!-- Nombre (único en la plataforma) -->
                     <div class="mb-3">
@@ -229,22 +243,22 @@
             </div>
         </div>
     </div>
-    
+    <!-- toasti inicia aqui -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
   <div id="mainToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="d-flex">
       <div class="toast-body">
-        <%= request.getAttribute("toastMessage") != null ? request.getAttribute("toastMessage") : "" %>
+        <%= request.getSession(false).getAttribute("toastMessage") != null ? request.getSession(false).getAttribute("toastMessage") : "" %>
       </div>
       <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
   </div>
 </div>
-<% if ("organizador".equals(request.getAttribute("rol"))) { %>
+<!-- toast termina aqui -->
         <!-- MODAL de alta de edicion -->
     <div class="modal fade" id="modalEdicion" tabindex="-1" aria-labelledby="modalEdicionLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <form class="modal-content needs-validation" action="eventos" method="post" id="formEdicion" novalidate>
+        <form class="modal-content needs-validation" action="eventos" method="post" id="formEdicion">
         	<input type="hidden" name="accion" value="altaEdicion"/>
 
             <div class="modal-header">
@@ -317,14 +331,13 @@
         </form>
     </div>
     </div>
-
-<% } %>
+    <% } %>
 
 
 	<script>
 		  document.addEventListener("DOMContentLoaded", () => {
-		    const message = "<%= request.getAttribute("toastMessage")%>";
-		    const type = "<%= request.getAttribute("toastType")%>";
+		    const message = "<%= request.getSession(false).getAttribute("toastMessage")%>";
+		    const type = "<%= request.getSession(false).getAttribute("toastType")%>";
 		
 		    if (message && message.trim() !== "null") {
 		      const toastEl = document.getElementById("mainToast");
@@ -347,97 +360,28 @@
 		      modalEdicion.querySelector('#eventoNombre').value = nombre;
 		  });
 		  
-		  document.addEventListener("DOMContentLoaded", () => {
+		  const forms = document.querySelectorAll('.needs-validation')
 
-			  const forms = document.querySelectorAll('.needs-validation');
-			  Array.from(forms).forEach(form => {
-			    form.addEventListener('submit', event => {
-			      validarCategorias(event);
-			      validarFechas(event);
+		  Array.from(forms).forEach(form => {
+		    form.addEventListener('submit', event => {
+		      if (!form.checkValidity()) {
+		        event.preventDefault()
+		        event.stopPropagation()
+		      }
 
-			      if (!form.checkValidity()) {
-			        event.preventDefault();
-			        event.stopPropagation();
-			      }
-
-			      form.classList.add('was-validated');
-			    }, false);
-			  });
-
-
-			  function validarCategorias(event) {
-			    const fieldset = document.getElementById("fieldsetCategoriasEvento");
-			    if (!fieldset) return; // no aplica en formEdicion
-
-			    const checkboxes = fieldset.querySelectorAll(".categoria");
-			    const feedback = document.getElementById("categoriasFeedback");
-
-			    const algunaMarcada = Array.from(checkboxes).some(chk => chk.checked);
-
-			    if (!algunaMarcada) {
-			      event.preventDefault();
-			      event.stopPropagation();
-			      feedback.style.display = "block";
-			      fieldset.classList.add("is-invalid");
-			    } else {
-			      feedback.style.display = "none";
-			      fieldset.classList.remove("is-invalid");
-			    }
-			  }
-
-			  function validarFechas(event) {
-			    const inicio = document.getElementById("inicio");
-			    const fin = document.getElementById("fin");
-
-			    if (!inicio || !fin) return; // no aplica al altaEvento
-
-			    if (inicio.value && fin.value) {
-			      const startDate = new Date(inicio.value);
-			      const endDate = new Date(fin.value);
-
-			      if (startDate >= endDate) {
-			        event.preventDefault();
-			        event.stopPropagation();
-			        fin.classList.add("is-invalid");
-
-			        // Eliminar feedback duplicado si ya existe
-			        if (!fin.nextElementSibling || !fin.nextElementSibling.classList.contains("invalid-feedback")) {
-			          const fb = document.createElement("div");
-			          fb.classList.add("invalid-feedback");
-			          fb.textContent = "La fecha de fin debe ser posterior a la de inicio.";
-			          fin.insertAdjacentElement("afterend", fb);
-			        }
-			      } else {
-			        fin.classList.remove("is-invalid");
-			        if (fin.nextElementSibling && fin.nextElementSibling.classList.contains("invalid-feedback")) {
-			          fin.nextElementSibling.remove();
-			        }
-			      }
-			    }
-			  }
-
-			  // === MANEJO DEL MODAL DE EDICIÓN ===
-			  const modalEdicion = document.getElementById('modalEdicion');
-			  if (modalEdicion) {
-			    modalEdicion.addEventListener('show.bs.modal', event => {
-			      const button = event.relatedTarget;
-			      const nombre = button.getAttribute('data-evento-nombre');
-			      modalEdicion.querySelector('#eventoNombre').value = nombre;
-			    });
-
-			    const formEdicion = document.getElementById("formEdicion");
-			    formEdicion.addEventListener("submit", (event) => {
-			      validarFechas(event);
-			      if (!fechasValidas || !formEdicion.checkValidity()) {
-			        event.preventDefault();
-			        event.stopPropagation();
-			      }
-			      formEdicion.classList.add("was-validated");
-			    });
-			  }
-
-			});
-
+		      form.classList.add('was-validated')
+		    }, false)
+		  })
+		  
+		  //Aca comienza validacion client-side del formulario de alta de evento
+		  const formAltaEvento = document.getElementById("altaEventoForm")
+		  const inputNombreEvento = document.getElementById("nombreEvento")
+		  const inputSiglaEvento = document.getElementById("siglaEvento")
+		  const fieldsetCategoriasEvento = document.getElementById("fieldsetCategoriasEvento")
+		  
+		  formAltaEvento.addActionListener("submit", (e) => {
+		  })
+		  //Aca termina la validacion de alta evento
 		  
 		  
 	</script>

@@ -88,11 +88,17 @@ public class EventosServlet extends HttpServlet {
 			case "altaEdicion":
 				altaEdicion(request, response, controladorEvento);
 				break;
+			case "consultarEdicion":
+				if (request.getParameter("edicion") == null || "".equals(request.getParameter("edicion")))
+					enviarToastConError(request, response, "Error consultando edicion");
+				request.setAttribute("ed", request.getParameter("edicion"));
+				request.getRequestDispatcher("/ediciones").forward(request, response);
+				break;
 			default:
 	            request.setAttribute("toastMessage", "⚠️ Acción desconocida: " + accion);
 	            request.setAttribute("toastType", "warning");
 	    }
-		doGet(request, response);
+		response.sendRedirect(request.getContextPath() + "/eventos");
 	}
 
 	private void altaEdicion(HttpServletRequest request, HttpServletResponse response,
@@ -170,8 +176,9 @@ public class EventosServlet extends HttpServlet {
 	}
 
 	private void establecerToastExitoso(HttpServletRequest request) {
-		request.setAttribute("toastMessage", "✅ Evento creado exitosamente.");
-		request.setAttribute("toastType", "success");
+		HttpSession sesion = request.getSession(false);
+		sesion.setAttribute("toastMessage", "✅ Evento creado exitosamente.");
+		sesion.setAttribute("toastType", "success");
 	}
 
 	private boolean validarAltaEvento(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -220,8 +227,9 @@ public class EventosServlet extends HttpServlet {
 	}
 	
 	private void enviarToastConError(HttpServletRequest request, HttpServletResponse response, String errorMsg) throws ServletException, IOException {
-        request.setAttribute("toastMessage", errorMsg);
-		request.setAttribute("toastType", "error");
+        HttpSession sesion = request.getSession(false);
+		sesion.setAttribute("toastMessage", errorMsg);
+		sesion.setAttribute("toastType", "error");
 	}
 
 }
