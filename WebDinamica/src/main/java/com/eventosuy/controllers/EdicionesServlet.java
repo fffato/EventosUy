@@ -5,6 +5,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +51,15 @@ public class EdicionesServlet extends HttpServlet {
 	      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 	      return;
 	    }
+	    
+	 // session 
+	    HttpSession session = request.getSession();
+	    if (session.getAttribute("rol") == null) {
+	      // cambiar aca para las pruebas
+	      session.setAttribute("rol",   "asistente"); // organizador | asistente | visitante
+	      session.setAttribute("nickname", "andrearod");        // nickname del usuario logueado
+	    }
+	
 
 	    try {
 	        DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl().ObtenerDTExtendidoEdicion(nomEdicion);
@@ -73,9 +84,44 @@ public class EdicionesServlet extends HttpServlet {
 	        List<DTTipoRegistro> listaTipos = new ArrayList<>();
 	        if (setTipos != null) listaTipos.addAll(setTipos);  
 	        request.setAttribute("tipos", listaTipos);// List<DTTipoRegistro>
-	        request.setAttribute("registros", edx.getRegistros());      // List<DTRegistro>
 	        request.setAttribute("patrocinios", edx.getPatrocinios());  // List<DTPatrocinio>
 
+	        
+	        String rol   = String.valueOf(session.getAttribute("rol"));
+	        String nickname = String.valueOf(session.getAttribute("nickname"));
+
+	        //flags para saber que tipo de usuario usuario tenemos
+	        boolean esOrganizador  = "organizador".equalsIgnoreCase(rol);
+	        boolean esAsistente    = "asistente".equalsIgnoreCase(rol);
+	        boolean esVisitante    = "visitante".equalsIgnoreCase(rol);
+
+	        //organizador de la edicion?
+	        boolean listarRegistros = esOrganizador && nickname != null && nickname.equalsIgnoreCase(edx.getOrganizador());
+
+	        //asistente registrado en la edicion?
+	        DTRegistro miRegistro = null;
+	        if (esAsistente && edx.getRegistros() != null) {
+	          for (DTRegistro r : edx.getRegistros()) {
+	            String nick = r.getNicknameAsistente(); 
+	            if (nickname != null && nickname.equalsIgnoreCase(nick)) {
+	              miRegistro = r;
+	              break;
+	            }
+	          }
+	        }
+	        
+	        
+	        request.setAttribute("listarRegistros", listarRegistros);
+	        Set<DTRegistro> registrosSet = edx.getRegistros(); 
+	        List<DTRegistro> registros =
+	            (registrosSet == null) ? java.util.Collections.emptyList() : new java.util.ArrayList<>(registrosSet);
+	        request.setAttribute("registros", registros);
+
+	        
+
+	        request.setAttribute("detallarRegistro", miRegistro != null);
+	        request.setAttribute("miRegistro", miRegistro);
+	      
 	        //  forward a la vista
 	        request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
