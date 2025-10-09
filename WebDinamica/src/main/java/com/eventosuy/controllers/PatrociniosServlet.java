@@ -37,7 +37,7 @@ public class PatrociniosServlet extends HttpServlet {
 
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025",true);
+		CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025",true);
 	    cargador.cargarTareaUnoEntregaTres();
 		Factory factory = Factory.getInstance();
 	
@@ -73,8 +73,10 @@ public class PatrociniosServlet extends HttpServlet {
 			String nombre = request.getParameter("nombre");
 			String sitio = request.getParameter("sitio");
 			String descripcion = request.getParameter("descripcion");
+			
 			try {
-				controladorP.AltaInstitucion(nombre, sitio, descripcion);
+				//chequear tema imagen , ahora todas las que demos de alta a mano van a tener noimage
+				controladorP.AltaInstitucion(nombre, sitio, descripcion,"noimage.png");
 				HttpSession sesion = request.getSession(true);
 				sesion.setAttribute("toastMessage", "✅ Institucion creada exitosamente.");
 				sesion.setAttribute("toastType", "success");
