@@ -303,7 +303,6 @@ public class CargadorDatosPrueba {
 						this.nombreEdicionPorRef(registro.get("EdicionEvento")), 
 						this.idTipoRegistroPorRef(registro.get("TipoRegistro")), 
 						this.string2LocalDateTime(registro.get("FechaRegistro")), 
-						new BigDecimal(registro.get("Costo")),
 						this.idPatrocinioPorRef(registro.get("Patrocinio"))
 					);
 				}
