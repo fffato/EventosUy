@@ -71,7 +71,7 @@
 										<h6 class="mt-3">Registros:</h6>
 										<% if (registros != null && !registros.isEmpty()) {
 												for (DTRegistro reg : registros) {
-													String modalId = "modalReg" + reg.getId();
+													String modalId = "modalReg" + reg.getNombre();
 										%>
 													<div class="d-flex align-items-center justify-content-between mb-2">
 														<span>Registro ID: <%= reg.getId() %></span>
