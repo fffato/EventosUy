@@ -60,9 +60,8 @@
             <dt class="col-sm-3">Fecha fin</dt>
             <dd class="col-sm-9">${fin}</dd>
 
-<!-- Resolver fecha alta -->
             <dt class="col-sm-3">Fecha alta</dt>
-            <dd class="col-sm-9">21/04/2024</dd>
+            <dd class="col-sm-9">${fechaAlta}</dd>
           </dl>
 
 		<%

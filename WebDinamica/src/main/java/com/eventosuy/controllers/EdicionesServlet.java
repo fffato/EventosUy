@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -67,6 +68,20 @@ public class EdicionesServlet extends HttpServlet {
 
 	    try {
 	        DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl().ObtenerDTExtendidoEdicion(nomEdicion);
+	        
+	        
+	        DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
+
+		     // cambie formato a 09/10/2025 00:00
+		     DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+	
+		     String fechaAlta = "";
+		     if (base != null && base.getFechaCreacion() != null) {
+		         fechaAlta = base.getFechaCreacion().format(formato);
+		     }
+		     request.setAttribute("fechaAlta", fechaAlta);
+	        
+	        
 	        String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
 	        
 	        if (edx == null) {
@@ -74,10 +89,23 @@ public class EdicionesServlet extends HttpServlet {
 	          return;
 	        }
 
+	        String fechaInicio = "";
+		     if (edx != null && edx.getInicio() != null) {
+		         fechaInicio = edx.getInicio().format(formato);
+		     }
+		     request.setAttribute("inicio", fechaInicio);
+	        
+		     String fechaFin = "";
+		     if (edx != null && edx.getInicio() != null) {
+		         fechaFin = edx.getFin().format(formato);
+		     }
+		     request.setAttribute("fin", fechaFin);
+	        
+	        
 	        request.setAttribute("nombre", edx.getNombre());          // DTEdicion
 	        request.setAttribute("sigla", edx.getSigla());  
-	        request.setAttribute("inicio", edx.getInicio());  
-	        request.setAttribute("fin", edx.getFin());  
+	        //request.setAttribute("inicio", edx.getInicio());  
+	        //request.setAttribute("fin", edx.getFin());  
 	        request.setAttribute("ciudad", edx.getCiudad());  
 	        request.setAttribute("pais", edx.getPais());  
 	        request.setAttribute("organizador", edx.getOrganizador()); 

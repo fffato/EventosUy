@@ -312,4 +312,12 @@ public class ControladorEventoImpl implements ControladorEvento {
 
 	    return costo;
 	}
+	
+	@Override
+	public DTEdicion obtenerDTEdicion(String nombreEdicion) {
+	    if (nombreEdicion == null || nombreEdicion.isBlank()) {
+	        throw new IllegalArgumentException("Nombre de edición vacío");
+	    }
+	    return ManejadorEdicion.getInstance().Obtener(nombreEdicion);
+	}
 }
