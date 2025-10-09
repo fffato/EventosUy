@@ -56,8 +56,8 @@ public class EdicionesServlet extends HttpServlet {
 	    HttpSession session = request.getSession();
 	    if (session.getAttribute("rol") == null) {
 	      // cambiar aca para las pruebas
-	      session.setAttribute("rol",   "asistente"); // organizador | asistente | visitante
-	      session.setAttribute("nickname", "andrearod");        // nickname del usuario logueado
+	      session.setAttribute("rol",   "organizador"); // organizador | asistente | visitante
+	      session.setAttribute("nickname", "techcorp");        // nickname del usuario logueado
 	    }
 	
 
@@ -84,7 +84,11 @@ public class EdicionesServlet extends HttpServlet {
 	        List<DTTipoRegistro> listaTipos = new ArrayList<>();
 	        if (setTipos != null) listaTipos.addAll(setTipos);  
 	        request.setAttribute("tipos", listaTipos);// List<DTTipoRegistro>
-	        request.setAttribute("patrocinios", edx.getPatrocinios());  // List<DTPatrocinio>
+	        Set<DTPatrocinio> setPatrocinios = edx.getPatrocinios();  // viene como Set
+	        List<DTPatrocinio> listaPatrocinios = new ArrayList<>();
+	        if (setPatrocinios != null) listaPatrocinios.addAll(setPatrocinios);
+
+	        request.setAttribute("patrocinios", listaPatrocinios);  // List<DTPatrocinio>
 
 	        
 	        String rol   = String.valueOf(session.getAttribute("rol"));
@@ -97,6 +101,8 @@ public class EdicionesServlet extends HttpServlet {
 
 	        //organizador de la edicion?
 	        boolean listarRegistros = esOrganizador && nickname != null && nickname.equalsIgnoreCase(edx.getOrganizador());
+	        boolean listarPatrocinios = esOrganizador ;
+	        request.setAttribute("listarPatrocinios", listarPatrocinios);
 
 	        //asistente registrado en la edicion?
 	        DTRegistro miRegistro = null;
@@ -154,6 +160,10 @@ public class EdicionesServlet extends HttpServlet {
 	        darDeAltaTipoRegistro(request, response);
 	        return;
 	      }
+	      case "altaPatrocinio": {                           // <=== NUEVO
+	          darDeAltaPatrocinio(request, response);          // <=== NUEVO
+	          return;
+	        }
 
 	      default: {
 	        response.sendError(HttpServletResponse.SC_NOT_FOUND,
@@ -202,6 +212,105 @@ public class EdicionesServlet extends HttpServlet {
 
 	  redirectOk(request, response, nombreEdicion, null);
 	}
+	
+	private void darDeAltaPatrocinio(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+		  String nombreEdicion  = trim(req.getParameter("nombreEdicion"));
+		  String institucionId  = trim(req.getParameter("institucionId"));
+		  String idTipoRegistro = trim(req.getParameter("idTipoRegistro"));
+		  String nivelStr       = trim(req.getParameter("nivel"));
+		  String aporteStr      = trim(req.getParameter("aporte"));
+		  String gratisStr      = trim(req.getParameter("entradasGratis"));
+		  String codigo         = trim(req.getParameter("codigo"));
+
+		  if (isBlank(nombreEdicion, institucionId, idTipoRegistro, nivelStr, aporteStr, gratisStr, codigo)) {
+		    redirectError(req, resp, nombreEdicion, "Todos los campos son obligatorios");
+		    return;
+		  }
+
+		  int idInst, idTipo, gratis;
+		  java.math.BigDecimal aporte;
+		  try {
+		    idInst = Integer.parseInt(institucionId);
+		    idTipo = Integer.parseInt(idTipoRegistro); // si mandás nombre, adaptá esto
+		    aporte = new java.math.BigDecimal(aporteStr.replace(",", "."));
+		    gratis = Integer.parseInt(gratisStr);
+		  } catch (NumberFormatException nfe) {
+		    redirectError(req, resp, nombreEdicion, "Formato inválido (números)");
+		    return;
+		  }
+
+		  NivelPatrocinio nivel;
+		  try {
+		    nivel = NivelPatrocinio.valueOf(nivelStr.toUpperCase(java.util.Locale.ROOT));
+		  } catch (IllegalArgumentException iae) {
+		    redirectError(req, resp, nombreEdicion, "Nivel de patrocinio inválido");
+		    return;
+		  }
+
+		  var ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
+
+		  // Buscar nombre de institución porque tu interfaz lo pide
+		  String nombreInstitucion = null;
+		  java.util.List<DTInstitucion> instituciones = ctrlPat.obtenerInstituciones();
+		  if (instituciones != null) {
+		    for (DTInstitucion i : instituciones) {
+		      if (i != null && i.getId() == idInst) { nombreInstitucion = i.getNombre(); break; }
+		    }
+		  }
+		  if (nombreInstitucion == null) {
+		    redirectError(req, resp, nombreEdicion, "Institución inexistente");
+		    return;
+		  }
+
+		  // Traer costo del tipo para validar 20%
+		  java.math.BigDecimal costoTipo = null;
+		  java.util.List<DTTipoRegistro> tiposEd = ctrlPat.obtenerTiposRegistroPorEdicion(nombreEdicion);
+		  if (tiposEd != null) {
+		    for (DTTipoRegistro tr : tiposEd) {
+		      if (tr != null && tr.getId() == idTipo) { // si no tenés getId, compará por nombre
+		        costoTipo = tr.getCosto();
+		        break;
+		      }
+		    }
+		  }
+		  if (costoTipo == null) {
+		    redirectError(req, resp, nombreEdicion, "Tipo de registro inexistente");
+		    return;
+		  }
+
+		  // Regla 20%
+		  java.math.BigDecimal totalGratis = costoTipo.multiply(new java.math.BigDecimal(gratis));
+		  java.math.BigDecimal maxGratis   = aporte.multiply(new java.math.BigDecimal("0.20"));
+		  if (totalGratis.compareTo(maxGratis) > 0) {
+		    String msg = "El valor de los cupos gratuitos (" + totalGratis + 
+		                 ") supera el 20% del aporte (" + maxGratis + ").";
+		    redirectError(req, resp, nombreEdicion, msg);
+		    return;
+		  }
+
+		  try {
+		    ctrlPat.AltaPatrocinio(
+		        nombreEdicion,
+		        idInst,
+		        nivel,
+		        aporte,
+		        idTipo,
+		        java.time.LocalDate.now(),
+		        gratis,
+		        codigo,
+		        nombreInstitucion
+		    );
+		  } catch (excepciones.CostoExcedidoException e) {
+		    redirectError(req, resp, nombreEdicion, "Costo excedido: " + e.getMessage());
+		    return;
+		  } catch (excepciones.PatrocinioYaExiste e) {
+		    redirectError(req, resp, nombreEdicion, "Ya existe un patrocinio con ese código o combinación");
+		    return;
+		  }
+
+		  // OK → volver a /ediciones con PRG
+		  redirectOk(req, resp, nombreEdicion, null); // ya lo tenés implementado
+		}
 
 	private boolean isBlank(String... xs) {
 	  for (String s : xs) if (s == null || s.isBlank()) return true;
@@ -225,6 +334,10 @@ public class EdicionesServlet extends HttpServlet {
 
 	private String encode(String s) {
 	  return java.net.URLEncoder.encode(s, java.nio.charset.StandardCharsets.UTF_8);
+	}
+	
+	private static String trim(String s) {
+	    return (s == null) ? null : s.trim();
 	}
 
 }
