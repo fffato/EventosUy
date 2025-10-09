@@ -7,7 +7,6 @@
         response.sendRedirect("usuarios");
         return;
     }
-    DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 %>
 
 <!DOCTYPE html>
@@ -31,10 +30,10 @@
         <div class="mb-3 text-center">
             <img id="profilePreview" src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
                                              ? usuario.getImg() 
-                                             : ((HttpServletRequest)pageContext.getRequest()).getContextPath() + "/media/noimagen.png" %>" 
+                                             : request.getContextPath() + "/media/noimagen.png" %>" 
                  alt="Foto de perfil" class="rounded-circle border" style="width:150px;height:150px;object-fit:cover;">
             <div class="mt-2">
-                <input type="file" id="profileImage" name="profileImage" class="form-control" accept="image/*">
+                <input type="file" id="profileImage" name="img" class="form-control" accept="image/*">
             </div>
         </div>
 
@@ -67,40 +66,37 @@
                 <textarea class="form-control" id="descripcion" name="descripcion" rows="3" required><%= org.getDescripcion() %></textarea>
             </div>
 
-            <!-- Sitio Web -->
+            <!-- Website -->
             <div class="mb-3">
-                <label for="webSite" class="form-label">Sitio Web</label>
+                <label for="webSite" class="form-label">Website</label>
                 <input type="url" class="form-control" id="webSite" name="webSite" value="<%= org.getWebSite() %>">
             </div>
         <% } %>
 
-        <!-- Contraseña -->
+        <!-- Password -->
         <div class="mb-3">
-            <label for="password" class="form-label">Nueva Contraseña</label>
-            <input type="password" class="form-control" id="password" name="password" placeholder="Dejar vacío para no cambiar">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password" value="<%= usuario.getPassword() %>" required>
         </div>
 
-        <!-- Botones -->
-        <div class="mb-3">
-            <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            <button type="button" class="btn btn-outline-danger" onclick="window.location.href='usuarios'">Cancelar</button>
-        </div>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a href="usuarios" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 
 <script>
-    const profileImage = document.getElementById('profileImage');
+    const profileInput = document.getElementById('profileImage');
     const profilePreview = document.getElementById('profilePreview');
 
-    // Previsualización de imagen al seleccionar archivo
-    profileImage.addEventListener('change', function() {
+    profileInput.addEventListener('change', function() {
         const file = this.files[0];
-        if(file) {
+        if (file) {
             const reader = new FileReader();
             reader.onload = e => profilePreview.src = e.target.result;
             reader.readAsDataURL(file);
         }
     });
 </script>
+
 </body>
 </html>

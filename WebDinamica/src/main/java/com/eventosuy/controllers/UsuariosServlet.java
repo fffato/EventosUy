@@ -1,121 +1,157 @@
-	package com.eventosuy.controllers;
-	
-	import jakarta.servlet.ServletException;
-	import jakarta.servlet.annotation.WebServlet;
-	import jakarta.servlet.http.HttpServlet;
-	import jakarta.servlet.http.HttpServletRequest;
-	import jakarta.servlet.http.HttpServletResponse;
-	import java.io.IOException;
-	import java.util.Map;
-	
-	import datatypes.DTUsuario;
-	import datatypes.EstadoEdicion;
-	import logica.Factory;
-	import persistencia.CargadorDatosPrueba;
-	import logica.ControladorUsuario;
-	import logica.ControladorEvento;
-	import datatypes.DTAsistente;
-	import datatypes.DTEdicion;
-	import datatypes.DTEdicionExtendido;
-	import datatypes.DTOrganizador;
-	import datatypes.DTRegistro;
-	import datatypes.DTTipoRegistro;
-	
-	import java.util.ArrayList;
-	import java.util.HashMap;
-	import java.util.List;
-	
-	/**
-	 * Servlet implementation class UsuariosServlet
-	 */
-	@WebServlet("/usuarios")
-	public class UsuariosServlet extends HttpServlet {
-		private static final long serialVersionUID = 1L;
-		private Factory factory = Factory.getInstance();
-		ControladorUsuario cu = factory.getControladorUsuario();
-		ControladorEvento ce = factory.getControladorEventoImpl();
-	
-		
-	       
-	    /**
-	     * @see HttpServlet#HttpServlet()
-	     */
-	    public UsuariosServlet() {
-	        super();
-	        // TODO Auto-generated constructor stub
-	    }
-	
-		/**
-		 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-		 */
-	    @Override
-	    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-	            throws ServletException, IOException {
+package com.eventosuy.controllers;
 
-	        String nicknameEditar = request.getParameter("editar");
-	        if (nicknameEditar != null && !nicknameEditar.isEmpty()) {
-	            // Obtener usuario por nickname
-	            DTUsuario usuarioEditar = cu.Listar().get(nicknameEditar); 
-	            if (usuarioEditar != null) {
-	                request.setAttribute("usuarioEditar", usuarioEditar);
-	                request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
-	                return; // importante salir para no seguir con la lista
-	            }
-	        }
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.Part;
 
-	        // Cargar datos de prueba y usuarios normalmente
-	        CargadorDatosPrueba datos = new CargadorDatosPrueba(
-	                "datos-prueba-tarea2p2-csv-v1_1/2025", true);
-	        datos.cargarTareaUnoEntregaTres();
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 
-	        Map<String, DTUsuario> usuarios = cu.Listar();
-	        Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
-	        Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
-	        Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
-	        Map<String,DTEdicion> TodasEdiciones = ce.getTodosEdiciones();
+import datatypes.*;
+import logica.ControladorUsuario;
+import logica.ControladorEvento;
+import logica.Factory;
+import persistencia.CargadorDatosPrueba;
+import datatypes.EstadoEdicion;
 
-	        DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+@WebServlet("/usuarios")
+@MultipartConfig
+public class UsuariosServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+    private Factory factory = Factory.getInstance();
+    private ControladorUsuario cu = factory.getControladorUsuario();
+    private ControladorEvento ce = factory.getControladorEventoImpl();
 
-	        // Lógica de registros y ediciones...
-	        for (DTUsuario usuario : usuarios.values()) {
-	            if (usuario instanceof DTAsistente asistente) {
-	                List<DTRegistro> registros = cu.getRegistrosAsistente(asistente.getNickname());
-	                registrosPorAsistente.put(asistente.getNickname(), registros);
-	            } else if (usuario instanceof DTOrganizador organizador) {
-	                List<DTEdicionExtendido> ediciones = new ArrayList<>();
-	                for (String nombreEd : organizador.getEdiciones()) {
-	                    DTEdicionExtendido ed = cu.ObtenerDTExtendidoEdicion(nombreEd);
-	                    if (ed != null) {
-	                        if (ed.getEstado() == EstadoEdicion.ACEPTADA ||
-	                            (usuarioSesion != null && 
-	                             (usuarioSesion.getNickname().equals(organizador.getNickname()) || 
-	                              usuarioSesion.getMail().equalsIgnoreCase(organizador.getMail())))) {
-	                            ediciones.add(ed);
-	                        }
-	                    }
-	                }
-	                edicionesPorOrganizador.put(organizador.getNickname(), ediciones);
-	            }
-	        }
+    public UsuariosServlet() {
+        super();
+    }
 
-	        request.setAttribute("usuarios", usuarios);
-	        request.setAttribute("registrosPorAsistente", registrosPorAsistente);
-	        request.setAttribute("tiposRegistro", tiposRegistro);
-	        request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
-	        request.setAttribute("TodasEdiciones",TodasEdiciones);
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-	        request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
-	    }
+        // Simular sesión para usuario "imm"
+        DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+        if (usuarioSesion == null) {
+            if (cu.Listar().isEmpty()) {
+                CargadorDatosPrueba datos = new CargadorDatosPrueba(
+                        "datos-prueba-tarea2p2-csv-v1_1/2025", true);
+                datos.cargarTareaUnoEntregaTres();
+            }
+            usuarioSesion = cu.getUsuario("imm");
+            if (usuarioSesion != null) {
+                request.getSession().setAttribute("usuarioLogueado", usuarioSesion);
+            }
+        }
 
+        // Verificar si se quiere editar
+        String nicknameEditar = request.getParameter("editar");
+        if (nicknameEditar != null && !nicknameEditar.isEmpty()) {
+            if (usuarioSesion != null && usuarioSesion.getNickname().equals(nicknameEditar)) {
+                DTUsuario usuarioEditar = cu.getUsuario(nicknameEditar);
+                if (usuarioEditar != null) {
+                    request.setAttribute("usuarioEditar", usuarioEditar);
+                    request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
+                    return;
+                }
+            } else {
+                response.sendRedirect("usuarios");
+                return;
+            }
+        }
 
-	
-	
-		/**
-		 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-		 */
-		protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-			// TODO Auto-generated method stub
-			doGet(request, response);
-		}
-	
-	}
+        // Mapas de datos
+        Map<String, DTUsuario> usuarios = cu.Listar();
+        Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
+        Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
+        Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
+        Map<String, DTEdicion> TodasEdiciones = ce.getTodosEdiciones();
+
+        for (DTUsuario usuario : usuarios.values()) {
+            if (usuario instanceof DTAsistente asistente) {
+                registrosPorAsistente.put(asistente.getNickname(), cu.getRegistrosAsistente(asistente.getNickname()));
+            } else if (usuario instanceof DTOrganizador org) {
+                List<DTEdicionExtendido> ediciones = new ArrayList<>();
+                for (String nombreEd : org.getEdiciones()) {
+                    DTEdicionExtendido ed = cu.ObtenerDTExtendidoEdicion(nombreEd);
+                    if (ed != null) {
+                        if (ed.getEstado() == EstadoEdicion.ACEPTADA ||
+                                (usuarioSesion != null &&
+                                        (usuarioSesion.getNickname().equals(org.getNickname()) ||
+                                         usuarioSesion.getMail().equalsIgnoreCase(org.getMail())))) {
+                            ediciones.add(ed);
+                        }
+                    }
+                }
+                edicionesPorOrganizador.put(org.getNickname(), ediciones);
+            }
+        }
+
+        request.setAttribute("usuarios", usuarios);
+        request.setAttribute("registrosPorAsistente", registrosPorAsistente);
+        request.setAttribute("tiposRegistro", tiposRegistro);
+        request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
+        request.setAttribute("TodasEdiciones", TodasEdiciones);
+
+        request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+
+        if (usuarioSesion != null) {
+            
+            String nombre = request.getParameter("nombre");
+            String password = request.getParameter("password");
+
+            // Imagen
+            Part imgPart = request.getPart("img");
+            String img = usuarioSesion.getImg(); 
+            if (imgPart != null && imgPart.getSize() > 0) {
+                String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
+                String uploadPath = getServletContext().getRealPath("/media/") + fileName;
+                imgPart.write(uploadPath);
+                img = request.getContextPath() + "/media/" + fileName;
+            }
+
+           //Corroboro que no sobrescriba campos vacios
+            if (nombre == null || nombre.isEmpty()) nombre = usuarioSesion.getNombre();
+            if (password == null || password.isEmpty()) password = usuarioSesion.getPassword();
+
+            if (usuarioSesion instanceof DTAsistente asistente) {
+                String apellido = request.getParameter("apellido");
+                String fechaNacStr = request.getParameter("fechaNac");
+                LocalDate fechaNac = asistente.getFechaNac();
+                if (fechaNacStr != null && !fechaNacStr.isEmpty()) {
+                    fechaNac = LocalDate.parse(fechaNacStr);
+                }
+                if (apellido == null || apellido.isEmpty()) apellido = asistente.getApellido();
+
+                cu.ModificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
+
+            } else if (usuarioSesion instanceof DTOrganizador org) {
+                String descripcion = request.getParameter("descripcion");
+                String webSite = request.getParameter("webSite");
+                if (descripcion == null || descripcion.isEmpty()) descripcion = org.getDescripcion();
+                if (webSite == null || webSite.isEmpty()) webSite = org.getWebSite();
+
+                cu.ModificarOrganizador(org.getNickname(), nombre, password, descripcion, webSite, img);
+            }
+
+            // Actualiza la sesion
+            usuarioSesion = cu.getUsuario(usuarioSesion.getNickname());
+            request.getSession().setAttribute("usuarioLogueado", usuarioSesion);
+
+            response.sendRedirect("usuarios");
+        } else {
+            response.sendRedirect("usuarios");
+        }
+    }
+}
