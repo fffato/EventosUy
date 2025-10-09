@@ -16,7 +16,7 @@ class DTOrganizadorTest {
     	Ediciones.add("primera edicion");
     	Ediciones.add("segunda edicion");
     	
-        DTOrganizador organizadorDTO = new DTOrganizador("organizador1","Organizador1","mail@organizador.com", "contr","Organizador de eventos de prueba","www.organizador.com",Ediciones);
+        DTOrganizador organizadorDTO = new DTOrganizador("organizador1","Organizador1","mail@organizador.com", "contr","Organizador de eventos de prueba","www.organizador.com",Ediciones, "noimage.png");
 
   
         assertEquals("organizador1", organizadorDTO.getNickname(), "El nickname del organizador esta mal.");
