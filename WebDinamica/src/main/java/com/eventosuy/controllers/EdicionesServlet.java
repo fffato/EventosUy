@@ -8,9 +8,15 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+<<<<<<< HEAD
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+||||||| parent of 26ee0b8 (Registro a edicion de evento)
+=======
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+>>>>>>> 26ee0b8 (Registro a edicion de evento)
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -35,8 +41,6 @@ public class EdicionesServlet extends HttpServlet {
      */
     public EdicionesServlet() {
         super();
-        CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		datos.cargarTareaUnoEntregaTres();
         // TODO Auto-generated constructor stub
         CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025", true);
         datos.cargarTareaUnoEntregaTres();  
@@ -48,11 +52,20 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+<<<<<<< HEAD
 		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
 		datos.cargarTareaUnoEntregaTres();
+||||||| parent of 26ee0b8 (Registro a edicion de evento)
+		
+		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		//datos.cargarTareaUnoEntregaTres();
+=======
+		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
+		//datos.cargarTareaUnoEntregaTres();
+>>>>>>> 26ee0b8 (Registro a edicion de evento)
 		
 		String nomEdicion = request.getParameter("ed"); 
-		nomEdicion = "Web Summit 2026"; //prueba
+		nomEdicion = "Tecnología Punta del Este 2026"; //prueba
 	    if (nomEdicion == null || nomEdicion.isBlank()) {
 	      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 	      return;
@@ -62,8 +75,8 @@ public class EdicionesServlet extends HttpServlet {
 	    HttpSession session = request.getSession();
 	    if (session.getAttribute("rol") == null) {
 	      // cambiar aca para las pruebas
-	      session.setAttribute("rol",   "organizador"); // organizador | asistente | visitante
-	      session.setAttribute("nickname", "techcorp");        // nickname del usuario logueado
+	      session.setAttribute("rol",   "asistente"); // organizador | asistente | visitante
+	      session.setAttribute("nickname", "noexiste2");        // nickname del usuario logueado
 	    }
 	
 
