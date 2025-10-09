@@ -18,6 +18,14 @@
   <input type="hidden" name="nombreEdicion" value="${param.nombreEdicion}">
 			
 			<div class="modal-body">
+			<%
+  String errTR = request.getParameter("errTR");
+  if (errTR != null && !errTR.isBlank()) {
+%>
+  <div class="alert alert-danger" role="alert"><%= errTR %></div>
+<%
+  }
+%>
 			
 
 					<div class="mb-3">
