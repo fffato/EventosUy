@@ -16,7 +16,7 @@ import java.util.List;
 
 
 public interface ControladorPatrocinioInstitucion {
-	void AltaInstitucion(String nombre, String website, String descripcion) throws InstitucionYaExisteExcepcion;
+	void AltaInstitucion(String nombre, String website, String descripcion, String img) throws InstitucionYaExisteExcepcion;
 
 	void AltaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel, BigDecimal aporte,
 			int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas, String codigoPatrocinio,

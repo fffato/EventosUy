@@ -9,14 +9,15 @@ public class Institucion {
 	private String website;
 	private String descripcion;
 	private Set<String> asistentes; //coleccion de identificadores de asistentes
+	private String img;
 
-	public Institucion(int id,String nombre, String website, String descripcion) {
+	public Institucion(int id,String nombre, String website, String descripcion, String img) {
 		this.nombre = nombre;
 		this.website = website;
 		this.descripcion = descripcion;
 		this.asistentes = new HashSet<>();
 		this.id = id;
-		
+		this.img = img;
 	}
 
 
@@ -72,6 +73,17 @@ public class Institucion {
 	}
 
 	public DTInstitucion getDt() {
-		return new DTInstitucion(id,nombre,website,descripcion,asistentes);
+		return new DTInstitucion(id,nombre,website,descripcion,asistentes, img);
 	}
+
+
+	public String getImg() {
+		return img;
+	}
+
+
+	public void setImg(String img) {
+		this.img = img;
+	}
+	
 }

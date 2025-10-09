@@ -24,8 +24,8 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testCrearAsignaIdCorrectamente() {
-        int id1 = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria");
-        int id2 = manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica");
+        int id1 = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria", "noimage.png");
+        int id2 = manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica", "noimage.png");
         assertEquals(1, id1);
         assertEquals(2, id2);
         assertTrue(manejador.Existe(id1));
@@ -41,7 +41,7 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testGetInstitucionDevuelveDT() {
-        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
+        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica", "noimage.png");
         DTInstitucion dto = manejador.Get(id);
         assertNotNull(dto);
         assertEquals("UDELAR", dto.getNombre());
@@ -52,7 +52,7 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testBorrarInstitucion() {
-        int id = manejador.Crear("ANTEL", "www.antel.com.uy", "Internet");
+        int id = manejador.Crear("ANTEL", "www.antel.com.uy", "Internet", "noimage.png");
         assertTrue(manejador.Existe(id));
         manejador.Borrar(id);
         assertFalse(manejador.Existe(id));
@@ -61,18 +61,18 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testObtenerTodasLasInstituciones() {
-        manejador.Crear("MOVISTAR", "www.movistar.com", "movistar");
-        manejador.Crear("CLARO", "www.claro.com", "claro");
+        manejador.Crear("MOVISTAR", "www.movistar.com", "movistar", "noimage.png");
+        manejador.Crear("CLARO", "www.claro.com", "claro", "noimage.png");
         assertEquals(2, manejador.Obtener().size());
     }
 
     @Test
     void testReiniciarContador() {
-        manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT");
-        manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica");
+        manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT", "noimage.png");
+        manejador.Crear("UCU", "www.ucu.edu.uy", "Universidad Catolica", "noimage.png");
         manejador.reiniciarContador();
         manejador.Obtener().clear();
-        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
+        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica", "noimage.png");
         DTInstitucion dto = manejador.Get(id);
         assertEquals(1, dto.getId());
         assertEquals("UDELAR", dto.getNombre());
@@ -85,7 +85,7 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testInstitucionSettersYAsistentes() {
-        Institucion i = new Institucion(10, "TEMP", "www.temp.com", "Temporal");
+        Institucion i = new Institucion(10, "TEMP", "www.temp.com", "Temporal", "noimage.png");
         i.setId(20);
         i.setNombre("NUEVO");
         i.setWebsite("www.nuevo.com");
@@ -104,7 +104,7 @@ public class ManejadorInstitucionTest {
 
     @Test
     void testCrearInstitucion() {
-        int id = manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT Uruguay");
+        int id = manejador.Crear("ORT", "www.ort.edu.uy", "Universidad ORT Uruguay", "noimage.png");
         assertEquals(1, manejador.Obtener().size());
         DTInstitucion dto = manejador.Get(id);
         assertNotNull(dto);
@@ -114,7 +114,7 @@ public class ManejadorInstitucionTest {
     }
     @Test
     void testGetIdPorNombre() {
-        int idCreado = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la República");
+        int idCreado = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad de la República", "noimage.png");
         int idObtenido = manejador.getId("UDELAR");
         assertEquals(idCreado, idObtenido);
     }

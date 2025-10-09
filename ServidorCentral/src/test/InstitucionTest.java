@@ -24,7 +24,7 @@ class InstitucionYManejadorTest {
 
     @Test
     void testCrearYObtenerInstitucion() {
-        int id = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria");
+        int id = manejador.Crear("FING", "www.fing.edu.uy", "Facultad de Ingenieria", "noimage.png");
         assertTrue(manejador.Existe(id));
 
         DTInstitucion dto = manejador.Get(id);
@@ -38,7 +38,7 @@ class InstitucionYManejadorTest {
 
     @Test
     void testBorrarInstitucion() {
-        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad");
+        int id = manejador.Crear("UDELAR", "www.udelar.edu.uy", "Universidad", "noimage.png");
         assertTrue(manejador.Existe(id));
 
         manejador.Borrar(id);
@@ -48,7 +48,7 @@ class InstitucionYManejadorTest {
 
     @Test
     void testSettersYGettersInstitucion() {
-        Institucion inst = new Institucion(10, "Nombre", "url", "desc");
+        Institucion inst = new Institucion(10, "Nombre", "url", "desc", "noimage.png");
 
         inst.setId(20);
         inst.setNombre("NuevoNombre");
@@ -63,7 +63,7 @@ class InstitucionYManejadorTest {
 
     @Test
     void testAgregarYSetAsistentes() {
-        Institucion inst = new Institucion(3, "Org", "web", "desc");
+        Institucion inst = new Institucion(3, "Org", "web", "desc", "noimage.png");
 
         inst.agregarAsistente("Pepe");
         inst.agregarAsistente("Rosa");
@@ -80,7 +80,7 @@ class InstitucionYManejadorTest {
 
     @Test
     void testGetDt() {
-        Institucion inst = new Institucion(5, "Test", "url", "desc");
+        Institucion inst = new Institucion(5, "Test", "url", "desc", "noimage.png");
         inst.agregarAsistente("Ana");
 
         DTInstitucion dto = inst.getDt();
