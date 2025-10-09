@@ -108,5 +108,6 @@ public interface ControladorEvento {
 			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
+	public Map<Integer,DTTipoRegistro> getTodosTipoRegistro();
 
 }

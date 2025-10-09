@@ -276,5 +276,11 @@ public class ControladorEventoImpl implements ControladorEvento {
         );
 		
 	}
+	public Map<Integer, DTTipoRegistro> getTodosTipoRegistro() {
+		ManejadorTipoRegistro mtr = ManejadorTipoRegistro.getInstance();
+		return mtr.getTodos();
+	}
+
+	
 	
 }
