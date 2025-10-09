@@ -31,7 +31,7 @@ class ManejadorEventoTest {
 		categorias.add("Aprendizaje");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		m.Agregar(ev);
 		DTEvento resu = m.Obtener("Inteligencia artificial");
 		assertNotNull(resu);
@@ -46,14 +46,14 @@ class ManejadorEventoTest {
 		categorias.add("Aprendizaje");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		
 		m.Agregar(ev);
 		
 		Set<String> cat = new HashSet<>();
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
-		Evento eve = new Evento("Conferencia", "Charla de java", "CCJ", fecha2, cat);
+		Evento eve = new Evento("Conferencia", "Charla de java", "CCJ", fecha2, cat, "noimage.png");
 		
 		m.Agregar(eve);
 		
@@ -70,14 +70,14 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		
 		m.Agregar(ev);
 		
 		Set<String> cat = new HashSet<>();
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
-		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat);
+		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat, "noimage.png");
 		
 		m.Agregar(eve);
 		
@@ -92,7 +92,7 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		m.Agregar(ev);
 		assertTrue( m.Existe("Inteligencia artificial"));
 		assertFalse(m.Existe("Conferencia"));
@@ -104,12 +104,12 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23); 
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		m.Agregar(ev);
 		Set<String> cat = new HashSet<>();
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
-		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat);
+		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat, "noimage.png");
 		m.Agregar(eve);
 		m.Clear();
 		assertFalse(m.Existe("Inteligencia artificial")); //chequeo que no exista en el manejador el Evento
@@ -121,7 +121,7 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		m.Agregar(ev);
 		assertEquals(categorias, ev.getCategorias());
 		Set<String> cats = new HashSet<>();
@@ -138,7 +138,7 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias);
+		Evento ev = new Evento("Inteligencia artificial","Para aprender de inteligencia artificial","IA",fecha, categorias, "noimage.png");
 		m.Agregar(ev);
 		Set<String> ediciones = new HashSet<>();
 		ediciones.add("edicion1");
@@ -152,7 +152,7 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		m.Crear("Inteligencia Art", "Aprende de forma facil la IA", "IA", fecha, categorias);
+		m.Crear("Inteligencia Art", "Aprende de forma facil la IA", "IA", fecha, categorias, "noimage.png");
 		assertEquals(Set.of("Academico", "Robotica"),m.GetCategoriasDeEvento("Inteligencia Art"));
 		assertTrue(m.Existe("Inteligencia Art"));
 		
