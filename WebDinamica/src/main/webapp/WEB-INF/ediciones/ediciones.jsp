@@ -67,6 +67,7 @@
 		<%
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
+		  boolean listarPatrocinios = Boolean.TRUE.equals(request.getAttribute("listarPatrocinios"));
 		  
 		  @SuppressWarnings("unchecked")
 		  List<DTRegistro> registros = (List<DTRegistro>) request.getAttribute("registros");
@@ -155,11 +156,13 @@
       </div>
 
       <hr class="my-3">
+      <% if (listarRegistros) { %>
       <!-- IF ES ORGANIZADOR Y A SU VEZ ESTA CONSULTANDO SU PROPIA EDICION MUESTRO ESTE BOTON, SINO NO -->
      <!-- Botón para abrir el modal de alta tipo de registro -->
 <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
         Agregar nuevo tipo de Registro
       </button>
+      	<% } %>
 
   <%!
 // Helpers para usar en el tipo de registro (que viene ahora)
@@ -211,17 +214,21 @@ String money(Object o) {
         <h6 class="card-subtitle text-body-secondary mb-3">
           <%= s(t.getDescripcion()) %>
         </h6>
-
         <div class="row g-3">
-          <div class="col-sm-6">
-            <span class="fw-semibold">Costo</span>
-            <span> $<%= money(t.getCosto()) %></span>
-          </div>
-          <div class="col-sm-6">
-            <span class="fw-semibold">Cupo:</span>
-            <span><%= t.getCupo() %></span>
-          </div>
-        </div>
+  <div class="col-sm-6">
+    <span class="fw-semibold">Id:</span>
+    <span><%= s(t.getId()) %></span> 
+  </div>
+  <div class="col-sm-6">
+    <span class="fw-semibold">Cupo:</span>
+    <span><%= t.getCupo() %></span>
+  </div>
+  <div class="col-sm-6">
+    <span class="fw-semibold">Costo</span>
+    <span> $<%= money(t.getCosto()) %></span>
+  </div>
+</div>
+       
 
         <!-- Imagen opcional -->
         <div class="mt-3">
@@ -236,6 +243,7 @@ String money(Object o) {
   } // else
 %>
 </div>
+ <% if (listarPatrocinios) { %>
        <!-- IF ES ORGANIZADOR MUESTRO ESTO (ESTE CONSULTANDO LA EDICION QUE SEA) -->
       <!-- Botón para abrir el modal de Alta de Patrocinio (falta conectarlo con la logica para que realmente se haga el alta de ese patrocinio) -->
 <button type="button"
@@ -244,6 +252,7 @@ String money(Object o) {
         data-bs-target="#modalAltaPatrocinio">
   Agregar patrocinio
 </button>
+	<% } %>
       <h6 class="mb-2">Patrocinios</h6>
       <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
 
@@ -260,7 +269,7 @@ String money(Object o) {
 </jsp:include>
 <!--  Modal Alta Patrocinio OJO ACA NO LLAMA A /EDICIONES, DEBE REDIRECCIONAR A LA PAGE DE SERVLET PATROCINIO Y HAY QUE VER COMO MANEJAR BIEN AHI EL LINK   -->
 <jsp:include page="/WEB-INF/templates/modals/AltaPatrocinio.jsp">
-<jsp:param name="postAction" value="${pageContext.request.contextPath}/patrocinios" />
+<jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
   <jsp:param name="nombreEdicion"  value="${nombre}" />
 </jsp:include>
 </body>
