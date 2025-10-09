@@ -127,7 +127,7 @@ public class ControladorEventoImplTest {
             manejadorEdicion.crear(edicion, "SIG",
                     LocalDateTime.of(2025, 3, 3, 9, 0),
                     LocalDateTime.of(2025, 3, 4, 18, 0),
-                    "MVD", "UY", "Org", LocalDateTime.now());
+                    "MVD", "UY", "Org", LocalDateTime.now(), "noimage.png");
         }
 
         controladorEvento.AltaDeTipoDeRegistro("General", "Acceso a charlas",
@@ -152,7 +152,7 @@ public class ControladorEventoImplTest {
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
                 LocalDateTime.of(2025, 1, 2, 20, 0),
-                LocalDateTime.now()
+                LocalDateTime.now(), "noimage.png"
         );
         assertTrue(manejadorEdicion.existe("Edicion2025"));
         assertTrue(manejadorEvento.Obtener("EventoTest").getEdiciones().contains("Edicion2025"));
@@ -167,7 +167,7 @@ public class ControladorEventoImplTest {
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
                 LocalDateTime.of(2025, 1, 2, 20, 0),
-                LocalDateTime.now()
+                LocalDateTime.now(), "noimage.png"
         );
         assertThrows(NombreEdicionYaExiste.class, () -> {
             controladorEvento.AltaDeEdicion(
@@ -175,7 +175,7 @@ public class ControladorEventoImplTest {
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
                     LocalDateTime.of(2025, 1, 3, 20, 0),
-                    LocalDateTime.now()
+                    LocalDateTime.now(), "noimage.png"
             );
         });
     }
@@ -189,7 +189,7 @@ public class ControladorEventoImplTest {
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
                     LocalDateTime.of(2025, 1, 1, 20, 0),
-                    LocalDateTime.now()
+                    LocalDateTime.now(), "noimage.png"
             );
         });
     }
@@ -210,7 +210,7 @@ public class ControladorEventoImplTest {
 	    // creo evento y le agrego edición
 	    controlador.AltaDeEvento(evento, "desc", "SIG",LocalDate.of(2025, 5, 5), Set.of("cat"), "noimage.png");
 	    manejadorEvento.AgregarEdicionesAEvento(evento, Set.of(edicion));
-	    ManejadorEdicion.getInstance().crear(edicion, "SIG",LocalDateTime.of(2025,5,6,9,0),LocalDateTime.of(2025,5,7,18,0),"MVD","UY","Org", LocalDateTime.of(2025,5,6,9,0));
+	    ManejadorEdicion.getInstance().crear(edicion, "SIG",LocalDateTime.of(2025,5,6,9,0),LocalDateTime.of(2025,5,7,18,0),"MVD","UY","Org", LocalDateTime.of(2025,5,6,9,0), "noimage.png");
 
 	    // agrego tipos de registro
 	    controlador.AltaDeTipoDeRegistro("General","desc",new BigDecimal("1000"),100,edicion);
@@ -302,7 +302,7 @@ public class ControladorEventoImplTest {
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo",
-        	"Uruguay", "asistente", LocalDateTime.now()
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -342,7 +342,7 @@ public class ControladorEventoImplTest {
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay", "asistente", LocalDateTime.now()	
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"	
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -387,7 +387,7 @@ public class ControladorEventoImplTest {
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay", "asistente", LocalDateTime.now()
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -419,7 +419,7 @@ public class ControladorEventoImplTest {
 
     	// Arrange
 	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"), "noimage.png");
-	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now());
+	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now(), "noimage.png");
 	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
 	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "contr", "Pérez", LocalDate.now(), 1, "noimage.png");
 

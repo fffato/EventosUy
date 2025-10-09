@@ -21,11 +21,12 @@ public class Edicion {
     private LocalDateTime fechaCreacion;
     private final Set<Integer> tiposRegistro = new HashSet<>();
     private EstadoEdicion estado;
+    private String img;
     
     public Edicion(String nombre, String sigla,
                    LocalDateTime inicio, LocalDateTime fin,
                    String ciudad, String pais,
-                   String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado) {
+                   String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado, String img) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -35,6 +36,7 @@ public class Edicion {
         this.nombreOrganizador = nombreOrganizador;
         this.fechaCreacion = fechaCreacion;
         this.estado = estado;
+        this.img = img;
     }
 
     public boolean agregarTipoRegistroId(int idTipo) { 
@@ -121,7 +123,7 @@ public class Edicion {
     }
     
 	public DTEdicion getDt() {
-		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro, this.estado);
+		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro, this.estado, img);
 	}
 
     public LocalDateTime getFechaCreacion() {
@@ -135,5 +137,14 @@ public class Edicion {
 	public void setEstado(EstadoEdicion estado) {
 		this.estado = estado;
 	}
+
+	public String getImg() {
+		return img;
+	}
+
+	public void setImg(String img) {
+		this.img = img;
+	}
+	
 }
 

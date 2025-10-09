@@ -17,9 +17,10 @@ public class DTEdicion {
     private LocalDateTime fechaCreacion;
     private final Set<Integer> tiposRegistro;
     private EstadoEdicion estado;
+    private String img;
 
     public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado) {
+                   String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado, String img) {
         this.nombre = nombre;
         this.sigla = sigla;
         this.inicio = inicio;
@@ -30,6 +31,7 @@ public class DTEdicion {
         this.fechaCreacion = fechaCreacion;
         this.tiposRegistro = tiposRegistro;
         this.estado=estado;
+        this.img = img;
     }
 
     public String getNombre() { 
@@ -96,4 +98,9 @@ public class DTEdicion {
 	public EstadoEdicion getEstado() {
 		return estado;
 	}
+
+	public String getImg() {
+		return img;
+	}
+	
 }

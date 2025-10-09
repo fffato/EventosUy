@@ -58,7 +58,7 @@ public interface ControladorEvento {
 	public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
 
 	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
-			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion)
+			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion, String img)
 			throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);

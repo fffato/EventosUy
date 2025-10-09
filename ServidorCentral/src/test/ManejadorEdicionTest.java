@@ -32,7 +32,7 @@ public class ManejadorEdicionTest {
     }
 
     private Edicion nuevaEdicion() {
-        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA);
+        return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png");
     }
 
     @Test
@@ -58,7 +58,7 @@ public class ManejadorEdicionTest {
 
     @Test
     public void testCrear() {
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org Conf", LocalDateTime.now());
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org Conf", LocalDateTime.now(), "noimage.png");
 
         assertTrue(manejador.existe("Conf 2025"));
         DTEdicion e = manejador.Obtener("Conf 2025");
@@ -86,7 +86,7 @@ public class ManejadorEdicionTest {
     @Test
     public void testGetTodos() {
         manejador.agregar(nuevaEdicion());
-        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org", LocalDateTime.now());
+        manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0), "MVD", "UY", "Org", LocalDateTime.now(), "noimage.png");
         Map<String, DTEdicion> todos = manejador.getTodos();
         assertEquals(2, todos.size());
         assertEquals("Org", todos.get("Jornadas 2025").getNombreOrganizador());
@@ -149,7 +149,7 @@ public class ManejadorEdicionTest {
         int idGeneral = mTR.crear("General", "Acceso a charlas", new BigDecimal("1000.00"), 200, "Jornadas 2025");
         int idVip = mTR.crear("VIP", "Acceso completo", new BigDecimal("3000.00"), 50, "Jornadas 2025");
 
-        Edicion ed = new Edicion("Jornadas 2025", "J25",LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA);
+        Edicion ed = new Edicion("Jornadas 2025", "J25",LocalDateTime.of(2025, 5, 10, 9, 0), LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png");
         ed.agregarTipoRegistroId(idGeneral);
         ed.agregarTipoRegistroId(idVip);
         manejador.borrar("Jornadas 2025"); // reemplazo por la edición con tipos
@@ -165,7 +165,7 @@ public class ManejadorEdicionTest {
     public void testAgregarTipoAEdicion_OK() {
         // edición vacía
         String nombreEdicion = "Expo 2025";
-        manejador.crear(nombreEdicion, "E25",LocalDateTime.of(2025, 7, 1, 9, 0),LocalDateTime.of(2025, 7, 3, 18, 0),"Montevideo", "Uruguay", "Org Expo", LocalDateTime.now());
+        manejador.crear(nombreEdicion, "E25",LocalDateTime.of(2025, 7, 1, 9, 0),LocalDateTime.of(2025, 7, 3, 18, 0),"Montevideo", "Uruguay", "Org Expo", LocalDateTime.now(), "noimage.png");
 
         // tipo de registro asociado a esa edición
         ManejadorTipoRegistro mTR = ManejadorTipoRegistro.getInstance();
