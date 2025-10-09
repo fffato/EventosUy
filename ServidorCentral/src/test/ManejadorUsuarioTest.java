@@ -63,7 +63,7 @@ public class ManejadorUsuarioTest {
     public void testModificarDatosAsistente() {
         manejador.crearAsistente("asist1", "Ana", "ana@mail.com","contr", "Perez", LocalDate.of(1990, 5, 15), 1, "noimage.png");
 
-        manejador.modificarDatosAsistente("asist1", "AnaMod","contr", "PerezMod", LocalDate.of(1991, 6, 20));
+        manejador.modificarDatosAsistente("asist1", "AnaMod","contr", "PerezMod", LocalDate.of(1991, 6, 20),"");
 
         DTUsuario dt = manejador.getUsuario("asist1");
         assertTrue(dt instanceof DTAsistente);
@@ -78,7 +78,7 @@ public class ManejadorUsuarioTest {
     public void testModificarDatosOrganizador() {
         manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "contr", "Desc", "www.web.com", "noimage.png");
 
-        manejador.modificarDatosOrganizador("org1", "JuanMod", "contr", "DescMod", "www.mod.com");
+        manejador.modificarDatosOrganizador("org1", "JuanMod", "contr", "DescMod", "www.mod.com","");
 
         DTUsuario dt = manejador.getUsuario("org1");
         assertTrue(dt instanceof DTOrganizador);

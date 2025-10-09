@@ -38,14 +38,14 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return manejador.getIdUsuarios();	
 		}
 	
-	public void ModificarAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento) {
+	public void ModificarAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento,String img) {
 		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosAsistente(nickname, nombre, password, apellido, fechaNacimiento);
+		manejador.modificarDatosAsistente(nickname, nombre, password, apellido, fechaNacimiento,img);
 	}
 	
-	public void ModificarOrganizador(String nickname, String nombre, String password, String descripcion, String webSite) {
+	public void ModificarOrganizador(String nickname, String nombre, String password, String descripcion, String webSite,String img) {
 		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosOrganizador(nickname, nombre, password, descripcion, webSite);
+		manejador.modificarDatosOrganizador(nickname, nombre, password, descripcion, webSite,img);
 	}
 	
 	
