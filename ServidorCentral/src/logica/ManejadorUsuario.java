@@ -31,13 +31,13 @@ public class ManejadorUsuario {
         usuarios.put(Usuario.getNickname(),Usuario);
     }
 
-    public void crearOrganizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite) {
-        Organizador organizador= new Organizador(nickname, nombre, mail, password, descripcion, webSite);
+    public void crearOrganizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite, String img) {
+        Organizador organizador= new Organizador(nickname, nombre, mail, password, descripcion, webSite, img);
         agregarUsuario(organizador);
     }
 
-    public void crearAsistente(String nickname, String nombre, String mail, String password, String apellido, LocalDate fechaNac, int idInstitucion) {
-        Asistente asistente= new Asistente(nickname, nombre, mail, password, apellido, fechaNac, idInstitucion);
+    public void crearAsistente(String nickname, String nombre, String mail, String password, String apellido, LocalDate fechaNac, int idInstitucion, String img) {
+        Asistente asistente= new Asistente(nickname, nombre, mail, password, apellido, fechaNac, idInstitucion, img);
         agregarUsuario(asistente);
     }
 
