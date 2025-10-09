@@ -19,7 +19,7 @@ public class DTInstitucionTest {
                 "Instituto Test",
                 "www.instituto.com",
                 "Descripción de prueba",
-                asistentes
+                asistentes, "noimage.png"
         );
 
         assertEquals(1, institucion.getId());
@@ -38,7 +38,7 @@ public class DTInstitucionTest {
                 "Instituto Vacío",
                 "www.vacio.com",
                 "Sin asistentes",
-                Set.of()
+                Set.of(), "noimage.png"
         );
 
         assertEquals(0, institucion.getAsistentes().size());
