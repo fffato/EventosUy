@@ -111,5 +111,6 @@ public interface ControladorEvento {
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
+	public BigDecimal obtenerCostoTipoRegistro(int id);
 
 }

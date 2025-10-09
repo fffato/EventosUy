@@ -68,7 +68,8 @@
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
 		  boolean listarPatrocinios = Boolean.TRUE.equals(request.getAttribute("listarPatrocinios"));
-		  
+          boolean mostrarRegistrar  = Boolean.TRUE.equals(request.getAttribute("mostrarRegistrar"));
+
 		  @SuppressWarnings("unchecked")
 		  List<DTRegistro> registros = (List<DTRegistro>) request.getAttribute("registros");
 		  DTRegistro miRegistro = (DTRegistro) request.getAttribute("miRegistro");
@@ -121,10 +122,35 @@
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
 		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha() %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= miRegistro.getIdTipoRegistro() %></p>
-		      <p class="mb-0"><strong>Costo:</strong> <%= miRegistro.getCosto() %></p>
+		      
+		<%
+		  boolean esPatro = false;
+		  try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}
+		  java.math.BigDecimal costoMostrar = esPatro
+		      ? java.math.BigDecimal.ZERO
+		      : (miRegistro.getCosto() == null ? java.math.BigDecimal.ZERO : miRegistro.getCosto());
+		%>
+		<p class="mb-0">
+		  <strong>Costo:</strong> $<%= costoMostrar.toPlainString() %>
+		  <% if (esPatro) { %>
+		    <span class="badge text-bg-success ms-2">Patrocinado</span>
+		  <% } %>
+		</p>
+		
+		
 		    </div>
 		  </div>
 		<% } %>
+		
+		<!-- asistente NO registrado registrarse -->
+              <% if (mostrarRegistrar) { %>
+                <button class="btn btn-primary fw-semibold ms-2 mt-4"
+                        type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalRegistroAedicion">
+                  Registrarse a la edición
+                </button>
+              <% } %>
 
   
 	        </div>
@@ -272,5 +298,11 @@ String money(Object o) {
 <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
   <jsp:param name="nombreEdicion"  value="${nombre}" />
 </jsp:include>
+
+<!-- Modal Registro a Edición -->
+  <jsp:include page="/WEB-INF/templates/modals/AltaRegistroAEdicion.jsp">
+    <jsp:param name="postActionRegistro" value="${pageContext.request.contextPath}/ediciones" />
+    <jsp:param name="nombreEdicionRegistro" value="${nombre}" />
+  </jsp:include>
 </body>
 </html>

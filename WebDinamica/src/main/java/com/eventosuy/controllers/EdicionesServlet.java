@@ -8,13 +8,17 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import logica.Factory;
 import persistencia.CargadorDatosPrueba;
+import logica.ControladorEvento;
 import logica.ControladorEventoImpl;
+import logica.ControladorPatrocinioInstitucion;
 import datatypes.*;
 
 /**
@@ -30,9 +34,10 @@ public class EdicionesServlet extends HttpServlet {
      */
     public EdicionesServlet() {
         super();
-        CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		datos.cargarTareaUnoEntregaTres();
         // TODO Auto-generated constructor stub
+        CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025", true);
+        datos.cargarTareaUnoEntregaTres();  
+        
     }
 
 	/**
@@ -41,12 +46,11 @@ public class EdicionesServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 
-		
 		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
 		//datos.cargarTareaUnoEntregaTres();
 		
 		String nomEdicion = request.getParameter("ed"); 
-		nomEdicion = "Web Summit 2026"; //prueba
+		nomEdicion = "Tecnología Punta del Este 2026"; //prueba
 	    if (nomEdicion == null || nomEdicion.isBlank()) {
 	      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 	      return;
@@ -56,8 +60,8 @@ public class EdicionesServlet extends HttpServlet {
 	    HttpSession session = request.getSession();
 	    if (session.getAttribute("rol") == null) {
 	      // cambiar aca para las pruebas
-	      session.setAttribute("rol",   "organizador"); // organizador | asistente | visitante
-	      session.setAttribute("nickname", "techcorp");        // nickname del usuario logueado
+	      session.setAttribute("rol",   "asistente"); // organizador | asistente | visitante
+	      session.setAttribute("nickname", "noexiste2");        // nickname del usuario logueado
 	    }
 	
 
@@ -127,6 +131,9 @@ public class EdicionesServlet extends HttpServlet {
 
 	        request.setAttribute("detallarRegistro", miRegistro != null);
 	        request.setAttribute("miRegistro", miRegistro);
+	        
+	        boolean mostrarRegistrar = esAsistente && miRegistro == null;
+	        request.setAttribute("mostrarRegistrar", mostrarRegistrar);
 	      
 	        //  forward a la vista
 	        request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
@@ -160,8 +167,12 @@ public class EdicionesServlet extends HttpServlet {
 	        darDeAltaTipoRegistro(request, response);
 	        return;
 	      }
-	      case "altaPatrocinio": {                           // <=== NUEVO
-	          darDeAltaPatrocinio(request, response);          // <=== NUEVO
+	      case "altaPatrocinio": {                           
+	          darDeAltaPatrocinio(request, response);          
+	          return;
+	        }
+	      case "registrarseEdicion": { 
+	          registrarAsistente(request, response);
 	          return;
 	        }
 
@@ -177,6 +188,75 @@ public class EdicionesServlet extends HttpServlet {
 	  }
 	}
 
+	private void registrarAsistente(HttpServletRequest request, HttpServletResponse response)
+		    throws Exception {
+
+		  HttpSession session = request.getSession(false);
+		  String nickname = (session == null) ? null : (String) session.getAttribute("nickname");
+
+		  // vienen del modal
+		  String nombreEdicion = request.getParameter("nombreEdicion");
+		  String idTipoRegStr  = request.getParameter("idTipoRegistro");
+		  String codigoPatro   = request.getParameter("codigoPatrocinio"); 
+
+		  if (nickname == null || nickname.isBlank() || nombreEdicion == null || nombreEdicion.isBlank() || idTipoRegStr == null || idTipoRegStr.isBlank()) {
+		    redirectError(request, response, nombreEdicion, "Datos incompletos para registrar");
+		    return;
+		  }
+
+		  int idTipoRegistro;
+		  try {
+		    idTipoRegistro = Integer.parseInt(idTipoRegStr);
+		  } catch (NumberFormatException nfe) {
+		    redirectError(request, response, nombreEdicion, "El tipo de registro es inválido");
+		    return;
+		  }
+
+		  ControladorEvento ctrl = Factory.getInstance().getControladorEventoImpl();
+		  ControladorPatrocinioInstitucion ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
+
+		  LocalDateTime fechaRegistro = LocalDateTime.now();
+
+		  try {
+		    if (codigoPatro != null && !codigoPatro.isBlank()) {
+		      String code = codigoPatro.trim();
+
+		      int idPatrocinio;
+		      try {
+		        idPatrocinio = ctrlPat.obtenerIdPatrocinioPorCodigoPromocional(code);
+		      } catch (IllegalArgumentException iae) {
+		        // que no de error si ingresan codigo de patrocinio falso
+		        redirectError(request, response, nombreEdicion,
+		            "Código de patrocinio inválido: " + iae.getMessage());
+		        return;
+		      }
+
+		      //ver que codigo sea de esta edicion
+		      DTPatrocinio dto = ctrlPat.ObtenerPatrocinioPorId(idPatrocinio);
+		      if (dto == null || dto.getNombreEdicion() == null|| !dto.getNombreEdicion().equalsIgnoreCase(nombreEdicion)) {
+		        redirectError(request, response, nombreEdicion,
+		            "El código de patrocinio no corresponde a esta edición.");
+		        return;
+		      }
+
+		      ctrl.AltaRegistroAEventoPatrocinado(
+		          nickname, nombreEdicion, idTipoRegistro, fechaRegistro, java.math.BigDecimal.ZERO, idPatrocinio);
+
+		    } else {
+		      java.math.BigDecimal costo = ctrl.obtenerCostoTipoRegistro(idTipoRegistro);
+		      ctrl.AltaRegistroAEvento(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
+		    }
+		  } catch (excepciones.NoHayCuposTipoRegistroException |
+		           excepciones.AsistenteYaEstaRegistradoException e) {
+		    redirectError(request, response, nombreEdicion, e.getMessage());
+		    return;
+		  }
+
+		  //redirigimos al GET porque ahora miRegistro != null y mostramos Detalles Registro
+		  redirectOk(request, response, nombreEdicion, "Registro creado");
+		}
+
+	
 	private void darDeAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
 	    throws Exception {
 

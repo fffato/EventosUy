@@ -292,4 +292,24 @@ public class ControladorEventoImpl implements ControladorEvento {
 	    }
 	    return null; // no se encontró ningún evento que tenga esa edición
 	}
+	
+	@Override
+	public BigDecimal obtenerCostoTipoRegistro(int id) {
+	    if (id <= 0) {
+	        throw new IllegalArgumentException("ID de tipo de registro inválido: " + id);
+	    }
+
+	    ManejadorTipoRegistro mtr = ManejadorTipoRegistro.getInstance();
+	    DTTipoRegistro tr = mtr.obtener(id);
+	    if (tr == null) {
+	        throw new IllegalArgumentException("No existe un tipo de registro con id " + id);
+	    }
+
+	    BigDecimal costo = tr.getCosto();
+	    if (costo == null) {
+	        throw new IllegalStateException("El costo del tipo de registro id " + id + " es nulo");
+	    }
+
+	    return costo;
+	}
 }
