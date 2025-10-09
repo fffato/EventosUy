@@ -5,11 +5,18 @@ public class DTUsuario {
 		private String nombre; 
 		private String mail; 
 		private String password;
-		public DTUsuario(String nickname, String nombre, String mail, String password) { 
+		private String img;
+		
+		public String getImg() {
+			return img;
+		}
+		
+		public DTUsuario(String nickname, String nombre, String mail, String password, String img) { 
 			this.nickname= nickname; 
 			this.nombre= nombre; 
 			this.mail= mail; 
 			this.password= password;
+			this.img = img;
 			
 			} 
 		public String getNickname(){
