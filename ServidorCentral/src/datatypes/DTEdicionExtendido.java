@@ -19,6 +19,7 @@ public class DTEdicionExtendido {
     private List<DTRegistro> registros;
     private List<DTPatrocinio> patrocinios;
     private EstadoEdicion estado;
+    private String img;
     
     public DTEdicionExtendido(DTEdicion edicionSimple, List<DTTipoRegistro> tiposreg, List<DTRegistro> regs, List<DTPatrocinio> patrocinios) {
     	this.nombre = edicionSimple.getNombre();
@@ -32,6 +33,7 @@ public class DTEdicionExtendido {
     	this.registros =  new ArrayList<>(regs); 
     	this.patrocinios = new ArrayList<>(patrocinios);
     	this.estado = edicionSimple.getEstado();
+    	this.img = edicionSimple.getImg();
     }
     
     public EstadoEdicion getEstado() {
@@ -87,6 +89,10 @@ public class DTEdicionExtendido {
 				&& Objects.equals(nomorganizador, other.nomorganizador) && Objects.equals(pais, other.pais)
 				&& Objects.equals(patrocinios, other.patrocinios) && Objects.equals(registros, other.registros)
 				&& Objects.equals(sigla, other.sigla) && Objects.equals(tiposRegistro, other.tiposRegistro);
+	}
+
+	public String getImg() {
+		return img;
 	}
     
     

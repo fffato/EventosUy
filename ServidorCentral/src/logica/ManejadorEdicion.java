@@ -33,8 +33,8 @@ public class ManejadorEdicion {
     }
     
     public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin,
-            String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion) {
-    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, EstadoEdicion.INGRESADA);
+            String ciudad, String pais, String nombreOrganizador, LocalDateTime fechaCreacion, String img) {
+    	Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, EstadoEdicion.INGRESADA, img);
     	agregar(edi);
     }
 
