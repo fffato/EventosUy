@@ -1,13 +1,180 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
-<%@ page import="java.util.Map" %>
-<%@ page import = "datatypes.DTUsuario" %>
+<%@ page import="java.util.Map, java.util.List" %>
+<%@ page import="datatypes.*" %>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	crossorigin="anonymous">
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+	crossorigin="anonymous"></script>
+<title>Eventos UY - Usuarios</title>
+</head>
+<body>
+	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 
-<t:WrapperLayout>
-    <jsp:attribute name="centerColumn">
-        <jsp:include page="/WEB-INF/usuarios/listadousuarios.jsp" />
-    </jsp:attribute>
-</t:WrapperLayout>
+	<div class="container mt-4">
+		<div class="row">
+			<div class="col-3 gy-3">
+				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
+			</div>
 
+			<div class="col-6 p-2">
+				<h1 class="fs-2 fw-bold mb-4">Listado de Usuarios</h1>
+
+				<%
+					Map<String, DTUsuario> usuarios = (Map<String, DTUsuario>) request.getAttribute("usuarios");
+					Map<String, List<DTRegistro>> registrosPorAsistente = (Map<String, List<DTRegistro>>) request.getAttribute("registrosPorAsistente");
+					Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String, List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
+
+					if (usuarios != null && !usuarios.isEmpty()) {
+						for (DTUsuario usuario : usuarios.values()) {
+							String nickname = usuario.getNickname();
+				%>
+
+				<div class="accordion mb-3" id="accordion<%=nickname%>">
+					<div class="accordion-item shadow-sm">
+						<h2 class="accordion-header" id="heading<%=nickname%>">
+							<button class="accordion-button collapsed" type="button"
+								data-bs-toggle="collapse" data-bs-target="#collapse<%=nickname%>"
+								aria-expanded="false" aria-controls="collapse<%=nickname%>">
+								<%= usuario.getNombre() %> (<%= usuario.getNickname() %>)
+							</button>
+						</h2>
+
+						<div id="collapse<%=nickname%>" class="accordion-collapse collapse"
+							aria-labelledby="heading<%=nickname%>" data-bs-parent="#accordion<%=nickname%>">
+							<div class="accordion-body d-flex">
+
+								<!-- Imagen -->
+								<div class="me-3">
+									<img src="${pageContext.request.contextPath}/media/noimagen.png"
+										alt="Usuario" class="img-thumbnail" style="width: 120px; height: 120px; object-fit: cover;">
+								</div>
+
+								<!-- Información -->
+								<div>
+									<p><strong>Mail:</strong> <%= usuario.getMail() %></p>
+
+									<% if (usuario instanceof DTAsistente) {
+											DTAsistente asistente = (DTAsistente) usuario;
+											List<DTRegistro> registros = registrosPorAsistente != null ? registrosPorAsistente.get(nickname) : null;
+									%>
+										<p><strong>Apellido:</strong> <%= asistente.getApellido() %></p>
+										<p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac() %></p>
+										<h6 class="mt-3">Registros:</h6>
+										<% if (registros != null && !registros.isEmpty()) {
+												for (DTRegistro reg : registros) {
+													String modalId = "modalReg" + reg.getId();
+										%>
+													<div class="d-flex align-items-center justify-content-between mb-2">
+														<span>Registro ID: <%= reg.getId() %></span>
+														<button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
+													</div>
+
+													<!-- Modal Registro -->
+													<div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
+													  <div class="modal-dialog modal-dialog-centered">
+													    <div class="modal-content">
+													      <div class="modal-header">
+													        <h5 class="modal-title" id="<%=modalId%>Label">Información del Registro</h5>
+													        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+													      </div>
+													      <div class="modal-body">
+													        <p><strong>ID:</strong> <%= reg.getId() %></p>
+													        <p><strong>Fecha:</strong> <%= reg.getFecha() %></p>
+													        <p><strong>Tipo de registro:</strong> <%= reg.getIdTipoRegistro() %></p>
+													      </div>
+													      <div class="modal-footer">
+													        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+													      </div>
+													    </div>
+													  </div>
+													</div>
+										<%
+												}
+											} else {
+										%>
+											<p class="text-muted">No hay registros disponibles.</p>
+										<%
+											}
+										%>
+									<%
+										} else if (usuario instanceof DTOrganizador) {
+											DTOrganizador org = (DTOrganizador) usuario;
+											List<DTEdicionExtendido> ediciones = edicionesPorOrganizador != null ? edicionesPorOrganizador.get(nickname) : null;
+									%>
+										<p><strong>Descripción:</strong> <%= org.getDescripcion() %></p>
+										<p><strong>Website:</strong> <a href="<%= org.getWebSite() %>" target="_blank"><%= org.getWebSite() %></a></p>
+										<h6 class="mt-3">Ediciones:</h6>
+										<% if (ediciones != null && !ediciones.isEmpty()) {
+												for (DTEdicionExtendido ed : ediciones) {
+													String modalId = "modalEd" + ed.getNombre().replaceAll("\\s+", "");
+										%>
+													<div class="d-flex align-items-center justify-content-between mb-2">
+														<span><%= ed.getNombre() %></span>
+														<button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
+													</div>
+
+													<!-- Modal Edición -->
+													<div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
+													  <div class="modal-dialog modal-dialog-centered">
+													    <div class="modal-content">
+													      <div class="modal-header">
+													        <h5 class="modal-title" id="<%=modalId%>Label">Información de la Edición</h5>
+													        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+													      </div>
+													      <div class="modal-body">
+													        <p><strong>Nombre:</strong> <%= ed.getNombre() %></p>
+													        <p><strong>Sigla:</strong> <%= ed.getSigla() %></p>
+													        <p><strong>Ciudad:</strong> <%= ed.getCiudad() %></p>
+													        <p><strong>País:</strong> <%= ed.getPais() %></p>
+													        <p><strong>Inicio:</strong> <%= ed.getInicio() %></p>
+													        <p><strong>Fin:</strong> <%= ed.getFin() %></p>
+													        <p><strong>Estado:</strong> <%= ed.getEstado() %></p>
+													      </div>
+													      <div class="modal-footer">
+													        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+													      </div>
+													    </div>
+													  </div>
+													</div>
+										<%
+												}
+											} else {
+										%>
+											<p class="text-muted">No hay ediciones registradas.</p>
+										<%
+											}
+										}
+									%>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<%
+						}
+					} else {
+				%>
+				<div class="alert alert-secondary">No hay usuarios registrados.</div>
+				<%
+					}
+				%>
+			</div>
+
+			<div class="col-3">
+				<!--CONTENIDO DE LA COLUMNA DERECHA VA ACÁ-->
+			</div>
+		</div>
+	</div>
+</body>
+</html>
 ```
