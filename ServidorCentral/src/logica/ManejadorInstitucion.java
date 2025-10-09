@@ -38,8 +38,11 @@ public class ManejadorInstitucion {
 	public void Borrar(int id) {
 		instituciones.remove(id);
 	}
-	public Map<Integer,Institucion> Obtener(){
-		return instituciones;
+	public Map<Integer, DTInstitucion> Obtener(){
+		Map<Integer, DTInstitucion> res = new HashMap<>();
+		for (Institucion i : instituciones.values())
+			res.put(i.getId(), i.getDt());
+		return res;
 	}
 	public boolean Existe(int id) {
 		return (instituciones.get(id)!=null);
@@ -47,8 +50,8 @@ public class ManejadorInstitucion {
 	public void reiniciarContador() {
 		this.contadorIds=1;
 	}
-	public int Crear(String nombre,String website,String descripcion) {
-		Institucion nuevaI = new Institucion(contadorIds++,nombre,website,descripcion);
+	public int Crear(String nombre,String website,String descripcion, String img) {
+		Institucion nuevaI = new Institucion(contadorIds++,nombre,website,descripcion, img);
 		instituciones.put(nuevaI.getId(), nuevaI);
 		return nuevaI.getId();	
 	}

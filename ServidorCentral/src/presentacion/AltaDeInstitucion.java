@@ -103,7 +103,7 @@ public AltaDeInstitucion(ControladorPatrocinioInstitucion ICPI) {
         }
 
         try {
-            ICPI.AltaInstitucion(nombre, website, descripcion);
+            ICPI.AltaInstitucion(nombre, website, descripcion, "noimage.png");
             JOptionPane.showMessageDialog(this,
                     "Institución creada con éxito.",
                     "Éxito", JOptionPane.INFORMATION_MESSAGE);

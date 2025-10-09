@@ -20,12 +20,12 @@ import datatypes.DTInstitucion;
 public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocinioInstitucion {
 
 	@Override	
-	public void AltaInstitucion(String nombre, String website, String descripcion) throws InstitucionYaExisteExcepcion {
+	public void AltaInstitucion(String nombre, String website, String descripcion, String img) throws InstitucionYaExisteExcepcion {
 		boolean existe = ManejadorInstitucion.getInstance().Obtener().values().stream()
                 .anyMatch(i -> i.getNombre().equalsIgnoreCase(nombre));
 		if (existe) {
 			throw new InstitucionYaExisteExcepcion("Ya existe una institución con el nombre '" + nombre + "'.");		}
-		ManejadorInstitucion.getInstance().Crear(nombre, website, descripcion);
+		ManejadorInstitucion.getInstance().Crear(nombre, website, descripcion, img);
 	}
 
 	public void AltaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel, BigDecimal aporte,
@@ -60,7 +60,6 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	
 	public List<DTInstitucion> obtenerInstituciones() {
         return ManejadorInstitucion.getInstance().Obtener().values().stream()
-                .map(i -> i.getDt())
                 .collect(Collectors.toList());
     }
 	public List<DTTipoRegistro> obtenerTiposRegistro() {
