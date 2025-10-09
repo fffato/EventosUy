@@ -207,11 +207,11 @@ class ControladorPatrocinioInstitucionImplTest {
     void testListarEventosYEdiciones() throws InstitucionYaExisteExcepcion {
         ManejadorEvento me = ManejadorEvento.getInstance();
         me.Clear();
-        me.Crear("Evento1", "Desc1", "SIG1", java.time.LocalDate.now(), java.util.Set.of("Cat1"));
+        me.Crear("Evento1", "Desc1", "SIG1", java.time.LocalDate.now(), java.util.Set.of("Cat1"), "noimage.png");
         me.AgregarEdicionAEvento("Evento1", "EdicionA");
         me.AgregarEdicionAEvento("Evento1", "EdicionB");
 
-        me.Crear("Evento2", "Desc2", "SIG2", java.time.LocalDate.now(), java.util.Set.of("Cat2"));
+        me.Crear("Evento2", "Desc2", "SIG2", java.time.LocalDate.now(), java.util.Set.of("Cat2"), "noimage.png");
         me.AgregarEdicionAEvento("Evento2", "EdicionX");
 
         Map<String, java.util.List<String>> eventosYEdiciones = controlador.listarEventosYEdiciones();
