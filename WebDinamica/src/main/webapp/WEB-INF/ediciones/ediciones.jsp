@@ -5,6 +5,7 @@
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="datatypes.DTRegistro" %>
+<%@ page import="datatypes.DTPatrocinio" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -253,8 +254,70 @@ String money(Object o) {
   Agregar patrocinio
 </button>
 	<% } %>
-      <h6 class="mb-2">Patrocinios</h6>
+     
       <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
+      <h6 class="mb-2">Patrocinios</h6>
+
+<div class="list-group mb-3">
+<%
+  @SuppressWarnings("unchecked")
+  List<DTPatrocinio> pats = (List<DTPatrocinio>) request.getAttribute("patrocinios");
+
+  if (pats == null || pats.isEmpty()) {
+%>
+  <div class="text-body-secondary small">
+    No hay patrocinios para esta edición.
+  </div>
+<%
+  } else {
+    for (int i = 0; i < pats.size(); i++) {
+      DTPatrocinio p = pats.get(i);
+      String collapseId = "pat-" + i;
+%>
+  <!-- Ítem que abre/cierra el detalle -->
+  <a class="list-group-item list-group-item-action"
+     data-bs-toggle="collapse" href="#<%= collapseId %>" aria-expanded="false">
+    <%= s(p.getNombreInstitucion()) %> 
+  </a>
+
+  <!-- Detalle del patrocinio -->
+  <div class="collapse mt-2" id="<%= collapseId %>">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-12">
+            <span class="fw-semibold">Institución:</span>
+            <span><%= s(p.getNombreInstitucion()) %></span>
+          </div>
+          <div class="col-12">
+            <span class="fw-semibold">Nivel:</span>
+            <span><%= s(p.getNivel()) %></span>
+          </div>
+          <div class="col-12">
+            <span class="fw-semibold">Aporte:</span>
+            <span>$<%= money(p.getAporte()) %></span>
+          </div>
+          <div class="col-12">
+            <span class="fw-semibold">Cupos gratuitos:</span>
+            <span><%= p.getMaxEntradasPatrocinadas() %></span>
+          </div>
+          <div class="col-12">
+            <span class="fw-semibold">Código:</span>
+            <span><%= s(p.getCodigoPromocional()) %></span>
+          </div>
+          <div class="col-12">
+            <span class="fw-semibold">Tipo de registro (ID):</span>
+            <span><%= p.getId() %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<%
+    } // for
+  } // else
+%>
+</div>
 
     </aside>
 			</div>
@@ -272,5 +335,19 @@ String money(Object o) {
 <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
   <jsp:param name="nombreEdicion"  value="${nombre}" />
 </jsp:include>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('openModalTR') === '1') {
+    const el = document.getElementById('modalAltaTipoRegistro');
+    if (el) new bootstrap.Modal(el).show();
+  }
+  if (p.get('openModalPat') === '1') {
+    const el = document.getElementById('modalAltaPatrocinio');
+    if (el) new bootstrap.Modal(el).show();
+  }
+});
+</script>
 </body>
 </html>
+
