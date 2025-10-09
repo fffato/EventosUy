@@ -256,11 +256,7 @@ String money(Object o) {
 </div>
        
 
-        <!-- Imagen opcional -->
-        <div class="mt-3">
-          <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
-               class="d-block w-100 rounded" alt="<%= s(t.getNombre()) %>">
-        </div>
+        
       </div>
     </div>
   </div>
@@ -309,11 +305,19 @@ String money(Object o) {
   <div class="collapse mt-2" id="<%= collapseId %>">
     <div class="card shadow-sm">
       <div class="card-body">
-        <div class="row g-2">
-          <div class="col-12">
+        <div class="row g-3 align-items-start" style="overflow: visible;">
+        <div class="col-12 col-md-8">
             <span class="fw-semibold">Institución:</span>
             <span><%= s(p.getNombreInstitucion()) %></span>
           </div>
+           <div class="col-12 col-md-4">
+         <img
+      src="<%= request.getContextPath() %>/img//no-image.png"
+      class="img-fluid img-thumbnail"
+      style="max-width: 100%; height: auto; object-fit: contain; background: #fff;">
+  </div>
+        
+          
           <div class="col-12">
             <span class="fw-semibold">Nivel:</span>
             <span><%= s(p.getNivel()) %></span>
@@ -334,6 +338,7 @@ String money(Object o) {
             <span class="fw-semibold">Tipo de registro (ID):</span>
             <span><%= p.getId() %></span>
           </div>
+          
         </div>
       </div>
     </div>
