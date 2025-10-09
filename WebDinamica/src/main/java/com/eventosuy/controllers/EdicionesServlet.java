@@ -51,7 +51,7 @@ public class EdicionesServlet extends HttpServlet {
 		//datos.cargarTareaUnoEntregaTres();
 		
 		String nomEdicion = request.getParameter("ed"); 
-		nomEdicion = "Tecnología Punta del Este 2026"; //prueba
+		nomEdicion = "Web Summit 2026"; //prueba
 	    if (nomEdicion == null || nomEdicion.isBlank()) {
 	      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 	      return;
@@ -61,8 +61,8 @@ public class EdicionesServlet extends HttpServlet {
 	    HttpSession session = request.getSession();
 	    if (session.getAttribute("rol") == null) {
 	      // cambiar aca para las pruebas
-	      session.setAttribute("rol",   "asistente"); // organizador | asistente | visitante
-	      session.setAttribute("nickname", "noexiste2");        // nickname del usuario logueado
+	      session.setAttribute("rol",   "organizador"); // organizador | asistente | visitante
+	      session.setAttribute("nickname", "techcorp");        // nickname del usuario logueado
 	    }
 	
 
