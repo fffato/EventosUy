@@ -252,7 +252,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 
 	@Override
 	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
-			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
+			LocalDateTime fechaRegistro, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
         ManejadorTipoRegistro mjdrTipoRegistro = ManejadorTipoRegistro.getInstance();
         ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
@@ -272,7 +272,7 @@ public class ControladorEventoImpl implements ControladorEvento {
         mjdrRegistro.addRegistro(
             idPatrocinio, idTipoRegistro, 
             nicknameAsistente, nombreEdicion,
-            tipoRegistro.getCosto(), fechaRegistro
+            new BigDecimal("0"), fechaRegistro
         );
 		
 	}
