@@ -205,7 +205,7 @@ public class AltaDeEvento extends JInternalFrame {
 			}
 	    
 			try {
-				ctrlevent.AltaDeEvento(nombre, descripcion, sigla, fechaAlta, nombresCategorias);
+				ctrlevent.AltaDeEvento(nombre, descripcion, sigla, fechaAlta, nombresCategorias, "noimage.png");
 				JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente","Alta de evento",JOptionPane.INFORMATION_MESSAGE);
 
 			}catch(NombreEventoExistenteException ex) {

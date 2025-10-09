@@ -30,7 +30,7 @@ import excepciones.NoHayCuposTipoRegistroException;
 public interface ControladorEvento {
 
 	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
-			Set<String> categorias) throws NombreEventoExistenteException;
+			Set<String> categorias, String img) throws NombreEventoExistenteException;
 
 	public void AltaDeCategoria(String nombre) throws NombreCategoriaExistenteException;
 

@@ -15,16 +15,16 @@ public class DTEvento {
 	private LocalDate fechaAlta ;
 	private Set<String> Ediciones; 
 	private Set<String> Categorias; 
+	private String img;
 	
-	
-	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias, Set<String> ediciones) {
+	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias, Set<String> ediciones, String img) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.sigla = sigla;
 		this.fechaAlta = fechaAlta;
 		this.Categorias = new HashSet<>(categorias);
 		this.Ediciones = new HashSet<>(ediciones);
-		
+		this.img = img;
 	}
 	
 	public String getNombre() {
@@ -73,5 +73,10 @@ public class DTEvento {
     @Override
     public int hashCode() {
         return Objects.hash(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones);
-    }	
+    }
+
+	public String getImg() {
+		return img;
+	}	
+    
 }
