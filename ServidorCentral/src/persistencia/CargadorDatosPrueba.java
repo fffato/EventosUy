@@ -183,10 +183,11 @@ public class CargadorDatosPrueba {
 				contrPatInst.AltaInstitucion(
 					institucion.get("Nombre"), 
 					institucion.get("SitioWeb"),
-					institucion.get("Descripcion") 
+					institucion.get("Descripcion"), 
+					"noimage.png" // ojo al piojo
 				);
 			} catch (InstitucionYaExisteExcepcion e) {
-				System.out.println("Hay problemas con la institucion" + institucion.get("Nombre"));
+				System.out.println("Hay problemas con la institucion " + institucion.get("Nombre"));
 				System.out.println(e.getMessage());
 				e.printStackTrace();
 			}

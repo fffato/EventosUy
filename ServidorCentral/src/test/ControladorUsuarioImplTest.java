@@ -53,7 +53,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testAltaAsistenteYOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
 
         controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com", "contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
@@ -84,7 +84,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testUsuarioExistenteException() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
 
         controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
@@ -98,7 +98,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testMailExistenteException() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
 
         controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
@@ -112,7 +112,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testModificarAsistente() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
         controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
 
@@ -131,7 +131,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testListarUsuarios() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
         controlador.AltaDeAsistente("asistente1", "Juan","contr", "juan@mail.com", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
         controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com", "contr","Descripcion", "www.org.com", "noimage.png");
@@ -150,7 +150,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testListarIdUsuarios() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
-        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería");
+        manejadorI.Crear("Facultad", "www.fing.edu.uy", "Facultad de Ingeniería", "noimage.png");
         controlador.AltaDeAsistente("asistente1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
         controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com","contr", "Descripcion", "www.org.com", "noimage.png");
@@ -169,7 +169,7 @@ class ControladorUsuarioImplTest {
 
     @Test
     void testExisteInstitucionTrue() {
-        manejadorI.Crear("fing", "www.fing.com", "descripcion");
+        manejadorI.Crear("fing", "www.fing.com", "descripcion", "noimage.png");
         assertTrue(controlador.existeInstitucion("fing"));
     }
 

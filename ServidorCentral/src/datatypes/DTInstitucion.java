@@ -7,15 +7,16 @@ public class DTInstitucion {
 	private String website;
 	private String descripcion;
 	private Set<String> asistentes; //coleccion de identificadores de asistentes
+	private String img;
 
 
-	public DTInstitucion(int id,String nombre, String website, String descripcion,Set<String> asistentes) {
+	public DTInstitucion(int id, String nombre, String website, String descripcion, Set<String> asistentes, String img) {
 		this.nombre = nombre;
 		this.website = website;
 		this.descripcion = descripcion;
 		this.asistentes = asistentes;
 		this.id = id;
-		
+		this.img = img;
 	}
 	public int getId() {
 		return id;
@@ -35,6 +36,9 @@ public class DTInstitucion {
 
 	public Set<String> getAsistentes() {
 		return asistentes;
+	}
+	public String getImg() {
+		return img;
 	}
 	
 	
