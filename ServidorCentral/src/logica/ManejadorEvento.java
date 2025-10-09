@@ -21,8 +21,8 @@ public class ManejadorEvento {
 		Eventos = new HashMap<>();
 	}
 	
-	public void Crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias) {
-		Evento e = new Evento(nom, desc, sigla, fechaAlta,categorias);
+	public void Crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) {
+		Evento e = new Evento(nom, desc, sigla, fechaAlta,categorias, img);
 		Eventos.put(nom, e);
 	}
 	

@@ -33,10 +33,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public ControladorEventoImpl() {}
 
 	
-	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias) throws NombreEventoExistenteException {
+	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) throws NombreEventoExistenteException {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		if(!manejadorEvento.Existe(nombre)) {
-			manejadorEvento.Crear(nombre, descripcion, sigla, fechaAlta, categorias); //crea y agrega al manejdaor el evento creado
+			manejadorEvento.Crear(nombre, descripcion, sigla, fechaAlta, categorias, img); //crea y agrega al manejdaor el evento creado
 		}else {throw  new NombreEventoExistenteException ("Ya existe un evento de nombre  "+nombre); }
 		
 	}

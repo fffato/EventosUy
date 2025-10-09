@@ -127,11 +127,13 @@ public class CargadorDatosPrueba {
 	private void cargarAsistente(Map<String, String> asistente, Map<String, String> atribsParticulares) {
         ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
         String nombreInstitucion = null;
+        String img;
         
         if (atribsParticulares.get("Institucion") != "")
         	nombreInstitucion = atribsParticulares.get("Institucion");
 
 		try {
+			img = asistente.get("Imagen").equals("-") ? "noimage.png" : asistente.get("Imagen");
 			controladorUsuario.AltaDeAsistente(
 				asistente.get("Nickname"), 
 				asistente.get("Nombre"), 
@@ -139,7 +141,8 @@ public class CargadorDatosPrueba {
 				asistente.get("Contraseña"),
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
-				this.nombreInstitucionPorRef(nombreInstitucion)
+				this.nombreInstitucionPorRef(nombreInstitucion),
+				img
 			);
 		} catch (MailExistenteExcepcion e) {
 			System.out.println(e.getMessage());
@@ -152,14 +155,17 @@ public class CargadorDatosPrueba {
 	
 	private void cargarOrganizador(Map<String, String> organizador, Map<String, String> atribsParticulares) {
         ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
+        String img;
         try {
+        	img = organizador.get("Imagen").equals("-") ? "noimage.png" : organizador.get("Imagen");
 			controladorUsuario.AltaDeOrganizador(
 				organizador.get("Nickname"),
 				organizador.get("Nombre"),
 				organizador.get("Correo"), 
                 organizador.get("Contraseña"),
 				atribsParticulares.get("Descripcion"), 
-				atribsParticulares.get("SitioWeb")
+				atribsParticulares.get("SitioWeb"),
+				img
 			);
 		} catch (MailExistenteExcepcion e) {
 			System.out.println(e.getMessage());
@@ -197,7 +203,8 @@ public class CargadorDatosPrueba {
 					evento.get("Descripcion"),
 					evento.get("Sigla"),
 					this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"),
-					nombreCategorias
+					nombreCategorias,
+					evento.get("Imagen").equals("-") ? "noimage.png" : evento.get("Imagen")
 				);
 			} catch (NombreEventoExistenteException e) {
 				System.out.println(e.getMessage());
