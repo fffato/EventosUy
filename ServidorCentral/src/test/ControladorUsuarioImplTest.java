@@ -233,7 +233,7 @@ class ControladorUsuarioImplTest {
         LocalDateTime fin = LocalDateTime.of(2025, 9, 1, 18, 0);
         LocalDateTime fechaCreacion = LocalDateTime.now();
 
-        manejadorE.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion);
+        manejadorE.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion, "noimage.png");
         manejadorE.agregarTipoAEdicion("ed1", idTipo1);
         manejadorE.agregarTipoAEdicion("ed1", idTipo2);
 
@@ -250,7 +250,7 @@ class ControladorUsuarioImplTest {
     @Test
     void testObtenerDTExtendidoEdicionSinDatos() {
         LocalDateTime ahora = LocalDateTime.now();
-        manejadorE.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora);
+        manejadorE.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora, "noimage.png");
 
         DTEdicionExtendido dt = controlador.ObtenerDTExtendidoEdicion("edVacia");
         assertNotNull(dt);
