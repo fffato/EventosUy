@@ -1,6 +1,24 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map, java.util.List" %>
+<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter" %>
+<%@ page import="java.math.BigDecimal" %>
+<%@ page import="jakarta.servlet.http.HttpServletRequest" %>
 <%@ page import="datatypes.*" %>
+<%
+    // Ejemplo de usuario logueado: Asistente
+    DTUsuario usuarioSesion = new DTAsistente(
+        "usuarioEjemplo", "Juan", "juan@mail.com", "1234",
+        "Pérez", java.time.LocalDate.of(1990,1,1), 1, null, null
+    );
+
+    // Para probar con Organizador, descomenta esto y comenta lo de arriba
+    /*
+    DTUsuario usuarioSesion = new DTOrganizador(
+        "organizadorEjemplo", "EventosUY", "eventos@mail.com", "abcd",
+        "Organizador de eventos", "https://eventos.com", null, null
+    );
+    */
+%>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -32,6 +50,10 @@
 					Map<String, DTUsuario> usuarios = (Map<String, DTUsuario>) request.getAttribute("usuarios");
 					Map<String, List<DTRegistro>> registrosPorAsistente = (Map<String, List<DTRegistro>>) request.getAttribute("registrosPorAsistente");
 					Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String, List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
+					Map<Integer, DTTipoRegistro> tiposRegistro = (Map<Integer, DTTipoRegistro>) request.getAttribute("tiposRegistro");
+					Map<String,DTEdicion> todasEdiciones = (Map<String,DTEdicion>) request.getAttribute("TodasEdiciones");
+					DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+					
 
 					if (usuarios != null && !usuarios.isEmpty()) {
 						for (DTUsuario usuario : usuarios.values()) {
@@ -54,7 +76,7 @@
 
 								<!-- Imagen -->
 								<div class="me-3">
-									<img src="${pageContext.request.contextPath}/media/noimagen.png"
+									<img src="<%= ((HttpServletRequest)pageContext.getRequest()).getContextPath() %>/media/noimagen.png"
 										alt="Usuario" class="img-thumbnail" style="width: 120px; height: 120px; object-fit: cover;">
 								</div>
 
@@ -72,31 +94,95 @@
 										<% if (registros != null && !registros.isEmpty()) {
 												for (DTRegistro reg : registros) {
 													String modalId = "modalReg" + reg.getId();
+													DTTipoRegistro tipo = tiposRegistro != null ? tiposRegistro.get(reg.getIdTipoRegistro()) : null;
+													String nombreTipo = (tipo != null) ? tipo.getNombre() : "Tipo desconocido";
 										%>
+					
 													<div class="d-flex align-items-center justify-content-between mb-2">
-														<span>Registro ID: <%= reg.getId() %></span>
-														<button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
+    													<span class="text-truncate" style="max-width: 80%;">
+															<%= reg.getNombreEdicion() %>
+														</span>
+														<button class="btn btn-outline-primary btn-sm"
+																data-bs-toggle="modal"
+																data-bs-target="#<%=modalId%>">
+															Ver información
+														</button>
 													</div>
 
 													<!-- Modal Registro -->
-													<div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
-													  <div class="modal-dialog modal-dialog-centered">
-													    <div class="modal-content">
-													      <div class="modal-header">
-													        <h5 class="modal-title" id="<%=modalId%>Label">Información del Registro</h5>
-													        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-													      </div>
-													      <div class="modal-body">
-													        <p><strong>ID:</strong> <%= reg.getId() %></p>
-													        <p><strong>Fecha:</strong> <%= reg.getFecha() %></p>
-													        <p><strong>Tipo de registro:</strong> <%= reg.getIdTipoRegistro() %></p>
-													      </div>
-													      <div class="modal-footer">
-													        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-													      </div>
-													    </div>
-													  </div>
-													</div>
+<div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="<%=modalId%>Label">Detalle de Registro / Edición</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Pestañas -->
+        <ul class="nav nav-tabs" id="tab<%=modalId%>" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="registro-tab<%=modalId%>" data-bs-toggle="tab" data-bs-target="#registro<%=modalId%>" type="button" role="tab" aria-controls="registro<%=modalId%>" aria-selected="true">Registro</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="edicion-tab<%=modalId%>" data-bs-toggle="tab" data-bs-target="#edicion<%=modalId%>" type="button" role="tab" aria-controls="edicion<%=modalId%>" aria-selected="false">Edición</button>
+            
+          </li>
+        </ul>
+
+        <div class="tab-content mt-3" id="tabContent<%=modalId%>">
+          <!-- Registro -->
+          <div class="tab-pane fade show active" id="registro<%=modalId%>" role="tabpanel" aria-labelledby="registro-tab<%=modalId%>">
+            <p><strong>Usuario:</strong> <%= reg.getNicknameAsistente() %></p>
+            <p><strong>Edición:</strong> <%= reg.getNombreEdicion() %></p>
+            <p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatoFecha) %></p>
+            <p><strong>Tipo de registro:</strong> <%= nombreTipo %></p>
+            <p><strong>Patrocinio:</strong> <%= reg.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "Sí" : "No" %></p>
+            <p><strong>Costo:</strong> $<%= reg.getCosto() %></p>
+          </div>
+
+          <!-- Edición -->
+          <div class="tab-pane fade" id="edicion<%=modalId%>" role="tabpanel" aria-labelledby="edicion-tab<%=modalId%>">
+            <%
+              DTEdicion edicionCompleta = todasEdiciones != null ? todasEdiciones.get(reg.getNombreEdicion()) : null;
+              String imgSrc = ((edicionCompleta != null && edicionCompleta.getImg() != null && !edicionCompleta.getImg().isEmpty()) 
+                              ? edicionCompleta.getImg() 
+                              : ((jakarta.servlet.http.HttpServletRequest)pageContext.getRequest()).getContextPath() + "/media/noimagen.png");
+              if (edicionCompleta != null) {
+            %>
+              <div class="row">
+                <div class="col-md-8">
+                  <p><strong>Nombre:</strong> <%= edicionCompleta.getNombre() %></p>
+                  <p><strong>Sigla:</strong> <%= edicionCompleta.getSigla() %></p>
+                  <p><strong>Ciudad:</strong> <%= edicionCompleta.getCiudad() %></p>
+                  <p><strong>País:</strong> <%= edicionCompleta.getPais() %></p>
+                  <p><strong>Organizador:</strong> <%= edicionCompleta.getNombreOrganizador() %></p>
+                  <p><strong>Inicio:</strong> <%= edicionCompleta.getInicio().format(formatoFecha) %></p>
+                  <p><strong>Fin:</strong> <%= edicionCompleta.getFin().format(formatoFecha) %></p>
+                  <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
+                </div>
+                <div class="col-md-4">
+                  <img src="<%= imgSrc %>" alt="Imagen Edición" class="img-fluid rounded">
+                </div>
+              </div>
+            <%
+              } else {
+            %>
+              <p class="text-muted">No se encontró información de la edición.</p>
+            <%
+              }
+            %>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+													
 										<%
 												}
 											} else {
@@ -108,13 +194,13 @@
 									<%
 										} else if (usuario instanceof DTOrganizador) {
 											DTOrganizador org = (DTOrganizador) usuario;
-											List<DTEdicionExtendido> ediciones = edicionesPorOrganizador != null ? edicionesPorOrganizador.get(nickname) : null;
+											List<DTEdicionExtendido> edicionesOrg = edicionesPorOrganizador != null ? edicionesPorOrganizador.get(nickname) : null;
 									%>
 										<p><strong>Descripción:</strong> <%= org.getDescripcion() %></p>
 										<p><strong>Website:</strong> <a href="<%= org.getWebSite() %>" target="_blank"><%= org.getWebSite() %></a></p>
 										<h6 class="mt-3">Ediciones:</h6>
-										<% if (ediciones != null && !ediciones.isEmpty()) {
-												for (DTEdicionExtendido ed : ediciones) {
+										<% if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
+												for (DTEdicionExtendido ed : edicionesOrg) {
 													String modalId = "modalEd" + ed.getNombre().replaceAll("\\s+", "");
 										%>
 													<div class="d-flex align-items-center justify-content-between mb-2">
@@ -171,10 +257,21 @@
 			</div>
 
 			<div class="col-3">
-				<!--CONTENIDO DE LA COLUMNA DERECHA VA ACÁ-->
+				<div class="card text-center shadow-sm">
+    <div class="card-body">
+        <img src="<%= usuarioSesion.getImg() != null ? usuarioSesion.getImg() : ((HttpServletRequest)pageContext.getRequest()).getContextPath() + "/media/noimagen.png" %>"
+             alt="Perfil" class="rounded-circle mb-2" style="width:120px;height:120px;object-fit:cover;">
+        <h5 class="card-title"><%= usuarioSesion.getNombre() %></h5>
+        <p class="card-text"><%= usuarioSesion.getMail() %></p>
+        <button class="btn btn-primary" 
+                onclick="location.href='usuarios?editar=<%= usuarioSesion.getNickname() %>'">
+            Modificar mi perfil
+        </button>
+    </div>
+</div>
+				
 			</div>
 		</div>
 	</div>
 </body>
 </html>
-```
