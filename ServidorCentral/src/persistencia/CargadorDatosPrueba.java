@@ -127,11 +127,13 @@ public class CargadorDatosPrueba {
 	private void cargarAsistente(Map<String, String> asistente, Map<String, String> atribsParticulares) {
         ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
         String nombreInstitucion = null;
+        String img;
         
         if (atribsParticulares.get("Institucion") != "")
         	nombreInstitucion = atribsParticulares.get("Institucion");
 
 		try {
+			img = asistente.get("Imagen").equals("-") ? "noimage.png" : asistente.get("Imagen");
 			controladorUsuario.AltaDeAsistente(
 				asistente.get("Nickname"), 
 				asistente.get("Nombre"), 
@@ -139,7 +141,8 @@ public class CargadorDatosPrueba {
 				asistente.get("Contraseña"),
 				atribsParticulares.get("Apellido"), 
 				this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
-				this.nombreInstitucionPorRef(nombreInstitucion)
+				this.nombreInstitucionPorRef(nombreInstitucion),
+				img
 			);
 		} catch (MailExistenteExcepcion e) {
 			System.out.println(e.getMessage());
@@ -152,14 +155,17 @@ public class CargadorDatosPrueba {
 	
 	private void cargarOrganizador(Map<String, String> organizador, Map<String, String> atribsParticulares) {
         ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
+        String img;
         try {
+        	img = organizador.get("Imagen").equals("-") ? "noimage.png" : organizador.get("Imagen");
 			controladorUsuario.AltaDeOrganizador(
 				organizador.get("Nickname"),
 				organizador.get("Nombre"),
 				organizador.get("Correo"), 
                 organizador.get("Contraseña"),
 				atribsParticulares.get("Descripcion"), 
-				atribsParticulares.get("SitioWeb")
+				atribsParticulares.get("SitioWeb"),
+				img
 			);
 		} catch (MailExistenteExcepcion e) {
 			System.out.println(e.getMessage());
@@ -177,10 +183,11 @@ public class CargadorDatosPrueba {
 				contrPatInst.AltaInstitucion(
 					institucion.get("Nombre"), 
 					institucion.get("SitioWeb"),
-					institucion.get("Descripcion") 
+					institucion.get("Descripcion"), 
+					"noimage.png" // ojo al piojo
 				);
 			} catch (InstitucionYaExisteExcepcion e) {
-				System.out.println("Hay problemas con la institucion" + institucion.get("Nombre"));
+				System.out.println("Hay problemas con la institucion " + institucion.get("Nombre"));
 				System.out.println(e.getMessage());
 				e.printStackTrace();
 			}
@@ -197,7 +204,8 @@ public class CargadorDatosPrueba {
 					evento.get("Descripcion"),
 					evento.get("Sigla"),
 					this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"),
-					nombreCategorias
+					nombreCategorias,
+					evento.get("Imagen").equals("-") ? "noimage.png" : evento.get("Imagen")
 				);
 			} catch (NombreEventoExistenteException e) {
 				System.out.println(e.getMessage());
@@ -219,7 +227,8 @@ public class CargadorDatosPrueba {
 					edicion.get("Pais"),
 					this.string2LocalDateTime(edicion.get("FechaInicio")),
 					this.string2LocalDateTime(edicion.get("FechaFin")),
-					this.string2LocalDateTime(edicion.get("FechaAlta"))
+					this.string2LocalDateTime(edicion.get("FechaAlta")), 
+					edicion.get("Imagen").equals("-") ? "noimage.png" : edicion.get("Imagen")
 				);
 
                 // El estado por defecto es Ingresada

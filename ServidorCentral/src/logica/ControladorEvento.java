@@ -30,7 +30,7 @@ import excepciones.NoHayCuposTipoRegistroException;
 public interface ControladorEvento {
 
 	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
-			Set<String> categorias) throws NombreEventoExistenteException;
+			Set<String> categorias, String img) throws NombreEventoExistenteException;
 
 	public void AltaDeCategoria(String nombre) throws NombreCategoriaExistenteException;
 
@@ -58,7 +58,7 @@ public interface ControladorEvento {
 	public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
 
 	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
-			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion)
+			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion, String img)
 			throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);

@@ -45,7 +45,7 @@ class ControladorPatrocinioInstitucionImplTest {
     @Test
     void testAltaInstitucionExitosa() throws InstitucionYaExisteExcepcion {
         String nombre = "UDELAR_" + System.nanoTime();
-        controlador.AltaInstitucion(nombre, "www.udelar.edu.uy", "Universidad de la Republica");
+        controlador.AltaInstitucion(nombre, "www.udelar.edu.uy", "Universidad de la Republica", "noimage.png");
 
         assertEquals(1, ManejadorInstitucion.getInstance().Obtener().size());
         int idInstitucion = ManejadorInstitucion.getInstance().Obtener().keySet().iterator().next();
@@ -55,10 +55,10 @@ class ControladorPatrocinioInstitucionImplTest {
     @Test
     void testAltaInstitucionDuplicadaLanzaExcepcion() throws InstitucionYaExisteExcepcion {
         String nombre = "ORT_" + System.nanoTime();
-        controlador.AltaInstitucion(nombre, "www.ort.edu.uy", "Universidad ORT");
+        controlador.AltaInstitucion(nombre, "www.ort.edu.uy", "Universidad ORT", "noimage.png");
 
         assertThrows(InstitucionYaExisteExcepcion.class, () -> {
-            controlador.AltaInstitucion(nombre, "www.ort.edu.uy", "Universidad ORT");
+            controlador.AltaInstitucion(nombre, "www.ort.edu.uy", "Universidad ORT", "noimage.png");
         });
     }
 
@@ -66,7 +66,7 @@ class ControladorPatrocinioInstitucionImplTest {
     void testAltaPatrocinioExitoso() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
         String nombreInstitucion = "UCU_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear(nombreInstitucion, "www.ucu.edu.uy", "Universidad Catolica");
+                .Crear(nombreInstitucion, "www.ucu.edu.uy", "Universidad Catolica", "noimage.png");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -88,7 +88,7 @@ class ControladorPatrocinioInstitucionImplTest {
     void testAltaPatrocinioCostoExcedido() throws InstitucionYaExisteExcepcion {
         String nombreInstitucion = "ORT_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear(nombreInstitucion, "www.ort.edu.uy", "Universidad ORT");
+                .Crear(nombreInstitucion, "www.ort.edu.uy", "Universidad ORT", "noimage.png");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("100.0"));
@@ -114,7 +114,7 @@ class ControladorPatrocinioInstitucionImplTest {
     void testAltaPatrocinioDuplicado() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
         String nombreInstitucion = "FING_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria");
+                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria", "noimage.png");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -152,7 +152,7 @@ class ControladorPatrocinioInstitucionImplTest {
     void testObtenerDetalles() throws CostoExcedidoException, PatrocinioYaExiste, InstitucionYaExisteExcepcion {
         String nombreInstitucion = "FING_" + System.nanoTime();
         int idInstitucion = ManejadorInstitucion.getInstance()
-                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria");
+                .Crear(nombreInstitucion, "www.fing.edu.uy", "Facultad de Ingenieria", "noimage.png");
 
         String nombreEdicionTipo = "Edicion2025_" + System.nanoTime();
         int idTipoRegistro = crearTipoRegistro(nombreEdicionTipo, new BigDecimal("50.0"));
@@ -184,8 +184,8 @@ class ControladorPatrocinioInstitucionImplTest {
 
     @Test
     void testObtenerInstituciones() throws InstitucionYaExisteExcepcion {
-        controlador.AltaInstitucion("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica");
-        controlador.AltaInstitucion("ORT", "www.ort.edu.uy", "Universidad ORT");
+        controlador.AltaInstitucion("UDELAR", "www.udelar.edu.uy", "Universidad de la Republica", "noimage.png");
+        controlador.AltaInstitucion("ORT", "www.ort.edu.uy", "Universidad ORT", "noimage.png");
 
         var instituciones = controlador.obtenerInstituciones();
         assertEquals(2, instituciones.size());
@@ -207,11 +207,11 @@ class ControladorPatrocinioInstitucionImplTest {
     void testListarEventosYEdiciones() throws InstitucionYaExisteExcepcion {
         ManejadorEvento me = ManejadorEvento.getInstance();
         me.Clear();
-        me.Crear("Evento1", "Desc1", "SIG1", java.time.LocalDate.now(), java.util.Set.of("Cat1"));
+        me.Crear("Evento1", "Desc1", "SIG1", java.time.LocalDate.now(), java.util.Set.of("Cat1"), "noimage.png");
         me.AgregarEdicionAEvento("Evento1", "EdicionA");
         me.AgregarEdicionAEvento("Evento1", "EdicionB");
 
-        me.Crear("Evento2", "Desc2", "SIG2", java.time.LocalDate.now(), java.util.Set.of("Cat2"));
+        me.Crear("Evento2", "Desc2", "SIG2", java.time.LocalDate.now(), java.util.Set.of("Cat2"), "noimage.png");
         me.AgregarEdicionAEvento("Evento2", "EdicionX");
 
         Map<String, java.util.List<String>> eventosYEdiciones = controlador.listarEventosYEdiciones();

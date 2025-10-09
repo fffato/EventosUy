@@ -33,10 +33,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public ControladorEventoImpl() {}
 
 	
-	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias) throws NombreEventoExistenteException {
+	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) throws NombreEventoExistenteException {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		if(!manejadorEvento.Existe(nombre)) {
-			manejadorEvento.Crear(nombre, descripcion, sigla, fechaAlta, categorias); //crea y agrega al manejdaor el evento creado
+			manejadorEvento.Crear(nombre, descripcion, sigla, fechaAlta, categorias, img); //crea y agrega al manejdaor el evento creado
 		}else {throw  new NombreEventoExistenteException ("Ya existe un evento de nombre  "+nombre); }
 		
 	}
@@ -124,7 +124,7 @@ public class ControladorEventoImpl implements ControladorEvento {
     public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador,
                               String nombreEdicion, String sigla, String ciudad,
                               String pais, LocalDateTime inicio, LocalDateTime fin,
-                              LocalDateTime fechaCreacion)
+                              LocalDateTime fechaCreacion, String img)
                               throws NombreEdicionYaExiste {
         ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
         if (manejadorEdicion.existe(nombreEdicion))
@@ -137,7 +137,7 @@ public class ControladorEventoImpl implements ControladorEvento {
             nombreEdicion, sigla, 
             inicio, fin,
             ciudad, pais,
-            nicknameOrganizador, fechaCreacion
+            nicknameOrganizador, fechaCreacion, img
         );
 
         ManejadorEvento.getInstance().AgregarEdicionAEvento(nombreEvento, nombreEdicion);

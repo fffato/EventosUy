@@ -44,6 +44,7 @@ public class AltaDeUsuario extends JInternalFrame {
 	private LocalDate fechaNac;
 	private JPasswordField txtPassword;
 	private JPasswordField txtConfirmPassword;
+	private String img = "noimage.png";
 	
     public AltaDeUsuario(ControladorUsuario ICU) {
         super("Alta de Usuario", true, true, true);
@@ -258,11 +259,11 @@ public class AltaDeUsuario extends JInternalFrame {
     		                return;
     		            }
     		            // ahora guardamos el nombre de la institución
-    		            controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, nombreInstitucion);
+    		            controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, nombreInstitucion, img);
     		        }
     		    } else {
     		        // si no pertenece a institución, mandamos null o string vacío
-    		        controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, null);
+    		        controlador.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac, null, img);
     		    
     		}
     		}
@@ -275,7 +276,7 @@ public class AltaDeUsuario extends JInternalFrame {
     				return;
     			}
     			
-    			controlador.AltaDeOrganizador(nickname, nombre, mail, password, descripcion, web);
+    			controlador.AltaDeOrganizador(nickname, nombre, mail, password, descripcion, web, img);
     			
     		}
     		else { JOptionPane.showMessageDialog(this, "Debe seleccionar un tipo de usuario.", "Error",JOptionPane.ERROR_MESSAGE);

@@ -78,17 +78,17 @@ public class ControladorEventoImplTest {
         Set<String> categorias = Set.of("cat1", "cat2");
         LocalDate fecha = LocalDate.of(2020, 4, 5);
 
-        controladorEvento.AltaDeEvento("IA", "para aprender", "IA", fecha, categorias);
+        controladorEvento.AltaDeEvento("IA", "para aprender", "IA", fecha, categorias, "noimage.png");
         assertTrue(manejadorEvento.Existe("IA"));
 
-        controladorEvento.AltaDeEvento("Conferencia", "para aprender", "CONF", fecha, categorias);
+        controladorEvento.AltaDeEvento("Conferencia", "para aprender", "CONF", fecha, categorias, "noimage.png");
         manejadorEvento.AgregarEdicionesAEvento("Conferencia", Set.of("edi1", "edi2"));
 
         DTEvento dte = controladorEvento.ConsultaDeEvento("Conferencia");
         assertNotNull(dte);
 
         assertThrows(NombreEventoExistenteException.class, () -> {
-            controladorEvento.AltaDeEvento("Conferencia", "otra", "CONF", fecha, categorias);
+            controladorEvento.AltaDeEvento("Conferencia", "otra", "CONF", fecha, categorias, "noimage.png");
         });
     }
 
@@ -102,14 +102,14 @@ public class ControladorEventoImplTest {
 
     @Test
     void testListarEventos() throws Exception {
-        controladorEvento.AltaDeEvento("eventoListar", "desc", "EVL", LocalDate.of(2025, 1, 1), Set.of("catX"));
+        controladorEvento.AltaDeEvento("eventoListar", "desc", "EVL", LocalDate.of(2025, 1, 1), Set.of("catX"), "noimage.png");
         Set<String> nombres = controladorEvento.listarEventos();
         assertTrue(nombres.contains("eventoListar"));
     }
 
     @Test
     void testObtenerEdiciones() throws Exception {
-        controladorEvento.AltaDeEvento("eventoEdiciones", "desc", "EDE", LocalDate.of(2025, 2, 2), Set.of("catY"));
+        controladorEvento.AltaDeEvento("eventoEdiciones", "desc", "EDE", LocalDate.of(2025, 2, 2), Set.of("catY"), "noimage.png");
         manejadorEvento.AgregarEdicionesAEvento("eventoEdiciones", Set.of("edA", "edB"));
         Set<String> result = controladorEvento.obtenerEdiciones("eventoEdiciones");
         assertTrue(result.contains("edA"));
@@ -120,14 +120,14 @@ public class ControladorEventoImplTest {
     void testAltaDeTipoDeRegistro() throws Exception {
         String evento = "eventoTipo";
         String edicion = "edicionTipo";
-        controladorEvento.AltaDeEvento(evento, "desc", "ETR", LocalDate.of(2025, 3, 3), Set.of("catZ"));
+        controladorEvento.AltaDeEvento(evento, "desc", "ETR", LocalDate.of(2025, 3, 3), Set.of("catZ"), "noimage.png");
         manejadorEvento.AgregarEdicionesAEvento(evento, Set.of(edicion));
 
         if (!manejadorEdicion.existe(edicion)) {
             manejadorEdicion.crear(edicion, "SIG",
                     LocalDateTime.of(2025, 3, 3, 9, 0),
                     LocalDateTime.of(2025, 3, 4, 18, 0),
-                    "MVD", "UY", "Org", LocalDateTime.now());
+                    "MVD", "UY", "Org", LocalDateTime.now(), "noimage.png");
         }
 
         controladorEvento.AltaDeTipoDeRegistro("General", "Acceso a charlas",
@@ -140,8 +140,8 @@ public class ControladorEventoImplTest {
     }
 
     private void inicializarTestsAltaDeEdicion() {
-        manejadorEvento.Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"));
-        manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "contrasena", "Desc", "website.com");
+        manejadorEvento.Crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"), "noimage.png");
+        manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "contrasena", "Desc", "website.com", "noimage.png");
     }
 
     @Test
@@ -152,7 +152,7 @@ public class ControladorEventoImplTest {
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
                 LocalDateTime.of(2025, 1, 2, 20, 0),
-                LocalDateTime.now()
+                LocalDateTime.now(), "noimage.png"
         );
         assertTrue(manejadorEdicion.existe("Edicion2025"));
         assertTrue(manejadorEvento.Obtener("EventoTest").getEdiciones().contains("Edicion2025"));
@@ -167,7 +167,7 @@ public class ControladorEventoImplTest {
                 "Montevideo", "Uruguay",
                 LocalDateTime.of(2025, 1, 1, 10, 0),
                 LocalDateTime.of(2025, 1, 2, 20, 0),
-                LocalDateTime.now()
+                LocalDateTime.now(), "noimage.png"
         );
         assertThrows(NombreEdicionYaExiste.class, () -> {
             controladorEvento.AltaDeEdicion(
@@ -175,7 +175,7 @@ public class ControladorEventoImplTest {
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
                     LocalDateTime.of(2025, 1, 3, 20, 0),
-                    LocalDateTime.now()
+                    LocalDateTime.now(), "noimage.png"
             );
         });
     }
@@ -189,7 +189,7 @@ public class ControladorEventoImplTest {
                     "Montevideo", "Uruguay",
                     LocalDateTime.of(2025, 1, 2, 10, 0),
                     LocalDateTime.of(2025, 1, 1, 20, 0),
-                    LocalDateTime.now()
+                    LocalDateTime.now(), "noimage.png"
             );
         });
     }
@@ -208,9 +208,9 @@ public class ControladorEventoImplTest {
 	    String edicion = "edLT";
 
 	    // creo evento y le agrego edición
-	    controlador.AltaDeEvento(evento, "desc", "SIG",LocalDate.of(2025, 5, 5), Set.of("cat"));
+	    controlador.AltaDeEvento(evento, "desc", "SIG",LocalDate.of(2025, 5, 5), Set.of("cat"), "noimage.png");
 	    manejadorEvento.AgregarEdicionesAEvento(evento, Set.of(edicion));
-	    ManejadorEdicion.getInstance().crear(edicion, "SIG",LocalDateTime.of(2025,5,6,9,0),LocalDateTime.of(2025,5,7,18,0),"MVD","UY","Org", LocalDateTime.of(2025,5,6,9,0));
+	    ManejadorEdicion.getInstance().crear(edicion, "SIG",LocalDateTime.of(2025,5,6,9,0),LocalDateTime.of(2025,5,7,18,0),"MVD","UY","Org", LocalDateTime.of(2025,5,6,9,0), "noimage.png");
 
 	    // agrego tipos de registro
 	    controlador.AltaDeTipoDeRegistro("General","desc",new BigDecimal("1000"),100,edicion);
@@ -231,7 +231,7 @@ public class ControladorEventoImplTest {
 	    LocalDate fecha = LocalDate.of(2025, 4, 3);
 
 	    try {
-	        controladorEvent.AltaDeEvento("eventoEdiciones", "desc", "EDE", fecha, categorias);
+	        controladorEvent.AltaDeEvento("eventoEdiciones", "desc", "EDE", fecha, categorias, "noimage.png");
 	    } catch (NombreEventoExistenteException e) {
 	        // no debería lanzar
 	    }
@@ -241,7 +241,7 @@ public class ControladorEventoImplTest {
 	    LocalDate fecha2 = LocalDate.of(2024, 4, 3);
 
 	    try {
-	        controladorEvent.AltaDeEvento("eventoprueba", "desc", "EVP", fecha2, cate);
+	        controladorEvent.AltaDeEvento("eventoprueba", "desc", "EVP", fecha2, cate, "noimage.png");
 	    } catch (NombreEventoExistenteException e) {
 	        // no debería lanzar
 	    }
@@ -292,17 +292,17 @@ public class ControladorEventoImplTest {
         String edicion = "Edicion2025";
         String asistente = "nico123";
         
-        manejadorUsuario.crearOrganizador("asistente", "Asistente", "asis@tente.com","contr", "desc", "web.com");
+        manejadorUsuario.crearOrganizador("asistente", "Asistente", "asis@tente.com","contr", "desc", "web.com", "noimage.png");
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
-    		"E", LocalDate.now(), Set.of("Tecnologia")
+    		"E", LocalDate.now(), Set.of("Tecnologia"), "noimage.png"
     	);
         
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo",
-        	"Uruguay", "asistente", LocalDateTime.now()
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -314,7 +314,7 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearAsistente(
         	asistente, asistente, 
         	"nico@mail.com", "contr", "Dominguez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1, "noimage.png");
 
         controladorEvento.AltaRegistroAEvento(asistente, edicion, idTipoRegistro, LocalDateTime.now(), new BigDecimal("467.5"));
         
@@ -331,18 +331,18 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearOrganizador(
         	"asistente", "Asistente", "contr",
         	"asis@tente.com", "desc", 
-        	"web.com"
+        	"web.com", "noimage.png"
         );
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
-    		"E", LocalDate.now(), Set.of("Tecnologia")
+    		"E", LocalDate.now(), Set.of("Tecnologia"), "noimage.png"
     	);
         
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay", "asistente", LocalDateTime.now()	
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"	
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -354,12 +354,12 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearAsistente(
         	asistente1, asistente1, 
         	"nico@mail.com", "contr", "Dominguez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1, "noimage.png");
         
         manejadorUsuario.crearAsistente(
             asistente2, asistente2, 
         	"sol@mail.com", "contr","Fernandez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1, "noimage.png");
 
         // Saturar cupo
         controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro, LocalDateTime.now(), new BigDecimal("467.5"));
@@ -376,18 +376,18 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearOrganizador(
         	"asistente", "Asistente", 
         	"asis@tente.com",  "contr", "desc", 
-        	"web.com"
+        	"web.com", "noimage.png"
         );
 
         manejadorEvento.Crear(
     		"Evento2025", "Un evento que sucede en 2025.",
-    		"E", LocalDate.now(), Set.of("Tecnologia")
+    		"E", LocalDate.now(), Set.of("Tecnologia"), "noimage.png"
     	);
         
         manejadorEdicion.crear(
         	edicion, "E2025", LocalDateTime.now(), 
         	LocalDateTime.now(), "Montevideo", 
-        	"Uruguay", "asistente", LocalDateTime.now()
+        	"Uruguay", "asistente", LocalDateTime.now(), "noimage.png"
         );
         
         int idTipoRegistro = manejadorTipoRegistro.crear(
@@ -399,7 +399,7 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearAsistente(
         	asistente1, asistente1, 
         	"nico@mail.com", "contr", "Dominguez", 
-        	LocalDate.of(2004, Month.DECEMBER, 12), -1);
+        	LocalDate.of(2004, Month.DECEMBER, 12), -1, "noimage.png");
 
         // primera vez funciona
         controladorEvento.AltaRegistroAEvento(asistente1, edicion, idTipoRegistro, LocalDateTime.now(), new BigDecimal("467.5"));
@@ -414,14 +414,14 @@ public class ControladorEventoImplTest {
         manejadorUsuario.crearOrganizador(
             	"asistente", "Asistente", 
             	"asis@tente.com", "contr", "desc", 
-            	"web.com"
+            	"web.com", "noimage.png"
             );
 
     	// Arrange
-	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"));
-	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now());
+	    ManejadorEvento.getInstance().Crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"), "noimage.png");
+	    ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Montevideo", "UY", "asistente", LocalDateTime.now(), "noimage.png");
 	    ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
-	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "contr", "Pérez", LocalDate.now(), 1);
+	    ManejadorUsuario.getInstance().crearAsistente("pepe", "Pepe", "pepe@mail.com", "contr", "Pérez", LocalDate.now(), 1, "noimage.png");
 
 	    // Act
 	    DTDatosRegistroAEdicionDeEvento datos = controladorEvento.GetDatosRegistroAEdicionDeEvento();
@@ -437,7 +437,7 @@ public class ControladorEventoImplTest {
     void testConsultaRegistroAEvento() {
         ManejadorUsuario.getInstance().crearAsistente(
             "pepe", "Pepe", "pepe@mail.com","contr", "Pérez",
-            LocalDate.of(2000, 1, 1), 1
+            LocalDate.of(2000, 1, 1), 1, "noimage.png"
         );
 
         int tipoId = ManejadorTipoRegistro.getInstance().crear(
