@@ -109,5 +109,6 @@ public interface ControladorEvento {
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
 	public Map<Integer,DTTipoRegistro> getTodosTipoRegistro();
+	public Map<String,DTEdicion> getTodosEdiciones();
 
 }
