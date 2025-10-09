@@ -11,7 +11,7 @@ class UsuarioTest {
 
     static class UsuarioEjemplo extends Usuario {
         public UsuarioEjemplo(String nickname, String nombre, String mail, String password) {
-            super(nickname, nombre, mail, password);
+            super(nickname, nombre, mail, password, "noimage.png");
         }
     }
     @Test
