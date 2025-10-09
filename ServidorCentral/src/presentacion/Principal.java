@@ -5,8 +5,14 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 
+import datatypes.DTEdicion;
+import datatypes.DTEvento;
+import datatypes.DTInstitucion;
+import datatypes.DTUsuario;
 import logica.ControladorUsuario;
 import logica.Factory;
+import logica.ManejadorEdicion;
+import logica.ManejadorInstitucion;
 import persistencia.CargadorDatosPrueba;
 
 import java.awt.Color;
@@ -14,6 +20,7 @@ import java.awt.Color;
 import javax.swing.JDesktopPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Map;
 
 import logica.ControladorEvento;
 
@@ -49,7 +56,7 @@ public class Principal{
 
 	public static void main(String[] args) {
 		Principal miventana = new Principal();
-		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba("../DatosPrueba/Tarea2/Parte2/datos-prueba-tarea2p2-csv-v1_0/2025", false);
+		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba("../DatosPrueba/Tarea2/Parte2/datos-prueba-tarea2p2-csv-v1_1/2025", false);
 		datosPrueba.cargarTareaUnoEntregaTres();
 	}
 
