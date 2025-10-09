@@ -27,5 +27,6 @@ public interface ControladorUsuario {
 		 void AltaDeOrganizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite, String img)throws MailExistenteExcepcion, UsuarioExistenteExcepcion;	
 		 DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg);
 		 public DTInstitucion getDTInstitucionById(int idInstitucion);
+		 public DTUsuario getUsuario(String nickname);
 	}
 

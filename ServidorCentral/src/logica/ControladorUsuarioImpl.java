@@ -148,6 +148,12 @@ DTEdicionExtendido dtresu= null;
 	public DTInstitucion getDTInstitucionById(int idInstitucion) {
 		return ManejadorInstitucion.getInstance().Get(idInstitucion);
 	}
+
+	@Override
+	public DTUsuario getUsuario(String nickname) {
+		// TODO Auto-generated method stub
+		return ManejadorUsuario.getInstance().getUsuario(nickname);
+	}
 	
 }
 
