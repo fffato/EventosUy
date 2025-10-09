@@ -68,6 +68,7 @@ public class EdicionesServlet extends HttpServlet {
 	    try {
 	        DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl().ObtenerDTExtendidoEdicion(nomEdicion);
 	        String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
+	        
 	        if (edx == null) {
 	          response.sendError(HttpServletResponse.SC_NOT_FOUND, "Edición no encontrada");
 	          return;
@@ -93,6 +94,12 @@ public class EdicionesServlet extends HttpServlet {
 	        if (setPatrocinios != null) listaPatrocinios.addAll(setPatrocinios);
 
 	        request.setAttribute("patrocinios", listaPatrocinios);  // List<DTPatrocinio>
+	        //aca tuve que obtener las instituciones ya que sino al querer dar de alta a un patrocinio no tenia 
+	        //posibles instituciones para seleccionar y por ende al darle de alta no se si es que no se daba de alta 
+	        //y por ende no me aparecia al re llamar a la pagina
+	        //uso el controlador de instituciones (y patrocinios) para pedir las instituciones posibles que patrocinen
+	        var ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
+	        request.setAttribute("instituciones", ctrlPat.obtenerInstituciones());
 
 	        
 	        String rol   = String.valueOf(session.getAttribute("rol"));
@@ -139,7 +146,7 @@ public class EdicionesServlet extends HttpServlet {
 	        request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
 	    } catch (Exception ex) {
-	        log("Error en EdicionesServlet", ex);   // esto imprime stacktrace en el log del server
+	        log("Error en EdicionesServlet", ex);   
 	        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error consultando la edición");
 	    }
 
@@ -172,7 +179,7 @@ public class EdicionesServlet extends HttpServlet {
 	          return;
 	        }
 	      case "registrarseEdicion": { 
-	          registrarAsistente(request, response);
+	          registrarAsistente(request, response);    
 	          return;
 	        }
 
@@ -257,6 +264,14 @@ public class EdicionesServlet extends HttpServlet {
 		}
 
 	
+	private void redirectError(HttpServletRequest req, HttpServletResponse resp, String nombreEdicion, String msg) throws IOException {
+		String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
+		String em = (msg == null) ? "" : encode(msg);
+		// openModal=1 para reabrir el modal al volver al GET
+		resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&err=" + em + "&openModal=1");
+	}
+
+
 	private void darDeAltaTipoRegistro(HttpServletRequest request, HttpServletResponse response)
 	    throws Exception {
 
@@ -267,7 +282,7 @@ public class EdicionesServlet extends HttpServlet {
 	  String cupoStr       = request.getParameter("cupo");
 
 	  if (isBlank(nombreEdicion, nombre, descripcion, costoStr, cupoStr)) {
-	    redirectError(request, response, nombreEdicion, "Todos los campos son obligatorios");
+	    redirectErrorTipo(request, response, nombreEdicion, "Todos los campos son obligatorios");
 	    return;
 	  }
 
@@ -277,7 +292,7 @@ public class EdicionesServlet extends HttpServlet {
 	    costo = new java.math.BigDecimal(costoStr.replace(",", "."));
 	    cupo  = Integer.parseInt(cupoStr);
 	  } catch (NumberFormatException nfe) {
-	    redirectError(request, response, nombreEdicion, "Formato de número inválido en costo o cupo");
+	    redirectErrorTipo(request, response, nombreEdicion, "Formato de número inválido en costo o cupo");
 	    return;
 	  }
 
@@ -285,7 +300,7 @@ public class EdicionesServlet extends HttpServlet {
 	  try {
 	    ctrl.AltaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
 	  } catch (excepciones.NombreTipoDeRegistroParaEdicionExistenteException e) {
-	    redirectError(request, response, nombreEdicion,
+	    redirectErrorTipo(request, response, nombreEdicion,
 	        "Ya existe un tipo de registro con ese nombre para la edición");
 	    return;
 	  }
@@ -294,42 +309,44 @@ public class EdicionesServlet extends HttpServlet {
 	}
 	
 	private void darDeAltaPatrocinio(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-		  String nombreEdicion  = trim(req.getParameter("nombreEdicion"));
-		  String institucionId  = trim(req.getParameter("institucionId"));
-		  String idTipoRegistro = trim(req.getParameter("idTipoRegistro"));
-		  String nivelStr       = trim(req.getParameter("nivel"));
-		  String aporteStr      = trim(req.getParameter("aporte"));
-		  String gratisStr      = trim(req.getParameter("entradasGratis"));
-		  String codigo         = trim(req.getParameter("codigo"));
+		  String nombreEdicion  = req.getParameter("nombreEdicion");
+		  String institucionId  = req.getParameter("institucionId");
+		  String idTipoRegistro = req.getParameter("idTipoRegistro");
+		  String nivelStr       = req.getParameter("nivel");
+		  String aporteStr      = req.getParameter("aporte");
+		  String gratisStr      = req.getParameter("entradasGratis");
+		  String codigo         = req.getParameter("codigo");
 
+		 
 		  if (isBlank(nombreEdicion, institucionId, idTipoRegistro, nivelStr, aporteStr, gratisStr, codigo)) {
-		    redirectError(req, resp, nombreEdicion, "Todos los campos son obligatorios");
+		    redirectErrorPat(req, resp, nombreEdicion, "Todos los campos son obligatorios");
 		    return;
 		  }
 
-		  int idInst, idTipo, gratis;
 		  java.math.BigDecimal aporte;
+		  int idInst, idTipo, gratis;
 		  try {
-		    idInst = Integer.parseInt(institucionId);
-		    idTipo = Integer.parseInt(idTipoRegistro); // si mandás nombre, adaptá esto
-		    aporte = new java.math.BigDecimal(aporteStr.replace(",", "."));
-		    gratis = Integer.parseInt(gratisStr);
+		    idInst  = Integer.parseInt(institucionId);
+		    idTipo  = Integer.parseInt(idTipoRegistro); 
+		    aporte  = new java.math.BigDecimal(aporteStr.replace(",", "."));
+		    gratis  = Integer.parseInt(gratisStr);
 		  } catch (NumberFormatException nfe) {
-		    redirectError(req, resp, nombreEdicion, "Formato inválido (números)");
+		    redirectErrorPat(req, resp, nombreEdicion, "Formato de número inválido");
 		    return;
 		  }
 
+		  
 		  NivelPatrocinio nivel;
 		  try {
 		    nivel = NivelPatrocinio.valueOf(nivelStr.toUpperCase(java.util.Locale.ROOT));
 		  } catch (IllegalArgumentException iae) {
-		    redirectError(req, resp, nombreEdicion, "Nivel de patrocinio inválido");
+		    redirectErrorPat(req, resp, nombreEdicion, "Nivel de patrocinio inválido");
 		    return;
 		  }
 
+		  // llamo aca al controlador para dps poder darle de alta
 		  var ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
 
-		  // Buscar nombre de institución porque tu interfaz lo pide
 		  String nombreInstitucion = null;
 		  java.util.List<DTInstitucion> instituciones = ctrlPat.obtenerInstituciones();
 		  if (instituciones != null) {
@@ -338,60 +355,43 @@ public class EdicionesServlet extends HttpServlet {
 		    }
 		  }
 		  if (nombreInstitucion == null) {
-		    redirectError(req, resp, nombreEdicion, "Institución inexistente");
+		    redirectErrorPat(req, resp, nombreEdicion, "Institución inexistente");
 		    return;
 		  }
 
-		  // Traer costo del tipo para validar 20%
+		 
 		  java.math.BigDecimal costoTipo = null;
 		  java.util.List<DTTipoRegistro> tiposEd = ctrlPat.obtenerTiposRegistroPorEdicion(nombreEdicion);
 		  if (tiposEd != null) {
 		    for (DTTipoRegistro tr : tiposEd) {
-		      if (tr != null && tr.getId() == idTipo) { // si no tenés getId, compará por nombre
-		        costoTipo = tr.getCosto();
-		        break;
-		      }
+		      if (tr != null && tr.getId() == idTipo) { costoTipo = tr.getCosto(); break; }
 		    }
 		  }
 		  if (costoTipo == null) {
-		    redirectError(req, resp, nombreEdicion, "Tipo de registro inexistente");
+		    redirectErrorPat(req, resp, nombreEdicion, "Tipo de registro inexistente");
 		    return;
 		  }
-
-		  // Regla 20%
 		  java.math.BigDecimal totalGratis = costoTipo.multiply(new java.math.BigDecimal(gratis));
 		  java.math.BigDecimal maxGratis   = aporte.multiply(new java.math.BigDecimal("0.20"));
 		  if (totalGratis.compareTo(maxGratis) > 0) {
-		    String msg = "El valor de los cupos gratuitos (" + totalGratis + 
-		                 ") supera el 20% del aporte (" + maxGratis + ").";
-		    redirectError(req, resp, nombreEdicion, msg);
+		    redirectErrorPat(req, resp, nombreEdicion,
+		      "El valor de los cupos gratuitos (" + totalGratis + ") supera el 20% del aporte (" + maxGratis + ").");
 		    return;
 		  }
+		  
 
 		  try {
-		    ctrlPat.AltaPatrocinio(
-		        nombreEdicion,
-		        idInst,
-		        nivel,
-		        aporte,
-		        idTipo,
-		        java.time.LocalDate.now(),
-		        gratis,
-		        codigo,
-		        nombreInstitucion
-		    );
-		  } catch (excepciones.CostoExcedidoException e) {
-		    redirectError(req, resp, nombreEdicion, "Costo excedido: " + e.getMessage());
-		    return;
+		    ctrlPat.AltaPatrocinio(nombreEdicion,idInst,nivel,aporte,idTipo, java.time.LocalDate.now(),gratis,codigo,nombreInstitucion);
 		  } catch (excepciones.PatrocinioYaExiste e) {
-		    redirectError(req, resp, nombreEdicion, "Ya existe un patrocinio con ese código o combinación");
+		    redirectErrorPat(req, resp, nombreEdicion, "Ya existe un patrocinio de esa institucion para la edicion del evento.");
+		    return;
+		  } catch (excepciones.CostoExcedidoException e) {
+		    redirectErrorPat(req, resp, nombreEdicion, "Costo excedido: " + e.getMessage());
 		    return;
 		  }
-
-		  // OK → volver a /ediciones con PRG
-		  redirectOk(req, resp, nombreEdicion, null); // ya lo tenés implementado
+		  redirectOk(req, resp, nombreEdicion, null);
 		}
-
+//ESTAS SON FUNCIONES GENERALES QUE SUPER USE PARA REDIRECCIONAR A LAS PAGINAS
 	private boolean isBlank(String... xs) {
 	  for (String s : xs) if (s == null || s.isBlank()) return true;
 	  return false;
@@ -403,14 +403,22 @@ public class EdicionesServlet extends HttpServlet {
 	  String qs = (msg == null || msg.isBlank()) ? "ok=1" : "ok=1&msg=" + encode(msg);
 	  resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&" + qs);
 	}
+	
+	//uso dos funciones separadas para redireccionar el error del tipo y del pat asi es facil diferenciar a 
+	//que modal nos debe redireccionar
+	private void redirectErrorTipo(HttpServletRequest req, HttpServletResponse resp,
+            String nombreEdicion, String msg) throws IOException {
+String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
+String em = (msg == null) ? "" : encode(msg);
+resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&errTR=" + em + "&openModalTR=1");
+}
 
-	private void redirectError(HttpServletRequest req, HttpServletResponse resp,
-	                           String nombreEdicion, String msg) throws IOException {
-	  String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
-	  String em = (msg == null) ? "" : encode(msg);
-	  // openModal=1 sirve para reabrir el modal y mostrar validaciones
-	  resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&err=" + em + "&openModal=1");
-	}
+private void redirectErrorPat(HttpServletRequest req, HttpServletResponse resp,
+           String nombreEdicion, String msg) throws IOException {
+String ed = (nombreEdicion == null) ? "" : encode(nombreEdicion);
+String em = (msg == null) ? "" : encode(msg);
+resp.sendRedirect(req.getContextPath() + "/ediciones?ed=" + ed + "&errPat=" + em + "&openModalPat=1");
+}
 
 	private String encode(String s) {
 	  return java.net.URLEncoder.encode(s, java.nio.charset.StandardCharsets.UTF_8);

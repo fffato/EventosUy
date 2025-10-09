@@ -18,6 +18,16 @@
         </div>
 
         <div class="modal-body">
+        
+  <%
+  String errPat = request.getParameter("errPat");
+  if (errPat != null && !errPat.isBlank()) {
+%>
+  <div class="alert alert-danger" role="alert"><%= errPat %></div>
+<%
+  }
+%>
+
           <%
             // instituciones (opcional)
             Object instObj = request.getAttribute("instituciones");
