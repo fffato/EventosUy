@@ -102,6 +102,7 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		
 		return patrocinio;
 	}
+
 	
 	@Override
 	public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional) {
@@ -130,5 +131,4 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		
 		return patrocinios;
 	}
-	
 }

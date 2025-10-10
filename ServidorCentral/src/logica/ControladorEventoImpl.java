@@ -281,6 +281,20 @@ public class ControladorEventoImpl implements ControladorEvento {
 	public List<DTEdicion> ObtenerEdiciones() {
 		return ManejadorEdicion.getInstance().ObtenerEdiciones();
 	}
+
+	public Map<Integer, DTTipoRegistro> getTodosTipoRegistro() {
+		ManejadorTipoRegistro mtr = ManejadorTipoRegistro.getInstance();
+		return mtr.getTodos();
+	}
+
+	@Override
+	public Map<String, DTEdicion> getTodosEdiciones() {
+		ManejadorEdicion me = ManejadorEdicion.getInstance();
+		return me.getTodos();
+	}
+
+	
+
 	
 	@Override
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion) {

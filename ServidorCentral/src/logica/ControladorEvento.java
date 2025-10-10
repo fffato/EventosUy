@@ -58,64 +58,87 @@ public interface ControladorEvento {
 	public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
 
 	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
-			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion, String img)
-			throws NombreEdicionYaExiste;
+			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
+			String img) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
 
 	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
 
 	public Map<String, DTEdicion> getEdiciones(String nombre);
-	
+
 	public Set<String> ObtenerEdicionesAceptadas(String nombreEvento) throws IllegalArgumentException;
-	
+
 	/**
 	 * Actualiza el estado de una Edicion.
 	 * 
-	 * @param edicion Nombre de la edicion.
+	 * @param edicion     Nombre de la edicion.
 	 * @param nuevoEstado El nuevo estado.
 	 */
 	public void ActualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado);
-	
+
 	/**
 	 * 
 	 * @return Lista de categorias en el sistema.
 	 */
 	public List<String> GetCategorias();
-	
+
 	/**
-	 * Registra a un asistente en una edición de evento patrocinado, validando previamente la disponibilidad de cupos
-	 * para el tipo de registro y evitando registros duplicados del mismo asistente en la misma edición.
+	 * Registra a un asistente en una edición de evento patrocinado, validando
+	 * previamente la disponibilidad de cupos para el tipo de registro y evitando
+	 * registros duplicados del mismo asistente en la misma edición.
 	 *
-	 * <p>El método realiza las siguientes validaciones:
+	 * <p>
+	 * El método realiza las siguientes validaciones:
 	 * <ul>
-	 *   <li>Verifica que el tipo de registro especificado no haya alcanzado su límite de cupos.</li>
-	 *   <li>Comprueba que el asistente no esté ya registrado en la edición dada.</li>
+	 * <li>Verifica que el tipo de registro especificado no haya alcanzado su límite
+	 * de cupos.</li>
+	 * <li>Comprueba que el asistente no esté ya registrado en la edición dada.</li>
 	 * </ul>
-	 * Si alguna de estas condiciones no se cumple, se lanzará la excepción correspondiente.</p>
+	 * Si alguna de estas condiciones no se cumple, se lanzará la excepción
+	 * correspondiente.
+	 * </p>
 	 *
 	 * @param nicknameAsistente el nickname del asistente que se desea registrar
-	 * @param nombreEdicion el nombre de la edición del evento a la cual se registrará el asistente
-	 * @param idTipoRegistro el identificador del tipo de registro que se desea utilizar
-	 * @param fechaRegistro la fecha y hora en la que se realiza el registro
-	 * @param idPatrocinio el identificador del patrocinio asociado al registro
-	 * @throws NoHayCuposTipoRegistroException si el tipo de registro no tiene cupos disponibles
-	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra registrado en la edición indicada
+	 * @param nombreEdicion     el nombre de la edición del evento a la cual se
+	 *                          registrará el asistente
+	 * @param idTipoRegistro    el identificador del tipo de registro que se desea
+	 *                          utilizar
+	 * @param fechaRegistro     la fecha y hora en la que se realiza el registro
+	 *                          <<<<<<< HEAD
+	 * @param idPatrocinio      el identificador del patrocinio asociado al registro
+	 *                          =======
+	 * @param costo             el costo asociado al registro (aunque el método
+	 *                          utiliza el costo definido en el tipo de registro)
+	 * @param idPatrocinio      el identificador del patrocinio asociado al registro
+	 *
+	 *                          >>>>>>> usuarios-dinamica
+	 * @throws NoHayCuposTipoRegistroException    si el tipo de registro no tiene
+	 *                                            cupos disponibles
+	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra
+	 *                                            registrado en la edición indicada
 	 */
 	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
 			LocalDateTime fechaRegistro, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
-	
+
 	/**
-	 * Obtiene todas las ediciones en el sistema, la lista puede ser vacia en caso de que no exista ninguna.
-	 * @return Lista de {@link DTEdicion} representando las ediciones en el sistema; puede ser vacia.
+	 * Obtiene todas las ediciones en el sistema, la lista puede ser vacia en caso
+	 * de que no exista ninguna.
+	 * 
+	 * @return Lista de {@link DTEdicion} representando las ediciones en el sistema;
+	 *         puede ser vacia.
 	 */
 	public List<DTEdicion> ObtenerEdiciones();
+
+	public Map<Integer, DTTipoRegistro> getTodosTipoRegistro();
+
+	public Map<String, DTEdicion> getTodosEdiciones();
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
 	public BigDecimal obtenerCostoTipoRegistro(int id);
-	
+
 	public DTEdicion obtenerDTEdicion(String nombreEdicion);
-	
+
 }

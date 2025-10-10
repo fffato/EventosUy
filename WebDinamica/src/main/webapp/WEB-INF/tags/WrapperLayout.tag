@@ -32,5 +32,6 @@
 		</div>
 	</div>
 	<!-- contenido de los modals aca -->
+
 </body>
 </html>

@@ -88,7 +88,7 @@ public class ManejadorUsuario {
         usuarios.clear(); 
     }
 
-    public void modificarDatosAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento) {
+    public void modificarDatosAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento,String img) {
         Usuario u= usuarios.get(nickname);
         if (u!= null && u instanceof Asistente) {
             Asistente o= (Asistente) u;
@@ -97,10 +97,11 @@ public class ManejadorUsuario {
             o.setApellido(apellido);
             o.setFechaNac(fechaNacimiento);
             o.setPassword(password);
+            o.setImg(img);
         }
     }
 
-    public void modificarDatosOrganizador(String nickname, String nombre, String password, String descripcion, String webSite) {
+    public void modificarDatosOrganizador(String nickname, String nombre, String password, String descripcion, String webSite,String img) {
         Usuario u= usuarios.get(nickname);
         if (u!= null && u instanceof Organizador) {
             Organizador o= (Organizador) u;
@@ -109,6 +110,7 @@ public class ManejadorUsuario {
             o.setDescripcion(descripcion);
             o.setWebSite(webSite);
             o.setPassword(password);
+            o.setImg(img);
         }
     }
 

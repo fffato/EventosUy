@@ -69,4 +69,5 @@ public interface ControladorPatrocinioInstitucion {
 
 	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id);
 	
+
 }
