@@ -69,34 +69,38 @@ public class EventosServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
-		String accion = (String) request.getParameter("accion");
-
-		if (accion == null) {
-			request.setAttribute("toastMessage", "Error: falta el parámetro 'accion'.");
-			request.setAttribute("toastType", "error");
-			request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
-			return;
-		}
-
-		switch (accion) {
-		case "altaEvento":
-			altaEvento(request, response, controladorEvento);
-			break;
-		case "altaEdicion":
-			altaEdicion(request, response, controladorEvento);
-			break;
-		case "consultarEdicion":
-			if (request.getParameter("edicion") == null || "".equals(request.getParameter("edicion")))
-				enviarToastConError(request, response, "Error consultando edicion");
-			request.setAttribute("ed", request.getParameter("edicion"));
-			request.getRequestDispatcher("/ediciones").forward(request, response);
-			break;
-		default:
-			request.setAttribute("toastMessage", "⚠️ Acción desconocida: " + accion);
-			request.setAttribute("toastType", "warning");
-		}
-		response.sendRedirect(request.getContextPath() + "/eventos");
+			ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+			String accion = (String) request.getParameter("accion");
+	
+			if (accion == null) {
+				request.setAttribute("toastMessage", "Error: falta el parámetro 'accion'.");
+				request.setAttribute("toastType", "error");
+				request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
+				return;
+			}
+	
+			switch (accion) {
+			case "altaEvento":
+				altaEvento(request, response, controladorEvento);
+				break;
+			case "altaEdicion":
+				altaEdicion(request, response, controladorEvento);
+				break;
+			case "consultarEdicion":
+				String edicion = request.getParameter("edicion");
+				if (edicion == null || "".equals(edicion)) {
+					enviarToastConError(request, response, "Error consultando edicion");
+		            response.sendRedirect(request.getContextPath() + "/eventos");
+		            return;
+				} else {
+					response.sendRedirect(request.getContextPath() + "/ediciones?ed="+edicion);
+					return;
+				}
+			default:
+				request.setAttribute("toastMessage", "⚠️ Acción desconocida: " + accion);
+				request.setAttribute("toastType", "warning");
+			}
+			response.sendRedirect(request.getContextPath() + "/eventos");
 	}
 
 	private void altaEdicion(HttpServletRequest request, HttpServletResponse response,
