@@ -61,7 +61,7 @@
 					<div class="row g-0 align-items-center">
 						<div
 							class="d-flex justify-content-center align-items-center h-100 col-md-4">
-							<img src="ACA VA LA RUTA A LA IMAGEN" class="img-thumbnail w-25">
+							<img src="./media/<%= evento.getImg() %>" class="img-thumbnail img-fluid">
 						</div>
 						<div class="col-md-8">
 							<div class="card-body">
