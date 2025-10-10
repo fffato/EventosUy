@@ -282,7 +282,7 @@ public class EdicionesServlet extends HttpServlet {
 		      }
 
 		      ctrl.AltaRegistroAEventoPatrocinado(
-		          nickname, nombreEdicion, idTipoRegistro, fechaRegistro, java.math.BigDecimal.ZERO, idPatrocinio);
+		          nickname, nombreEdicion, idTipoRegistro, fechaRegistro, idPatrocinio);
 
 		    } else {
 		      java.math.BigDecimal costo = ctrl.obtenerCostoTipoRegistro(idTipoRegistro);
