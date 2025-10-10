@@ -47,8 +47,6 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		datos.cargarTareaUnoEntregaTres();
 		
 		String nomEdicion = request.getParameter("ed"); 
 		nomEdicion = "Tecnología Punta del Este 2026"; //prueba
