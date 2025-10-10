@@ -1,27 +1,46 @@
-package com.eventosuy.controllers;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.Part;
+	package com.eventosuy.controllers;
+	import jakarta.servlet.ServletException;
+	import jakarta.servlet.annotation.MultipartConfig;
+	import jakarta.servlet.annotation.WebServlet;
+	import jakarta.servlet.http.HttpServlet;
+	import jakarta.servlet.http.HttpServletRequest;
+	import jakarta.servlet.http.HttpServletResponse;
+	import jakarta.servlet.http.Part;
 
-import java.io.IOException;
-import java.nio.file.Paths;
-import java.time.LocalDate;
+	import java.io.IOException;
+	import java.util.Map;
+	
+	import datatypes.DTUsuario;
+	import datatypes.EstadoEdicion;
+	import logica.Factory;
+	import persistencia.CargadorDatosPrueba;
+	import logica.ControladorUsuario;
+	import logica.ControladorEvento;
+	import datatypes.DTAsistente;
+	import datatypes.DTEdicion;
+	import datatypes.DTEdicionExtendido;
+	import datatypes.DTOrganizador;
+	import datatypes.DTRegistro;
+	import datatypes.DTTipoRegistro;
+	
+	import java.util.ArrayList;
+	import java.util.HashMap;
+	import java.util.List;
+	import java.nio.file.Paths;
+	import java.time.LocalDate;
+
+
+
+
 import java.time.format.DateTimeParseException;
 import java.util.*;
 
 import datatypes.*;
-import logica.ControladorUsuario;
-import logica.ControladorEvento;
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
-import datatypes.EstadoEdicion;
+
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
+
 
 @WebServlet("/usuarios")
 @MultipartConfig
@@ -48,6 +67,7 @@ public class UsuariosServlet extends HttpServlet {
             return;
         }
 
+
         // --- Cerrar sesión ---
         if ("logout".equals(action)) {
             request.getSession().invalidate();
@@ -56,6 +76,11 @@ public class UsuariosServlet extends HttpServlet {
         }
 
         // --- Editar perfil ---
+
+
+	  
+        // Verificar si se quiere editar
+
         String nicknameEditar = request.getParameter("editar");
         if (nicknameEditar != null && usuarioSesion != null &&
                 nicknameEditar.equals(usuarioSesion.getNickname())) {
