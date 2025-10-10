@@ -114,6 +114,8 @@ public class ManejadorEdicion {
 
     	return this.ediciones.get(edicion).getEstado() == EstadoEdicion.ACEPTADA;
     }
+    
+    
 
 }
 

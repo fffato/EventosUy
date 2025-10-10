@@ -102,6 +102,28 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		
 		return patrocinio;
 	}
+	
+	@Override
+	public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional) {
+	    if (codigoPromocional == null || codigoPromocional.isBlank()) {
+	        throw new IllegalArgumentException("Código promocional vacío");
+	    }
+	    
+	    String code = codigoPromocional.trim();
+
+	    ManejadorPatrocinio manejador = ManejadorPatrocinio.getInstance();
+	    List<DTPatrocinio> lista = manejador.getPatrocinios(); 
+
+	    for (DTPatrocinio p : lista) {
+	        String cod = p.getCodigoPromocional();
+	        if (cod != null && cod.trim().equalsIgnoreCase(code)) {
+	            return p.getId();
+	        }
+	    }
+
+	    throw new IllegalArgumentException("No existe un patrocinio con código " + code);
+	}
+
 	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id) {
 		ManejadorPatrocinio m = ManejadorPatrocinio.getInstance();
 		List<DTPatrocinio> patrocinios = m.getPatrociniosPorIdInstitucion(id);
@@ -109,7 +131,4 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 		return patrocinios;
 	}
 	
-
 }
-
-

@@ -277,4 +277,47 @@ public class ControladorEventoImpl implements ControladorEvento {
 		
 	}
 	
+	@Override
+	public String obtenerNombreEventoDeEdicion(String nombreEdicion) {
+	    if (nombreEdicion == null || nombreEdicion.isBlank()) return null;
+
+	    ManejadorEvento me = ManejadorEvento.getInstance();
+
+	    for (String nombreEvento : me.Get().keySet()) {
+
+	        Set<String> ediciones = me.GetEdicionesDeEvento(nombreEvento);
+	        if (ediciones != null && ediciones.contains(nombreEdicion)) {
+	            return nombreEvento; 
+	        }
+	    }
+	    return null; // no se encontró ningún evento que tenga esa edición
+	}
+	
+	@Override
+	public BigDecimal obtenerCostoTipoRegistro(int id) {
+	    if (id <= 0) {
+	        throw new IllegalArgumentException("ID de tipo de registro inválido: " + id);
+	    }
+
+	    ManejadorTipoRegistro mtr = ManejadorTipoRegistro.getInstance();
+	    DTTipoRegistro tr = mtr.obtener(id);
+	    if (tr == null) {
+	        throw new IllegalArgumentException("No existe un tipo de registro con id " + id);
+	    }
+
+	    BigDecimal costo = tr.getCosto();
+	    if (costo == null) {
+	        throw new IllegalStateException("El costo del tipo de registro id " + id + " es nulo");
+	    }
+
+	    return costo;
+	}
+	
+	@Override
+	public DTEdicion obtenerDTEdicion(String nombreEdicion) {
+	    if (nombreEdicion == null || nombreEdicion.isBlank()) {
+	        throw new IllegalArgumentException("Nombre de edición vacío");
+	    }
+	    return ManejadorEdicion.getInstance().Obtener(nombreEdicion);
+	}
 }
