@@ -123,8 +123,8 @@
 										<div class="card" style="width: 18rem;">
 											<div class="d-flex justify-content-center align-items-center"
 												style="height: 150px;">
-												<img src="ACA VA LA IMAGEN DE LA EDICION"
-													class="img-thumbnail w-50" alt="No imagen">
+												<img src="./media/<%= edicion.getImg() %>"
+													class="img-thumbnail w-75 h-100" alt="No imagen">
 											</div>
 											<div class="card-body">
 												<form action="eventos" method="post">
