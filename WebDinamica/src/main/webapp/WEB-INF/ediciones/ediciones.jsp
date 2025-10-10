@@ -6,6 +6,7 @@
 <%@ page import="java.util.Locale" %>
 <%@ page import="datatypes.DTRegistro" %>
 <%@ page import="datatypes.DTPatrocinio" %>
+<%@ page import="datatypes.DTInstitucion" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -311,8 +312,15 @@ String money(Object o) {
             <span><%= s(p.getNombreInstitucion()) %></span>
           </div>
            <div class="col-12 col-md-4">
+            <% DTInstitucion institucion;
+            for (DTInstitucion inst : (List<DTInstitucion>) request.getAttribute("instituciones"))
+            	    if (inst.getNombre().equals(p.getNombreInstitucion())) {
+            	        institucion = inst;
+            	        break;
+            	    } 
+            %>
          <img
-      src="<%= request.getContextPath() %>/img//no-image.png"
+      src="./media/<%= institucion.getImg() %>"
       class="img-fluid img-thumbnail"
       style="max-width: 100%; height: auto; object-fit: contain; background: #fff;">
   </div>
