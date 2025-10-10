@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.*, java.time.format.DateTimeFormatter, jakarta.servlet.http.HttpServletRequest" %>
+<%@ page import="datatypes.*, java.time.format.DateTimeFormatter" %>
 
 <%
     DTUsuario usuario = (DTUsuario) request.getAttribute("usuarioEditar");
@@ -28,9 +28,10 @@
 
         <!-- Imagen -->
         <div class="mb-3 text-center">
-            <img id="profilePreview" src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
-                                             ? usuario.getImg() 
-                                             : request.getContextPath() + "/media/noimagen.png" %>" 
+            <img id="profilePreview" 
+                 src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
+                       ? request.getContextPath() + "/media/" + usuario.getImg() 
+                       : request.getContextPath() + "/media/noimage.png" %>" 
                  alt="Foto de perfil" class="rounded-circle border" style="width:150px;height:150px;object-fit:cover;">
             <div class="mt-2">
                 <input type="file" id="profileImage" name="img" class="form-control" accept="image/*">
@@ -56,7 +57,6 @@
             <div class="mb-3">
                 <label for="fechaNac" class="form-label">Fecha de nacimiento</label>
                 <input type="date" class="form-control" id="fechaNac" name="fechaNac" value="<%= asistente.getFechaNac() != null ? asistente.getFechaNac().toString() : "" %>" required>
-                
             </div>
         <% } else if(usuario instanceof DTOrganizador) {
             DTOrganizador org = (DTOrganizador) usuario;
@@ -70,11 +70,15 @@
             <!-- Website -->
             <div class="mb-3">
                 <label for="webSite" class="form-label">Website</label>
-                <input type="url" class="form-control" id="webSite" name="webSite" value="<%= org.getWebSite() %>">
+                <input type="text" class="form-control" id="webSite" name="webSite" 
+                       value="<%= org.getWebSite() %>" 
+                       pattern="^([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
+                       title="Ingrese un sitio web válido, por ejemplo: example.com o www.example.com">
+                <div class="form-text">Debe ingresar un sitio web válido (ej: example.com o www.example.com). Opcional.</div>
             </div>
         <% } %>
 
-        <!-- contraseña -->
+        <!-- Contraseña -->
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña</label>
             <input type="password" class="form-control" id="password" name="password" value="<%= usuario.getPassword() %>" required>
@@ -89,6 +93,7 @@
     const profileInput = document.getElementById('profileImage');
     const profilePreview = document.getElementById('profilePreview');
 
+    // Mostrar vista previa de la nueva imagen antes de guardar
     profileInput.addEventListener('change', function() {
         const file = this.files[0];
         if (file) {

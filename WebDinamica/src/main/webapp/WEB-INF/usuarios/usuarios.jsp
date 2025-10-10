@@ -124,9 +124,6 @@
                                                   <div class="tab-pane fade" id="edicion<%=modalId%>" role="tabpanel" aria-labelledby="edicion-tab<%=modalId%>">
                                                     <%
                                                       DTEdicion edicionCompleta = todasEdiciones != null ? todasEdiciones.get(reg.getNombreEdicion()) : null;
-                                                      String imgSrc = (edicionCompleta != null && edicionCompleta.getImg() != null && !edicionCompleta.getImg().isEmpty())
-                                                                      ? edicionCompleta.getImg()
-                                                                      : request.getContextPath() + "/media/noimagen.png";
                                                       if (edicionCompleta != null) {
                                                     %>
                                                       <div class="row">

@@ -1,121 +1,145 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map" %>
-<%
-    Map<String, String> errores = (Map<String, String>) request.getAttribute("errores");
-    Map<String, String[]> formData = (Map<String, String[]>) request.getAttribute("formData");
-    if (formData == null) formData = Map.of();
-%>
+<%@ page import="java.util.List" %>
+<%@ page import="datatypes.DTInstitucion" %>
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alta de Usuario</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<style>
-    .text-danger { font-size: 0.875em; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta de Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-<div class="container mt-5 mb-5">
-    <div class="row justify-content-center">
-        <div class="col-md-7">
-            <div class="card shadow p-4">
-                <h3 class="mb-4 text-center">Alta de Usuario</h3>
+<div class="container mt-5">
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 700px;">
+        <h3 class="mb-4 text-center">Registrar nuevo usuario</h3>
 
-                <% if (errores != null && errores.get("general") != null) { %>
-                    <div class="alert alert-danger"><%= errores.get("general") %></div>
-                <% } %>
+        <!-- Mostrar errores del servidor -->
+        <% if (request.getAttribute("alertaError") != null) { %>
+            <%= request.getAttribute("alertaError") %>
+        <% } %>
 
-                <form method="post" action="usuarios" id="altaForm" novalidate>
-                    <input type="hidden" name="action" value="alta">
+        <div id="errorCliente" class="alert alert-danger d-none" role="alert"></div>
 
-                    <!-- Nickname -->
-                    <div class="mb-3">
-                        <label for="nickname" class="form-label">Nickname</label>
-                        <input type="text" class="form-control" id="nickname" name="nickname"
-                               value="<%= formData.getOrDefault("nickname", new String[]{""})[0] %>" required>
-                        <div class="text-danger"><%= errores != null && errores.get("nickname") != null ? errores.get("nickname") : "" %></div>
-                    </div>
+        <form id="altaUsuarioForm" action="usuarios" method="post" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="action" value="alta">
 
-                    <!-- Nombre -->
-                    <div class="mb-3">
-                        <label for="nombre" class="form-label">Nombre</label>
-                        <input type="text" class="form-control" id="nombre" name="nombre"
-                               value="<%= formData.getOrDefault("nombre", new String[]{""})[0] %>" required>
-                        <div class="text-danger"><%= errores != null && errores.get("nombre") != null ? errores.get("nombre") : "" %></div>
-                    </div>
-
-                    <!-- Correo -->
-                    <div class="mb-3">
-                        <label for="mail" class="form-label">Correo electrónico</label>
-                        <input type="email" class="form-control" id="mail" name="mail"
-                               value="<%= formData.getOrDefault("mail", new String[]{""})[0] %>" required>
-                        <div class="text-danger"><%= errores != null && errores.get("mail") != null ? errores.get("mail") : "" %></div>
-                    </div>
-
-                    <!-- Contraseña -->
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Contraseña</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
-                        <div class="text-danger"><%= errores != null && errores.get("password") != null ? errores.get("password") : "" %></div>
-                    </div>
-
-                    <!-- Confirmar contraseña -->
-                    <div class="mb-3">
-                        <label for="passwordConfirm" class="form-label">Confirmar contraseña</label>
-                        <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" required>
-                        <div class="text-danger"><%= errores != null && errores.get("passwordConfirm") != null ? errores.get("passwordConfirm") : "" %></div>
-                    </div>
-
-                    <!-- Rol -->
-                    <div class="mb-3">
-                        <label for="rol" class="form-label">Tipo de usuario</label>
-                        <select class="form-select" id="rol" name="rol" required>
-                            <option value="">Seleccionar</option>
-                            <option value="asistente" <%= "asistente".equals(formData.getOrDefault("rol", new String[]{""})[0]) ? "selected" : "" %>>Asistente</option>
-                            <option value="organizador" <%= "organizador".equals(formData.getOrDefault("rol", new String[]{""})[0]) ? "selected" : "" %>>Organizador</option>
-                        </select>
-                    </div>
-
-                    <!-- Campos Asistente -->
-                    <div id="asistenteFields" style="display:none;">
-                        <div class="mb-3">
-                            <label for="apellido" class="form-label">Apellido</label>
-                            <input type="text" class="form-control" id="apellido" name="apellido"
-                                   value="<%= formData.getOrDefault("apellido", new String[]{""})[0] %>" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="fechaNac" class="form-label">Fecha de nacimiento</label>
-                            <input type="date" class="form-control" id="fechaNac" name="fechaNac"
-                                   value="<%= formData.getOrDefault("fechaNac", new String[]{""})[0] %>" required>
-                        </div>
-                    </div>
-
-                    <!-- Campos Organizador -->
-                    <div id="organizadorFields" style="display:none;">
-                        <div class="mb-3">
-                            <label for="descripcion" class="form-label">Descripción</label>
-                            <textarea class="form-control" id="descripcion" name="descripcion" rows="3" required><%= formData.getOrDefault("descripcion", new String[]{""})[0] %></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="webSite" class="form-label">Sitio web</label>
-                            <input type="url" class="form-control" id="webSite" name="webSite"
-                                   value="<%= formData.getOrDefault("webSite", new String[]{""})[0] %>">
-                            <div class="text-danger"><%= errores != null && errores.get("webSite") != null ? errores.get("webSite") : "" %></div>
-                        </div>
-                    </div>
-
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-primary px-4">Dar de alta</button>
-                        <a href="usuarios" class="btn btn-secondary px-4">Cancelar</a>
-                    </div>
-                </form>
+            <!-- Nickname -->
+            <div class="mb-3">
+                <label for="nickname" class="form-label">Nickname</label>
+                <input type="text" class="form-control" id="nickname" name="nickname"
+                       value="<%= request.getParameter("nickname") != null ? request.getParameter("nickname") : "" %>" required>
             </div>
-        </div>
+
+            <!-- Nombre -->
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" name="nombre"
+                       value="<%= request.getParameter("nombre") != null ? request.getParameter("nombre") : "" %>" required>
+            </div>
+
+            <!-- Correo -->
+            <div class="mb-3">
+                <label for="mail" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="mail" name="mail"
+                       value="<%= request.getParameter("mail") != null ? request.getParameter("mail") : "" %>" required>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="mb-3">
+                <label for="passwordConfirm" class="form-label">Confirmar contraseña</label>
+                <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" required>
+            </div>
+
+            <!-- Imagen -->
+            <div class="mb-3 text-center">
+                <img id="previewImg" src="<%= getServletContext().getContextPath() + "/media/default.png" %>" 
+                     alt="Vista previa" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
+            </div>
+            <div class="mb-3">
+                <label for="img" class="form-label">Imagen de perfil (opcional)</label>
+                <input type="file" class="form-control" id="img" name="img" accept="image/*">
+            </div>
+
+            <!-- Rol -->
+            <div class="mb-4">
+                <label for="rol" class="form-label">Tipo de usuario</label>
+                <select class="form-select" id="rol" name="rol" required>
+                    <option value="" selected disabled>Seleccione...</option>
+                    <option value="asistente">Asistente</option>
+                    <option value="organizador">Organizador</option>
+                </select>
+            </div>
+
+            <!-- Campos Asistente -->
+            <div id="asistenteFields" class="d-none">
+                <hr>
+                <h5 class="mb-3">Datos de Asistente</h5>
+
+                <div class="mb-3">
+                    <label for="apellido" class="form-label">Apellido</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido">
+                </div>
+
+                <div class="mb-3">
+                    <label for="fechaNac" class="form-label">Fecha de Nacimiento</label>
+                    <input type="date" class="form-control" id="fechaNac" name="fechaNac">
+                </div>
+
+                <div class="mb-3">
+                    <label for="institucion" class="form-label">Institución (opcional)</label>
+                    <select class="form-select" id="institucion" name="institucion">
+                        <option value="" selected>Seleccione una institución...</option>
+                        <% 
+                            List<DTInstitucion> instituciones = (List<DTInstitucion>) request.getAttribute("instituciones");
+                            if (instituciones != null) {
+                                for (DTInstitucion inst : instituciones) {
+                                    String selected = "";
+                                    if (request.getParameter("institucion") != null &&
+                                        request.getParameter("institucion").equals(inst.getNombre())) {
+                                        selected = "selected";
+                                    }
+                        %>
+                            <option value="<%= inst.getNombre() %>" <%= selected %>><%= inst.getNombre() %></option>
+                        <% 
+                                }
+                            } 
+                        %>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Campos Organizador -->
+            <div id="organizadorFields" class="d-none">
+                <hr>
+                <h5 class="mb-3">Datos de Organizador</h5>
+
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="webSite" class="form-label">Sitio Web (opcional)</label>
+                    <input type="text" class="form-control" id="webSite" name="webSite"
+                           placeholder="example.com o www.example.com">
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary px-4">Dar de alta</button>
+                <a href="usuarios" class="btn btn-secondary px-4">Cancelar</a>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -123,30 +147,39 @@
     const rolSelect = document.getElementById('rol');
     const asistenteFields = document.getElementById('asistenteFields');
     const organizadorFields = document.getElementById('organizadorFields');
+    const form = document.getElementById('altaUsuarioForm');
+    const errorCliente = document.getElementById('errorCliente');
+    const inputImg = document.getElementById('img');
+    const previewImg = document.getElementById('previewImg');
 
-    function toggleFields() {
-        if (rolSelect.value === 'asistente') {
-            asistenteFields.style.display = 'block';
-            organizadorFields.style.display = 'none';
-        } else if (rolSelect.value === 'organizador') {
-            asistenteFields.style.display = 'none';
-            organizadorFields.style.display = 'block';
-        } else {
-            asistenteFields.style.display = 'none';
-            organizadorFields.style.display = 'none';
-        }
-    }
+    // Mostrar campos según rol
+    rolSelect.addEventListener('change', () => {
+        asistenteFields.classList.toggle('d-none', rolSelect.value !== 'asistente');
+        organizadorFields.classList.toggle('d-none', rolSelect.value !== 'organizador');
+    });
 
-    rolSelect.addEventListener('change', toggleFields);
-    toggleFields(); // inicial
+    // Validar contraseñas antes de enviar
+    form.addEventListener('submit', function (e) {
+        const pass1 = document.getElementById('password').value.trim();
+        const pass2 = document.getElementById('passwordConfirm').value.trim();
 
-    // Validación simple de coincidencia de contraseñas
-    document.getElementById('altaForm').addEventListener('submit', function(e) {
-        const pass = document.getElementById('password').value;
-        const passConf = document.getElementById('passwordConfirm').value;
-        if (pass !== passConf) {
+        if (pass1 !== pass2) {
             e.preventDefault();
-            alert('Las contraseñas no coinciden.');
+            errorCliente.textContent = "Las contraseñas no coinciden.";
+            errorCliente.classList.remove('d-none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            errorCliente.classList.add('d-none');
+        }
+    });
+
+    // Vista previa de imagen
+    inputImg.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => previewImg.src = e.target.result;
+            reader.readAsDataURL(file);
         }
     });
 </script>
