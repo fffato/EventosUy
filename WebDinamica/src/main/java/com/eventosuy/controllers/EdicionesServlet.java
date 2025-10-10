@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -59,31 +60,30 @@ public class EdicionesServlet extends HttpServlet {
 		HttpSession session = request.getSession();
 		if (session.getAttribute("rol") == null) {
 			// cambiar aca para las pruebas
-			session.setAttribute("rol", "asistente"); // organizador | asistente | visitante
-			session.setAttribute("nickname", "noexiste2"); // nickname del usuario logueado
+			session.setAttribute("rol", "asistente"); 
+			session.setAttribute("nickname", "atorres"); 
 		}
 
 		try {
-			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl()
-					.ObtenerDTExtendidoEdicion(nomEdicion);
-
+			
+			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl().ObtenerDTExtendidoEdicion(nomEdicion);
 			DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
-
-			// cambie formato a 09/10/2025 00:00
-			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-
-			String fechaAlta = "";
-			if (base != null && base.getFechaCreacion() != null) {
-				fechaAlta = base.getFechaCreacion().format(formato);
-			}
-			request.setAttribute("fechaAlta", fechaAlta);
-
 			String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
+
 
 			if (edx == null) {
 				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Edición no encontrada");
 				return;
 			}
+			
+			// Fechas y cambie formato a 09/10/2025 00:00
+			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+			
+			String fechaAlta = "";
+			if (base != null && base.getFechaCreacion() != null) {
+				fechaAlta = base.getFechaCreacion().format(formato);
+			}
+			request.setAttribute("fechaAlta", fechaAlta);
 
 			String fechaInicio = "";
 			if (edx != null && edx.getInicio() != null) {
@@ -92,27 +92,27 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("inicio", fechaInicio);
 
 			String fechaFin = "";
-			if (edx != null && edx.getInicio() != null) {
+			if (edx != null && edx.getFin() != null) {
 				fechaFin = edx.getFin().format(formato);
 			}
 			request.setAttribute("fin", fechaFin);
 
-			request.setAttribute("nombre", edx.getNombre()); // DTEdicion
+			//atributos del DTEdicion, DTEdicionExtentido y DTEvento directos
+			request.setAttribute("nombre", edx.getNombre()); 
 			request.setAttribute("sigla", edx.getSigla());
-			// request.setAttribute("inicio", edx.getInicio());
-			// request.setAttribute("fin", edx.getFin());
 			request.setAttribute("ciudad", edx.getCiudad());
 			request.setAttribute("pais", edx.getPais());
 			request.setAttribute("estado", edx.getEstado());
 			request.setAttribute("organizador", edx.getOrganizador());
 			request.setAttribute("imgEdicion", base.getImg());
+			request.setAttribute("evento", eve);
 
+			//imagen del organizador
 			String nombreOrganizador = edx.getOrganizador();
 			DTUsuario organizador = Factory.getInstance().getControladorUsuario().Leer(nombreOrganizador);
 			request.setAttribute("imgOrganizador", organizador.getImg());
 
-			request.setAttribute("evento", eve);
-
+			//imagen del evento
 			Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().ObtenerEventos();
 			DTEvento eventoReal = eventos.get(eve);
 			request.setAttribute("imgEvento", eventoReal.getImg());
@@ -259,11 +259,12 @@ public class EdicionesServlet extends HttpServlet {
 
 		try {
 			if (codigoPatro != null && !codigoPatro.isBlank()) {
-				String code = codigoPatro.trim();
+				String code = codigoPatro.trim().toUpperCase(Locale.ROOT);
 
 				int idPatrocinio;
 				try {
-					idPatrocinio = ctrlPat.obtenerIdPatrocinioPorCodigoPromocional(code);
+				    idPatrocinio = ctrlPat.obtenerIdPatrocinioPorCodigoPromocional(code);
+
 				} catch (IllegalArgumentException iae) {
 					// que no de error si ingresan codigo de patrocinio falso
 					redirectError(request, response, nombreEdicion,
@@ -271,7 +272,7 @@ public class EdicionesServlet extends HttpServlet {
 					return;
 				}
 
-				// ver que codigo sea de esta edicion
+				// ver que codigo sea de ESTA edicion
 				DTPatrocinio dto = ctrlPat.ObtenerPatrocinioPorId(idPatrocinio);
 				if (dto == null || dto.getNombreEdicion() == null
 						|| !dto.getNombreEdicion().equalsIgnoreCase(nombreEdicion)) {
@@ -279,14 +280,57 @@ public class EdicionesServlet extends HttpServlet {
 							"El código de patrocinio no corresponde a esta edición.");
 					return;
 				}
+				
+				// ver que el patrocinio corresponda al TIPO elegido
+				if (dto.getIdTipoRegistro() != idTipoRegistro) {
+				    redirectError(request, response, nombreEdicion,
+				        "El código de patrocinio no corresponde al tipo de registro seleccionado.");
+				    return;
+				}
+				
+				// validar CUPOS del patrocinio en esta edición 
+				var ctrlEv = Factory.getInstance().getControladorEventoImpl();
+				DTEdicionExtendido edDatos = ctrlEv.ObtenerDTExtendidoEdicion(nombreEdicion);
 
-				ctrl.AltaRegistroAEventoPatrocinado(nickname, nombreEdicion, idTipoRegistro, fechaRegistro,
-						idPatrocinio);
+				int usados = 0;
+				if (edDatos != null && edDatos.getRegistros() != null) {
+				    for (DTRegistro r : edDatos.getRegistros()) {
+				        if (r != null && r.getIdPatrocinio() == dto.getId()) {
+				            usados++;
+				        }
+				    }
+				}
+				int max = dto.getMaxEntradasPatrocinadas(); // campo del DTO que marca el máximo
+				int restantes = max - usados;
+
+				if (restantes <= 0) {
+				    redirectError(request, response, nombreEdicion,
+				        "El patrocinio " + dto.getCodigoPromocional() + " no tiene cupos disponibles.");
+				    return;
+				}
+				
+
+				ctrl.AltaRegistroAEventoPatrocinado(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, idPatrocinio);
 
 			} else {
-				java.math.BigDecimal costo = ctrl.obtenerCostoTipoRegistro(idTipoRegistro);
-				ctrl.AltaRegistroAEvento(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
+			    // ALTA SIN PATRO
+			    BigDecimal costo = ctrl.obtenerCostoTipoRegistro(idTipoRegistro);
+
+			    if (costo == null) {
+			        redirectError(request, response, nombreEdicion,
+			            "No se pudo obtener el costo del tipo de registro.");
+			        return;
+			    }
+			    if (costo.signum() < 0) {
+			        redirectError(request, response, nombreEdicion,
+			            "El costo del tipo de registro es inválido.");
+			        return;
+			    }
+
+			    ctrl.AltaRegistroAEvento(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
 			}
+
+			
 		} catch (excepciones.NoHayCuposTipoRegistroException | excepciones.AsistenteYaEstaRegistradoException e) {
 			redirectError(request, response, nombreEdicion, e.getMessage());
 			return;

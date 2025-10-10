@@ -41,8 +41,6 @@ if (postAction == null || postAction.isBlank()) {
             <%
               if (tiposReg != null) {
                 for (DTTipoRegistro t : tiposReg) {
-                  // value = ID numérico que espera tu backend
-                  // Agregamos data-costo y data-desc para mostrar info al usuario
             %>
               <option value="<%= t.getId() %>"
                       data-costo="<%= (t.getCosto() == null ? "" : t.getCosto().toPlainString()) %>"
@@ -86,7 +84,7 @@ if (postAction == null || postAction.isBlank()) {
 </div>
 
 <script>
-// Mostrar costo/descripcion del tipo seleccionado (simple, sin librerías)
+// Mostrar costo/descripcion del tipo seleccionado
 (function() {
   var select = document.getElementById('tipoRegistro');
   var info   = document.getElementById('infoRegistro');
@@ -94,7 +92,6 @@ if (postAction == null || postAction.isBlank()) {
 
   function fmtMoney(x) {
     if (!x) return '';
-    // simple formateo básico; si querés, podés mejorarlo en backend o con Intl.NumberFormat
     return '$' + x;
   }
 
