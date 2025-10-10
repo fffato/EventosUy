@@ -312,7 +312,7 @@ String money(Object o) {
             <span><%= s(p.getNombreInstitucion()) %></span>
           </div>
            <div class="col-12 col-md-4">
-            <% DTInstitucion institucion;
+            <% DTInstitucion institucion=null;
             for (DTInstitucion inst : (List<DTInstitucion>) request.getAttribute("instituciones"))
             	    if (inst.getNombre().equals(p.getNombreInstitucion())) {
             	        institucion = inst;
@@ -320,7 +320,7 @@ String money(Object o) {
             	    } 
             %>
          <img
-      src="./media/<%= institucion.getImg() %>"
+      src="./media/<%= institucion == null ? "noimage.png" : institucion.getImg() %>"
       class="img-fluid img-thumbnail"
       style="max-width: 100%; height: auto; object-fit: contain; background: #fff;">
   </div>
@@ -349,11 +349,14 @@ String money(Object o) {
           
         </div>
 
+<<<<<<< HEAD
         <!-- Imagen opcional (igual que tu estático) -->
         <div class="mt-3">
           <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
                class="d-block w-100 rounded" alt="<%= s(p.getNombre()) %>">
         </div>
+=======
+>>>>>>> a65a4e1 (ediciones arreglos)
       </div>
     </div>
   </div>
