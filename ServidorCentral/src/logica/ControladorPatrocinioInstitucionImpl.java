@@ -35,7 +35,10 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	    if (ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion) != null) {
 	        throw new PatrocinioYaExiste(
 	            "Ya existe un patrocinio de esta institucion para la edicion " + nombreEdicion);
-	    }	
+	    }
+	    
+	    if (!ManejadorTipoRegistro.getInstance().existe(idTipoRegistro))
+	    	throw new IllegalArgumentException("El tipo de registro con id " + idTipoRegistro + " no existe.");
 
 	    DTTipoRegistro tipo = ManejadorTipoRegistro.getInstance().obtener(idTipoRegistro);
 	    BigDecimal cantEntradas = new BigDecimal(cantidadEntradasPatrocinadas);
@@ -50,7 +53,7 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 
 	    ManejadorPatrocinio.getInstance().addPatrocinio(
 	        idInstitucion, nombreEdicion, aporte, codigoPatrocinio,
-	        fecha, cantidadEntradasPatrocinadas, nivel, nombreInstitucion
+	        fecha, cantidadEntradasPatrocinadas, nivel, nombreInstitucion, idTipoRegistro
 	    );
 	}
 	public DTPatrocinio ObtenerDetalles(int idInstitucion,String nombreEdicion) {

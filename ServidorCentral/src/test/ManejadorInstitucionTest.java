@@ -18,7 +18,7 @@ public class ManejadorInstitucionTest {
     @BeforeEach
     void setup() {
         manejador = ManejadorInstitucion.getInstance();
-        manejador.Obtener().clear();
+        manejador.reset();
         manejador.reiniciarContador();
     }
 

@@ -30,12 +30,12 @@ public class ManejadorPatrocinio {
 
     public int addPatrocinio(int idInstitucion, String nombreEdicion, BigDecimal aporte,
                       String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
-                      NivelPatrocinio nivel,String nombreInstitucion) {
+                      NivelPatrocinio nivel,String nombreInstitucion, int idTipoRegistro) {
         Patrocinio p = new Patrocinio(
             this.firstAvailableId, idInstitucion,
             nombreEdicion, aporte,
             codigoPromocional, fecha,
-            maxEntradasPatrocinadas, nivel,nombreInstitucion);
+            maxEntradasPatrocinadas, nivel,nombreInstitucion, idTipoRegistro);
 
         this.firstAvailableId++;
         patrocinioMap.put(p.getId(), p);

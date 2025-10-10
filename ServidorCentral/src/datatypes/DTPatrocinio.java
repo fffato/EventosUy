@@ -13,10 +13,11 @@ public class DTPatrocinio {
     private LocalDate fecha;
     private int maxEntradasPatrocinadas;
     private NivelPatrocinio nivel;
+    private int idTipoRegistro;
 
     public DTPatrocinio(int id, int idInstitucion, String nombreEdicion, BigDecimal aporte,
                       String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
-                      NivelPatrocinio nivel,String nombreInstitucion) {
+                      NivelPatrocinio nivel,String nombreInstitucion, int idTipoRegistro) {
         this.id = id;
         this.idInstitucion = idInstitucion;
         this.nombreEdicion = nombreEdicion;
@@ -26,6 +27,7 @@ public class DTPatrocinio {
         this.maxEntradasPatrocinadas = maxEntradasPatrocinadas;
         this.nivel = nivel;
         this.nombreInstitucion=nombreInstitucion;
+        this.idTipoRegistro = idTipoRegistro;
     }
 
     public int getId() {
@@ -75,5 +77,10 @@ public class DTPatrocinio {
             .append(" Nivel: ").append(nivel != null ? nivel : "N/A")
             .toString();
     }
+
+	public int getIdTipoRegistro() {
+		return idTipoRegistro;
+	}
+    
 }
 

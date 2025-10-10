@@ -16,13 +16,14 @@ public class Patrocinio {
     private LocalDate fecha;
     private int maxEntradasPatrocinadas;
     private NivelPatrocinio nivel;
+    private int idTipoRegistro;
 
     public Patrocinio() {
     }
 
     public Patrocinio(int id, int idInstitucion, String nombreEdicion, BigDecimal aporte,
                       String codigoPromocional, LocalDate fecha, int maxEntradasPatrocinadas, 
-                      NivelPatrocinio nivel,String nombreInstitucion) {
+                      NivelPatrocinio nivel,String nombreInstitucion, int idTipoRegistro) {
         this.id = id;
         this.idInstitucion = idInstitucion;
         this.nombreEdicion = nombreEdicion;
@@ -32,6 +33,7 @@ public class Patrocinio {
         this.maxEntradasPatrocinadas = maxEntradasPatrocinadas;
         this.nivel = nivel;
         this.nombreInstitucion = nombreInstitucion;
+        this.idTipoRegistro = idTipoRegistro;
     }
 
     public int getId() {
@@ -104,8 +106,17 @@ public class Patrocinio {
             id, idInstitucion,
             nombreEdicion, aporte,
             codigoPromocional, fecha,
-            maxEntradasPatrocinadas, nivel,nombreInstitucion
+            maxEntradasPatrocinadas, nivel,nombreInstitucion, idTipoRegistro
         );
     }
+
+	public int getIdTipoRegistro() {
+		return idTipoRegistro;
+	}
+
+	public void setIdTipoRegistro(int idTipoRegistro) {
+		this.idTipoRegistro = idTipoRegistro;
+	}
+    
 }
 

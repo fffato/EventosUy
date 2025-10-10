@@ -30,7 +30,8 @@ class PatrocinioTest {
                 fecha,
                 maxEntradas,
                 nivel,
-                nombreInstitucion
+                nombreInstitucion, 
+                1
         );
 
         assertEquals(1, p.getId());
@@ -84,7 +85,8 @@ class PatrocinioTest {
                 fecha,
                 maxEntradas,
                 nivel,
-                nombreInstitucion
+                nombreInstitucion, 
+                1
         );
 
         DTPatrocinio dt = p.getDt();
