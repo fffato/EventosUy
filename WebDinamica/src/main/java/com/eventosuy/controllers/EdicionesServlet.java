@@ -8,15 +8,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-<<<<<<< HEAD
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-||||||| parent of 26ee0b8 (Registro a edicion de evento)
-=======
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
->>>>>>> 26ee0b8 (Registro a edicion de evento)
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -52,17 +46,8 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-<<<<<<< HEAD
 		CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
 		datos.cargarTareaUnoEntregaTres();
-||||||| parent of 26ee0b8 (Registro a edicion de evento)
-		
-		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		//datos.cargarTareaUnoEntregaTres();
-=======
-		//CargadorDatosPrueba datos = new CargadorDatosPrueba("2025", true);
-		//datos.cargarTareaUnoEntregaTres();
->>>>>>> 26ee0b8 (Registro a edicion de evento)
 		
 		String nomEdicion = request.getParameter("ed"); 
 		nomEdicion = "Tecnología Punta del Este 2026"; //prueba
