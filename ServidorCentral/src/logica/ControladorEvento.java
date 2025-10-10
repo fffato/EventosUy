@@ -105,6 +105,12 @@ public interface ControladorEvento {
 	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
 			LocalDateTime fechaRegistro, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
+	
+	/**
+	 * Obtiene todas las ediciones en el sistema, la lista puede ser vacia en caso de que no exista ninguna.
+	 * @return Lista de {@link DTEdicion} representando las ediciones en el sistema; puede ser vacia.
+	 */
+	public List<DTEdicion> ObtenerEdiciones();
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
