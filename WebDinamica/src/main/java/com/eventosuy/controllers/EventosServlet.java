@@ -42,7 +42,7 @@ public class EventosServlet extends HttpServlet {
     public EventosServlet() {
         super();
         CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_0/2025", true);
-		datos.cargarTareaUnoEntregaTres();    
+		datos.cargarTareaUnoEntregaTres();
     }
 
 	/**
