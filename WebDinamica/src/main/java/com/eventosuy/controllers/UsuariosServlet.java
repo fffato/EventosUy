@@ -82,6 +82,7 @@ public class UsuariosServlet extends HttpServlet {
             request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
             return;
         }
+        
 
         // --- Listado de usuarios ---
         try {
@@ -114,6 +115,27 @@ public class UsuariosServlet extends HttpServlet {
                 edicionesPorOrganizador.put(org.getNickname(), ediciones);
             }
         }
+        //--------------JOSE-----------------------------
+        if("registros".equals(action)) {
+        	request.setAttribute("usuarios", usuarios);
+            request.setAttribute("registrosPorAsistente", registrosPorAsistente);
+            request.setAttribute("tiposRegistro", tiposRegistro);
+            request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
+            request.setAttribute("TodasEdiciones", todasEdiciones);
+            //si quiero probar con asistente descomento esta
+            /*request.getSession().setAttribute("rol", "Asistente");
+            request.getSession().setAttribute("nickname", "sofirod");
+            */
+            //si quiero probar con organizador descomento esta
+            request.getSession().setAttribute("rol", "Organizador");
+            request.getSession().setAttribute("nickname", "imm");
+            
+            request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
+            
+            return;
+        }
+        
+        //--------------------JOSE-------------------------------
 
         request.setAttribute("usuarios", usuarios);
         request.setAttribute("registrosPorAsistente", registrosPorAsistente);
@@ -189,6 +211,8 @@ public class UsuariosServlet extends HttpServlet {
             response.sendRedirect("usuarios");
             return;
         }
+        
+        
 
         // --- Modificar perfil ---
         if (usuarioSesion != null) {

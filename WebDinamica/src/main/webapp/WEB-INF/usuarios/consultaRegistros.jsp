@@ -50,12 +50,14 @@
 						if(rol == "Asistente"){
 					  		Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
 							List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
+				
 							if(registrosAsistente != null){
 							for(DTRegistro registro:registrosAsistente){
 								String nombreed = registro.getNombreEdicion();
 								DTEdicion dted = TodasEdiciones.get(nombreed);
 								DTTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
-							
+                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                        								
 					%>
 					
 					
@@ -65,14 +67,14 @@
 		                    <div class="row g-0">
 		                        <div class="col-md-4">
 			                         <div class="d-flex justify-content-center align-items-center" style="height:150px;">
-			                            <img src="./img/noimage.png" class="img-thumbnail w-25">
+			                            <img src="./media/<%= dted.getImg() %>" class="img-fluid img-thumbnail"> 
 			                         </div>
 		                        </div>
 		                        <div class="col-md-8">
 		                            <div class="card-body ">
-		                                <a href="">
-		                                    <h6 class="card-title"> nombreed</h6>
-		                                </a>
+		                                
+		                                    <h6 class="card-title"> <%=nombreed%></h6>
+		                                
 		                                
 		                                <p class="card-text">
 		                                   
@@ -84,21 +86,21 @@
 		                                	<%
    												String collapseId = "detallesDeRegistro_" + registro.getId();
 											%>
-		                                    <a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#collapseId" role="button" aria-expanded="false" aria-controls="collapseId">
+		                                    <a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#<%= collapseId %>" role="button" aria-expanded="false" aria-controls="<%= collapseId %>">
 		                                        Ver detalles del registro
 		                                    </a>
 		                                </p>
 		                            </div>
 		                        </div>
 		                        <!-- PARA EL DATATYPE DEL REGISTRO -->
-		                        <div class="collapse" id="collapseId">
+		                        <div class="collapse" id="<%= collapseId %>">
 		                            <div class="container mb-3">
 		                                <div class="row g-2">
 		                                
 		                                    <div class="row row-cols-3">
 		                                        <div class="col"><p><strong>Tipo de registro:</strong> <%= tiporeg.getNombre() %></p></div>
 		                                        <div class="col"><p><strong>Cupos: </strong> <%= tiporeg.getCupo() %></p></div>
-		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha() %></p></div>
+		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
 		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "NO" : "SI") %></p></div>
 		                                    </div>
@@ -113,17 +115,14 @@
 						
 						<%   }
 							}
-							}
-						
-						else{ 
+							
+							}else{ 
 							Map<String,List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
 							List<DTEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
 							if(ediciones != null){
 								for(DTEdicionExtendido edicion : ediciones){
 									Set<DTRegistro> registrosDeLaEdicion =  (Set<DTRegistro>)edicion.getRegistros();
-								    
-							
-							
+									
 						%>
 				
 					
@@ -132,14 +131,14 @@
 					<div class="card mb-3 " >
 	                    <div class="row g-0 align-items-center">
 	                         <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
-	                            <img src="./img/noimage.png" class="img-thumbnail w-25">
+	                            <img src="./media/<%= edicion.getImg() %>" class="img-fluid img-thumbnail"> 
 	                        </div>
 	                        
 	                        <div class="col-md-8">
 	                            <div class="card-body ">
-	                                <a href="">
+	                                
 	                                    <h6 class="card-title "><%= edicion.getNombre() %> <small class="text-success"> <%= edicion.getEstado() %></small></h6>
-	                                </a>
+	                                
 	                                
 	                                <p class="card-text">
 	                                   
@@ -149,24 +148,28 @@
 	                                <p class="card-text"></p>
 	                                <p class="d-inline-flex gap-1">
 	                                	<%
-   												String collapseIdE = "registros_" + edicion.getNombre();
+	                                		String collapseIdE = "registros_" + edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
 										%>
-	                                    <a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#collapseIdE" role="button" aria-expanded="false" aria-controls="collapseIdE">
+	                                    <a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#<%= collapseIdE %>" role="button" aria-expanded="false" aria-controls="<%= collapseIdE %>">
 	                                        Ver registros
 	                                    </a>
 	                                </p>
 	                            </div>
 	                        </div>
-	                        <div class="collapse" id="collapseIdE">
+	                        <div class="collapse" id="<%= collapseIdE %>">
 	                            <div class="container mb-3">
 	                                <div class="row g-2">
 	                                    <div class="col">
 	                                        <%
 	                                        	if(registrosDeLaEdicion != null){
-	                                        	for(DTRegistro reg: registrosDeLaEdicion){
-	                                        		String accordionId = "accordionUsuarios_" + reg.getId();
-	                                                String headingId   = "heading_" + reg.getId();
-	                                                String collapseId  = "user_" + reg.getId();
+		                                        	Map<String,DTUsuario> users = (Map<String,DTUsuario>)request.getAttribute("usuarios");
+		                                        	for(DTRegistro reg: registrosDeLaEdicion){
+		                                        		String nameedicion = edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
+		                                        		String accordionId = "accordionUsuarios_" + nameedicion + "_" + reg.getId();
+		                                        		String headingId   = "heading_" + nameedicion + "_" + reg.getId();
+		                                        		String collapseId  = "user_" + nameedicion + "_" + reg.getId();;
+		                                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		                                        		DTUsuario asis = users.get(reg.getNicknameAsistente());
 	                                        %>
 	                                        <div class="accordion accordion-flush" id="<%= accordionId %>">
 		                                        <div class="accordion-item">
@@ -182,9 +185,9 @@
 			                                            <div class="accordion-body">
 															<!-- PARA EL DATATYPE DE REGISTRO DE ESE USUARIO -->
 			                                                <div class="row row-cols-3">
-			                                                    <div class="col"><p><strong>Nombre:</strong>Pongo el nombre o nickname</p></div>
+			                                                    <div class="col"><p><strong>Nombre:</strong><%= asis.getNombre() %></p></div>
 			                                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= reg.getIdTipoRegistro() %></p></div>
-			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= reg.getFecha() %></p></div>
+			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatter) %></p></div>
 			                                                    <div class="col"><p><strong>Costo del registro:</strong> <%= reg.getCosto() %></p></div>
 			                                                    <div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "NO" : "SI") %> </p></div>
 			                                                </div>
@@ -212,13 +215,10 @@
 					<!-- FIN DE USUARIO ORGANIZADOR -->
 					<%      }
 						  } 
-						} 
-					
+							   
+						}
 					%>
 					
-		
-				
-				<!--Contenido central aqui-->
 				</div>
 	
 				<div class="col-3">
