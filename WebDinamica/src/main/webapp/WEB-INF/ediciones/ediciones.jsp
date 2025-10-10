@@ -349,14 +349,7 @@ String money(Object o) {
           
         </div>
 
-<<<<<<< HEAD
-        <!-- Imagen opcional (igual que tu estático) -->
-        <div class="mt-3">
-          <img src="<%= request.getContextPath() %>/htmlhardcode/img/tr_general.jpg"
-               class="d-block w-100 rounded" alt="<%= s(p.getNombre()) %>">
-        </div>
-=======
->>>>>>> a65a4e1 (ediciones arreglos)
+
       </div>
     </div>
   </div>
