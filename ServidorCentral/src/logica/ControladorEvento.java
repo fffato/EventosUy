@@ -98,14 +98,12 @@ public interface ControladorEvento {
 	 * @param nombreEdicion el nombre de la edición del evento a la cual se registrará el asistente
 	 * @param idTipoRegistro el identificador del tipo de registro que se desea utilizar
 	 * @param fechaRegistro la fecha y hora en la que se realiza el registro
-	 * @param costo el costo asociado al registro (aunque el método utiliza el costo definido en el tipo de registro)
 	 * @param idPatrocinio el identificador del patrocinio asociado al registro
-	 *
 	 * @throws NoHayCuposTipoRegistroException si el tipo de registro no tiene cupos disponibles
 	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra registrado en la edición indicada
 	 */
 	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
-			LocalDateTime fechaRegistro, BigDecimal costo, int idPatrocinio)
+			LocalDateTime fechaRegistro, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
