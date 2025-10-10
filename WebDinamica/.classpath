@@ -13,6 +13,6 @@
 	</classpathentry>
 	<classpathentry kind="con" path="org.eclipse.jst.j2ee.internal.web.container"/>
 	<classpathentry kind="con" path="org.eclipse.jst.j2ee.internal.module.container"/>
-	<classpathentry kind="con" path="org.eclipse.jdt.USER_LIBRARY/ServidorCentral"/>
+	<classpathentry kind="lib" path="/Users/valentinapereyra/Desktop/ServidorCentral.jar"/>
 	<classpathentry kind="output" path="build/classes"/>
 </classpath>
