@@ -28,7 +28,8 @@ public class DTPatrocinioTest {
                 fecha,
                 maxEntradas,
                 nivel,
-                nombreInstitucion
+                nombreInstitucion, 
+                1
         );
 
         assertEquals(1, dt.getId());
@@ -55,7 +56,8 @@ public class DTPatrocinioTest {
                 fecha,
                 75,
                 NivelPatrocinio.ORO,
-                "institucion"
+                "institucion", 
+                1
         );
 
         String s = dt.toString();

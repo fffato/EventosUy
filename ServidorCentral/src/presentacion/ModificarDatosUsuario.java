@@ -257,7 +257,8 @@ public class ModificarDatosUsuario extends JInternalFrame {
                         }
                         nuevaPass = p1;
                     }
-                    controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(), nuevaPass, txtApellido.getText(), fecha);
+                    String img = "";
+                    controlador.ModificarAsistente(txtNickname.getText(), txtNombreA.getText(), nuevaPass, txtApellido.getText(), fecha,img);
                     JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
                     dispose();
                 } catch (Exception ex) {
@@ -298,8 +299,8 @@ public class ModificarDatosUsuario extends JInternalFrame {
                     }
                     nuevaPass = p1;
                 }
-
-                controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), nuevaPass, txtDescripcion.getText(), txtLink.getText());
+                String img = "";
+                controlador.ModificarOrganizador(txtNickname2.getText(), txtNombreO.getText(), nuevaPass, txtDescripcion.getText(), txtLink.getText(),img);
                 JOptionPane.showMessageDialog(ModificarDatosUsuario.this, "El usuario ha sido modificado con éxito.");
                 dispose();
             }

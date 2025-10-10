@@ -116,7 +116,7 @@ class ControladorUsuarioImplTest {
         controlador.AltaDeAsistente("user1", "Juan", "juan@mail.com","contr", "Perez",
                 LocalDate.of(1990, 5, 15), "Facultad", "noimage.png");
 
-        controlador.ModificarAsistente("user1", "Carlos","contr", "Gomez", LocalDate.of(1985, 3, 20));
+        controlador.ModificarAsistente("user1", "Carlos","contr", "Gomez", LocalDate.of(1985, 3, 20),"");
         DTUsuario dt = controlador.Leer("user1");
         assertEquals("Carlos", dt.getNombre());
     }
@@ -124,7 +124,8 @@ class ControladorUsuarioImplTest {
     @Test
     void testModificarOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
         controlador.AltaDeOrganizador("org1", "Maria", "maria@mail.com","contr", "Descripcion", "www.org.com", "noimage.png");
-        controlador.ModificarOrganizador("org1", "Ana", "contr", "Nueva descripcion", "www.nuevo.com");
+
+        controlador.ModificarOrganizador("org1", "Ana", "contr", "Nueva descripcion", "www.nuevo.com","");
         DTUsuario dt = controlador.Leer("org1");
         assertEquals("Ana", dt.getNombre());
     }

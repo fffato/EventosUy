@@ -22,7 +22,7 @@ public class ManejadorPatrocinioTest {
         manejador.clear();
     }
 
-    private int crearPatrocinio(int idInstitucion, String nombreEdicion, NivelPatrocinio nivel) {
+    private int crearPatrocinio(int idInstitucion, String nombreEdicion, NivelPatrocinio nivel, int idTipoRegistro) {
         return manejador.addPatrocinio(
                 idInstitucion,
                 nombreEdicion,
@@ -31,7 +31,8 @@ public class ManejadorPatrocinioTest {
                 LocalDate.of(2025, 1, 1),
                 200,
                 nivel,
-                "NombreInstitucion"
+                "NombreInstitucion", 
+                1
         );
     }
 
@@ -44,7 +45,7 @@ public class ManejadorPatrocinioTest {
 
     @Test
     public void testAddAndGetByIdInstitucionYEdicion() {
-        int p = crearPatrocinio(10, "EdicionX", NivelPatrocinio.ORO);
+        int p = crearPatrocinio(10, "EdicionX", NivelPatrocinio.ORO, 1);
 
         DTPatrocinio buscado = manejador.getPatrocinio(10, "EdicionX");
         assertNotNull(buscado);
@@ -56,8 +57,8 @@ public class ManejadorPatrocinioTest {
 
     @Test
     public void testGetPatrociniosByIdInstitucion() {
-        crearPatrocinio(20, "EdicionA", NivelPatrocinio.PLATA);
-        crearPatrocinio(20, "EdicionB", NivelPatrocinio.ORO);
+        crearPatrocinio(20, "EdicionA", NivelPatrocinio.PLATA, 1);
+        crearPatrocinio(20, "EdicionB", NivelPatrocinio.ORO, 1);
 
         List<DTPatrocinio> lista = manejador.getPatrociniosPorIdInstitucion(20);
         assertEquals(2, lista.size());
@@ -68,7 +69,7 @@ public class ManejadorPatrocinioTest {
 
     @Test
     public void testGetPatrociniosByNombreEdicion() {
-        int p = crearPatrocinio(30, "EdicionEspecial", NivelPatrocinio.PLATA);
+        int p = crearPatrocinio(30, "EdicionEspecial", NivelPatrocinio.PLATA, 1);
 
         List<DTPatrocinio> lista = manejador.getPatrociniosPorNombreEdicion("EdicionEspecial");
         assertEquals(1, lista.size());
@@ -83,7 +84,7 @@ public class ManejadorPatrocinioTest {
 
     @Test
     public void testRemovePatrocinio() {
-        int p = crearPatrocinio(40, "EdicionRemove", NivelPatrocinio.BRONCE);
+        int p = crearPatrocinio(40, "EdicionRemove", NivelPatrocinio.BRONCE, 1);
 
         boolean removed = manejador.removePatrocinio(p);
         assertTrue(removed);
