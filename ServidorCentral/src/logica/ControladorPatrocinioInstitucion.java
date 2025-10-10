@@ -64,10 +64,9 @@ public interface ControladorPatrocinioInstitucion {
 	 * @throws IllegalArgumentException si la institucion no patrocina la edicion.
 	 */
 	public DTPatrocinio ObtenerPatrocinioPorInstitucionEvento(int idInstitucion, String nombreEdicion) throws IllegalArgumentException;
+	
+	public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional);
 
 	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int id);
-	}
-
-
-
-
+	
+}
