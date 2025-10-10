@@ -36,7 +36,7 @@
       <div class="row g-4 align-items-start">
         <!-- Imagen, falta esto -->
         <div class="col-md-4">
-          <img src="${pageContext.request.contextPath}/img/IMG-EDEV03.jpeg"
+          <img src="${pageContext.request.contextPath}/media/${imgEdicion}"
                class="card-img-top img-thumbnail" alt="Imagen de la edición">
         </div>
 
@@ -165,7 +165,7 @@
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/img/IMG-EDEV04.jpeg"
+          <img src="${pageContext.request.contextPath}/media/${imgEvento}"
                alt="Evento" class="rounded me-2" width="48" height="48">
           <div>${evento}</div>
         </div>
@@ -175,7 +175,7 @@
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/img/IMG-US04.jpeg"
+          <img src="${pageContext.request.contextPath}/media/${imgOrganizador}"
                alt="Organizador" class="rounded me-2" width="48" height="48">
           <div>${organizador}</div>
         </div>

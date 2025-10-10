@@ -108,10 +108,16 @@ public class EdicionesServlet extends HttpServlet {
 	        //request.setAttribute("fin", edx.getFin());  
 	        request.setAttribute("ciudad", edx.getCiudad());  
 	        request.setAttribute("pais", edx.getPais());  
-	        request.setAttribute("organizador", edx.getOrganizador()); 
 	        request.setAttribute("estado", edx.getEstado());  
+	        request.setAttribute("organizador", edx.getOrganizador()); 
+	        request.setAttribute("imgEdicion", base.getImg());  
+	        
+	        String nombreOrganizador = edx.getOrganizador();
+	        DTUsuario organizador = Factory.getInstance().getControladorUsuario().Leer(nombreOrganizador);
+	        request.setAttribute("imgOrganizador", organizador.getImg());
 	        
 	        request.setAttribute("evento", eve);
+	        request.setAttribute("imgEvento", eve.getImg());
 	        
 	        Set<DTTipoRegistro> setTipos = edx.getTiposRegistro(); // viene como Set
 	        List<DTTipoRegistro> listaTipos = new ArrayList<>();
