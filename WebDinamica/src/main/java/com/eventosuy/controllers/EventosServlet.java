@@ -126,7 +126,8 @@ public class EventosServlet extends HttpServlet {
 				request.getParameter("pais"),
 				inicio,
 				fin,
-				LocalDateTime.now()
+				LocalDateTime.now(),
+				"noimage.png"
 			);
 			establecerToastExitoso(request);
 		} catch (NombreEdicionYaExiste e) {
@@ -165,7 +166,8 @@ public class EventosServlet extends HttpServlet {
 				request.getParameter("descripcion"), 
 				request.getParameter("sigla"), 
 				LocalDate.now(), 
-				categorias
+				categorias,
+				"noimage.png"
 			);
 //					manejarImagen(request, response);
 			establecerToastExitoso(request);
