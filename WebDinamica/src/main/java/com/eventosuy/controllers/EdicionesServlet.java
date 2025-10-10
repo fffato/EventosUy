@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import logica.Factory;
@@ -116,7 +117,10 @@ public class EdicionesServlet extends HttpServlet {
 	        request.setAttribute("imgOrganizador", organizador.getImg());
 	        
 	        request.setAttribute("evento", eve);
-	        request.setAttribute("imgEvento", eve.getImg());
+	        
+	        Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().ObtenerEventos(); 
+	        DTEvento eventoReal = eventos.get(eve);     
+	        request.setAttribute("imgEvento", eventoReal.getImg());
 	        
 	        Set<DTTipoRegistro> setTipos = edx.getTiposRegistro(); // viene como Set
 	        List<DTTipoRegistro> listaTipos = new ArrayList<>();
