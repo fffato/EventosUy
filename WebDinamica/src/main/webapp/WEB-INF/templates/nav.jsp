@@ -1,54 +1,101 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="datatypes.DTUsuario" %>
+
+<%
+    DTUsuario usuarioLogueado = (DTUsuario) session.getAttribute("usuarioLogueado");
+%>
+
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
-	<div class="container-fluid">
-		<a class="navbar-brand" href="#">Eventos UY</a>
+    <div class="container-fluid">
+        <a class="navbar-brand fw-semibold" href="<%= request.getContextPath() %>/usuarios">Eventos UY</a>
 
-		<!-- Estas son la tres rayitas que aparecen cuando la pantalla es pequeña-->
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-			data-bs-target="#navbarSupportedContent"
-			aria-controls="navbarSupportedContent" aria-expanded="false"
-			aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
+        <!-- Icono hamburguesa -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<ul class="navbar-nav me-auto mb-2 mb-lg-0">
-				<li class="nav-item">
-					<a class="nav-link active" aria-current="page" href="#">Inicio</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="#">Eventos</a>
-				</li>
-				<li class="nav-item">
-					<a class="nav-link" href="#">Ediciones</a>
-				</li>
-				<li class="nav-item"><a class="nav-link"
-					href="consulta_usuario_visitante.html">Usuarios</a> <!--agregar esto al nav de todas las que sean de organizador-->
-				</li>
-			</ul>
-			
-			<!--Barra de busqueda-->
-			<div class="d-flex mx-auto">
-				<form class="d-flex" role="search">
-					<input class="form-control me-2" type="search"
-						placeholder="Eventos, ediciones..." aria-label="Search" />
-					<button class="btn btn-outline-success" type="submit">Buscar</button>
-				</form>
-			</div>
-			
-			<!-- Agregar logica de para chequear si alguien
-				 inicio sesion aqui
-			-->
-			<button type="button"
-				class="btn btn-outline-secondary fw-semibold ms-2"
-				data-bs-toggle="modal" data-bs-target="#modalInicioDeSesion">
-				iniciar sesión</button>
-			<a href="alta_usuario.html">
-				<button type="button"
-					class="btn btn-outline-secondary fw-semibold ms-2"
-					data-bs-toggle="modal" data-bs-target="#">Registrarse</button>
-			</a>
-		</div>
-	</div>
+        <!-- Contenido del nav -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <!-- Menú de navegación -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="<%= request.getContextPath() %>/usuarios">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Eventos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Ediciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="consulta_usuario_visitante.html">Usuarios</a>
+                </li>
+            </ul>
+
+            <!-- Barra de búsqueda -->
+            <div class="d-flex mx-auto">
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search"
+                        placeholder="Eventos, ediciones..." aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Buscar</button>
+                </form>
+            </div>
+
+            <!-- Sección derecha (login/registro o usuario logueado) -->
+            <div class="d-flex align-items-center">
+
+                <% if (usuarioLogueado == null) { %>
+                    <!-- Visitante -->
+                    <button type="button"
+                        class="btn btn-outline-secondary fw-semibold ms-2"
+                        data-bs-toggle="modal" data-bs-target="#modalInicioDeSesion">
+                        Iniciar sesión
+                    </button>
+
+                    <a href="usuarios?action=alta">
+                        <button type="button"
+                            class="btn btn-outline-secondary fw-semibold ms-2">
+                            Registrarse
+                        </button>
+                    </a>
+
+                <% } else { %>
+                    <!-- Usuario logueado -->
+                    <div class="dropdown ms-3">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                           id="dropdownUsuario" data-bs-toggle="dropdown" aria-expanded="false">
+
+                            <!-- Imagen -->
+                            <img src="./media/<%= usuarioLogueado.getImg() %>"
+                                 alt="Usuario"
+                                 class="rounded-circle me-2"
+                                 style="width: 40px; height: 40px; object-fit: cover;">
+
+                            <!-- Nombre -->
+                            <span class="fw-semibold"><%= usuarioLogueado.getNickname() %></span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUsuario">
+                            <li>
+                                <a class="dropdown-item"
+                                   href="usuarios?editar=<%= usuarioLogueado.getNickname() %>">
+                                   Mi perfil
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger"
+                                   href="usuarios?action=logout">
+                                   Cerrar sesión
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
 </nav>

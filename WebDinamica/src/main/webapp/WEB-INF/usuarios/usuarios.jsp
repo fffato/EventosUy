@@ -28,12 +28,7 @@
                 DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
                 if (usuarioSesion != null) {
             %>
-                <div class="d-flex justify-content-end mb-3">
-                    <form action="usuarios" method="get">
-                        <input type="hidden" name="editar" value="<%= usuarioSesion.getNickname() %>">
-                        <button type="submit" class="btn btn-primary">Modificar mi perfil</button>
-                    </form>
-                </div>
+               
             <% } %>
 
             <%
@@ -64,12 +59,13 @@
                         <div class="accordion-body d-flex">
 
                             <!-- Imagen -->
-                            <div class="me-3">
-                                <img src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty()
-                                        ? usuario.getImg()
-                                        : request.getContextPath() + "/media/noimagen.png" %>"
-                                     alt="Usuario" class="img-thumbnail" style="width: 120px; height: 120px; object-fit: cover;">
-                            </div>
+                           <div class="me-3">
+    					   		<img src="./media/<%= usuario.getImg() %>"
+         						alt="Usuario"
+        						class="img-thumbnail"
+         						style="width: 120px; height: 120px; object-fit: cover;">
+						</div>
+                           
 
                             <!-- Información -->
                             <div>
@@ -145,7 +141,7 @@
                                                           <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
                                                         </div>
                                                         <div class="col-md-4">
-                                                          <img src="<%= imgSrc %>" alt="Imagen Edición" class="img-fluid rounded">
+                                                          <img src="./media/<%= edicionCompleta.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
                                                         </div>
                                                       </div>
                                                     <%
@@ -208,12 +204,8 @@
                                                     <p><strong>Estado:</strong> <%= ed.getEstado() != null ? ed.getEstado() : "—" %></p>
                                                   </div>
                                                   <div class="col-md-4">
-                                                    <%
-                                                      String imgSrc = (ed.getImg() != null && !ed.getImg().isEmpty())
-                                                          ? ed.getImg()
-                                                          : request.getContextPath() + "/media/noimagen.png";
-                                                    %>
-                                                    <img src="<%= imgSrc %>" alt="Imagen Edición" class="img-fluid rounded shadow-sm">
+                                                   
+                                                   <img src="./media/<%= ed.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
                                                   </div>
                                                 </div>
                                               </div>

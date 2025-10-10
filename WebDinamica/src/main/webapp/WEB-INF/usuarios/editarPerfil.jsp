@@ -55,12 +55,13 @@
             <!-- Fecha de nacimiento -->
             <div class="mb-3">
                 <label for="fechaNac" class="form-label">Fecha de nacimiento</label>
-                <input type="date" class="form-control" id="fechaNac" name="fechaNac" value="<%= asistente.getFechaNac() %>" required>
+                <input type="date" class="form-control" id="fechaNac" name="fechaNac" value="<%= asistente.getFechaNac() != null ? asistente.getFechaNac().toString() : "" %>" required>
+                
             </div>
         <% } else if(usuario instanceof DTOrganizador) {
             DTOrganizador org = (DTOrganizador) usuario;
         %>
-            <!-- Descripción -->
+            <!-- Descripcion -->
             <div class="mb-3">
                 <label for="descripcion" class="form-label">Descripción</label>
                 <textarea class="form-control" id="descripcion" name="descripcion" rows="3" required><%= org.getDescripcion() %></textarea>
@@ -73,7 +74,7 @@
             </div>
         <% } %>
 
-        <!-- Password -->
+        <!-- contraseña -->
         <div class="mb-3">
             <label for="password" class="form-label">Contraseña</label>
             <input type="password" class="form-control" id="password" name="password" value="<%= usuario.getPassword() %>" required>
