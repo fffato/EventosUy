@@ -85,6 +85,12 @@
                                    Mi perfil
                                 </a>
                             </li>
+                            <li>
+                                <a class="dropdown-item"
+                                   href="usuarios?action=registros">
+                                   registros
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <a class="dropdown-item text-danger"
