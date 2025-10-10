@@ -6,6 +6,7 @@
 <%@ page import="java.util.Locale" %>
 <%@ page import="datatypes.DTRegistro" %>
 <%@ page import="datatypes.DTPatrocinio" %>
+<%@ page import="datatypes.DTInstitucion" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -206,7 +207,6 @@ String money(Object o) {
 }
 %>
 
-<<<<<<< HEAD
 <!-- Tipos de registro -->
 <h6 class="mb-2">Tipos de registro</h6>
 
@@ -278,7 +278,6 @@ String money(Object o) {
 	<% } %>
      
       <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
-<<<<<<< HEAD
       <h6 class="mb-2">Patrocinios</h6>
 
 <div class="list-group mb-3">
@@ -356,7 +355,6 @@ String money(Object o) {
                class="d-block w-100 rounded" alt="<%= s(t.getNombre()) %>">
         </div>
       </div>
-<<<<<<< HEAD
     </div>
   </div>
 <%
@@ -364,71 +362,6 @@ String money(Object o) {
   } // else
 %>
 </div>
-||||||| parent of e2dfabe (ediciones jsp cambios para que funcionen correctamente ambos modals)
-=======
-      <h6 class="mb-2">Patrocinios</h6>
-
-<div class="list-group mb-3">
-<%
-  @SuppressWarnings("unchecked")
-  List<DTPatrocinio> pats = (List<DTPatrocinio>) request.getAttribute("patrocinios");
-
-  if (pats == null || pats.isEmpty()) {
-%>
-  <div class="text-body-secondary small">
-    No hay patrocinios para esta edición.
-  </div>
-<%
-  } else {
-    for (int i = 0; i < pats.size(); i++) {
-      DTPatrocinio p = pats.get(i);
-      String collapseId = "pat-" + i;
-%>
-  <!-- Ítem que abre/cierra el detalle -->
-  <a class="list-group-item list-group-item-action"
-     data-bs-toggle="collapse" href="#<%= collapseId %>" aria-expanded="false">
-    <%= s(p.getNombreInstitucion()) %> 
-  </a>
-
-  <!-- Detalle del patrocinio -->
-  <div class="collapse mt-2" id="<%= collapseId %>">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="row g-2">
-          <div class="col-12">
-            <span class="fw-semibold">Institución:</span>
-            <span><%= s(p.getNombreInstitucion()) %></span>
-          </div>
-          <div class="col-12">
-            <span class="fw-semibold">Nivel:</span>
-            <span><%= s(p.getNivel()) %></span>
-          </div>
-          <div class="col-12">
-            <span class="fw-semibold">Aporte:</span>
-            <span>$<%= money(p.getAporte()) %></span>
-          </div>
-          <div class="col-12">
-            <span class="fw-semibold">Cupos gratuitos:</span>
-            <span><%= p.getMaxEntradasPatrocinadas() %></span>
-          </div>
-          <div class="col-12">
-            <span class="fw-semibold">Código:</span>
-            <span><%= s(p.getCodigoPromocional()) %></span>
-          </div>
-          <div class="col-12">
-            <span class="fw-semibold">Tipo de registro (ID):</span>
-            <span><%= p.getId() %></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-<%
-    } // for
-  } // else
-%>
-</div>
->>>>>>> e2dfabe (ediciones jsp cambios para que funcionen correctamente ambos modals)
 
     </aside>
 			</div>
