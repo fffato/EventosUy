@@ -10,7 +10,8 @@
 
 	import java.io.IOException;
 	import java.util.Map;
-	
+	import java.util.Objects;
+
 	import datatypes.DTUsuario;
 	import datatypes.EstadoEdicion;
 	import logica.Factory;
@@ -23,23 +24,14 @@
 	import datatypes.DTOrganizador;
 	import datatypes.DTRegistro;
 	import datatypes.DTTipoRegistro;
-	
 	import java.util.ArrayList;
 	import java.util.HashMap;
 	import java.util.List;
 	import java.nio.file.Paths;
 	import java.time.LocalDate;
-
-
-
-
-import java.time.format.DateTimeParseException;
-import java.util.*;
-
-import datatypes.*;
-
-import excepciones.MailExistenteExcepcion;
-import excepciones.UsuarioExistenteExcepcion;
+	import java.time.format.DateTimeParseException;
+	import excepciones.MailExistenteExcepcion;
+	import excepciones.UsuarioExistenteExcepcion;
 
 
 @WebServlet("/usuarios")
@@ -76,8 +68,6 @@ public class UsuariosServlet extends HttpServlet {
         }
 
         // --- Editar perfil ---
-
-
 	  
         // Verificar si se quiere editar
 

@@ -48,8 +48,8 @@
 						Map<String,DTEdicion>	TodasEdiciones = (Map<String,DTEdicion>) request.getAttribute("TodasEdiciones");
 						Map<Integer,DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>) request.getAttribute("tiposRegistro");
 						if(rol == "Asistente"){
-					  
-							List<DTRegistro> registrosAsistente = (List<DTRegistro>) request.getAttribute("registrosDeAsistente");
+					  		Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
+							List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
 							if(registrosAsistente != null){
 							for(DTRegistro registro:registrosAsistente){
 								String nombreed = registro.getNombreEdicion();
