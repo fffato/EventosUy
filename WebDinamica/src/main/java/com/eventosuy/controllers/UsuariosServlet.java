@@ -139,10 +139,9 @@ public class UsuariosServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    	String action = request.getParameter("action");
-    	String accionFromForm = request.getParameter("accion");
+    	String accion = request.getParameter("accion");
     	 
-    	switch (accionFromForm) { 
+    	switch (accion) { 
     		case "login":
     			handleLoginPost(request, response);
     			return;
