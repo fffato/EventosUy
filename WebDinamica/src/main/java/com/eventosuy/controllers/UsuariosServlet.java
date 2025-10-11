@@ -389,19 +389,20 @@ public class UsuariosServlet extends HttpServlet {
 	}
 
 	private void authenticateUser(HttpServletRequest request, HttpServletResponse response, DTUsuario usuario) throws IOException {
-		if (usuario.getPassword().equals(request.getParameter("contraseña"))) {
-			HttpSession sesion = request.getSession(false);
-			
-			if(usuario instanceof DTOrganizador)
-				sesion.setAttribute("rol", "organizador");
-			
-			if(usuario instanceof DTAsistente)
-				sesion.setAttribute("rol", "asistente"); 
+		if (!usuario.getPassword().equals(request.getParameter("contraseña")))
+			return;
 		
-		    sesion.setAttribute("nickname", usuario.getNickname());
-		    sesion.setAttribute("email", usuario.getMail());
-
-		    response.sendRedirect(request.getContextPath() + "/home");
-		}
+		HttpSession sesion = request.getSession(false);
+		
+		if(usuario instanceof DTOrganizador)
+			sesion.setAttribute("rol", "organizador");
+		
+		if(usuario instanceof DTAsistente)
+			sesion.setAttribute("rol", "asistente"); 
+		
+		sesion.setAttribute("nickname", usuario.getNickname());
+		sesion.setAttribute("email", usuario.getMail());
+		
+		response.sendRedirect(request.getContextPath() + "/home");
 	}
 }
