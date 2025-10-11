@@ -32,7 +32,7 @@
                     <a class="nav-link" href="#">Ediciones</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<%= request.getContextPath() %>/usuarios">Usuarios</a>
+                    <a class="nav-link" href="usuarios?action=consultaUsuarios">Usuarios</a>
                 </li>
                 <%
                 	if("organizador".equals(rol)) {
