@@ -47,17 +47,17 @@
 						String rol = (String)request.getSession(false).getAttribute("rol");
 						Map<String,DTEdicion>	TodasEdiciones = (Map<String,DTEdicion>) request.getAttribute("TodasEdiciones");
 						Map<Integer,DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>) request.getAttribute("tiposRegistro");
-						if(rol == "Asistente"){
+						if(rol.equals("asistente")) {
 					  		Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
 							List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
 				
-							if(registrosAsistente != null){
-							for(DTRegistro registro:registrosAsistente){
-								String nombreed = registro.getNombreEdicion();
-								DTEdicion dted = TodasEdiciones.get(nombreed);
-								DTTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
-                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-                        								
+							if(registrosAsistente != null) {
+								for(DTRegistro registro:registrosAsistente){
+									String nombreed = registro.getNombreEdicion();
+									DTEdicion dted = TodasEdiciones.get(nombreed);
+									DTTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
+	                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	                        								
 					%>
 					
 					
@@ -117,12 +117,12 @@
 							}
 							
 							}else{ 
-							Map<String,List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
-							List<DTEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
-							if(ediciones != null){
-								for(DTEdicionExtendido edicion : ediciones){
-									Set<DTRegistro> registrosDeLaEdicion =  (Set<DTRegistro>)edicion.getRegistros();
-									
+								Map<String,List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
+								List<DTEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
+								if(ediciones != null) {
+									for(DTEdicionExtendido edicion : ediciones) {
+										Set<DTRegistro> registrosDeLaEdicion =  (Set<DTRegistro>)edicion.getRegistros();
+										
 						%>
 				
 					
@@ -161,9 +161,9 @@
 	                                <div class="row g-2">
 	                                    <div class="col">
 	                                        <%
-	                                        	if(registrosDeLaEdicion != null){
+	                                        	if(registrosDeLaEdicion != null) {
 		                                        	Map<String,DTUsuario> users = (Map<String,DTUsuario>)request.getAttribute("usuarios");
-		                                        	for(DTRegistro reg: registrosDeLaEdicion){
+		                                        	for(DTRegistro reg: registrosDeLaEdicion) {
 		                                        		String nameedicion = edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
 		                                        		String accordionId = "accordionUsuarios_" + nameedicion + "_" + reg.getId();
 		                                        		String headingId   = "heading_" + nameedicion + "_" + reg.getId();

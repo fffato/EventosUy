@@ -29,45 +29,45 @@ import excepciones.NoHayCuposTipoRegistroException;
 
 public interface ControladorEvento {
 
-	public void AltaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
+	public void altaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
 			Set<String> categorias, String img) throws NombreEventoExistenteException;
 
-	public void AltaDeCategoria(String nombre) throws NombreCategoriaExistenteException;
+	public void altaDeCategoria(String nombre) throws NombreCategoriaExistenteException;
 
-	public Map<String, DTEvento> ObtenerEventos();
+	public Map<String, DTEvento> obtenerEventos();
 
-	public Map<String, DTCategoria> ObtenerCategorias();
+	public Map<String, DTCategoria> obtenerCategorias();
 
-	public DTEvento ConsultaDeEvento(String nombre);
+	public DTEvento consultaDeEvento(String nombre);
 
-	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nombreEdicion);
+	public DTEdicionExtendido obtenerDTExtendidoEdicion(String nombreEdicion);
 
 	public Set<String> listarEventos();
 
 	public Set<String> obtenerEdiciones(String nombreEvento);
 
-	public void AltaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo,
+	public void altaDeTipoDeRegistro(String nombre, String descripcion, BigDecimal costo, int cupo,
 			String nombreEdicion) throws NombreTipoDeRegistroParaEdicionExistenteException;
 
-	public void AltaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
+	public void altaRegistroAEvento(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
 			LocalDateTime fechaRegistro, BigDecimal costo)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
-	public DTDatosRegistroAEdicionDeEvento GetDatosRegistroAEdicionDeEvento();
+	public DTDatosRegistroAEdicionDeEvento getDatosRegistroAEdicionDeEvento();
 
-	public DTConsultaRegistroAEvento ConsultaRegistroAEvento();
+	public DTConsultaRegistroAEvento consultaRegistroAEvento();
 
-	public void AltaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
+	public void altaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
 			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
 			String img) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
 
-	public DTAltaEdicionEvento GetDatosAltaEdicionEvento();
+	public DTAltaEdicionEvento getDatosAltaEdicionEvento();
 
 	public Map<String, DTEdicion> getEdiciones(String nombre);
 
-	public Set<String> ObtenerEdicionesAceptadas(String nombreEvento) throws IllegalArgumentException;
+	public Set<String> obtenerEdicionesAceptadas(String nombreEvento) throws IllegalArgumentException;
 
 	/**
 	 * Actualiza el estado de una Edicion.
@@ -75,13 +75,13 @@ public interface ControladorEvento {
 	 * @param edicion     Nombre de la edicion.
 	 * @param nuevoEstado El nuevo estado.
 	 */
-	public void ActualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado);
+	public void actualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado);
 
 	/**
 	 * 
 	 * @return Lista de categorias en el sistema.
 	 */
-	public List<String> GetCategorias();
+	public List<String> getCategorias();
 
 	/**
 	 * Registra a un asistente en una edición de evento patrocinado, validando
@@ -118,7 +118,7 @@ public interface ControladorEvento {
 	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra
 	 *                                            registrado en la edición indicada
 	 */
-	public void AltaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
+	public void altaRegistroAEventoPatrocinado(String nicknameAsistente, String nombreEdicion, int idTipoRegistro,
 			LocalDateTime fechaRegistro, int idPatrocinio)
 			throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException;
 
@@ -129,7 +129,7 @@ public interface ControladorEvento {
 	 * @return Lista de {@link DTEdicion} representando las ediciones en el sistema;
 	 *         puede ser vacia.
 	 */
-	public List<DTEdicion> ObtenerEdiciones();
+	public List<DTEdicion> obtenerEdiciones();
 
 	public Map<Integer, DTTipoRegistro> getTodosTipoRegistro();
 
@@ -137,7 +137,7 @@ public interface ControladorEvento {
 
 	public String obtenerNombreEventoDeEdicion(String nombreEdicion);
 
-	public BigDecimal obtenerCostoTipoRegistro(int id);
+	public BigDecimal obtenerCostoTipoRegistro(int idTipoRegistro);
 
 	public DTEdicion obtenerDTEdicion(String nombreEdicion);
 

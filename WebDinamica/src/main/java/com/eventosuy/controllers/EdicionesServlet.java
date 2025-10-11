@@ -65,8 +65,9 @@ public class EdicionesServlet extends HttpServlet {
 		}
 
 		try {
-			
-			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl().ObtenerDTExtendidoEdicion(nomEdicion);
+			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl()
+					.obtenerDTExtendidoEdicion(nomEdicion);
+
 			DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
 			String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
 
@@ -109,11 +110,10 @@ public class EdicionesServlet extends HttpServlet {
 
 			//imagen del organizador
 			String nombreOrganizador = edx.getOrganizador();
-			DTUsuario organizador = Factory.getInstance().getControladorUsuario().Leer(nombreOrganizador);
+			DTUsuario organizador = Factory.getInstance().getControladorUsuario().leer(nombreOrganizador);
 			request.setAttribute("imgOrganizador", organizador.getImg());
 
-			//imagen del evento
-			Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().ObtenerEventos();
+			Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().obtenerEventos();
 			DTEvento eventoReal = eventos.get(eve);
 			request.setAttribute("imgEvento", eventoReal.getImg());
 
@@ -272,8 +272,8 @@ public class EdicionesServlet extends HttpServlet {
 					return;
 				}
 
-				// ver que codigo sea de ESTA edicion
-				DTPatrocinio dto = ctrlPat.ObtenerPatrocinioPorId(idPatrocinio);
+				// ver que codigo sea de esta edicion
+				DTPatrocinio dto = ctrlPat.obtenerPatrocinioPorId(idPatrocinio);
 				if (dto == null || dto.getNombreEdicion() == null
 						|| !dto.getNombreEdicion().equalsIgnoreCase(nombreEdicion)) {
 					redirectError(request, response, nombreEdicion,
@@ -290,7 +290,7 @@ public class EdicionesServlet extends HttpServlet {
 				
 				// validar CUPOS del patrocinio en esta edición 
 				var ctrlEv = Factory.getInstance().getControladorEventoImpl();
-				DTEdicionExtendido edDatos = ctrlEv.ObtenerDTExtendidoEdicion(nombreEdicion);
+				DTEdicionExtendido edDatos = ctrlEv.obtenerDTExtendidoEdicion(nombreEdicion);
 
 				int usados = 0;
 				if (edDatos != null && edDatos.getRegistros() != null) {
@@ -310,7 +310,7 @@ public class EdicionesServlet extends HttpServlet {
 				}
 				
 
-				ctrl.AltaRegistroAEventoPatrocinado(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, idPatrocinio);
+				ctrl.altaRegistroAEventoPatrocinado(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, idPatrocinio);
 
 			} else {
 			    // ALTA SIN PATRO
@@ -327,7 +327,7 @@ public class EdicionesServlet extends HttpServlet {
 			        return;
 			    }
 
-			    ctrl.AltaRegistroAEvento(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
+			    ctrl.altaRegistroAEvento(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
 			}
 
 			
@@ -374,7 +374,7 @@ public class EdicionesServlet extends HttpServlet {
 
 		var ctrl = Factory.getInstance().getControladorEventoImpl();
 		try {
-			ctrl.AltaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
+			ctrl.altaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
 		} catch (excepciones.NombreTipoDeRegistroParaEdicionExistenteException e) {
 			redirectErrorTipo(request, response, nombreEdicion,
 					"Ya existe un tipo de registro con ese nombre para la edición");
@@ -459,7 +459,7 @@ public class EdicionesServlet extends HttpServlet {
 		}
 
 		try {
-			ctrlPat.AltaPatrocinio(nombreEdicion, idInst, nivel, aporte, idTipo, java.time.LocalDate.now(), gratis,
+			ctrlPat.altaPatrocinio(nombreEdicion, idInst, nivel, aporte, idTipo, java.time.LocalDate.now(), gratis,
 					codigo, nombreInstitucion);
 		} catch (excepciones.PatrocinioYaExiste e) {
 			redirectErrorPat(req, resp, nombreEdicion,

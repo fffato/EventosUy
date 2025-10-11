@@ -1,18 +1,16 @@
 package test;
-import logica.Categoria;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
-
 import java.util.List;
-
 
 import org.junit.jupiter.api.Test;
 
 import datatypes.DTCategoria;
+import logica.Categoria;
 
-class CategoriaTest { 
+class CategoriaTest {
 
 	@Test
 	void testSetNombreGet() {
@@ -21,6 +19,7 @@ class CategoriaTest {
 		c.setNombre("Aprendizaje");
 		assertEquals("Aprendizaje", c.getNombre());
 	}
+
 	@Test
 	void testGetEventos() {
 		List<String> events = new ArrayList<>();
@@ -30,13 +29,13 @@ class CategoriaTest {
 		Categoria c = new Categoria("Categoria 1");
 		c.setEventos(events);
 		assertEquals(events, c.getEventos());
-		
+
 	}
-	
-	@Test 
+
+	@Test
 	void testToString() {
-	Categoria c = new Categoria("categoria1");
-	assertEquals("categoria1",c.toString());
+		Categoria c = new Categoria("categoria1");
+		assertEquals("categoria1", c.toString());
 	}
 
 	@Test
@@ -47,7 +46,7 @@ class CategoriaTest {
 		events.add("Conferencia");
 		events.add("Evento");
 		c.setEventos(events);
-		DTCategoria esperado = new DTCategoria("categoria",events); 
-		assertEquals(esperado,c.getDT());
+		DTCategoria esperado = new DTCategoria("categoria", events);
+		assertEquals(esperado, c.getDT());
 	}
 }
