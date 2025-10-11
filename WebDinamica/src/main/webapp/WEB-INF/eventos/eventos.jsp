@@ -117,10 +117,11 @@
 									List<DTEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
 											.toList();
 									List<DTEdicion> edicionesDisponibles;
-									if (request.getAttribute("rol") != "organizador")
-										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
+									if ("organizador".equals(request.getSession(false).getAttribute("rol")))
+										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA ||
+                                        e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
 									else
-										edicionesDisponibles = edicionesDelEvento;
+										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
 									for (DTEdicion edicion : edicionesDisponibles) {
 									%>
 									<div class="col">

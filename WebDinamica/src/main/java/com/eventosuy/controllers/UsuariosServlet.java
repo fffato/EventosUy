@@ -154,8 +154,7 @@ public class UsuariosServlet extends HttpServlet {
             throws ServletException, IOException {
     	String action = request.getParameter("action");
     	String accionFromForm = request.getParameter("accion");
-    	 CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
-         datos.cargarTareaUnoEntregaTres();
+    	 
     	if ("login".equals(accionFromForm)) {
     		String nickname_email= (String) request.getParameter("nickameEmail");
     		String contrasena = (String) request.getParameter("contraseña");
@@ -321,6 +320,7 @@ public class UsuariosServlet extends HttpServlet {
         
 
         // --- Modificar perfil ---
+        
         if (usuarioSesion != null) {
             String nombre = request.getParameter("nombre");
             if (nombre == null || nombre.isBlank()) nombre = usuarioSesion.getNombre();
