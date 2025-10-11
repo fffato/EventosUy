@@ -1,10 +1,10 @@
 package excepciones;
 
 @SuppressWarnings("serial")
-public class NombreTipoDeRegistroParaEdicionExistenteException extends Exception{
+public class NombreTipoDeRegistroParaEdicionExistenteException extends Exception {
 
-	public  NombreTipoDeRegistroParaEdicionExistenteException(String mensaje) {
+	public NombreTipoDeRegistroParaEdicionExistenteException(String mensaje) {
 		super(mensaje);
 	}
-	
+
 }

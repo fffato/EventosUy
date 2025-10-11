@@ -1,13 +1,5 @@
 package com.eventosuy.controllers;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -16,10 +8,16 @@ import java.util.Map;
 import datatypes.DTInstitucion;
 import datatypes.DTPatrocinio;
 import excepciones.InstitucionYaExisteExcepcion;
-import logica.Factory;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
-import logica.ControladorPatrocinioInstitucionImpl;
+import logica.Factory;
 import persistencia.CargadorDatosPrueba;
 
 
@@ -42,7 +40,7 @@ public class PatrociniosServlet extends HttpServlet {
 		Factory factory = Factory.getInstance();
 	
 		ControladorEvento cont = factory.getControladorEventoImpl();
-		List<String> categorias = cont.GetCategorias();
+		List<String> categorias = cont.getCategorias();
 		request.setAttribute("categorias", categorias);
 		
 		ControladorPatrocinioInstitucion controladorP = factory.getControladorPatrocinioInstitucion();
@@ -64,7 +62,7 @@ public class PatrociniosServlet extends HttpServlet {
 
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String accion = request.getParameter("accion");//con esto identifico la accion del form que me llemo al servlet
+		    String accion = request.getParameter("accion"); //con esto identifico la accion del form que me llemo al servlet
 		
 			
 			Factory factory = Factory.getInstance();
@@ -76,7 +74,7 @@ public class PatrociniosServlet extends HttpServlet {
 			
 			try {
 				//chequear tema imagen , ahora todas las que demos de alta a mano van a tener noimage
-				controladorP.AltaInstitucion(nombre, sitio, descripcion,"noimage.png");
+				controladorP.altaInstitucion(nombre, sitio, descripcion,"noimage.png");
 				HttpSession sesion = request.getSession(true);
 				sesion.setAttribute("toastMessage", "✅ Institucion creada exitosamente.");
 				sesion.setAttribute("toastType", "success");

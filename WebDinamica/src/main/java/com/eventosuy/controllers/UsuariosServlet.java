@@ -94,7 +94,7 @@ public class UsuariosServlet extends HttpServlet {
             // ignorar si ya están cargados
         }
 
-        Map<String, DTUsuario> usuarios = cu.Listar();
+        Map<String, DTUsuario> usuarios = cu.listar();
         Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
         Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
         Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
@@ -106,7 +106,7 @@ public class UsuariosServlet extends HttpServlet {
             } else if (usuario instanceof DTOrganizador org) {
                 List<DTEdicionExtendido> ediciones = new ArrayList<>();
                 for (String nombreEd : org.getEdiciones()) {
-                    DTEdicionExtendido ed = cu.ObtenerDTExtendidoEdicion(nombreEd);
+                    DTEdicionExtendido ed = cu.obtenerDTExtendidoEdicion(nombreEd);
                     if (ed != null && (ed.getEstado() == EstadoEdicion.ACEPTADA ||
                             (usuarioSesion != null &&
                              (usuarioSesion.getNickname().equals(org.getNickname()) ||
@@ -208,7 +208,7 @@ public class UsuariosServlet extends HttpServlet {
                     }
 
                     if (errores.isEmpty()) {
-                        cu.AltaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac,
+                        cu.altaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac,
                                 institucionNombre, img);
                     }
 
@@ -220,7 +220,7 @@ public class UsuariosServlet extends HttpServlet {
                         errores.put("webSite", "Debe ingresar un sitio web válido (ej: example.com o www.example.com).");
                     }
                     if (errores.isEmpty()) {
-                        cu.AltaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
+                        cu.altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
                     }
                 }
 
@@ -290,7 +290,7 @@ public class UsuariosServlet extends HttpServlet {
                     }
                 }
 
-                cu.ModificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
+                cu.modificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
 
             } else if (usuarioSesion instanceof DTOrganizador org) {
                 String descripcion = request.getParameter("descripcion");
@@ -299,7 +299,7 @@ public class UsuariosServlet extends HttpServlet {
                 String webSite = request.getParameter("webSite");
                 if (webSite == null || webSite.isBlank()) webSite = org.getWebSite();
 
-                cu.ModificarOrganizador(org.getNickname(), nombre, password, descripcion, webSite, img);
+                cu.modificarOrganizador(org.getNickname(), nombre, password, descripcion, webSite, img);
             }
 
             usuarioSesion = cu.getUsuario(usuarioSesion.getNickname());

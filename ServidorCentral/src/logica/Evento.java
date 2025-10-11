@@ -1,4 +1,5 @@
 package logica;
+
 import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.HashSet;
@@ -8,18 +9,18 @@ public class Evento {
 	private String nombre;
 	private String descripcion;
 	private String sigla;
-	private LocalDate fechaAlta ;
-	private Set<String> Ediciones; //los nombres de ediciones son unicos
-	private Set<String> Categorias; //nombres de categoria unicos
+	private LocalDate fechaAlta;
+	private Set<String> ediciones;  // los nombres de ediciones son unicos
+	private Set<String> categorias;  // nombres de categoria unicos
 	private String img;
 
 	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) {
 		this.nombre = nom;
-		this.descripcion= desc;
+		this.descripcion = desc;
 		this.sigla = sigla;
-		this.fechaAlta = fechaAlta; 
-		this.Categorias = new HashSet<>(categorias);
-		this.Ediciones = new HashSet<>(); //no acepta repetidos, es mas rapido, NO se guardan en orden
+		this.fechaAlta = fechaAlta;
+		this.categorias = new HashSet<>(categorias);
+		this.ediciones = new HashSet<>(); // no acepta repetidos, es mas rapido, NO se guardan en orden
 		this.img = img;
 	}
 
@@ -28,7 +29,7 @@ public class Evento {
 	}
 
 	public void setNombre(String nombre) {
-		this.nombre = nombre; 
+		this.nombre = nombre;
 	}
 
 	public String getDescripcion() {
@@ -46,53 +47,49 @@ public class Evento {
 	public void setSigla(String sigla) {
 		this.sigla = sigla;
 	}
-	
-	
+
 	public LocalDate getFechaAlta() {
 		return fechaAlta;
 	}
-
 
 	public void setFechaAlta(LocalDate fechaAlta) {
 		this.fechaAlta = fechaAlta;
 	}
 
-
-	public Set<String> getEdiciones() { //retorna un set nuevo con los mismos elementos de ediciones
-		Set<String> Edi = new HashSet<>(Ediciones);
+	public Set<String> getEdiciones() { // retorna un set nuevo con los mismos elementos de ediciones
+		Set<String> Edi = new HashSet<>(ediciones);
 		return Edi;
 	}
 
-
 	public void setEdiciones(Set<String> ediciones) {
-		this.Ediciones = new HashSet<>(ediciones);
+		this.ediciones = new HashSet<>(ediciones);
 	}
-
 
 	public Set<String> getCategorias() {
-		return new HashSet<>(Categorias);
+		return new HashSet<>(categorias);
 	}
-	
 
 	public void setCategorias(Set<String> categorias) {
-		this.Categorias = new HashSet<> (categorias);
+		this.categorias = new HashSet<>(categorias);
 	}
-	
+
 	public String toString() {
 		return nombre;
 	}
-	
+
 	public DTEvento getDT() {
-		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.Categorias, this.Ediciones, img);
+		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.categorias,
+				this.ediciones, img);
 		return dtevento;
 	}
+
 	public DTEvento getDt() {
-		return new DTEvento(nombre, descripcion, sigla, fechaAlta, Categorias, Ediciones, img);
+		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img);
 	}
 
-    public void agregarEdicion(String nombreEdicion) {
-        this.Ediciones.add(nombreEdicion);
-    }
+	public void agregarEdicion(String nombreEdicion) {
+		this.ediciones.add(nombreEdicion);
+	}
 
 	public String getImg() {
 		return img;
@@ -102,4 +99,3 @@ public class Evento {
 		this.img = img;
 	}
 }
-

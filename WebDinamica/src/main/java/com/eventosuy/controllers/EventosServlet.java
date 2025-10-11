@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
@@ -52,12 +53,12 @@ public class EventosServlet extends HttpServlet {
 		sesion.setAttribute("rol", "organizador");
 		sesion.setAttribute("nickname", nickname_org_prueba);
 
-		List<String> categorias = controladorEvento.GetCategorias();
-		Map<String, DTEvento> eventos = controladorEvento.ObtenerEventos();
+		List<String> categorias = controladorEvento.getCategorias();
+		List<DTEdicion> eventos = controladorEvento.obtenerEdiciones();
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);
-		request.setAttribute("ediciones", controladorEvento.ObtenerEdiciones());
+		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
 		request.setAttribute("rol", "organizador");
 
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
@@ -117,7 +118,7 @@ public class EventosServlet extends HttpServlet {
 		LocalDateTime fin = LocalDate.parse(request.getParameter("fin")).atStartOfDay();
 
 		try {
-			controladorEvento.AltaDeEdicion(request.getParameter("eventoNombre"),
+			controladorEvento.altaDeEdicion(request.getParameter("eventoNombre"),
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
 					fin, LocalDateTime.now(), "noimage.png");
@@ -154,7 +155,7 @@ public class EventosServlet extends HttpServlet {
 				categorias.add(categoriaElegida);
 
 		try {
-			controladorEvento.AltaDeEvento(request.getParameter("nombre"), request.getParameter("descripcion"),
+			controladorEvento.altaDeEvento(request.getParameter("nombre"), request.getParameter("descripcion"),
 					request.getParameter("sigla"), LocalDate.now(), categorias, "noimage.png");
 //					manejarImagen(request, response);
 			establecerToastExitoso(request);
