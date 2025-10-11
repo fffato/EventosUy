@@ -166,4 +166,16 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return ManejadorUsuario.getInstance().getUsuario(nickname);
 	}
 
+	@Override
+	public DTUsuario getUsuarioPorMail(String email) {
+		ManejadorUsuario manejadorUsuarios = ManejadorUsuario.getInstance();
+		Map<String, DTUsuario> usuarios = manejadorUsuarios.getUsuarios() ;
+		DTUsuario user = null;
+		for (DTUsuario usuario : usuarios.values()) 
+			if ((usuario.getMail()).equals(email))
+				user = usuario;
+		
+		return user;
+	}
+
 }

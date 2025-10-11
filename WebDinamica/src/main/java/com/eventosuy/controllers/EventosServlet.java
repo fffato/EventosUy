@@ -50,17 +50,15 @@ public class EventosServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		String nickname_org_prueba = "miseventos";
+		
 		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
+		//La session ya viene creada del home 
+		/*
 		HttpSession sesion = request.getSession(false);
-		if (sesion != null) {
-			sesion.invalidate();
-			sesion = request.getSession(true);
-		}
-		
 		sesion.setAttribute("rol", "organizador");
 		sesion.setAttribute("nickname", nickname_org_prueba);
+		*/
 
 		List<String> categorias = controladorEvento.getCategorias();
 		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
@@ -68,7 +66,7 @@ public class EventosServlet extends HttpServlet {
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);
 		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
-		request.setAttribute("rol", "organizador");
+		//request.setAttribute("rol", "organizador");
 
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}

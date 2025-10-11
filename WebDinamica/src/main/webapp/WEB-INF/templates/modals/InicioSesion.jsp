@@ -14,7 +14,8 @@
 			<div class="modal-body">
 
 
-				<form id="InicioSesionForm" novalidate>
+				<form id="InicioSesionForm" novalidate action="<%= request.getContextPath() %>/usuarios" method= "post">
+					<input type="hidden" name="accion" value="login">
 					<!-- Nickname /email  -->
 					<div class="mb-3">
 						<label for="nickame_email" class="form-label">Ingresar

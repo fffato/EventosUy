@@ -6,7 +6,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
+
 
 import java.io.IOException;
 import java.util.Map;
@@ -54,7 +56,8 @@ public class UsuariosServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
-        DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+        String userlogueado = (String) request.getSession(false).getAttribute("nickname");
+        DTUsuario usuarioSesion = (DTUsuario) cu.getUsuario(userlogueado);
 
         // --- Alta de usuario ---
         if ("alta".equals(action)) {
@@ -68,13 +71,19 @@ public class UsuariosServlet extends HttpServlet {
 
         // --- Cerrar sesion ---
         if ("logout".equals(action)) {
-            request.getSession().invalidate();
-            response.sendRedirect("usuarios");
+        	HttpSession sesion = request.getSession(false);
+            if (sesion != null) {
+                sesion.invalidate();
+            }
+
+            // Redirige al HomeServlet,y le crea sesion de visitante nuevamente
+            response.sendRedirect(request.getContextPath() + "/home");
+
             return;
         }
 
         // --- Editar perfil ---
-        String nicknameEditar = request.getParameter("editar");
+        String nicknameEditar = (String) request.getSession(false).getAttribute("nickname");
         if (nicknameEditar != null && usuarioSesion != null &&
                 nicknameEditar.equals(usuarioSesion.getNickname())) {
 
@@ -126,10 +135,6 @@ public class UsuariosServlet extends HttpServlet {
             request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
             request.setAttribute("TodasEdiciones", todasEdiciones);
 
-            //simulación de sesión
-            request.getSession().setAttribute("rol", "Organizador");
-            request.getSession().setAttribute("nickname", "imm");
-
             request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
             return;
         }
@@ -147,8 +152,56 @@ public class UsuariosServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+    	String action = request.getParameter("action");
+    	String accionFromForm = request.getParameter("accion");
+    	 CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
+         datos.cargarTareaUnoEntregaTres();
+    	if ("login".equals(accionFromForm)) {
+    		String nickname_email= (String) request.getParameter("nickameEmail");
+    		String contrasena = (String) request.getParameter("contraseña");
+    		System.out.println(nickname_email);
+    		DTUsuario usuariologin = cu.getUsuario(nickname_email);
+    		if(usuariologin == null) {
+    			
+    			System.out.println("vacio por nick");
+    		}
+    		DTUsuario usuario = cu.getUsuarioPorMail(nickname_email);
+    		if(usuario == null) {
+    			System.out.println("vacio por mail");
+    		}
+    		
+    		
+    		if (cu.getUsuario(nickname_email) != null) {
+    			usuariologin =  cu.getUsuario(nickname_email);
+    		}else if (cu.getUsuarioPorMail(nickname_email) != null) {
+    				usuariologin = cu.getUsuario(nickname_email);
+    		}else {
+    				//usuario ingresado no existe 
+    			}
+    		if (usuariologin != null) {
+    			System.out.println(usuariologin.getPassword());
+    			if((usuariologin.getPassword()).equals(contrasena) ) {
+    				HttpSession sesion = request.getSession(false);
+    				if(usuariologin instanceof DTOrganizador)
+    					sesion.setAttribute("rol", "organizador");
+    				
+    				if(usuariologin instanceof DTAsistente)
+    					sesion.setAttribute("rol", "asistente"); 
+    				
+    			
+    	            sesion.setAttribute("nickname", usuariologin.getNickname());
+    	            sesion.setAttribute("email", usuariologin.getMail());
 
-        String action = request.getParameter("action");
+    	            response.sendRedirect(request.getContextPath() + "/home");
+    	            		
+    			}
+    				
+    		}
+    		
+    		
+    		return;
+    	}
+
         DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
 
         // --- Alta de usuario ---
@@ -250,10 +303,22 @@ public class UsuariosServlet extends HttpServlet {
 
             // --- Usuario registrado correctamente ---
             DTUsuario nuevoUsuario = cu.getUsuario(nickname);
-            request.getSession().setAttribute("usuarioLogueado", nuevoUsuario);
-            response.sendRedirect("usuarios");
+            HttpSession sesion = request.getSession(false);
+            if(nuevoUsuario instanceof DTAsistente)
+            	sesion.setAttribute("rol", "asistente");
+            else 
+            	sesion.setAttribute("rol", "organizador");
+            
+            sesion.setAttribute("nickname",nuevoUsuario.getNickname());
+            sesion.setAttribute("email",nuevoUsuario.getNickname());
+            
+            	
+            
+            //request.getSession().setAttribute("usuarioLogueado", nuevoUsuario);
+            response.sendRedirect(request.getContextPath() + "/home");
             return;
         }
+        
 
         // --- Modificar perfil ---
         if (usuarioSesion != null) {
