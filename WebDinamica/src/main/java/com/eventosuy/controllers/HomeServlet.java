@@ -35,6 +35,7 @@ public class HomeServlet extends HttpServlet {
 	            sesion.setAttribute("rol", "visitante");
 	            sesion.setAttribute("nickname", "");
 	            sesion.setAttribute("email", "");
+	            sesion.setAttribute("img", "");
 	        }
 
 	        // Redirigir al servlet de eventos

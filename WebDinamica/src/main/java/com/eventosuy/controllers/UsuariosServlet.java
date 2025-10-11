@@ -84,6 +84,7 @@ public class UsuariosServlet extends HttpServlet {
 
 	private void obtenerDetallesUsuarios(HttpServletRequest request, String loggedUserNickname) {
 		Map<String, DTUsuario> usuarios = controladorUsuario.listar();
+
         Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
         Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
         Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
@@ -104,7 +105,7 @@ public class UsuariosServlet extends HttpServlet {
                 edicionesPorOrganizador.put(org.getNickname(), ediciones);
             }
         }
-        
+
         request.setAttribute("usuarios", usuarios);
         request.setAttribute("registrosPorAsistente", registrosPorAsistente);
         request.setAttribute("tiposRegistro", tiposRegistro);
@@ -141,6 +142,7 @@ public class UsuariosServlet extends HttpServlet {
             throws ServletException, IOException {
     	String accion = request.getParameter("accion");
     	 
+
     	switch (accion) { 
     		case "login":
     			handleLoginPost(request, response);
@@ -153,11 +155,10 @@ public class UsuariosServlet extends HttpServlet {
     			if (loggedUserDetails == null) {
     	            response.sendRedirect("usuarios");
     	            return;
-    			}
-    			
-    			handleModificarPost(request, response, loggedUserDetails);
-    			return;
-    	}
+
+    	
+    			}	
+    		}
 
     }
 
@@ -402,6 +403,7 @@ public class UsuariosServlet extends HttpServlet {
 		
 		sesion.setAttribute("nickname", usuario.getNickname());
 		sesion.setAttribute("email", usuario.getMail());
+		sesion.setAttribute("img", usuario.getImg());
 		
 		response.sendRedirect(request.getContextPath() + "/home");
 	}
