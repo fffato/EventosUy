@@ -85,7 +85,7 @@
                            id="dropdownUsuario" data-bs-toggle="dropdown" aria-expanded="false">
 
                             <!-- Imagen -->
-                            <img src="./media/noimage.png"
+                            <img src="./media/<%= sesion.getAttribute("img") %>"
                                  alt="Usuario"
                                  class="rounded-circle me-2"
                                  style="width: 40px; height: 40px; object-fit: cover;">
@@ -96,10 +96,13 @@
 
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUsuario">
                             <li>
-                                <a class="dropdown-item"
-                                   href="usuarios?editar=<%= sesion.getAttribute("nickname") %>">
-                                   Mi perfil
-                                </a>
+                            	
+                            		
+	                                <a class="dropdown-item"
+	                                   href="usuarios?action=editarPerfil">
+	                                   Mi perfil
+	                                </a>
+	                            
                             </li>
                             <li>
                                 <a class="dropdown-item"
