@@ -54,7 +54,7 @@ public class EventosServlet extends HttpServlet {
 		sesion.setAttribute("nickname", nickname_org_prueba);
 
 		List<String> categorias = controladorEvento.getCategorias();
-		List<DTEdicion> eventos = controladorEvento.obtenerEdiciones();
+		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);

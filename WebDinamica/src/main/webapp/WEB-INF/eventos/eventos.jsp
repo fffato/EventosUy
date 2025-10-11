@@ -58,7 +58,7 @@
 				</div>
 
 				<%
-				for (DTEvento evento : ((List<DTEvento>) request.getAttribute("eventos"))) {
+				for (DTEvento evento : ((Map<String, DTEvento>) request.getAttribute("eventos")).values()) {
 				%>
 				<div class="card mb-3">
 					<div class="row g-0 align-items-center">
