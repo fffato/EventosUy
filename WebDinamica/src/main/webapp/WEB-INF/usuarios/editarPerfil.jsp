@@ -23,7 +23,7 @@
 
 <div class="container mt-4">
     <h2>Editar Perfil: <%= usuario.getNombre() %></h2>
-    <form method="post" action="usuarios" enctype="multipart/form-data" id="editarPerfilForm">
+    <form action="usuarios" method="post"  enctype="multipart/form-data" id="editarPerfilForm">
         <input type="hidden" name="accion" value="modificar">
 
         <!-- Imagen -->

@@ -55,7 +55,7 @@ public class UsuariosServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
-
+        
         switch (request.getParameter("action")) {
         	case "alta":
         		handleAltaUsuario(request, response);
@@ -155,9 +155,8 @@ public class UsuariosServlet extends HttpServlet {
     			if (loggedUserDetails == null) {
     	            response.sendRedirect("usuarios");
     	            return;
-
-    	
     			}	
+    			handleModificarPost(request,  response,  loggedUserDetails);
     		}
 
     }

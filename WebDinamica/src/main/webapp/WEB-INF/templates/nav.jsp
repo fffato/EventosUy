@@ -99,7 +99,7 @@
                             	
                             		
 	                                <a class="dropdown-item"
-	                                   href="usuarios?action=editarPerfil">
+	                                   href="usuarios?action=editar">
 	                                   Mi perfil
 	                                </a>
 	                            
