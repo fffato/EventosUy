@@ -142,7 +142,11 @@
 															id="toastCreacionExitosaBtn">
 															<%=edicion.getNombre()%>
 															(<%=edicion.getSigla()%>)
-															<%=edicion.getEstado().toString()%>
+															<%
+																if (request.getSession(false).getAttribute("nickname").equals(edicion.getNombreOrganizador())) {
+															%>
+																<%=edicion.getEstado().toString()%>
+															<% } %>
 														</button>
 													</h5>
 												</form>
