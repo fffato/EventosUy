@@ -8,7 +8,6 @@ import java.util.ArrayList;
 public class Organizador extends Usuario {
 	private String descripcion;
 	private String webSite;
-	private String password;
 	private List<String> nombreEdiciones;
 
 	public Organizador(String nickname, String nombre, String mail, String password, String descripcion, String webSite,
@@ -48,7 +47,7 @@ public class Organizador extends Usuario {
 	}
 
 	public DTOrganizador getDT() {
-		return new DTOrganizador(this.getNickname(), this.getNombre(), this.getMail(), this.password, this.descripcion, this.webSite,
+		return new DTOrganizador(this.getNickname(), this.getNombre(), this.getMail(), this.getPassword(), this.descripcion, this.webSite,
 				this.getEdiciones(), getImg());
 	}
 
