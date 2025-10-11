@@ -2,18 +2,21 @@ package com.eventosuy.controllers;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,6 +30,7 @@ import persistencia.CargadorDatosPrueba;
 /**
  * Servlet implementation class EventosServlet
  */
+@MultipartConfig
 @WebServlet("/eventos")
 public class EventosServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -49,7 +53,12 @@ public class EventosServlet extends HttpServlet {
 		String nickname_org_prueba = "miseventos";
 		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
-		HttpSession sesion = request.getSession(true);
+		HttpSession sesion = request.getSession(false);
+		if (sesion != null) {
+			sesion.invalidate();
+			sesion = request.getSession(true);
+		}
+		
 		sesion.setAttribute("rol", "organizador");
 		sesion.setAttribute("nickname", nickname_org_prueba);
 
@@ -118,10 +127,19 @@ public class EventosServlet extends HttpServlet {
 		LocalDateTime fin = LocalDate.parse(request.getParameter("fin")).atStartOfDay();
 
 		try {
+			String img = "noimage.png";
+			if (recibiImg(request)) {
+				if (!esValidaImagen(request.getPart("imagen"), request, response)) {
+					enviarToastConError(request, response, "La imagen no es valida");
+					return;
+				}
+				
+				img = manejarImagen(request, response);
+			}
 			controladorEvento.altaDeEdicion(request.getParameter("eventoNombre"),
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
-					fin, LocalDateTime.now(), "noimage.png");
+					fin, LocalDateTime.now(), img);
 			establecerToastExitoso(request);
 		} catch (NombreEdicionYaExiste e) {
 			enviarToastConError(request, response, "❌ Ya existe una edicion con ese nombre.");
@@ -155,14 +173,27 @@ public class EventosServlet extends HttpServlet {
 				categorias.add(categoriaElegida);
 
 		try {
+			String img = "noimage.png";
+			if (recibiImg(request)) {
+				if (!esValidaImagen(request.getPart("imagen"), request, response)) {
+					enviarToastConError(request, response, "La imgen no es valida");
+					return;
+				}
+				
+				img = manejarImagen(request, response);
+			}
+			
 			controladorEvento.altaDeEvento(request.getParameter("nombre"), request.getParameter("descripcion"),
-					request.getParameter("sigla"), LocalDate.now(), categorias, "noimage.png");
-//					manejarImagen(request, response);
+					request.getParameter("sigla"), LocalDate.now(), categorias, img);
 			establecerToastExitoso(request);
 		} catch (NombreEventoExistenteException e) {
 			enviarToastConError(request, response, e.getMessage());
 			e.printStackTrace();
 		}
+	}
+
+	private boolean recibiImg(HttpServletRequest request) throws IOException, ServletException {
+		return (request.getPart("imagen") != null) && !(request.getPart("imagen").getSize() == 0);
 	}
 
 	private void establecerToastExitoso(HttpServletRequest request) {
@@ -187,37 +218,22 @@ public class EventosServlet extends HttpServlet {
 		return true;
 	}
 
-	private void manejarImagen(HttpServletRequest request, HttpServletResponse response)
+	private String manejarImagen(HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
-		Part filePart = request.getPart("imagen");
+		Part imgPart = request.getPart("imagen");
+        String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
+        String fileExtension = fileName.substring(fileName.lastIndexOf("."));
+        String newFileName = UUID.randomUUID().toString() + fileExtension;
+        String uploadDir = getServletContext().getRealPath("/media/");
+        File uploadFolder = new File(uploadDir);
+        
+        if (!uploadFolder.exists()) 
+        	uploadFolder.mkdirs();
+        
+        imgPart.write(uploadDir + newFileName);
 
-		if (filePart == null || filePart.getSize() == 0) {
-			System.out.println(request.getParameter("nombre") + " no subio una imagen");
-			return;
-		}
-
-		if (filePart.getSize() > 1024 * 1024) {
-			enviarToastConError(request, response, "La imagen supera 1MB");
-			return;
-		}
-
-		String contentType = filePart.getContentType();
-		if (!contentType.equals("image/jpeg") && !contentType.equals("image/png")) {
-			enviarToastConError(request, response, "Solo se permiten JPG o PNG");
-			return;
-		}
-
-		String extension = contentType.equals("image/jpeg") ? ".jpg" : ".png";
-		String fileName = java.util.UUID.randomUUID().toString() + extension;
-
-		String uploadPath = getServletContext().getRealPath("") + File.separator + "img";
-		File uploadDir = new File(uploadPath);
-		if (!uploadDir.exists())
-			uploadDir.mkdirs();
-
-		filePart.write(uploadPath + File.separator + fileName);
-
-		System.out.println("Imagen guardada como: " + fileName);
+        System.out.println("Escribi imagen " + uploadDir + newFileName);
+		return newFileName;
 	}
 
 	private void enviarToastConError(HttpServletRequest request, HttpServletResponse response, String errorMsg)
@@ -225,6 +241,21 @@ public class EventosServlet extends HttpServlet {
 		HttpSession sesion = request.getSession(false);
 		sesion.setAttribute("toastMessage", errorMsg);
 		sesion.setAttribute("toastType", "error");
+	}
+	
+	private boolean esValidaImagen(Part img, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		if (img.getSize() > 1024 * 1024) {
+			enviarToastConError(request, response, "La imagen supera 1MB");
+			return false;
+		}
+
+		String contentType = img.getContentType();
+		if (!contentType.equals("image/jpeg") && !contentType.equals("image/png")) {
+			enviarToastConError(request, response, "Solo se permiten JPG o PNG");
+			return false;
+		}
+		
+		return true;
 	}
 
 }

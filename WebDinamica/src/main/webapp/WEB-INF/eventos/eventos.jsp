@@ -194,7 +194,7 @@
 
 
 						<form action="eventos" method="post" id="altaEventoForm"
-							class="needs-validation">
+							class="needs-validation" enctype="multipart/form-data">
 							<input type="hidden" name="accion" value="altaEvento" required />
 							<!-- Nombre (único en la plataforma) -->
 							<div class="mb-3">
@@ -301,7 +301,7 @@
 			<div
 				class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 				<form class="modal-content needs-validation" action="eventos"
-					method="post" id="formEdicion">
+					method="post" id="formEdicion" enctype="multipart/form-data">
 					<input type="hidden" name="accion" value="altaEdicion" />
 
 					<div class="modal-header">
