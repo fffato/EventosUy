@@ -43,7 +43,7 @@ import excepciones.UsuarioExistenteExcepcion;
 public class UsuariosServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private Factory factory = Factory.getInstance();
-    private ControladorUsuario cu = factory.getControladorUsuario();
+    private ControladorUsuario controladorUsuario = factory.getControladorUsuario();
     private ControladorEvento ce = factory.getControladorEventoImpl();
     private ControladorPatrocinioInstitucion cpi = factory.getControladorPatrocinioInstitucion();
 
@@ -54,56 +54,32 @@ public class UsuariosServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
 
-        String action = request.getParameter("action");
-        String userlogueado = (String) request.getSession(false).getAttribute("nickname");
-        DTUsuario usuarioSesion = (DTUsuario) cu.getUsuario(userlogueado);
-
-        // --- Alta de usuario ---
-        if ("alta".equals(action)) {
-            // Obtener lista de instituciones como DTInstitucion
-            List<DTInstitucion> instituciones = cpi.obtenerInstituciones();
-            request.setAttribute("instituciones", instituciones);
-
-            request.getRequestDispatcher("/WEB-INF/usuarios/altaUsuario.jsp").forward(request, response);
-            return;
+        switch (request.getParameter("action")) {
+        	case "alta":
+        		handleAltaUsuario(request, response);
+        		return;
+        	case "logout":
+        		handleLogout(request, response);
+        		return;
+        	case "editar":
+        		handleEditar(request, response);
+        		return;
+        	case "consultaUsuarios":
+        		obtenerDetallesUsuarios(request, loggedUserNickname);
+        		request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
+        		return;
+        	case "registros":
+        		obtenerDetallesUsuarios(request, loggedUserNickname);
+        		request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
+        		return;
         }
+        
+    }
 
-        // --- Cerrar sesion ---
-        if ("logout".equals(action)) {
-        	HttpSession sesion = request.getSession(false);
-            if (sesion != null) {
-                sesion.invalidate();
-            }
-
-            // Redirige al HomeServlet,y le crea sesion de visitante nuevamente
-            response.sendRedirect(request.getContextPath() + "/home");
-
-            return;
-        }
-
-        // --- Editar perfil ---
-        String nicknameEditar = (String) request.getSession(false).getAttribute("nickname");
-        if (nicknameEditar != null && usuarioSesion != null &&
-                nicknameEditar.equals(usuarioSesion.getNickname())) {
-
-            DTUsuario usuarioEditar = cu.getUsuario(nicknameEditar);
-            if (usuarioEditar == null) usuarioEditar = usuarioSesion;
-
-            request.setAttribute("usuarioEditar", usuarioEditar);
-            request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
-            return;
-        }
-
-        // --- Listado de usuarios ---
-        try {
-            CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
-            datos.cargarTareaUnoEntregaTres();
-        } catch (Exception e) {
-            // ignorar si ya están cargados
-        }
-
-        Map<String, DTUsuario> usuarios = cu.listar();
+	private void obtenerDetallesUsuarios(HttpServletRequest request, String loggedUserNickname) {
+		Map<String, DTUsuario> usuarios = controladorUsuario.listar();
         Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
         Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
         Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
@@ -111,43 +87,50 @@ public class UsuariosServlet extends HttpServlet {
 
         for (DTUsuario usuario : usuarios.values()) {
             if (usuario instanceof DTAsistente asistente) {
-                registrosPorAsistente.put(asistente.getNickname(), cu.getRegistrosAsistente(asistente.getNickname()));
+                registrosPorAsistente.put(asistente.getNickname(), controladorUsuario.getRegistrosAsistente(asistente.getNickname()));
             } else if (usuario instanceof DTOrganizador org) {
                 List<DTEdicionExtendido> ediciones = new ArrayList<>();
                 for (String nombreEd : org.getEdiciones()) {
-                    DTEdicionExtendido ed = cu.obtenerDTExtendidoEdicion(nombreEd);
-                    if (ed != null && (ed.getEstado() == EstadoEdicion.ACEPTADA ||
-                            (usuarioSesion != null &&
-                             (usuarioSesion.getNickname().equals(org.getNickname()) ||
-                              usuarioSesion.getMail().equalsIgnoreCase(org.getMail()))))) {
+                    DTEdicionExtendido ed = controladorUsuario.obtenerDTExtendidoEdicion(nombreEd);
+                    if ((ed.getEstado() == EstadoEdicion.ACEPTADA ||
+                            (loggedUserNickname != null && loggedUserNickname.equals(org.getNickname())))) {
                         ediciones.add(ed);
                     }
                 }
                 edicionesPorOrganizador.put(org.getNickname(), ediciones);
             }
         }
-
-        //--------------JOSE-----------------------------
-        if ("registros".equals(action)) {
-            request.setAttribute("usuarios", usuarios);
-            request.setAttribute("registrosPorAsistente", registrosPorAsistente);
-            request.setAttribute("tiposRegistro", tiposRegistro);
-            request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
-            request.setAttribute("TodasEdiciones", todasEdiciones);
-
-            request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
-            return;
-        }
-        //--------------------JOSE-------------------------------
-
+        
         request.setAttribute("usuarios", usuarios);
         request.setAttribute("registrosPorAsistente", registrosPorAsistente);
         request.setAttribute("tiposRegistro", tiposRegistro);
         request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
         request.setAttribute("TodasEdiciones", todasEdiciones);
+	}
 
-        request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
-    }
+	private void handleEditar(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		request.setAttribute("usuarioEditar", request.getSession(false).getAttribute("nickname"));
+		request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
+	}
+
+	private void handleLogout(HttpServletRequest request, HttpServletResponse response) throws IOException {
+		HttpSession sesion = request.getSession(false);
+		if (sesion != null) {
+		    sesion.invalidate();
+		}
+
+		// Redirige al HomeServlet,y le crea sesion de visitante nuevamente
+		response.sendRedirect(request.getContextPath() + "/home");
+	}
+
+	private void handleAltaUsuario(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		List<DTInstitucion> instituciones = cpi.obtenerInstituciones();
+		request.setAttribute("instituciones", instituciones);
+
+		request.getRequestDispatcher("/WEB-INF/usuarios/altaUsuario.jsp").forward(request, response);
+	}
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -159,21 +142,21 @@ public class UsuariosServlet extends HttpServlet {
     		String nickname_email= (String) request.getParameter("nickameEmail");
     		String contrasena = (String) request.getParameter("contraseña");
     		System.out.println(nickname_email);
-    		DTUsuario usuariologin = cu.getUsuario(nickname_email);
+    		DTUsuario usuariologin = controladorUsuario.getUsuario(nickname_email);
     		if(usuariologin == null) {
     			
     			System.out.println("vacio por nick");
     		}
-    		DTUsuario usuario = cu.getUsuarioPorMail(nickname_email);
+    		DTUsuario usuario = controladorUsuario.getUsuarioPorMail(nickname_email);
     		if(usuario == null) {
     			System.out.println("vacio por mail");
     		}
     		
     		
-    		if (cu.getUsuario(nickname_email) != null) {
-    			usuariologin =  cu.getUsuario(nickname_email);
-    		}else if (cu.getUsuarioPorMail(nickname_email) != null) {
-    				usuariologin = cu.getUsuario(nickname_email);
+    		if (controladorUsuario.getUsuario(nickname_email) != null) {
+    			usuariologin =  controladorUsuario.getUsuario(nickname_email);
+    		}else if (controladorUsuario.getUsuarioPorMail(nickname_email) != null) {
+    				usuariologin = controladorUsuario.getUsuario(nickname_email);
     		}else {
     				//usuario ingresado no existe 
     			}
@@ -260,7 +243,7 @@ public class UsuariosServlet extends HttpServlet {
                     }
 
                     if (errores.isEmpty()) {
-                        cu.altaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac,
+                        controladorUsuario.altaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac,
                                 institucionNombre, img);
                     }
 
@@ -272,7 +255,7 @@ public class UsuariosServlet extends HttpServlet {
                         errores.put("webSite", "Debe ingresar un sitio web válido (ej: example.com o www.example.com).");
                     }
                     if (errores.isEmpty()) {
-                        cu.altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
+                        controladorUsuario.altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
                     }
                 }
 
@@ -301,7 +284,7 @@ public class UsuariosServlet extends HttpServlet {
             }
 
             // --- Usuario registrado correctamente ---
-            DTUsuario nuevoUsuario = cu.getUsuario(nickname);
+            DTUsuario nuevoUsuario = controladorUsuario.getUsuario(nickname);
             HttpSession sesion = request.getSession(false);
             if(nuevoUsuario instanceof DTAsistente)
             	sesion.setAttribute("rol", "asistente");
@@ -355,7 +338,7 @@ public class UsuariosServlet extends HttpServlet {
                     }
                 }
 
-                cu.modificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
+                controladorUsuario.modificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
 
             } else if (usuarioSesion instanceof DTOrganizador org) {
                 String descripcion = request.getParameter("descripcion");
@@ -364,10 +347,10 @@ public class UsuariosServlet extends HttpServlet {
                 String webSite = request.getParameter("webSite");
                 if (webSite == null || webSite.isBlank()) webSite = org.getWebSite();
 
-                cu.modificarOrganizador(org.getNickname(), nombre, password, descripcion, webSite, img);
+                controladorUsuario.modificarOrganizador(org.getNickname(), nombre, password, descripcion, webSite, img);
             }
 
-            usuarioSesion = cu.getUsuario(usuarioSesion.getNickname());
+            usuarioSesion = controladorUsuario.getUsuario(usuarioSesion.getNickname());
             request.getSession().setAttribute("usuarioLogueado", usuarioSesion);
             response.sendRedirect("usuarios");
         } else {
