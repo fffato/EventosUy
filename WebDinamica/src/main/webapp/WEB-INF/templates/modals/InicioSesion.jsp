@@ -18,11 +18,14 @@
 					<input type="hidden" name="accion" value="login">
 					<!-- Nickname /email  -->
 					<div class="mb-3">
-						<label for="nickame_email" class="form-label">Ingresar
-							nickname o email</label> <input type="text" class="form-control"
-							id="nickame_email" name="nickameEmail" required
-							placeholder="Nickname / email">
-
+						<label for="nickame_email" class="form-label">Seleccionar forma de inicio de sesión</label>
+						<select class="form-select" id="tipoRegistro" name="identificador" required>
+							<option value= "nickname">Nickname</option>
+							<option value= "mail">Mail</option>
+						</select> <br>
+						<label for="nickame_email" class="form-label">Ingresar Nickname o Mail</label>
+						<input type="text" class="form-control" id="nickame_email" name="valorIdentificador" 
+						required placeholder="Nickname / Mail">
 					</div>
 
 
@@ -33,15 +36,6 @@
 							name="contraseña" required>
 					</div>
 
-
-					<!-- confirmacion -->
-					<div class="mb-3">
-						<label for="confirmacionContraseña" class="form-label">Confirmacón</label>
-						<input type="password" class="form-control"
-							id="confirmacionContraseña">
-						<div class="invalid-feedback">Por favor confirme la
-							contraseña.</div>
-					</div>
 
 					<div class="modal-footer">
 						<button type="button" class="btn btn-secondary"
