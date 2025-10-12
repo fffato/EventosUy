@@ -61,6 +61,7 @@
 						%>
 						
 					</div>
+
 					<% if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) { %> 	
 							<div class="alert alert-success" role="alert" id="alertaExito">
 								<%= request.getParameter("succ") %>
@@ -94,8 +95,6 @@
 	 						 	</script>
 					
 					 <% } %>
-					 
-					 
 				</div>
 
 				<%

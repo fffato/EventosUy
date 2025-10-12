@@ -191,6 +191,13 @@
 		    }
 		  });
 	</script>
+	<%
+    
+    if (request.getSession().getAttribute("toastMessage") != null) {
+        request.getSession().removeAttribute("toastMessage");
+        request.getSession().removeAttribute("toastType");
+    }
+	%>
 	 
 </body>
 </html>
