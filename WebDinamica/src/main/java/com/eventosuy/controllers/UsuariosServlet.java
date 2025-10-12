@@ -51,6 +51,8 @@ public class UsuariosServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+    	List<String> categorias = ce.getCategorias();
+		request.setAttribute("categorias", categorias);
         String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
         
         switch (request.getParameter("action")) {

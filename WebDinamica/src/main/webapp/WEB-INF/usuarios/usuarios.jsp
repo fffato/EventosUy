@@ -85,12 +85,19 @@
                                             String nombreTipo = (tipo != null) ? tipo.getNombre() : "Tipo desconocido";
                                     %>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
-                                            <span class="text-truncate" style="max-width: 80%;"><%= reg.getNombreEdicion() %></span>
+                                            <span class="text-truncate" style="max-width: 100%;"><%= reg.getNombreEdicion() %></span>
+                                            <% 
+                                            String nicknameSesion = (String) request.getSession().getAttribute("nickname");
+                                            if (nicknameSesion != null && nicknameSesion.equals(asistente.getNickname())) {
+                                            %>
                                             <button class="btn btn-outline-primary btn-sm"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#<%=modalId%>">
                                                 Ver información
                                             </button>
+                                              <%
+        									  }
+    										  %>
                                         </div>
 
                                         <!-- Modal Registro -->
