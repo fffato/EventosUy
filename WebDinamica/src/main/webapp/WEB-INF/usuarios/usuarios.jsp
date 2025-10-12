@@ -38,7 +38,7 @@
                 Map<Integer, DTTipoRegistro> tiposRegistro = (Map<Integer, DTTipoRegistro>) request.getAttribute("tiposRegistro");
                 Map<String, DTEdicion> todasEdiciones = (Map<String, DTEdicion>) request.getAttribute("TodasEdiciones");
                 DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
+				List<DTInstitucion> instituciones = (List<DTInstitucion>)request.getAttribute("instituciones");
                 if (usuarios != null && !usuarios.isEmpty()) {
                     for (DTUsuario usuario : usuarios.values()) {
                         String nickname = usuario.getNickname();
@@ -74,9 +74,19 @@
                                 <% if (usuario instanceof DTAsistente) {
                                     DTAsistente asistente = (DTAsistente) usuario;
                                     List<DTRegistro> registros = registrosPorAsistente != null ? registrosPorAsistente.get(nickname) : null;
+                                    Integer idInsti = asistente.getIdInstitucion();
+                                    String nombreInsti;
+                                    if(idInsti == -1){
+                                    	nombreInsti= "El asistente no pertenece a una institución";
+                                    }else{
+                                    	DTInstitucion dtinsti = instituciones.get(idInsti);
+                                    	nombreInsti = dtinsti.getNombre();
+                                    }
+                                    
                                 %>
                                     <p><strong>Apellido:</strong> <%= asistente.getApellido() %></p>
                                     <p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac() %></p>
+                                    <p><strong>Institucion:</strong> <%=nombreInsti%></p>
                                     <h6 class="mt-3">Registros:</h6>
                                     <% if (registros != null && !registros.isEmpty()) {
                                         for (DTRegistro reg : registros) {

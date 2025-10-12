@@ -72,6 +72,8 @@ public class UsuariosServlet extends HttpServlet {
         		return;
         	case "consultaUsuarios":
         		obtenerDetallesUsuarios(request, loggedUserNickname);
+        		List<DTInstitucion>instituciones = ctrlPatInst.obtenerInstituciones();
+        		request.setAttribute("instituciones", instituciones);
         		request.getRequestDispatcher("/WEB-INF/usuarios/usuarios.jsp").forward(request, response);
         		return;
         	case "registros":
