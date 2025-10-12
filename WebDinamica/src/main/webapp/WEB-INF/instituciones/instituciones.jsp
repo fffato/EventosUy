@@ -5,6 +5,7 @@
 <%@ page import="datatypes.DTInstitucion" %>
 <%@ page import="datatypes.DTPatrocinio" %>
 <%@ page import="java.util.Map" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -92,6 +93,7 @@
                                             <%
                                                 List<DTPatrocinio> patrocinios = patrociniosinsti.get(institucion.getId());
                                                 if (patrocinios != null && !patrocinios.isEmpty()) {
+                                                	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                                                     for (DTPatrocinio patrocinio : patrocinios) {
                                                         int idPatrocinio = patrocinio.getId();
                                             %>
@@ -124,6 +126,9 @@
                                                             </div>
                                                             <div class="col">
                                                                 <p><strong>Entradas regaladas:</strong> <%= patrocinio.getMaxEntradasPatrocinadas() %></p>
+                                                            </div>
+                                                            <div class="col">
+                                                                <p><strong>Fecha Alta:</strong> <%= patrocinio.getFecha().format(formatter) %></p>
                                                             </div>
                                                         </div>
                                                     </div>
