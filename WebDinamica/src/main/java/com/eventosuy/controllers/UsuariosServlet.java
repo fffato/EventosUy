@@ -1,5 +1,27 @@
 package com.eventosuy.controllers;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+import datatypes.DTAsistente;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
+import datatypes.DTInstitucion;
+import datatypes.DTOrganizador;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+import datatypes.DTUsuario;
+import datatypes.EstadoEdicion;
+import excepciones.MailExistenteExcepcion;
+import excepciones.UsuarioExistenteExcepcion;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -8,35 +30,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
-
-
-import java.io.IOException;
-import java.util.Map;
-import java.util.Objects;
-
-import datatypes.DTUsuario;
-import datatypes.EstadoEdicion;
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
-import logica.ControladorUsuario;
 import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
-import datatypes.DTAsistente;
-import datatypes.DTEdicion;
-import datatypes.DTEdicionExtendido;
-import datatypes.DTOrganizador;
-import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
-import datatypes.DTInstitucion;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import excepciones.MailExistenteExcepcion;
-import excepciones.UsuarioExistenteExcepcion;
+import logica.ControladorUsuario;
+import logica.Factory;
 
 @WebServlet("/usuarios")
 @MultipartConfig
@@ -45,7 +42,7 @@ public class UsuariosServlet extends HttpServlet {
     private Factory factory = Factory.getInstance();
     private ControladorUsuario controladorUsuario = factory.getControladorUsuario();
     private ControladorEvento ce = factory.getControladorEventoImpl();
-    private ControladorPatrocinioInstitucion cpi = factory.getControladorPatrocinioInstitucion();
+    private ControladorPatrocinioInstitucion ctrlPatInst = factory.getControladorPatrocinioInstitucion();
 
     public UsuariosServlet() {
         super();
@@ -115,6 +112,7 @@ public class UsuariosServlet extends HttpServlet {
 
 	private void handleEditar(HttpServletRequest request, HttpServletResponse response, DTUsuario usuario)
 			throws ServletException, IOException {
+		request.getSession(false).setAttribute("dtUsuario", usuario);
 		request.setAttribute("usuarioEditar", usuario);
 		request.getRequestDispatcher("/WEB-INF/usuarios/editarPerfil.jsp").forward(request, response);
 	}
@@ -131,7 +129,7 @@ public class UsuariosServlet extends HttpServlet {
 
 	private void handleAltaUsuario(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		List<DTInstitucion> instituciones = cpi.obtenerInstituciones();
+		List<DTInstitucion> instituciones = ctrlPatInst.obtenerInstituciones();
 		request.setAttribute("instituciones", instituciones);
 
 		request.getRequestDispatcher("/WEB-INF/usuarios/altaUsuario.jsp").forward(request, response);
@@ -141,7 +139,6 @@ public class UsuariosServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
     	String accion = request.getParameter("accion");
-    	 
 
     	switch (accion) { 
     		case "login":
@@ -151,9 +148,10 @@ public class UsuariosServlet extends HttpServlet {
     			handleAltaPost(request, response);
     			return;
     		case "modificar":
-    			DTUsuario loggedUserDetails = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+    			DTUsuario loggedUserDetails = (DTUsuario) request.getSession().getAttribute("dtUsuario");
     			if (loggedUserDetails == null) {
-    	            response.sendRedirect("usuarios");
+    				System.out.println("no hice nada usuarioEditar es null");
+    	            response.sendRedirect(request.getContextPath() + "/eventos");
     	            return;
     			}	
     			handleModificarPost(request,  response,  loggedUserDetails);
@@ -184,7 +182,7 @@ public class UsuariosServlet extends HttpServlet {
 
 		loggedUserDetails = controladorUsuario.getUsuario(loggedUserDetails.getNickname());
 		request.getSession().setAttribute("usuarioLogueado", loggedUserDetails);
-		response.sendRedirect("usuarios");
+		response.sendRedirect(request.getContextPath() + "/home");
 	}
 
 	private void handleModificarOrganizadorPost(HttpServletRequest request, String nombre, String password, String img,
@@ -201,16 +199,19 @@ public class UsuariosServlet extends HttpServlet {
 	private void handleModificarAsistentePost(HttpServletRequest request, String nombre, String password, String img,
 			DTAsistente asistente) {
 		String apellido = request.getParameter("apellido");
-		if (apellido == null || apellido.isBlank()) apellido = asistente.getApellido();
+		if (apellido == null || apellido.isBlank()) 
+			apellido = asistente.getApellido();
 
 		String fechaNacStr = request.getParameter("fechaNac");
 		LocalDate fechaNac = asistente.getFechaNac();
-		if (fechaNacStr != null && !fechaNacStr.isEmpty()) {
-		    try {
-		        fechaNac = LocalDate.parse(fechaNacStr);
-		    } catch (DateTimeParseException e) {
-		        fechaNac = asistente.getFechaNac();
-		    }
+		
+		if (fechaNacStr == null || fechaNacStr.isEmpty())
+			return;
+		
+		try {
+			fechaNac = LocalDate.parse(fechaNacStr);
+		} catch (DateTimeParseException e) {
+			fechaNac = asistente.getFechaNac();
 		}
 
 		controladorUsuario.modificarAsistente(asistente.getNickname(), nombre, password, apellido, fechaNac, img);
@@ -301,7 +302,7 @@ public class UsuariosServlet extends HttpServlet {
 		request.setAttribute("alertaError", alertHtml.toString());
 
 		request.setAttribute("errores", errores);
-		request.setAttribute("instituciones", cpi.obtenerInstituciones());
+		request.setAttribute("instituciones", ctrlPatInst.obtenerInstituciones());
 		request.getRequestDispatcher("/WEB-INF/usuarios/altaUsuario.jsp").forward(request, response);
 	}
 
@@ -324,9 +325,11 @@ public class UsuariosServlet extends HttpServlet {
 		        !webSite.matches("^[\\w\\-]+(\\.[\\w\\-]+)+(/.*)?$")) {
 		    errores.put("webSite", "Debe ingresar un sitio web válido (ej: example.com o www.example.com).");
 		}
-		if (errores.isEmpty()) {
-		    controladorUsuario.altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
-		}
+		
+		if (!errores.isEmpty())
+			return;
+			
+	    controladorUsuario.altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
 	}
 
 	private void handleAltaAsistentePost(HttpServletRequest request, Map<String, String> errores, String nickname,
@@ -342,31 +345,40 @@ public class UsuariosServlet extends HttpServlet {
 		}
 
 		String institucionNombre = request.getParameter("institucion");
-		if (institucionNombre != null && !institucionNombre.isBlank()) {
-		    boolean existe = cpi.obtenerInstituciones().stream()
-		            .anyMatch(i -> i.getNombre().equals(institucionNombre));
-		    if (!existe) {
-		        errores.put("institucion", "La institución seleccionada no existe.");
-		    }
-		}
+		if (institucionNombre == null || institucionNombre.isBlank())
+			return;
+		
+		boolean existe = ctrlPatInst.obtenerInstituciones().stream().anyMatch(i -> i.getNombre().equals(institucionNombre));
+		if (!existe)
+			errores.put("institucion", "La institución seleccionada no existe.");
 
-		if (errores.isEmpty()) {
-		    controladorUsuario.altaDeAsistente(nickname, nombre, mail, password, apellido, fechaNac,
-		            institucionNombre, img);
-		}
+		if (!errores.isEmpty())
+			return;
+		
+		controladorUsuario.altaDeAsistente(
+			nickname, 
+			nombre, 
+			mail, 
+			password, 
+			apellido, 
+			fechaNac,
+			institucionNombre, 
+			img
+		);
 	}
 
 	private String handleImagePost(String nickname, Part imgPart) throws IOException {
-		String img;
 		String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
 		String fileExtension = fileName.substring(fileName.lastIndexOf("."));
 		String newFileName = nickname + fileExtension; // nombre único
 		String uploadDir = getServletContext().getRealPath("/media/");
-		java.io.File uploadFolder = new java.io.File(uploadDir);
-		if (!uploadFolder.exists()) uploadFolder.mkdirs();
+		File uploadFolder = new File(uploadDir);
+		
+		if (!uploadFolder.exists()) 
+			uploadFolder.mkdirs();
+		
 		imgPart.write(uploadDir + newFileName);
-		img = newFileName;
-		return img;
+		return newFileName;
 	}
 
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
@@ -406,4 +418,5 @@ public class UsuariosServlet extends HttpServlet {
 		
 		response.sendRedirect(request.getContextPath() + "/home");
 	}
+	
 }

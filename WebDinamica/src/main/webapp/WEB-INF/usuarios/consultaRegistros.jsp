@@ -102,7 +102,7 @@
 		                                        <div class="col"><p><strong>Cupos: </strong> <%= tiporeg.getCupo() %></p></div>
 		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
-		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "NO" : "SI") %></p></div>
+		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
 		                                    </div>
 		                                    
 		                                </div>
@@ -170,6 +170,7 @@
 		                                        		String collapseId  = "user_" + nameedicion + "_" + reg.getId();;
 		                                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		                                        		DTUsuario asis = users.get(reg.getNicknameAsistente());
+		                                        		tiposRegistro = (Map<Integer, DTTipoRegistro>) request.getAttribute("tiposRegistro");
 	                                        %>
 	                                        <div class="accordion accordion-flush" id="<%= accordionId %>">
 		                                        <div class="accordion-item">
@@ -186,13 +187,11 @@
 															<!-- PARA EL DATATYPE DE REGISTRO DE ESE USUARIO -->
 			                                                <div class="row row-cols-3">
 			                                                    <div class="col"><p><strong>Nombre:</strong><%= asis.getNombre() %></p></div>
-			                                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= reg.getIdTipoRegistro() %></p></div>
+			                                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= tiposRegistro.get(reg.getIdTipoRegistro()).getNombre() %></p></div>
 			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatter) %></p></div>
 			                                                    <div class="col"><p><strong>Costo del registro:</strong> <%= reg.getCosto() %></p></div>
-			                                                    <div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "NO" : "SI") %> </p></div>
+																<div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
 			                                                </div>
-			                                                
-			                                                
 			                                            </div>
 		                                            </div>
 		                                        </div>
@@ -226,7 +225,7 @@
 				</div>
 			</div>
 		</div>
-		<!-- contenido de los modals aca -->>
+		<!-- contenido de los modals aca -->
 	</body>
 </html>
     

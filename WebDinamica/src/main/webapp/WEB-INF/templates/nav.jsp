@@ -107,7 +107,11 @@
                             <li>
                                 <a class="dropdown-item"
                                    href="usuarios?action=registros">
-                                   registros
+                                   <% if (request.getSession(false).getAttribute("rol").equals("organizador")) { %>
+                                       Mis ediciones
+                                   <% } else { %>
+                                   	   Mis registros
+                                   <% } %>
                                 </a>
                             </li>
                             <li><hr class="dropdown-divider"></li>

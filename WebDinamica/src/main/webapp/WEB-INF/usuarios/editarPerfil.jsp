@@ -85,7 +85,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar cambios</button>
-        <a href="usuarios" class="btn btn-secondary">Cancelar</a>
+        <a href="eventos" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 
