@@ -2,6 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.file.Paths;
 import java.time.LocalDate;
@@ -12,7 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
@@ -54,20 +54,12 @@ public class EventosServlet extends HttpServlet {
 		
 		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
-		//La session ya viene creada del home 
-		/*
-		HttpSession sesion = request.getSession(false);
-		sesion.setAttribute("rol", "organizador");
-		sesion.setAttribute("nickname", nickname_org_prueba);
-		*/
-
 		List<String> categorias = controladorEvento.getCategorias();
 		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);
 		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
-		//request.setAttribute("rol", "organizador");
 
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
@@ -106,10 +98,10 @@ public class EventosServlet extends HttpServlet {
 					return;
 				}
 			default:
-				request.setAttribute("toastMessage", "⚠️ Acción desconocida: " + accion);
+				request.setAttribute("toastMessage", "Acción desconocida: " + accion);
 				request.setAttribute("toastType", "warning");
+				response.sendRedirect(request.getContextPath() + "/eventos");
 			}
-			response.sendRedirect(request.getContextPath() + "/eventos");
 	}
 
 	private void altaEdicion(HttpServletRequest request, HttpServletResponse response,
@@ -139,9 +131,9 @@ public class EventosServlet extends HttpServlet {
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
 					fin, LocalDateTime.now(), img);
-			establecerToastExitoso(request);
+			response.sendRedirect(request.getContextPath() + "/eventos?succ=" + "Edicion exitosamente creada");
 		} catch (NombreEdicionYaExiste e) {
-			enviarToastConError(request, response, "❌ Ya existe una edicion con ese nombre.");
+			enviarToastConError(request, response, "Ya existe una edicion con ese nombre.");
 			e.printStackTrace();
 		} catch (IllegalArgumentException e) {
 			enviarToastConError(request, response, e.getMessage());
@@ -184,7 +176,7 @@ public class EventosServlet extends HttpServlet {
 			
 			controladorEvento.altaDeEvento(request.getParameter("nombre"), request.getParameter("descripcion"),
 					request.getParameter("sigla"), LocalDate.now(), categorias, img);
-			establecerToastExitoso(request);
+			response.sendRedirect(request.getContextPath() + "/eventos?succ="+"Evento creado exitosamente.");
 		} catch (NombreEventoExistenteException e) {
 			enviarToastConError(request, response, e.getMessage());
 			e.printStackTrace();
@@ -193,12 +185,6 @@ public class EventosServlet extends HttpServlet {
 
 	private boolean recibiImg(HttpServletRequest request) throws IOException, ServletException {
 		return (request.getPart("imagen") != null) && !(request.getPart("imagen").getSize() == 0);
-	}
-
-	private void establecerToastExitoso(HttpServletRequest request) {
-		HttpSession sesion = request.getSession(false);
-		sesion.setAttribute("toastMessage", "✅ Evento creado exitosamente.");
-		sesion.setAttribute("toastType", "success");
 	}
 
 	private boolean validarAltaEvento(HttpServletRequest request, HttpServletResponse response)
@@ -237,9 +223,7 @@ public class EventosServlet extends HttpServlet {
 
 	private void enviarToastConError(HttpServletRequest request, HttpServletResponse response, String errorMsg)
 			throws ServletException, IOException {
-		HttpSession sesion = request.getSession(false);
-		sesion.setAttribute("toastMessage", errorMsg);
-		sesion.setAttribute("toastType", "error");
+		response.sendRedirect(request.getContextPath() + "/eventos?err="+errorMsg);
 	}
 	
 	private boolean esValidaImagen(Part img, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

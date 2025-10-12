@@ -61,24 +61,27 @@
 						%>
 						
 					</div>
-					<% String error = (String) request.getSession(false).getAttribute("error"); %>
-					<%   switch(error) {
-							case "Password Incorrecta": %>
-								<div class="alert alert-danger" role="alert" id="alertaError" >
-						        <%= error %>
-						    	</div>
-						    	<%break; %>
-						    <%case"Debe ingresar Mail o seleccionar la opcion de Nickname": %>
-						    	<div class="alert alert-danger" role="alert" id="alertaError" >
-						        <%= error %>
-						    	</div>
-						    	<%break; %>
-						    <%case"Debe ingresar Nickname o seleccionar la opcion de Mail": %>
-						    	<div class="alert alert-danger" role="alert" id="alertaError" >
-						        <%= error %>
-						    	</div>
-						    	<%break; %>
-						    	
+					<% if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) { %> 	
+							<div class="alert alert-success" role="alert" id="alertaExito">
+								<%= request.getParameter("succ") %>
+							</div>
+						    	<script>
+								    setTimeout(() => {
+								      const alerta = document.getElementById("alertaExito");
+								      if (alerta) {
+								        alerta.style.transition = "opacity 0.8s ease";
+								        alerta.style.opacity = "0";
+								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
+								      }
+								    }, 3000);
+	 						 	</script>
+					
+					 <% } %>
+					 
+					 <% if (request.getParameter("err") != null && !request.getParameter("err").equals("")) { %> 	
+							<div class="alert alert-danger" role="alert" id="alertaError">
+								<%= request.getParameter("err") %>
+							</div>
 						    	<script>
 								    setTimeout(() => {
 								      const alerta = document.getElementById("alertaError");
@@ -90,7 +93,9 @@
 								    }, 3000);
 	 						 	</script>
 					
-					 <%}%>
+					 <% } %>
+					 
+					 
 				</div>
 
 				<%
@@ -437,8 +442,8 @@
 
 		<script>
 		  document.addEventListener("DOMContentLoaded", () => {
-		    const message = "<%=request.getSession(false).getAttribute("toastMessage")%>";
-		    const type = "<%=request.getSession(false).getAttribute("toastType")%>";
+		    const message = "<%= request.getAttribute("toastMessage") %>";
+		    const type = "<%= request.getAttribute("toastType") %>";
 		
 		    if (message && message.trim() !== "null") {
 		      const toastEl = document.getElementById("mainToast");
