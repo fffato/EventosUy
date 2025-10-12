@@ -58,13 +58,7 @@ public class EdicionesServlet extends HttpServlet {
 			return;
 		}
 
-		// session
 		HttpSession session = request.getSession();
-		if (session.getAttribute("rol") == null) {
-			// cambiar aca para las pruebas
-			session.setAttribute("rol", "asistente"); 
-			session.setAttribute("nickname", "atorres"); 
-		}
 
 		try {
 			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl()
@@ -73,15 +67,14 @@ public class EdicionesServlet extends HttpServlet {
 			DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
 			String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
 
-
 			if (edx == null) {
 				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Edición no encontrada");
 				return;
 			}
-			
+
 			// Fechas y cambie formato a 09/10/2025 00:00
 			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-			
+
 			String fechaAlta = "";
 			if (base != null && base.getFechaCreacion() != null) {
 				fechaAlta = base.getFechaCreacion().format(formato);
@@ -100,8 +93,8 @@ public class EdicionesServlet extends HttpServlet {
 			}
 			request.setAttribute("fin", fechaFin);
 
-			//atributos del DTEdicion, DTEdicionExtentido y DTEvento directos
-			request.setAttribute("nombre", edx.getNombre()); 
+			// atributos del DTEdicion, DTEdicionExtentido y DTEvento directos
+			request.setAttribute("nombre", edx.getNombre());
 			request.setAttribute("sigla", edx.getSigla());
 			request.setAttribute("ciudad", edx.getCiudad());
 			request.setAttribute("pais", edx.getPais());
@@ -110,7 +103,7 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("imgEdicion", base.getImg());
 			request.setAttribute("evento", eve);
 
-			//imagen del organizador
+			// imagen del organizador
 			String nombreOrganizador = edx.getOrganizador();
 			DTUsuario organizador = Factory.getInstance().getControladorUsuario().leer(nombreOrganizador);
 			request.setAttribute("imgOrganizador", organizador.getImg());
@@ -130,10 +123,11 @@ public class EdicionesServlet extends HttpServlet {
 				listaPatrocinios.addAll(setPatrocinios);
 
 			request.setAttribute("patrocinios", listaPatrocinios); // List<DTPatrocinio>
-			
-			Map<Integer,DTTipoRegistro> tiposRegistro = Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+
+			Map<Integer, DTTipoRegistro> tiposRegistro = Factory.getInstance().getControladorEventoImpl()
+					.getTodosTipoRegistro();
 			request.setAttribute("tiposRegistro", tiposRegistro);
-			
+
 			// aca tuve que obtener las instituciones ya que sino al querer dar de alta a un
 			// patrocinio no tenia
 			// posibles instituciones para seleccionar y por ende al darle de alta no se si
@@ -181,7 +175,7 @@ public class EdicionesServlet extends HttpServlet {
 
 			boolean mostrarRegistrar = esAsistente && miRegistro == null;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-			
+
 			// forward a la vista
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
@@ -235,7 +229,6 @@ public class EdicionesServlet extends HttpServlet {
 	}
 
 	private void registrarAsistente(HttpServletRequest request, HttpServletResponse response) throws Exception {
-
 		HttpSession session = request.getSession(false);
 		String nickname = (session == null) ? null : (String) session.getAttribute("nickname");
 
@@ -244,8 +237,7 @@ public class EdicionesServlet extends HttpServlet {
 		String idTipoRegStr = request.getParameter("idTipoRegistro");
 		String codigoPatro = request.getParameter("codigoPatrocinio");
 
-		if (nickname == null || nickname.isBlank() || nombreEdicion == null || nombreEdicion.isBlank()
-				|| idTipoRegStr == null || idTipoRegStr.isBlank()) {
+		if (!validarRegistrarAsistente(nickname, nombreEdicion, idTipoRegStr)) {
 			redirectError(request, response, nombreEdicion, "Datos incompletos para registrar");
 			return;
 		}
@@ -259,7 +251,7 @@ public class EdicionesServlet extends HttpServlet {
 		}
 
 		ControladorEvento ctrl = Factory.getInstance().getControladorEventoImpl();
-		ControladorPatrocinioInstitucion ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
+		ControladorPatrocinioInstitucion ctrlPatInst = Factory.getInstance().getControladorPatrocinioInstitucion();
 
 		LocalDateTime fechaRegistro = LocalDateTime.now();
 
@@ -269,7 +261,7 @@ public class EdicionesServlet extends HttpServlet {
 
 				int idPatrocinio;
 				try {
-				    idPatrocinio = ctrlPat.obtenerIdPatrocinioPorCodigoPromocional(code);
+				    idPatrocinio = ctrlPatInst.obtenerIdPatrocinioPorCodigoPromocional(code);
 
 				} catch (IllegalArgumentException iae) {
 					// que no de error si ingresan codigo de patrocinio falso
@@ -279,16 +271,16 @@ public class EdicionesServlet extends HttpServlet {
 				}
 
 				// ver que codigo sea de esta edicion
-				DTPatrocinio dto = ctrlPat.obtenerPatrocinioPorId(idPatrocinio);
-				if (dto == null || dto.getNombreEdicion() == null
-						|| !dto.getNombreEdicion().equalsIgnoreCase(nombreEdicion)) {
+				DTPatrocinio patrocinio = ctrlPatInst.obtenerPatrocinioPorId(idPatrocinio);
+				if (patrocinio == null || patrocinio.getNombreEdicion() == null
+						|| !patrocinio.getNombreEdicion().equalsIgnoreCase(nombreEdicion)) {
 					redirectError(request, response, nombreEdicion,
 							"El código de patrocinio no corresponde a esta edición.");
 					return;
 				}
 				
 				// ver que el patrocinio corresponda al TIPO elegido
-				if (dto.getIdTipoRegistro() != idTipoRegistro) {
+				if (patrocinio.getIdTipoRegistro() != idTipoRegistro) {
 				    redirectError(request, response, nombreEdicion,
 				        "El código de patrocinio no corresponde al tipo de registro seleccionado.");
 				    return;
@@ -301,25 +293,28 @@ public class EdicionesServlet extends HttpServlet {
 				int usados = 0;
 				if (edDatos != null && edDatos.getRegistros() != null) {
 				    for (DTRegistro r : edDatos.getRegistros()) {
-				        if (r != null && r.getIdPatrocinio() == dto.getId()) {
+				        if (r != null && r.getIdPatrocinio() == patrocinio.getId()) {
 				            usados++;
 				        }
 				    }
 				}
-				int max = dto.getMaxEntradasPatrocinadas(); // campo del DTO que marca el máximo
+				int max = patrocinio.getMaxEntradasPatrocinadas(); // campo del DTO que marca el máximo
 				int restantes = max - usados;
 
-				if (restantes <= 0) {
+				if (restantes < 0) {
 				    redirectError(request, response, nombreEdicion,
-				        "El patrocinio " + dto.getCodigoPromocional() + " no tiene cupos disponibles.");
+				        "El patrocinio " + patrocinio.getCodigoPromocional() + " no tiene cupos disponibles.");
 				    return;
 				}
 				
+				if (!usuarioTrabajaEnInstitucionDelPatrocinio(nickname, patrocinio)) {
+					redirectError(request, response, nombreEdicion, nickname  + " no esta asociado a la institucion patrocinadora");
+					return;
+				}
 
 				ctrl.altaRegistroAEventoPatrocinado(nickname, nombreEdicion, idTipoRegistro, fechaRegistro, idPatrocinio);
 
 			} else {
-			    // ALTA SIN PATRO
 			    BigDecimal costo = ctrl.obtenerCostoTipoRegistro(idTipoRegistro);
 
 			    if (costo == null) {
@@ -345,6 +340,16 @@ public class EdicionesServlet extends HttpServlet {
 		// redirigimos al GET porque ahora miRegistro != null y mostramos Detalles
 		// Registro
 		redirectOk(request, response, nombreEdicion, "Registro creado");
+	}
+
+	private boolean usuarioTrabajaEnInstitucionDelPatrocinio(String nickname, DTPatrocinio patrocinio) {
+		return ((DTAsistente) Factory.getInstance().getControladorUsuario().getUsuario(nickname))
+				.getIdInstitucion() == patrocinio.getIdInstitucion();
+	}
+
+	private boolean validarRegistrarAsistente(String nickname, String nombreEdicion, String idTipoRegStr) {
+		return nickname != null && !nickname.isBlank() && nombreEdicion != null && !nombreEdicion.isBlank()
+				&& idTipoRegStr != null && !idTipoRegStr.isBlank();
 	}
 
 	private void redirectError(HttpServletRequest req, HttpServletResponse resp, String nombreEdicion, String msg)

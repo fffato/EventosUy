@@ -66,8 +66,6 @@ public class PatrociniosServlet extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		    String accion = request.getParameter("accion"); //con esto identifico la accion del form que me llemo al servlet
-		
-			
 			Factory factory = Factory.getInstance();
 			ControladorPatrocinioInstitucion controladorP = factory.getControladorPatrocinioInstitucion();
 			ControladorEvento cont = factory.getControladorEventoImpl();
