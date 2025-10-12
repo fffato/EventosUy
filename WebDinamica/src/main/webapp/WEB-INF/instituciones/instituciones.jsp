@@ -59,8 +59,8 @@
 
                     <div class="card mb-3">
                         <div class="row g-0 align-items-center">
-                            <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
-                                <img src="./media/<%= institucion.getImg() %>" class="img-thumbnail w-25">
+                            <div class="d-flex justify-content-center align-items-start col-md-4" style="min-height: 200px;">
+                                <img src="./media/<%= institucion.getImg() %>" class="img-thumbnail w-40">
                             </div>
                             <div class="col-md-8">
                                 <div class="card-body">

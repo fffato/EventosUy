@@ -40,6 +40,7 @@
 				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
 			</div>
 			<div class="col-6 p-2">
+					
 				<!--Contenido central aqui-->
 				<div class="container">
 					<div class="row">
@@ -58,7 +59,38 @@
 						<%
 						}
 						%>
+						
 					</div>
+					<% String error = (String) request.getSession(false).getAttribute("error"); %>
+					<%   switch(error) {
+							case "Password Incorrecta": %>
+								<div class="alert alert-danger" role="alert" id="alertaError" >
+						        <%= error %>
+						    	</div>
+						    	<%break; %>
+						    <%case"Debe ingresar Mail o seleccionar la opcion de Nickname": %>
+						    	<div class="alert alert-danger" role="alert" id="alertaError" >
+						        <%= error %>
+						    	</div>
+						    	<%break; %>
+						    <%case"Debe ingresar Nickname o seleccionar la opcion de Mail": %>
+						    	<div class="alert alert-danger" role="alert" id="alertaError" >
+						        <%= error %>
+						    	</div>
+						    	<%break; %>
+						    	
+						    	<script>
+								    setTimeout(() => {
+								      const alerta = document.getElementById("alertaError");
+								      if (alerta) {
+								        alerta.style.transition = "opacity 0.8s ease";
+								        alerta.style.opacity = "0";
+								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
+								      }
+								    }, 3000);
+	 						 	</script>
+					
+					 <%}%>
 				</div>
 
 				<%

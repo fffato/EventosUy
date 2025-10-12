@@ -8,7 +8,7 @@
 
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container-fluid">
-        <a class="navbar-brand fw-semibold" href="<%= request.getContextPath() %>/usuarios">Eventos UY</a>
+        <a class="navbar-brand fw-semibold" href="<%= request.getContextPath() %>/home">Eventos UY</a>
 
         <!-- Icono hamburguesa -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -22,16 +22,8 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <!-- Menú de navegación -->
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="#">Inicio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Eventos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Ediciones</a>
-                </li>
-                <li class="nav-item">
+                
+                 <li class="nav-item">
                     <a class="nav-link" href="usuarios?action=consultaUsuarios">Usuarios</a>
                 </li>
                 <%
