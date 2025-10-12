@@ -7,6 +7,7 @@
 <%@ page import="datatypes.DTRegistro" %>
 <%@ page import="datatypes.DTPatrocinio" %>
 <%@ page import="datatypes.DTInstitucion" %>
+<%@ page import=" java.time.format.DateTimeFormatter" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -74,6 +75,8 @@
 		  @SuppressWarnings("unchecked")
 		  List<DTRegistro> registros = (List<DTRegistro>) request.getAttribute("registros");
 		  DTRegistro miRegistro = (DTRegistro) request.getAttribute("miRegistro");
+		  Map<Integer, DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>)request.getAttribute("tiposRegistro");
+		  DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		%>
 
 
@@ -96,8 +99,8 @@
 		        <% for (DTRegistro r : registros) { %>
 		          <li class="list-group-item">
 		            <div><strong>Usuario:</strong> <%= r.getNicknameAsistente() %></div>
-		            <div><strong>Tipo:</strong> <%= r.getIdTipoRegistro() %></div>
-		            <div><strong>Fecha:</strong> <%= r.getFecha() %></div>
+		            <div><strong>Tipo:</strong> <%= tiposRegistro.get(r.getIdTipoRegistro()).getNombre() %></div>
+		            <div><strong>Fecha:</strong> <%= r.getFecha().format(formatter) %></div>
 		          </li>
 		        <% } %>  
 		      </ul>
@@ -121,7 +124,7 @@
 		  <div class="collapse mt-3" id="detalleMiRegistro">
 		    <div class="p-3 border rounded bg-light">
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
-		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha() %></p>
+		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= miRegistro.getIdTipoRegistro() %></p>
 		      
 		<%
@@ -214,6 +217,7 @@ String money(Object o) {
 <%
   List<DTTipoRegistro> tipos = (List<DTTipoRegistro>) request.getAttribute("tipos");
 
+
   if (tipos == null || tipos.isEmpty()) {
 %>
   <div class="text-body-secondary small">
@@ -266,7 +270,7 @@ String money(Object o) {
   } // else
 %>
 </div>
- <% if (listarPatrocinios) { %>
+ <% if (listarRegistros) { %>
        <!-- IF ES ORGANIZADOR MUESTRO ESTO (ESTE CONSULTANDO LA EDICION QUE SEA) -->
       <!-- Botón para abrir el modal de Alta de Patrocinio (falta conectarlo con la logica para que realmente se haga el alta de ese patrocinio) -->
 <button type="button"
@@ -284,7 +288,6 @@ String money(Object o) {
 <%
   @SuppressWarnings("unchecked")
   List<DTPatrocinio> pats = (List<DTPatrocinio>) request.getAttribute("patrocinios");
-
   if (pats == null || pats.isEmpty()) {
 %>
   <div class="text-body-secondary small">
@@ -343,8 +346,18 @@ String money(Object o) {
             <span><%= s(p.getCodigoPromocional()) %></span>
           </div>
           <div class="col-12">
-            <span class="fw-semibold">Tipo de registro (ID):</span>
-            <span><%= p.getId() %></span>
+            <span class="fw-semibold">Tipo de registro :</span>
+            <%
+            int idTipo = p.getIdTipoRegistro();
+            DTTipoRegistro tipo = tiposRegistro.get(idTipo);
+            String nombreTipo = tipo.getNombre();
+            %>
+            <span><%= nombreTipo %></span>
+          </div>
+          
+          <div class="col-12">
+            <span class="fw-semibold">Fecha:</span>
+            <span><%= p.getFecha().format(formatter) %></span>
           </div>
           
         </div>

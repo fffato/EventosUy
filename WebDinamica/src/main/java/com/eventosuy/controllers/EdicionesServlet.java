@@ -128,6 +128,10 @@ public class EdicionesServlet extends HttpServlet {
 				listaPatrocinios.addAll(setPatrocinios);
 
 			request.setAttribute("patrocinios", listaPatrocinios); // List<DTPatrocinio>
+			
+			Map<Integer,DTTipoRegistro> tiposRegistro = Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+			request.setAttribute("tiposRegistro", tiposRegistro);
+			
 			// aca tuve que obtener las instituciones ya que sino al querer dar de alta a un
 			// patrocinio no tenia
 			// posibles instituciones para seleccionar y por ende al darle de alta no se si
@@ -175,7 +179,7 @@ public class EdicionesServlet extends HttpServlet {
 
 			boolean mostrarRegistrar = esAsistente && miRegistro == null;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-
+			
 			// forward a la vista
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
