@@ -182,6 +182,7 @@ public class UsuariosServlet extends HttpServlet {
 
 		loggedUserDetails = controladorUsuario.getUsuario(loggedUserDetails.getNickname());
 		request.getSession().setAttribute("usuarioLogueado", loggedUserDetails);
+		request.getSession(false).setAttribute("img", img);
 		response.sendRedirect(request.getContextPath() + "/home");
 	}
 
@@ -254,6 +255,7 @@ public class UsuariosServlet extends HttpServlet {
 					);
 					break;
 			}
+		    request.getSession(false).setAttribute("img", img);
 		} catch (UsuarioExistenteExcepcion e) {
 		    errores.put("nickname", "El nombre de usuario ya está en uso.");
 		} catch (MailExistenteExcepcion e) {

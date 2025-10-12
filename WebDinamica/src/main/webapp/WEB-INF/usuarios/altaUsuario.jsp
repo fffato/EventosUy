@@ -24,7 +24,7 @@
         <div id="errorCliente" class="alert alert-danger d-none" role="alert"></div>
 
         <form id="altaUsuarioForm" action="usuarios" method="post" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="action" value="alta">
+            <input type="hidden" name="accion" value="alta">
 
             <!-- Nickname -->
             <div class="mb-3">
@@ -137,7 +137,7 @@
             <!-- Botones -->
             <div class="text-center mt-4">
                 <button type="submit" class="btn btn-primary px-4">Dar de alta</button>
-                <a href="usuarios" class="btn btn-secondary px-4">Cancelar</a>
+                <a href="home" class="btn btn-secondary px-4">Cancelar</a>
             </div>
         </form>
     </div>

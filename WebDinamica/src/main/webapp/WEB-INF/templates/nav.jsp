@@ -70,7 +70,7 @@
                         Iniciar sesión
                     </button>
 
-                    <a href="usuarios?accion=alta">
+                    <a href="usuarios?action=alta">
                         <button type="button"
                             class="btn btn-outline-secondary fw-semibold ms-2">
                             Registrarse
