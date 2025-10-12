@@ -152,28 +152,59 @@
     const inputImg = document.getElementById('img');
     const previewImg = document.getElementById('previewImg');
 
-    // Mostrar campos según rol
+    // Mostrar campos dependiendo del rol
     rolSelect.addEventListener('change', () => {
         asistenteFields.classList.toggle('d-none', rolSelect.value !== 'asistente');
         organizadorFields.classList.toggle('d-none', rolSelect.value !== 'organizador');
     });
 
-    // Validar contraseñas antes de enviar
+    // Validar contraseñas, email y fecha antes de enviar
     form.addEventListener('submit', function (e) {
         const pass1 = document.getElementById('password').value.trim();
         const pass2 = document.getElementById('passwordConfirm').value.trim();
+        const email = document.getElementById('mail').value.trim();
+        const fechaNacInput = document.getElementById('fechaNac');
 
+        // Limpiar mensajes previos
+        errorCliente.classList.add('d-none');
+        errorCliente.textContent = "";
+
+        // Validar contraseñas
         if (pass1 !== pass2) {
             e.preventDefault();
             errorCliente.textContent = "Las contraseñas no coinciden.";
             errorCliente.classList.remove('d-none');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-            errorCliente.classList.add('d-none');
+            return;
+        }
+
+        // Validar email
+        const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!emailRegex.test(email)) {
+            e.preventDefault();
+            errorCliente.textContent = "El correo electrónico no tiene un formato válido (ejemplo: usuario@dominio.com).";
+            errorCliente.classList.remove('d-none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        // Validar fecha de nacimiento
+        if (rolSelect.value === 'asistente' && fechaNacInput.value) {
+            const fechaNac = new Date(fechaNacInput.value);
+            const hoy = new Date();
+            hoy.setHours(0, 0, 0, 0); // ignorar horaa
+
+            if (fechaNac > hoy) {
+                e.preventDefault();
+                errorCliente.textContent = "La fecha de nacimiento no puede ser posterior a la actual.";
+                errorCliente.classList.remove('d-none');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
         }
     });
 
-    // Vista previa de imagen
+    // Vista previa de la imagen cargada
     inputImg.addEventListener('change', function() {
         const file = this.files[0];
         if (file) {
@@ -183,6 +214,7 @@
         }
     });
 </script>
+
 
 </body>
 </html>

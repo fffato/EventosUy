@@ -72,9 +72,10 @@
                 <label for="webSite" class="form-label">Website</label>
                 <input type="text" class="form-control" id="webSite" name="webSite" 
                        value="<%= org.getWebSite() %>" 
-                       pattern="^([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
-                       title="Ingrese un sitio web válido, por ejemplo: example.com o www.example.com">
-                <div class="form-text">Debe ingresar un sitio web válido (ej: example.com o www.example.com). Opcional.</div>
+                       pattern="^(https?:\/\/)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
+					   title="Ingrese un sitio web válido, por ejemplo: https://www.example.com, http://example.com o www.example.com">
+					   <div class="form-text">Debe ingresar un sitio web válido (ej: https://www.example.com o example.com). Opcional.</div>
+                       
             </div>
         <% } %>
 
