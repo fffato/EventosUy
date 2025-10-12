@@ -349,12 +349,12 @@ public class UsuariosServlet extends HttpServlet {
 		}
 
 		String institucionNombre = request.getParameter("institucion");
-		if (institucionNombre == null || institucionNombre.isBlank())
-			return;
+		if (institucionNombre != null && !institucionNombre.isBlank()) {
+			boolean existe = ctrlPatInst.obtenerInstituciones().stream().anyMatch(i -> i.getNombre().equals(institucionNombre));
+			if (!existe)
+				errores.put("institucion", "La institución seleccionada no existe.");
+		}
 		
-		boolean existe = ctrlPatInst.obtenerInstituciones().stream().anyMatch(i -> i.getNombre().equals(institucionNombre));
-		if (!existe)
-			errores.put("institucion", "La institución seleccionada no existe.");
 
 		if (!errores.isEmpty())
 			return;
@@ -388,25 +388,41 @@ public class UsuariosServlet extends HttpServlet {
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		switch (request.getParameter("identificador")) {
 			case "mail":
-				authenticateUser(
-					request,
-					response,
-					controladorUsuario.getUsuarioPorMail(request.getParameter("valorIdentificador"))
-				);
+				DTUsuario usuario = controladorUsuario.getUsuarioPorMail(request.getParameter("valorIdentificador"));
+				if(usuario != null)
+					authenticateUser(
+						request,
+						response,
+						usuario
+					);
+				else {
+					request.getSession(false).setAttribute("error", "Debe ingresar Mail o seleccionar Nickname");
+				    response.sendRedirect(request.getContextPath() + "/home");
+				}
 				break;
 			case "nickname":
-				authenticateUser(
-					request,
-					response,
-					controladorUsuario.getUsuario(request.getParameter("valorIdentificador"))
-				);
+				DTUsuario usuarionick = controladorUsuario.getUsuario(request.getParameter("valorIdentificador"));
+				if(usuarionick != null)
+					authenticateUser(
+						request,
+						response,
+						usuarionick
+					);
+				else {
+					request.getSession(false).setAttribute("error", "Debe ingresar Nickname o seleccionar la opcion de Mail");
+				    response.sendRedirect(request.getContextPath() + "/home");
+				}
 				break;
 		}
 	}
 
 	private void authenticateUser(HttpServletRequest request, HttpServletResponse response, DTUsuario usuario) throws IOException {
-		if (!usuario.getPassword().equals(request.getParameter("contraseña")))
+		if (!usuario.getPassword().equals(request.getParameter("contraseña"))) {
+			request.getSession(false).setAttribute("error", "Password Incorrecta");
+			
+			response.sendRedirect(request.getContextPath() + "/home");
 			return;
+		}
 		
 		HttpSession sesion = request.getSession(false);
 		
