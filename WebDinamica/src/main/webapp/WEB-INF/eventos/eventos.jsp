@@ -1,4 +1,5 @@
 
+<%@page import="java.net.URLEncoder"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
@@ -11,6 +12,9 @@
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
+
+<%@ page import="java.net.URLEncoder"%>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -135,7 +139,7 @@
 												<form action="eventos" method="post">
 													<input type="hidden" name="accion" value="consultarEdicion"
 														required /> <input type="hidden" name="edicion"
-														value="<%=edicion.getNombre()%>" required />
+														value="<%= edicion.getNombre() %>" required />
 
 													<h5 class="card-title">
 														<button type="submit" class="btn btn-outline-dark"

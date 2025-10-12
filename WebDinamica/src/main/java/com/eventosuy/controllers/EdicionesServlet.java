@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -49,7 +51,7 @@ public class EdicionesServlet extends HttpServlet {
 			throws ServletException, IOException {
 		// TODO Auto-generated method stub
 
-		String nomEdicion = request.getParameter("ed");
+		String nomEdicion = URLDecoder.decode(request.getParameter("ed"), "UTF-8");
 //		nomEdicion = "Tecnología Punta del Este 2026"; // prueba
 		if (nomEdicion == null || nomEdicion.isBlank()) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");

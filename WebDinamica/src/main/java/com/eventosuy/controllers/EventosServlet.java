@@ -2,6 +2,7 @@ package com.eventosuy.controllers;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URLEncoder;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -101,7 +102,7 @@ public class EventosServlet extends HttpServlet {
 		            response.sendRedirect(request.getContextPath() + "/eventos");
 		            return;
 				} else {
-					response.sendRedirect(request.getContextPath() + "/ediciones?ed="+edicion);
+					response.sendRedirect(request.getContextPath() + "/ediciones?ed="+URLEncoder.encode(edicion, "UTF-8"));
 					return;
 				}
 			default:
