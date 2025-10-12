@@ -409,12 +409,12 @@ public class EdicionesServlet extends HttpServlet {
 			return;
 		}
 
-		java.math.BigDecimal aporte;
+		BigDecimal aporte;
 		int idInst, idTipo, gratis;
 		try {
 			idInst = Integer.parseInt(institucionId);
 			idTipo = Integer.parseInt(idTipoRegistro);
-			aporte = new java.math.BigDecimal(aporteStr.replace(",", "."));
+			aporte = new BigDecimal(aporteStr.replace(",", "."));
 			gratis = Integer.parseInt(gratisStr);
 		} catch (NumberFormatException nfe) {
 			redirectErrorPat(req, resp, nombreEdicion, "Formato de número inválido");
@@ -433,7 +433,7 @@ public class EdicionesServlet extends HttpServlet {
 		var ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
 
 		String nombreInstitucion = null;
-		java.util.List<DTInstitucion> instituciones = ctrlPat.obtenerInstituciones();
+		List<DTInstitucion> instituciones = ctrlPat.obtenerInstituciones();
 		if (instituciones != null) {
 			for (DTInstitucion i : instituciones) {
 				if (i != null && i.getId() == idInst) {
@@ -447,8 +447,8 @@ public class EdicionesServlet extends HttpServlet {
 			return;
 		}
 
-		java.math.BigDecimal costoTipo = null;
-		java.util.List<DTTipoRegistro> tiposEd = ctrlPat.obtenerTiposRegistroPorEdicion(nombreEdicion);
+		BigDecimal costoTipo = null;
+		List<DTTipoRegistro> tiposEd = ctrlPat.obtenerTiposRegistroPorEdicion(nombreEdicion);
 		if (tiposEd != null) {
 			for (DTTipoRegistro tr : tiposEd) {
 				if (tr != null && tr.getId() == idTipo) {
@@ -457,12 +457,13 @@ public class EdicionesServlet extends HttpServlet {
 				}
 			}
 		}
+		
 		if (costoTipo == null) {
 			redirectErrorPat(req, resp, nombreEdicion, "Tipo de registro inexistente");
 			return;
 		}
-		java.math.BigDecimal totalGratis = costoTipo.multiply(new java.math.BigDecimal(gratis));
-		java.math.BigDecimal maxGratis = aporte.multiply(new java.math.BigDecimal("0.20"));
+		BigDecimal totalGratis = costoTipo.multiply(new BigDecimal(gratis));
+		BigDecimal maxGratis = aporte.multiply(new BigDecimal("0.20"));
 		if (totalGratis.compareTo(maxGratis) > 0) {
 			redirectErrorPat(req, resp, nombreEdicion, "El valor de los cupos gratuitos (" + totalGratis
 					+ ") supera el 20% del aporte (" + maxGratis + ").");

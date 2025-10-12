@@ -125,7 +125,7 @@
 		    <div class="p-3 border rounded bg-light">
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
 		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
-		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= miRegistro.getIdTipoRegistro() %></p>
+		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= tiposRegistro.get(miRegistro.getIdTipoRegistro()).getNombre() %></p>
 		      
 		<%
 		  boolean esPatro = false;
