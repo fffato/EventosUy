@@ -326,9 +326,11 @@ public class UsuariosServlet extends HttpServlet {
 			throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 		String descripcion = request.getParameter("descripcion");
 		String webSite = request.getParameter("webSite");
-		if (webSite != null && !webSite.isBlank() &&
-		        !webSite.matches("^[\\w\\-]+(\\.[\\w\\-]+)+(/.*)?$")) {
-		    errores.put("webSite", "Debe ingresar un sitio web válido (ej: example.com o www.example.com).");
+		if (webSite != null && !webSite.isBlank()) {
+		    // Regex correcta para Java
+		    if (!webSite.matches("^(https?://)?(www\\.)?[a-zA-Z0-9\\-]+(\\.[a-zA-Z]{2,63})+(/.*)?$")) {
+		        errores.put("webSite", "Debe ingresar un sitio web válido (ej: https://example.com, http://example.com, www.example.com o example.com).");
+		    }
 		}
 		
 		if (!errores.isEmpty())
