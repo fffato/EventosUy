@@ -333,7 +333,7 @@
 
 
 						<form action="eventos" method="post" id="altaEventoForm"
-							class="needs-validation" enctype="multipart/form-data">
+							class="needs-validation" enctype="multipart/form-data" novalidate>
 							<input type="hidden" name="accion" value="altaEvento" required />
 							<!-- Nombre (único en la plataforma) -->
 							<div class="mb-3">
@@ -479,28 +479,28 @@
 							<div class="col-6">
 								<label class="form-label">Inicio</label> <input type="date"
 									class="form-control" name="inicio" id="inicio" required>
-								<div class="invalid-feedback" id="siglaFeedback">Debe
+								<div class="invalid-feedback" id="inicioFeedback">Debe
 									ingresar una fecha de inicio no vacia y anterior a la de fin.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">Fin</label> <input type="date"
 									class="form-control" name="fin" id="fin" required>
-								<div class="invalid-feedback" id="siglaFeedback">Debe
+								<div class="invalid-feedback" id="finFeedback">Debe
 									ingresar una fecha de fin no vacia y posterior a la de inicio.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">Ciudad</label> <input type="text"
 									class="form-control" name="ciudad" id="ciudad" required>
-								<div class="invalid-feedback" id="siglaFeedback">Ingrese
+								<div class="invalid-feedback" id="ciudadFeedback">Ingrese
 									una ciudad.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">País</label> <input type="text"
 									class="form-control" name="pais" id="pais" required>
-								<div class="invalid-feedback" id="siglaFeedback">Ingrese
+								<div class="invalid-feedback" id="paisFeedback">Ingrese
 									un pais.</div>
 							</div>
 
@@ -572,15 +572,45 @@
 		    }, false)
 		  })
 		  
-		  //Aca comienza validacion client-side del formulario de alta de evento
-		  const formAltaEvento = document.getElementById("altaEventoForm")
-		  const inputNombreEvento = document.getElementById("nombreEvento")
-		  const inputSiglaEvento = document.getElementById("siglaEvento")
-		  const fieldsetCategoriasEvento = document.getElementById("fieldsetCategoriasEvento")
-		  
-		  formAltaEvento.addActionListener("submit", (e) => {
-		  })
-		  //Aca termina la validacion de alta evento
+		  document.addEventListener("DOMContentLoaded", () => {
+    // Validación para categorías en el formulario de alta de evento
+    const formAltaEvento = document.getElementById("altaEventoForm");
+    const fieldsetCategoriasEvento = document.getElementById("fieldsetCategoriasEvento");
+    const categoriasInput = fieldsetCategoriasEvento.querySelectorAll('input[name="categorias"]');
+    
+    formAltaEvento.addEventListener("submit", (e) => {
+        let categoriasSeleccionadas = Array.from(categoriasInput).filter(input => input.checked);
+        
+        // Si no se selecciona ninguna categoría, mostrar un mensaje de error
+        if (categoriasSeleccionadas.length === 0) {
+            e.preventDefault(); // Previene el envío del formulario
+            document.getElementById("categoriasFeedback").style.display = "block";
+        } else {
+            document.getElementById("categoriasFeedback").style.display = "none";
+        }
+    });
+
+    // Validación para fechas en el formulario de alta de edición
+    const formEdicion = document.getElementById("formEdicion");
+    const inputFechaInicio = document.getElementById("inicio");
+    const inputFechaFin = document.getElementById("fin");
+
+    formEdicion.addEventListener("submit", (e) => {
+        const fechaInicio = new Date(inputFechaInicio.value);
+        const fechaFin = new Date(inputFechaFin.value);
+        
+        // Verifica que la fecha de inicio sea anterior a la fecha de fin
+        if (fechaInicio >= fechaFin) {
+            e.preventDefault(); // Previene el envío del formulario
+            document.getElementById("finFeedback").style.display = "block";
+            document.getElementById("inicioFeedback").style.display = "block";
+        } else {
+            document.getElementById("finFeedback").style.display = "none";
+            document.getElementById("inicioFeedback").style.display = "none";
+    	}
+    });
+});
+
 		  
 		  
 	</script>
