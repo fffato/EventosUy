@@ -144,7 +144,7 @@
 									<%
 									LocalDate f = evento.getFechaAlta();
 									%>
-									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>-<%=f.getMonthValue()%>-<%=f.getYear()%></small>
+									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%></small>
 								</p>
 								<p class="card-text"></p>
 								<p class="d-inline-flex gap-1">
