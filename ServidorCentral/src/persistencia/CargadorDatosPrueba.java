@@ -249,7 +249,11 @@ public class CargadorDatosPrueba {
 			} catch (PatrocinioYaExiste e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
+				e.printStackTrace();
 			}
+		
 	}
 
 	private void cargarRegistros() {
