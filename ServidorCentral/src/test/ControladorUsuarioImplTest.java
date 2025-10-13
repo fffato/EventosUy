@@ -17,6 +17,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import datatypes.DTEdicionExtendido;
+import datatypes.DTInstitucion;
 import datatypes.DTRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
@@ -271,4 +272,89 @@ class ControladorUsuarioImplTest {
 		assertTrue(dt.getRegistros().isEmpty());
 		assertTrue(dt.getPatrocinios().isEmpty());
 	}
+	
+	
+	//agregados
+	@Test
+	void testObtenerdtTipoRegistroIdExisteYNoExiste() {
+	    // no existe
+	    assertNull(controlador.obtenerdtTipoRegistroId(9999));
+
+	    // existe
+	    int idTR = manejadorT.crear("General", "desc", new BigDecimal("123.45"), 10, "edX");
+	    assertNotNull(controlador.obtenerdtTipoRegistroId(idTR));
+	    assertEquals(idTR, controlador.obtenerdtTipoRegistroId(idTR).getId());
+	}
+
+	@Test
+	void testGetDTInstitucionById() {
+	    manejadorI.crear("fing", "https://www.fing.edu.uy", "Facultad", "noimage.png");
+	    int id = manejadorI.getId("fing");
+	    DTInstitucion dt = controlador.getDTInstitucionById(id);
+	    assertNotNull(dt);
+	    assertEquals(id, dt.getId());
+	    assertEquals("fing", dt.getNombre());
+	}
+
+	@Test
+	void testGetUsuarioExisteYNoExiste() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+	    controlador.altaDeOrganizador("org1", "Org Uno", "org1@mail.com", "pw", "desc", "web", "img.png");
+	    assertNotNull(controlador.getUsuario("org1"));
+	    assertNull(controlador.getUsuario("no_va"));
+	}
+
+	@Test
+	void testGetUsuarioPorMailAsistenteYOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+	    // asistente
+	    controlador.altaDeAsistente("asis1", "Ana", "ana@mail.com", "pw", "Pérez",LocalDate.of(1999, 1, 1), null, "img.png");
+	    DTUsuario ua = controlador.getUsuarioPorMail("ana@mail.com");
+	    assertNotNull(ua);
+	    assertEquals("asis1", ua.getNickname());
+
+	    // organizador
+	    controlador.altaDeOrganizador("org1", "Org Uno", "org@mail.com", "pw", "d", "web", "img");
+	    DTUsuario uo = controlador.getUsuarioPorMail("org@mail.com");
+	    assertNotNull(uo);
+	    assertEquals("org1", uo.getNickname());
+
+	    // no existe
+	    assertNull(controlador.getUsuarioPorMail("noexiste@mail.com"));
+	}
+
+	@Test
+	void testAltaDeOrganizadorNicknameDuplicado() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+	    controlador.altaDeOrganizador("org1", "Org Uno", "org1@mail.com", "pw", "desc", "web", "img.png");
+	    UsuarioExistenteExcepcion ex = assertThrows(UsuarioExistenteExcepcion.class,
+	            () -> controlador.altaDeOrganizador("org1", "Otro", "otro@mail.com", "pw", "d", "w", "img"));
+	    assertEquals("El nombre del usuario ya esta en uso.", ex.getMessage());
+	}
+
+	@Test
+	void testAltaDeOrganizadorMailDuplicado() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+	    controlador.altaDeOrganizador("org1", "Org Uno", "igual@mail.com", "pw", "desc", "web", "img.png");
+	    MailExistenteExcepcion ex = assertThrows(MailExistenteExcepcion.class,
+	            () -> controlador.altaDeOrganizador("org2", "Org Dos", "igual@mail.com", "pw", "d", "w", "img"));
+	    assertEquals("El mail del usuario ya esta en uso.", ex.getMessage());
+	}
+
+	@Test
+	void testAltaAsistenteConInstitucionVacia() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+	    // String vacío debe tratarse como "sin institución" → no debería fallar
+	    controlador.altaDeAsistente("asis2", "Luis", "luis2@mail.com", "pw", "López",
+	            LocalDate.of(1990, 2, 2), "", "img.png");
+
+	    DTUsuario u = controlador.leer("asis2");
+	    assertNotNull(u);
+	    assertEquals("Luis", u.getNombre());
+	    assertEquals("luis2@mail.com", u.getMail());
+	}
+
+	@Test
+	void testObtenerDTExtendidoEdicionNoExiste() {
+	    assertNull(controlador.obtenerDTExtendidoEdicion("no_tal"));
+	}
+
+	
+	
+	
 }
