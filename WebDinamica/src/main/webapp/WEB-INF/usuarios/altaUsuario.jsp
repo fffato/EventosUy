@@ -28,34 +28,34 @@
 
             <!-- Nickname -->
             <div class="mb-3">
-                <label for="nickname" class="form-label">Nickname</label>
-                <input type="text" class="form-control" id="nickname" name="nickname"
+                <label for="nickname" class="form-label">Nickname (obligatorio)</label>
+                <input type="text" class="form-control" id="nickname" name="nickname" placeholder="nickUsuario"
                        value="<%= request.getParameter("nickname") != null ? request.getParameter("nickname") : "" %>" required>
             </div>
 
             <!-- Nombre -->
             <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre</label>
-                <input type="text" class="form-control" id="nombre" name="nombre"
+                <label for="nombre" class="form-label">Nombre (obligatorio)</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="nombreUsuario"
                        value="<%= request.getParameter("nombre") != null ? request.getParameter("nombre") : "" %>" required>
             </div>
 
             <!-- Correo -->
             <div class="mb-3">
-                <label for="mail" class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" id="mail" name="mail"
+                <label for="mail" class="form-label">Correo electrónico (obligatorio)</label>
+                <input type="email" class="form-control" id="mail" name="mail" placeholder="usuario@dominio.com"
                        value="<%= request.getParameter("mail") != null ? request.getParameter("mail") : "" %>" required>
             </div>
 
             <!-- Contraseña -->
             <div class="mb-3">
-                <label for="password" class="form-label">Contraseña</label>
+                <label for="password" class="form-label">Contraseña (obligatorio)</label>
                 <input type="password" class="form-control" id="password" name="password" required>
             </div>
 
             <!-- Confirmar contraseña -->
             <div class="mb-3">
-                <label for="passwordConfirm" class="form-label">Confirmar contraseña</label>
+                <label for="passwordConfirm" class="form-label">Confirmar contraseña (obligatorio)</label>
                 <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" required>
             </div>
 
@@ -85,12 +85,12 @@
                 <h5 class="mb-3">Datos de Asistente</h5>
 
                 <div class="mb-3">
-                    <label for="apellido" class="form-label">Apellido</label>
+                    <label for="apellido" class="form-label">Apellido (obligatorio)</label>
                     <input type="text" class="form-control" id="apellido" name="apellido">
                 </div>
 
                 <div class="mb-3">
-                    <label for="fechaNac" class="form-label">Fecha de Nacimiento</label>
+                    <label for="fechaNac" class="form-label">Fecha de Nacimiento (obligatorio)</label>
                     <input type="date" class="form-control" id="fechaNac" name="fechaNac">
                 </div>
 
@@ -123,7 +123,7 @@
                 <h5 class="mb-3">Datos de Organizador</h5>
 
                 <div class="mb-3">
-                    <label for="descripcion" class="form-label">Descripción</label>
+                    <label for="descripcion" class="form-label">Descripción (obligatorio)</label>
                     <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
                 </div>
 
@@ -143,78 +143,189 @@
     </div>
 </div>
 
-<script>
-    const rolSelect = document.getElementById('rol');
-    const asistenteFields = document.getElementById('asistenteFields');
-    const organizadorFields = document.getElementById('organizadorFields');
-    const form = document.getElementById('altaUsuarioForm');
-    const errorCliente = document.getElementById('errorCliente');
-    const inputImg = document.getElementById('img');
-    const previewImg = document.getElementById('previewImg');
+<<script>
+  const form = document.getElementById('altaUsuarioForm');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-    // Mostrar campos dependiendo del rol
-    rolSelect.addEventListener('change', () => {
-        asistenteFields.classList.toggle('d-none', rolSelect.value !== 'asistente');
-        organizadorFields.classList.toggle('d-none', rolSelect.value !== 'organizador');
+  const rolSelect = document.getElementById('rol');
+  const asistenteFields = document.getElementById('asistenteFields');
+  const organizadorFields = document.getElementById('organizadorFields');
+
+  const nickInput = document.getElementById('nickname');
+  const nombreInput = document.getElementById('nombre');
+  const emailInput = document.getElementById('mail');
+  const pass1Input = document.getElementById('password');
+  const pass2Input = document.getElementById('passwordConfirm');
+
+  
+  const apellidoInput = document.getElementById('apellido');
+  const fechaNacInput = document.getElementById('fechaNac');
+  const descripcionInput = document.getElementById('descripcion');
+
+  // Imagen
+  const inputImg = document.getElementById('img');
+  const previewImg = document.getElementById('previewImg');
+
+  // Alert de errores
+  const errorCliente = document.getElementById('errorCliente');
+
+  // Mensaje abajo de confirmar contraseña
+  const passMsg = document.createElement('div');
+  passMsg.className = "mt-1 small";
+  pass2Input.parentNode.appendChild(passMsg);
+
+
+  function addObligatorio(labelEl) {
+    if (!labelEl) return;
+    if (labelEl.querySelector('[data-obligatorio-tag]')) return;
+    const tag = document.createElement('span');
+    tag.dataset.obligatorioTag = '1';
+    tag.className = 'text-danger fw-semibold';
+    tag.textContent = ' (Obligatorio)';
+    labelEl.appendChild(tag);
+  }
+  function removeObligatorio(labelEl) {
+    if (!labelEl) return;
+    const tag = labelEl.querySelector('[data-obligatorio-tag]');
+    if (tag) tag.remove();
+  }
+  function syncLabelForControl(ctrl) {
+    const label = form.querySelector(`label[for="${ctrl.id}"]`);
+    if (!label) return;
+    if (ctrl.required) addObligatorio(label); else removeObligatorio(label);
+  }
+  function syncAllRequiredLabels() {
+    // Revisa todos los controles relevantes del form
+    form.querySelectorAll('input, select, textarea').forEach(syncLabelForControl);
+  }
+
+  // ---------- toggles de required por rol ----------
+  function setRequired(el, isReq) {
+    if (!el) return;
+    el.required = !!isReq;
+    syncLabelForControl(el);
+  }
+  function applyRoleRequireds() {
+    const esAsistente = rolSelect.value === 'asistente';
+    const esOrganizador = rolSelect.value === 'organizador';
+
+    // Mostrar/ocultar bloques
+    asistenteFields.classList.toggle('d-none', !esAsistente);
+    organizadorFields.classList.toggle('d-none', !esOrganizador);
+
+   
+    [nickInput, nombreInput, emailInput, pass1Input, pass2Input, rolSelect].forEach(i => setRequired(i, true));
+
+    // Dinámicos por rol
+    setRequired(apellidoInput, esAsistente);
+    setRequired(fechaNacInput, esAsistente);
+    setRequired(descripcionInput, esOrganizador);
+  }
+
+  // ---------- validaciones ----------
+  function validarPasswordsMsg() {
+    const p1 = pass1Input.value.trim();
+    const p2 = pass2Input.value.trim();
+    if (!p1 && !p2) {
+      passMsg.textContent = '';
+      passMsg.classList.remove('text-danger','text-success');
+      return;
+    }
+    if (p1 !== p2) {
+      passMsg.textContent = ' Las contraseñas no coinciden.';
+      passMsg.classList.add('text-danger');
+      passMsg.classList.remove('text-success');
+    } else {
+      passMsg.textContent = ' Las contraseñas coinciden.';
+      passMsg.classList.add('text-success');
+      passMsg.classList.remove('text-danger');
+    }
+  }
+
+  function updateSubmitState() {
+    // Todos los required completos 
+    const requiredControls = form.querySelectorAll('[required]');
+    const allRequiredFilled = Array.from(requiredControls).every(el => {
+      if (el.type === 'checkbox' || el.type === 'radio') return el.checked;
+      return (el.value ?? '').trim() !== '';
     });
 
-    // Validar contraseñas, email y fecha antes de enviar
-    form.addEventListener('submit', function (e) {
-        const pass1 = document.getElementById('password').value.trim();
-        const pass2 = document.getElementById('passwordConfirm').value.trim();
-        const email = document.getElementById('mail').value.trim();
-        const fechaNacInput = document.getElementById('fechaNac');
+    // Email
+    const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailInput.value.trim());
 
-        // Limpiar mensajes previos
-        errorCliente.classList.add('d-none');
-        errorCliente.textContent = "";
+    // Passwords
+    const p1 = pass1Input.value.trim();
+    const p2 = pass2Input.value.trim();
+    const passwordsOk = p1 !== '' && p1 === p2;
 
-        // Validar contraseñas
-        if (pass1 !== pass2) {
-            e.preventDefault();
-            errorCliente.textContent = "Las contraseñas no coinciden.";
-            errorCliente.classList.remove('d-none');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
+    submitBtn.disabled = !(allRequiredFilled && emailOk && passwordsOk);
+  }
 
-        // Validar email
-        const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-        if (!emailRegex.test(email)) {
-            e.preventDefault();
-            errorCliente.textContent = "El correo electrónico no tiene un formato válido (ejemplo: usuario@dominio.com).";
-            errorCliente.classList.remove('d-none');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
+  // ---------- listeners ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    // Sincroniza “(Obligatorio)” inicial para lo que ya trae required
+    syncAllRequiredLabels();
 
-        // Validar fecha de nacimiento
-        if (rolSelect.value === 'asistente' && fechaNacInput.value) {
-            const fechaNac = new Date(fechaNacInput.value);
-            const hoy = new Date();
-            hoy.setHours(0, 0, 0, 0); // ignorar horaa
+    // Aplica requeridos dinámicos por rol (y vuelve a sincronizar)
+    applyRoleRequireds();
+    syncAllRequiredLabels();
 
-            if (fechaNac > hoy) {
-                e.preventDefault();
-                errorCliente.textContent = "La fecha de nacimiento no puede ser posterior a la actual.";
-                errorCliente.classList.remove('d-none');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-        }
-    });
+    // Estado inicial boton
+    updateSubmitState();
+  });
 
-    // Vista previa de la imagen cargada
-    inputImg.addEventListener('change', function() {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = e => previewImg.src = e.target.result;
-            reader.readAsDataURL(file);
-        }
-    });
+  rolSelect.addEventListener('change', () => {
+    applyRoleRequireds();
+    updateSubmitState();
+  });
+
+  [pass1Input, pass2Input].forEach(el => {
+    el.addEventListener('input', () => { validarPasswordsMsg(); updateSubmitState(); });
+  });
+
+  // Recalcular ante cambios en cualquier control del form
+  form.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', updateSubmitState);
+    el.addEventListener('change', updateSubmitState);
+  });
+
+  // Validacion de fecha de nacimiento (solo si es asistente y hay valor)
+  form.addEventListener('submit', (e) => {
+    errorCliente.classList.add('d-none');
+    errorCliente.textContent = "";
+
+    const p1 = pass1Input.value.trim();
+    const p2 = pass2Input.value.trim();
+    if (p1 !== p2) {
+      e.preventDefault();
+      errorCliente.textContent = "Las contraseñas no coinciden.";
+      errorCliente.classList.remove('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (rolSelect.value === 'asistente' && fechaNacInput.value) {
+      const fechaNac = new Date(fechaNacInput.value);
+      const hoy = new Date(); hoy.setHours(0,0,0,0);
+      if (fechaNac > hoy) {
+        e.preventDefault();
+        errorCliente.textContent = "La fecha de nacimiento no puede ser posterior a la actual.";
+        errorCliente.classList.remove('d-none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    }
+  });
+
+  // Vista previa de imagen
+  inputImg.addEventListener('change', function () {
+    const file = this.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => previewImg.src = e.target.result;
+      reader.readAsDataURL(file);
+    }
+  });
 </script>
-
-
 </body>
 </html>
