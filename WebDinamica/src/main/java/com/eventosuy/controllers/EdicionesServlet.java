@@ -78,7 +78,7 @@ public class EdicionesServlet extends HttpServlet {
 			}
 
 			// Fechas y cambie formato a 09/10/2025 00:00
-			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+			DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 			String fechaAlta = "";
 			if (base != null && base.getFechaCreacion() != null) {
