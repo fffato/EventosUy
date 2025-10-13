@@ -305,9 +305,8 @@ public class EdicionesServlet extends HttpServlet {
 				    }
 				}
 				int max = patrocinio.getMaxEntradasPatrocinadas(); // campo del DTO que marca el máximo
-				int restantes = max - usados;
 
-				if (restantes < 0) {
+				if (usados >= max) {
 				    redirectError(request, response, nombreEdicion,
 				        "El patrocinio " + patrocinio.getCodigoPromocional() + " no tiene cupos disponibles.");
 				    return;

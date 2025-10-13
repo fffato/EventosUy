@@ -30,6 +30,18 @@ if (postAction == null || postAction.isBlank()) {
         </div>
 
         <div class="modal-body">
+        
+        <%
+            String errRegistro = request.getParameter("err");
+            if (errRegistro != null && !errRegistro.isBlank()) {
+          %>
+            <div class="alert alert-danger d-flex align-items-center mb-3" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <span><%= errRegistro %></span>
+            </div>
+          <% } %>
+        
+        
           <!-- Hidden obligatorios para el servlet -->
           <input type="hidden" name="action" value="registrarseEdicion">
           <input type="hidden" name="nombreEdicion" value="<%= nombreEd %>">

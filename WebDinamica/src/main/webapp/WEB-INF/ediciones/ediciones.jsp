@@ -388,6 +388,8 @@ String money(Object o) {
     <jsp:param name="postActionRegistro" value="${pageContext.request.contextPath}/ediciones" />
     <jsp:param name="nombreEdicionRegistro" value="${nombre}" />
   </jsp:include>
+  
+  
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -400,6 +402,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById('modalAltaPatrocinio');
     if (el) new bootstrap.Modal(el).show();
   }
+  if (p.get('openModal') === '1') {
+	const el = document.getElementById('modalRegistroAedicion');
+	if (el) new bootstrap.Modal(el).show();
+  }
+
 });
 </script>
 </body>
