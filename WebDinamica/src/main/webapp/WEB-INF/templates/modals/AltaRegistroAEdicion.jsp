@@ -30,6 +30,18 @@ if (postAction == null || postAction.isBlank()) {
         </div>
 
         <div class="modal-body">
+        
+        <%
+            String errRegistro = request.getParameter("err");
+            if (errRegistro != null && !errRegistro.isBlank()) {
+          %>
+            <div class="alert alert-danger d-flex align-items-center mb-3" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <span><%= errRegistro %></span>
+            </div>
+          <% } %>
+        
+        
           <!-- Hidden obligatorios para el servlet -->
           <input type="hidden" name="action" value="registrarseEdicion">
           <input type="hidden" name="nombreEdicion" value="<%= nombreEd %>">
@@ -75,8 +87,11 @@ if (postAction == null || postAction.isBlank()) {
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Aceptar</button>
+          <div class="modal-footer">
+		  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+		  <button type="submit" id="btnAceptarRegistro" class="btn btn-primary" disabled>
+		    Aceptar
+		  </button>
         </div>
       </form>
     </div>
@@ -112,3 +127,45 @@ if (postAction == null || postAction.isBlank()) {
   select.addEventListener('change', updateInfo);
 })();
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('modalRegistroAedicion');
+  if (!modal) return; 
+
+  const form = modal.querySelector('form');
+  const sel  = modal.querySelector('#tipoRegistro');
+  const btn  = modal.querySelector('#btnAceptarRegistro');
+
+  // si falta algo return
+  if (!form || !sel || !btn) return;
+
+  function syncButton() {
+    const tieneValor = sel.value && sel.value.trim() !== '';
+    btn.toggleAttribute('disabled', !tieneValor);
+  }
+  syncButton();
+
+  // Cambios del select
+  sel.addEventListener('change', syncButton);
+  sel.addEventListener('input',  syncButton);
+
+  modal.addEventListener('shown.bs.modal', syncButton);
+
+  // Cerrar = reset 
+  modal.addEventListener('hidden.bs.modal', () => {
+    sel.selectedIndex = 0;
+    syncButton();
+  });
+
+  form.addEventListener('submit', (e) => {
+    if (btn.disabled || !sel.value) {
+      e.preventDefault();
+      e.stopPropagation();
+      form.reportValidity(); 
+    }
+  });
+});
+</script>
+
+

@@ -1,4 +1,5 @@
 
+<%@page import="java.net.URLEncoder"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
@@ -11,6 +12,9 @@
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
+
+<%@ page import="java.net.URLEncoder"%>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +30,8 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 	crossorigin="anonymous"></script>
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <title>Eventos UY</title>
 </head>
 <body>
@@ -36,6 +42,7 @@
 				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
 			</div>
 			<div class="col-6 p-2">
+
 				<!--Contenido central aqui-->
 				<div class="container">
 					<div class="row">
@@ -54,11 +61,61 @@
 						<%
 						}
 						%>
+
 					</div>
+
+					<%
+					if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) {
+					%>
+					<div class="alert alert-success" role="alert" id="alertaExito">
+						<%=request.getParameter("succ")%>
+					</div>
+					<script>
+								    setTimeout(() => {
+								      const alerta = document.getElementById("alertaExito");
+								      if (alerta) {
+								        alerta.style.transition = "opacity 0.8s ease";
+								        alerta.style.opacity = "0";
+								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
+								      }
+								    }, 3000);
+	 						 	</script>
+
+					<%
+					}
+					%>
+
+					<%
+					if (request.getParameter("err") != null && !request.getParameter("err").equals("")) {
+					%>
+					<div class="alert alert-danger" role="alert" id="alertaError">
+						<%=request.getParameter("err")%>
+					</div>
+					<script>
+								    setTimeout(() => {
+								      const alerta = document.getElementById("alertaError");
+								      if (alerta) {
+								        alerta.style.transition = "opacity 0.8s ease";
+								        alerta.style.opacity = "0";
+								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
+								      }
+								    }, 3000);
+	 						 	</script>
+
+					<%
+					}
+					%>
 				</div>
 
 				<%
-				for (DTEvento evento : ((Map<String, DTEvento>) request.getAttribute("eventos")).values()) {
+				Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
+				String categoriaElegida = request.getParameter("cat");
+				List<DTEvento> eventosFiltrados;
+				if (categoriaElegida != null)
+					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
+				else
+					eventosFiltrados = eventos.values().stream().toList();
+				for (DTEvento evento : eventosFiltrados) {
 				%>
 				<div class="card mb-3">
 					<div class="row g-0 align-items-center">
@@ -87,7 +144,7 @@
 									<%
 									LocalDate f = evento.getFechaAlta();
 									%>
-									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>-<%=f.getMonthValue()%>-<%=f.getYear()%></small>
+									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%></small>
 								</p>
 								<p class="card-text"></p>
 								<p class="d-inline-flex gap-1">
@@ -117,10 +174,11 @@
 									List<DTEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
 											.toList();
 									List<DTEdicion> edicionesDisponibles;
-									if (request.getAttribute("rol") != "organizador")
-										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
+									if ("organizador".equals(request.getSession(false).getAttribute("rol")))
+										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
+										|| e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
 									else
-										edicionesDisponibles = edicionesDelEvento;
+										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
 									for (DTEdicion edicion : edicionesDisponibles) {
 									%>
 									<div class="col">
@@ -141,7 +199,13 @@
 															id="toastCreacionExitosaBtn">
 															<%=edicion.getNombre()%>
 															(<%=edicion.getSigla()%>)
+															<%
+															if (request.getSession(false).getAttribute("nickname").equals(edicion.getNombreOrganizador())) {
+															%>
 															<%=edicion.getEstado().toString()%>
+															<%
+															}
+															%>
 														</button>
 													</h5>
 												</form>
@@ -152,6 +216,52 @@
 									}
 									%>
 
+									<%
+									if (edicionesDisponibles.isEmpty()) {
+									%>
+									<div class="col">
+										<div class="card text-center border-0 shadow-sm my-3">
+											<div class="card-body py-4">
+												<h5 class="card-title fw-semibold text-secondary mb-2">
+													No hay ediciones disponibles</h5>
+												<p class="card-text text-muted mb-3">
+													<%
+													if ("organizador".equals(request.getSession(false).getAttribute("rol"))) {
+													%>
+													Todavía no has creado ninguna edición para este evento.
+													<%
+													} else {
+													%>
+													Este evento aún no tiene ediciones publicadas.
+													<%
+													}
+													%>
+												</p>
+												<div class="mt-2">
+													<i class="bi bi-calendar2-x text-muted"
+														style="font-size: 2.5rem;"></i>
+												</div>
+
+												<%
+												if ("organizador".equals(request.getSession(false).getAttribute("rol"))) {
+												%>
+												<div class="mt-4">
+													<button class="btn btn-outline-primary fw-semibold"
+														data-bs-toggle="modal" data-bs-target="#modalEdicion"
+														data-evento-nombre="<%=evento.getNombre()%>">+
+														Crear edición</button>
+												</div>
+												<%
+												}
+												%>
+											</div>
+										</div>
+									</div>
+									<%
+}
+%>
+
+
 								</div>
 							</div>
 						</div>
@@ -159,6 +269,35 @@
 				</div>
 
 
+				<%
+				}
+				%>
+
+				<%
+				if (eventosFiltrados.isEmpty()) {
+				%>
+				<div class="card text-center border-0 shadow-sm my-5">
+					<div class="card-body py-5">
+						<h3 class="card-title fw-semibold text-secondary mb-3">No hay
+							eventos disponibles</h3>
+						<p class="card-text text-muted fs-5">
+							<%
+							if (categoriaElegida != null) {
+							%>
+							Aún no existen eventos en la categoría <span class="fw-bold"><%=categoriaElegida%></span>.
+							<%
+							} else {
+							%>
+							Aún no hay eventos registrados en la plataforma.
+							<%
+							}
+							%>
+						</p>
+						<div class="mt-4">
+							<i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+						</div>
+					</div>
+				</div>
 				<%
 				}
 				%>
@@ -194,7 +333,7 @@
 
 
 						<form action="eventos" method="post" id="altaEventoForm"
-							class="needs-validation" enctype="multipart/form-data">
+							class="needs-validation" enctype="multipart/form-data" novalidate>
 							<input type="hidden" name="accion" value="altaEvento" required />
 							<!-- Nombre (único en la plataforma) -->
 							<div class="mb-3">
@@ -301,7 +440,7 @@
 			<div
 				class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
 				<form class="modal-content needs-validation" action="eventos"
-					method="post" id="formEdicion" enctype="multipart/form-data">
+					method="post" id="formEdicion" enctype="multipart/form-data" novalidate>
 					<input type="hidden" name="accion" value="altaEdicion" />
 
 					<div class="modal-header">
@@ -340,28 +479,28 @@
 							<div class="col-6">
 								<label class="form-label">Inicio</label> <input type="date"
 									class="form-control" name="inicio" id="inicio" required>
-								<div class="invalid-feedback" id="siglaFeedback">Debe
+								<div class="invalid-feedback" id="inicioFeedback">Debe
 									ingresar una fecha de inicio no vacia y anterior a la de fin.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">Fin</label> <input type="date"
 									class="form-control" name="fin" id="fin" required>
-								<div class="invalid-feedback" id="siglaFeedback">Debe
+								<div class="invalid-feedback" id="finFeedback">Debe
 									ingresar una fecha de fin no vacia y posterior a la de inicio.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">Ciudad</label> <input type="text"
 									class="form-control" name="ciudad" id="ciudad" required>
-								<div class="invalid-feedback" id="siglaFeedback">Ingrese
+								<div class="invalid-feedback" id="ciudadFeedback">Ingrese
 									una ciudad.</div>
 							</div>
 
 							<div class="col-6">
 								<label class="form-label">País</label> <input type="text"
 									class="form-control" name="pais" id="pais" required>
-								<div class="invalid-feedback" id="siglaFeedback">Ingrese
+								<div class="invalid-feedback" id="paisFeedback">Ingrese
 									un pais.</div>
 							</div>
 
@@ -396,8 +535,8 @@
 
 		<script>
 		  document.addEventListener("DOMContentLoaded", () => {
-		    const message = "<%=request.getSession(false).getAttribute("toastMessage")%>";
-		    const type = "<%=request.getSession(false).getAttribute("toastType")%>";
+		    const message = "<%=request.getAttribute("toastMessage")%>";
+		    const type = "<%=request.getAttribute("toastType")%>";
 		
 		    if (message && message.trim() !== "null") {
 		      const toastEl = document.getElementById("mainToast");
@@ -433,15 +572,45 @@
 		    }, false)
 		  })
 		  
-		  //Aca comienza validacion client-side del formulario de alta de evento
-		  const formAltaEvento = document.getElementById("altaEventoForm")
-		  const inputNombreEvento = document.getElementById("nombreEvento")
-		  const inputSiglaEvento = document.getElementById("siglaEvento")
-		  const fieldsetCategoriasEvento = document.getElementById("fieldsetCategoriasEvento")
-		  
-		  formAltaEvento.addActionListener("submit", (e) => {
-		  })
-		  //Aca termina la validacion de alta evento
+		  document.addEventListener("DOMContentLoaded", () => {
+    // Validación para categorías en el formulario de alta de evento
+    const formAltaEvento = document.getElementById("altaEventoForm");
+    const fieldsetCategoriasEvento = document.getElementById("fieldsetCategoriasEvento");
+    const categoriasInput = fieldsetCategoriasEvento.querySelectorAll('input[name="categorias"]');
+    
+    formAltaEvento.addEventListener("submit", (e) => {
+        let categoriasSeleccionadas = Array.from(categoriasInput).filter(input => input.checked);
+        
+        // Si no se selecciona ninguna categoría, mostrar un mensaje de error
+        if (categoriasSeleccionadas.length === 0) {
+            e.preventDefault(); // Previene el envío del formulario
+            document.getElementById("categoriasFeedback").style.display = "block";
+        } else {
+            document.getElementById("categoriasFeedback").style.display = "none";
+        }
+    });
+
+    // Validación para fechas en el formulario de alta de edición
+    const formEdicion = document.getElementById("formEdicion");
+    const inputFechaInicio = document.getElementById("inicio");
+    const inputFechaFin = document.getElementById("fin");
+
+    formEdicion.addEventListener("submit", (e) => {
+        const fechaInicio = new Date(inputFechaInicio.value);
+        const fechaFin = new Date(inputFechaFin.value);
+        
+        // Verifica que la fecha de inicio sea anterior a la fecha de fin
+        if (fechaInicio > fechaFin) {
+            e.preventDefault(); // Previene el envío del formulario
+            document.getElementById("finFeedback").style.display = "block";
+            document.getElementById("inicioFeedback").style.display = "block";
+        } else {
+            document.getElementById("finFeedback").style.display = "none";
+            document.getElementById("inicioFeedback").style.display = "none";
+    	}
+    });
+});
+
 		  
 		  
 	</script>
