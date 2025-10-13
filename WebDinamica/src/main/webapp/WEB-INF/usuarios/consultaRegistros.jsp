@@ -72,7 +72,7 @@
 						<div class="card mb-3" style="min-height: 150px;">
 		                    <div class="row g-0">
 		                        <div class="col-md-4">
-			                         <div class="d-flex justify-content-center align-items-center" style="height:150px;">
+			                         <div class="d-flex -h-100 justify-content-center align-items-center" ">
 			                            <img src="./media/<%= dted.getImg() %>" class="img-fluid img-thumbnail"> 
 			                         </div>
 		                        </div>

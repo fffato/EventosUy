@@ -59,7 +59,7 @@
                 <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" required>
             </div>
 
-            <!-- Imagen -->
+			<!-- Imagen -->
             <div class="mb-3 text-center">
                 <img id="previewImg" src="<%= getServletContext().getContextPath() + "/media/default.png" %>" 
                      alt="Vista previa" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
