@@ -13,19 +13,38 @@ import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 
 public interface ControladorUsuario {
-	
-		 Map<String, DTUsuario> Listar();
-		 List<DTRegistro> getRegistrosAsistente(String nickname) ;
-	     DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion);
-	 	 DTRegistro getRegistrobyId(Integer idReg) ;
-		 List<String> ListarIds();
-		 boolean existeInstitucion(String idInstitucion);
-		 void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento);
-		 void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite);
-		 DTUsuario Leer(String nickname) ;
-		 void AltaDeAsistente(String nickname, String nombre, String mail, String apellido, LocalDate fechaNacimiento, String nombreInstitucion) throws MailExistenteExcepcion, UsuarioExistenteExcepcion ;
-		 void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion;	
-		 DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg);
-		 public DTInstitucion getDTInstitucionById(int idInstitucion);
-	}
 
+	Map<String, DTUsuario> listar();
+
+	List<DTRegistro> getRegistrosAsistente(String nickname);
+
+	DTEdicionExtendido obtenerDTExtendidoEdicion(String nomEdicion);
+
+	DTRegistro getRegistrobyId(Integer idReg);
+
+	List<String> listarIds();
+
+	boolean existeInstitucion(String idInstitucion);
+
+	void modificarAsistente(String nickname, String nombre, String password, String apellido, LocalDate fechaNacimiento,
+			String img);
+
+	void modificarOrganizador(String nickname, String nombre, String password, String descripcion, String webSite,
+			String img);
+
+	DTUsuario leer(String nickname);
+
+	void altaDeAsistente(String nickname, String nombre, String mail, String password, String apellido,
+			LocalDate fechaNacimiento, String nombreInstitucion, String img)
+			throws MailExistenteExcepcion, UsuarioExistenteExcepcion;
+
+	void altaDeOrganizador(String nickname, String nombre, String mail, String password, String descripcion,
+			String webSite, String img) throws MailExistenteExcepcion, UsuarioExistenteExcepcion;
+
+	DTTipoRegistro obtenerdtTipoRegistroId(Integer idTipoReg);
+
+	public DTInstitucion getDTInstitucionById(int idInstitucion);
+
+	public DTUsuario getUsuario(String nickname);
+	public DTUsuario getUsuarioPorMail(String email);
+}

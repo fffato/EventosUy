@@ -3,8 +3,8 @@ package excepciones;
 
 @SuppressWarnings("serial")
 public class NombreEventoExistenteException extends Exception {
-	
-	public NombreEventoExistenteException (String mensaje) {
+
+	public NombreEventoExistenteException(String mensaje) {
 		super(mensaje);
 	}
 }

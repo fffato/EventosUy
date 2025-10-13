@@ -1,9 +1,9 @@
 package excepciones;
 
-public class NombreCategoriaExistenteException extends Exception{
+public class NombreCategoriaExistenteException extends Exception {
 
-	public  NombreCategoriaExistenteException(String mensaje) {
+	public NombreCategoriaExistenteException(String mensaje) {
 		super(mensaje);
 	}
-	
+
 }

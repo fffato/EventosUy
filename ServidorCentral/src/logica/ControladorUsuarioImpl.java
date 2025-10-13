@@ -1,4 +1,5 @@
 package logica;
+
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTInstitucion;
@@ -16,138 +17,165 @@ import java.util.Map;
 import java.util.Set;
 
 public class ControladorUsuarioImpl implements ControladorUsuario {
-	
+
 	private ManejadorUsuario manejador;
 	private ManejadorRegistro manejadorRegistro;
 	private ManejadorInstitucion manejadorInstitucion;
-	
+
 	private ManejadorTipoRegistro manejadorTipoReg;
-	
+
 	public ControladorUsuarioImpl() {
 		this.manejador = ManejadorUsuario.getInstance();
 		this.manejadorRegistro = ManejadorRegistro.getInstance();
 	}
-	
-	public Map<String, DTUsuario> Listar(){
-		manejador= ManejadorUsuario.getInstance();		
+
+	@Override
+	public Map<String, DTUsuario> listar() {
+		manejador = ManejadorUsuario.getInstance();
 		return manejador.getUsuarios();
 	}
+
+	@Override
+	public List<String> listarIds() {
+		manejador = ManejadorUsuario.getInstance();
+		return manejador.getIdUsuarios();
+	}
 	
-	public List<String> ListarIds(){
-		manejador= ManejadorUsuario.getInstance();
-		return manejador.getIdUsuarios();	
+	@Override
+	public void modificarAsistente(String nickname, String nombre, String password, String apellido,
+			LocalDate fechaNacimiento, String img) {
+		manejador = ManejadorUsuario.getInstance();
+		manejador.modificarDatosAsistente(nickname, nombre, password, apellido, fechaNacimiento, img);
+	}
+
+	@Override
+	public void modificarOrganizador(String nickname, String nombre, String password, String descripcion,
+			String webSite, String img) {
+		manejador = ManejadorUsuario.getInstance();
+		manejador.modificarDatosOrganizador(nickname, nombre, password, descripcion, webSite, img);
+	}
+
+	@Override
+	public DTUsuario leer(String nickname) {
+		manejador = ManejadorUsuario.getInstance();
+		DTUsuario usuario = manejador.getUsuario(nickname);
+		return usuario;
+
+	}
+
+	@Override
+	public void altaDeAsistente(String nickname, String nombre, String mail, String password, String apellido,
+			LocalDate fechaNacimiento, String idInstitucion, String img)
+			throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+
+		manejador = ManejadorUsuario.getInstance();
+		manejadorInstitucion = ManejadorInstitucion.getInstance();
+
+		if (manejador.existe(nickname)) {
+			throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
 		}
-	
-	public void ModificarAsistente(String nickname, String nombre, String apellido, LocalDate fechaNacimiento) {
-		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosAsistente(nickname, nombre, apellido, fechaNacimiento);
+		if (manejador.existeMail(mail)) {
+			throw new MailExistenteExcepcion("El mail del usuario ya esta en uso");
+		}
+
+		int idInst = -1;
+
+		if (idInstitucion != null && !idInstitucion.isEmpty()) {
+			// Solo se valida si realmente se ingresó un nombre de institución
+			idInst = manejadorInstitucion.getId(idInstitucion);
+			if (idInst == -1) {
+				throw new IllegalArgumentException("No existe la institución: " + idInstitucion);
+			}
+		}
+
+		// Crear asistente, pasando idInst = -1 si no se seleccionó institución
+		manejador.crearAsistente(nickname, nombre, mail, password, apellido, fechaNacimiento, idInst, img);
 	}
-	
-	public void ModificarOrganizador(String nickname, String nombre, String descripcion, String webSite) {
-		manejador= ManejadorUsuario.getInstance();
-		manejador.modificarDatosOrganizador(nickname, nombre, descripcion, webSite);
-	}
-	
-	
-	public DTUsuario Leer(String nickname) {
-		manejador= ManejadorUsuario.getInstance();
-		DTUsuario u= manejador.getUsuario(nickname);
-		return u;
-	
-	}	
-	
-	public void AltaDeAsistente(String nickname, String nombre, String mail, String apellido,
-            LocalDate fechaNacimiento, String idInstitucion) 
-        throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 
-        manejador = ManejadorUsuario.getInstance();
-        manejadorInstitucion = ManejadorInstitucion.getInstance();
-
-        if (manejador.existe(nickname)) {
-            throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
-        }
-        if (manejador.existeMail(mail)) {
-            throw new MailExistenteExcepcion("El mail del usuario ya esta en uso");
-        }
-
-        int idInst = -1;
-
-        if (idInstitucion != null && !idInstitucion.isEmpty()) {
-            // Solo se valida si realmente se ingresó un nombre de institución
-            idInst = manejadorInstitucion.getId(idInstitucion);
-        if (idInst == -1) {
-            throw new IllegalArgumentException("No existe la institución: " + idInstitucion);
-            }
-        }
-
-        // Crear asistente, pasando idInst = -1 si no se seleccionó institución
-        manejador.crearAsistente(nickname, nombre, mail, apellido, fechaNacimiento, idInst);
-    }
-	
-	public void AltaDeOrganizador(String nickname, String nombre, String mail, String descripcion, String webSite)throws MailExistenteExcepcion, UsuarioExistenteExcepcion{
-		manejador= ManejadorUsuario.getInstance();
+	@Override
+	public void altaDeOrganizador(String nickname, String nombre, String mail, String password, String descripcion,
+			String webSite, String img) throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
+		manejador = ManejadorUsuario.getInstance();
 		if (manejador.existe(nickname)) {
 			throw new UsuarioExistenteExcepcion("El nombre del usuario ya esta en uso.");
 		}
 		if (manejador.existeMail(mail)) {
 			throw new MailExistenteExcepcion("El mail del usuario ya esta en uso.");
 		}
-		manejador.crearOrganizador(nickname, nombre, mail, descripcion, webSite);
+		manejador.crearOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
 	}
-	
+
 	public List<DTRegistro> getRegistrosAsistente(String nickname) {
-		manejadorRegistro= ManejadorRegistro.getInstance();
-		return manejadorRegistro.getRegistrosDeAsistente(nickname); 
+		manejadorRegistro = ManejadorRegistro.getInstance();
+		return manejadorRegistro.getRegistrosDeAsistente(nickname);
 	}
-	
+
 	public DTRegistro getRegistrobyId(Integer idReg) {
-		manejadorRegistro= ManejadorRegistro.getInstance();
+		manejadorRegistro = ManejadorRegistro.getInstance();
 		return manejadorRegistro.getRegistroById(idReg);
 	}
-	
-	public DTEdicionExtendido ObtenerDTExtendidoEdicion(String nomEdicion) {
-DTEdicionExtendido dtresu= null; 
-		
-		ManejadorEdicion me = ManejadorEdicion.getInstance();
-		DTEdicion dt = me.Obtener(nomEdicion);
-		if(dt!=null) {
-		ManejadorRegistro mr = ManejadorRegistro.getInstance();
-		List<DTRegistro> regs = mr.getRegistrosDeEdicion(nomEdicion);
-		
-		ManejadorPatrocinio mp = ManejadorPatrocinio.getInstance();
-		List<DTPatrocinio> patrocinios = mp.getPatrociniosPorNombreEdicion(nomEdicion);
-		
-		Set<Integer> idstpr = dt.getTiposRegistro();//obtengo los id's de tiporegistro
-		List<DTTipoRegistro> tiposreg = new ArrayList<>();
-		ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); //para cada id busca el DTTipoRegistro
-		for(Integer id: idstpr) {
-			DTTipoRegistro dtt = mtp.obtener(id);
-			tiposreg.add(dtt);
-			
-		}
-		dtresu = new DTEdicionExtendido(dt,tiposreg,regs,patrocinios);
+
+	@Override
+	public DTEdicionExtendido obtenerDTExtendidoEdicion(String nomEdicion) {
+		DTEdicionExtendido dtresu = null;
+
+		ManejadorEdicion mjdrEdicion = ManejadorEdicion.getInstance();
+		DTEdicion edicion = mjdrEdicion.obtener(nomEdicion);
+		if (edicion != null) {
+			ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
+			List<DTRegistro> regs = mjdrRegistro.getRegistrosDeEdicion(nomEdicion);
+
+			ManejadorPatrocinio mjdrPatrocinio = ManejadorPatrocinio.getInstance();
+			List<DTPatrocinio> patrocinios = mjdrPatrocinio.getPatrociniosPorNombreEdicion(nomEdicion);
+
+			Set<Integer> idstpr = edicion.getTiposRegistro(); // obtengo los id's de tiporegistro
+			List<DTTipoRegistro> tiposreg = new ArrayList<>();
+			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); // para cada id busca el DTTipoRegistro
+			for (Integer id : idstpr) {
+				DTTipoRegistro dtt = mtp.obtener(id);
+				tiposreg.add(dtt);
+
+			}
+			dtresu = new DTEdicionExtendido(edicion, tiposreg, regs, patrocinios);
 
 		}
 		return dtresu;
 	}
 
 	public boolean existeInstitucion(String idInstitucion) {
-		 manejadorInstitucion= ManejadorInstitucion.getInstance();
-		 return manejadorInstitucion.Existe(manejadorInstitucion.getId(idInstitucion));
+		manejadorInstitucion = ManejadorInstitucion.getInstance();
+		return manejadorInstitucion.existe(manejadorInstitucion.getId(idInstitucion));
 	}
-	
-	public DTTipoRegistro ObtenerdtTipoRegistroId(Integer idTipoReg) {
-		DTTipoRegistro dt =null;
-		manejadorTipoReg = ManejadorTipoRegistro.getInstance();
-		if(!(manejadorTipoReg.obtener(idTipoReg)==null)) {
-			dt = manejadorTipoReg.obtener(idTipoReg);
-		}
-		return dt;
-	}
-	
-	public DTInstitucion getDTInstitucionById(int idInstitucion) {
-		return ManejadorInstitucion.getInstance().Get(idInstitucion);
-	}
-	
-}
 
+	@Override
+	public DTTipoRegistro obtenerdtTipoRegistroId(Integer idTipoReg) {
+		DTTipoRegistro tipoRegistro = null;
+		manejadorTipoReg = ManejadorTipoRegistro.getInstance();
+		if (!(manejadorTipoReg.obtener(idTipoReg) == null)) {
+			tipoRegistro = manejadorTipoReg.obtener(idTipoReg);
+		}
+		return tipoRegistro;
+	}
+
+	public DTInstitucion getDTInstitucionById(int idInstitucion) {
+		return ManejadorInstitucion.getInstance().get(idInstitucion);
+	}
+
+	@Override
+	public DTUsuario getUsuario(String nickname) {
+		return ManejadorUsuario.getInstance().getUsuario(nickname);
+	}
+
+	@Override
+	public DTUsuario getUsuarioPorMail(String email) {
+		ManejadorUsuario manejadorUsuarios = ManejadorUsuario.getInstance();
+		Map<String, DTUsuario> usuarios = manejadorUsuarios.getUsuarios() ;
+		DTUsuario user = null;
+		for (DTUsuario usuario : usuarios.values()) 
+			if ((usuario.getMail()).equals(email))
+				user = usuario;
+		
+		return user;
+	}
+
+}
