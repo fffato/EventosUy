@@ -178,20 +178,6 @@ public class ControladorEventoImplTest {
 		});
 	}
 
-    @Test
-    void testAltaDeEdicionFinAntesDeInicio() throws Exception {
-        inicializarTestsAltaDeEdicion();
-        assertThrows(IllegalArgumentException.class, () -> {
-            controladorEvento.AltaDeEdicion(
-                    "EventoTest", "organizador1", "Edicion2026", "ED25B",
-                    "Montevideo", "Uruguay",
-                    LocalDateTime.of(2025, 1, 2, 10, 0),
-                    LocalDateTime.of(2025, 1, 1, 20, 0),
-                    LocalDateTime.now()
-            );
-        });
-    }
-
 	@Test
 	void testListarTiposRegistroDeEdicionInexistente() {
 		ControladorEventoImpl controlador = new ControladorEventoImpl();

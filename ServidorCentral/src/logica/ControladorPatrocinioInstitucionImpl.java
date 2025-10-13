@@ -35,7 +35,15 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 			int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas, String codigoPatrocinio,
 			String nombreInstitucion) throws CostoExcedidoException, PatrocinioYaExiste {
 
-		if (ManejadorPatrocinio.getInstance().getPatrocinio(idInstitucion, nombreEdicion) != null) {
+		ManejadorPatrocinio mjdrPatrocinio = ManejadorPatrocinio.getInstance();
+		
+		if (aporte.compareTo(BigDecimal.ZERO) <= 0)
+			throw new IllegalArgumentException("El aporte no puede ser cero.");
+		
+		if (mjdrPatrocinio.codigoPatrocinioYaUsado(codigoPatrocinio))
+			throw new IllegalArgumentException("El codigo de patrocinio " + codigoPatrocinio + " ya esta siendo usado.");
+		
+		if (mjdrPatrocinio.getPatrocinio(idInstitucion, nombreEdicion) != null) {
 			throw new PatrocinioYaExiste(
 					"Ya existe un patrocinio de esta institucion para la edicion " + nombreEdicion);
 		}
@@ -53,7 +61,8 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 					+ ") supera el 20% del aporte (" + limite + ").");
 		}
 
-		ManejadorPatrocinio.getInstance().addPatrocinio(idInstitucion, nombreEdicion, aporte, codigoPatrocinio, fecha,
+		ManejadorPatrocinio mjdrPatrocinio2 = ManejadorPatrocinio.getInstance();
+		mjdrPatrocinio2.addPatrocinio(idInstitucion, nombreEdicion, aporte, codigoPatrocinio, fecha,
 				cantidadEntradasPatrocinadas, nivel, nombreInstitucion, idTipoRegistro);
 	}
 
