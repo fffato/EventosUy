@@ -91,4 +91,8 @@ public class ManejadorPatrocinio {
 
 		return this.patrocinioMap.get(idPatrocinio).getDt();
 	}
+	
+	public boolean codigoPatrocinioYaUsado(String codigo) {
+		return this.patrocinioMap.values().stream().anyMatch(p -> p.getCodigoPromocional().equals(codigo));
+	}
 }

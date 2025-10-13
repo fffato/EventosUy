@@ -485,6 +485,9 @@ public class EdicionesServlet extends HttpServlet {
 		} catch (excepciones.CostoExcedidoException e) {
 			redirectErrorPat(req, resp, nombreEdicion, "Costo excedido: " + e.getMessage());
 			return;
+		} catch (IllegalArgumentException e) {
+			redirectErrorPat(req, resp, nombreEdicion, e.getMessage());
+			return;
 		}
 		redirectOk(req, resp, nombreEdicion, null);
 	}
