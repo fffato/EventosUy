@@ -7,7 +7,7 @@
 <%@ page import="datatypes.DTRegistro" %>
 <%@ page import="datatypes.DTPatrocinio" %>
 <%@ page import="datatypes.DTInstitucion" %>
-<%@ page import=" java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -19,6 +19,9 @@
 	rel="stylesheet"
 	integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
 	crossorigin="anonymous">
+ <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet">
 <script
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
@@ -69,7 +72,6 @@
 		<%
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
-		  boolean listarPatrocinios = Boolean.TRUE.equals(request.getAttribute("listarPatrocinios"));
           boolean mostrarRegistrar  = Boolean.TRUE.equals(request.getAttribute("mostrarRegistrar"));
 
 		  @SuppressWarnings("unchecked")
@@ -79,19 +81,23 @@
 		  DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		%>
 
-
-		<% if (listarRegistros) { %>
-		  <button class="btn btn-secondary fw-semibold ms-2 mt-4"
-		          type="button"
-		          data-bs-toggle="collapse"
-		          data-bs-target="#listadoRegistros"
-		          aria-expanded="false"
-		          aria-controls="listadoRegistros">
-		    Ver listado de registros
-		  </button>
-
-		<div class="collapse mt-3" id="listadoRegistros">
-		  <div class="p-3 border rounded bg-light">
+		<!-- asistente NO registrado registrarse -->
+              <% if (mostrarRegistrar) { %>
+                <button class="btn btn-primary fw-semibold ms-2 mt-4"
+                        type="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalRegistroAedicion">
+                  Registrarse a la edición
+                </button>
+              <% } %>
+	        </div>
+	      </div>
+	      
+	      <!-- organizador de la edicion, cambio para que no tenga boton el listado -->
+	      <% if (listarRegistros) { %>
+		  <section class="mt-4">
+		    <h5 class="mb-3">Listado de registros</h5>
+		
 		    <% if (registros == null || registros.isEmpty()) { %>
 		      <p class="mb-0 text-body-secondary">No hay registros en esta edición.</p>
 		    <% } else { %>
@@ -102,63 +108,39 @@
 		            <div><strong>Tipo:</strong> <%= tiposRegistro.get(r.getIdTipoRegistro()).getNombre() %></div>
 		            <div><strong>Fecha:</strong> <%= r.getFecha().format(formatter) %></div>
 		          </li>
-		        <% } %>  
+		        <% } %>
 		      </ul>
-		    <% } %>    
-		  </div>
-		</div>
+		    <% } %>
+		  </section>
 		<% } %>
-
-
-
-		<% if (detallarRegistro && miRegistro != null) { %>
-		  <button class="btn btn-secondary fw-semibold ms-2 mt-4"
-		          type="button"
-		          data-bs-toggle="collapse"
-		          data-bs-target="#detalleMiRegistro"
-		          aria-expanded="false"
-		          aria-controls="detalleMiRegistro">
-		    Detalles del registro
-		  </button>
+	      
+	      <!-- asistente registrado a la edicion, cambio para que no tenga boton los detalles -->
+	      <% if (detallarRegistro && miRegistro != null) { %>
+		  <section class="mt-4">
+		    <h5 class="mb-3">Detalles de mi registro</h5>
 		
-		  <div class="collapse mt-3" id="detalleMiRegistro">
 		    <div class="p-3 border rounded bg-light">
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
 		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= tiposRegistro.get(miRegistro.getIdTipoRegistro()).getNombre() %></p>
-		      
-		<%
-		  boolean esPatro = false;
-		  try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}
-		  java.math.BigDecimal costoMostrar = esPatro
-		      ? java.math.BigDecimal.ZERO
-		      : (miRegistro.getCosto() == null ? java.math.BigDecimal.ZERO : miRegistro.getCosto());
-		%>
-		<p class="mb-0">
-		  <strong>Costo:</strong> $<%= costoMostrar.toPlainString() %>
-		  <% if (esPatro) { %>
-		    <span class="badge text-bg-success ms-2">Patrocinado</span>
-		  <% } %>
-		</p>
 		
-		
+		      <%
+		        boolean esPatro = false;
+		        try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}
+		        java.math.BigDecimal costoMostrar = esPatro
+		            ? java.math.BigDecimal.ZERO
+		            : (miRegistro.getCosto() == null ? java.math.BigDecimal.ZERO : miRegistro.getCosto());
+		      %>
+		      <p class="mb-0">
+		        <strong>Costo:</strong> $<%= costoMostrar.toPlainString() %>
+		        <% if (esPatro) { %>
+		          <span class="badge text-bg-success ms-2">Patrocinado</span>
+		        <% } %>
+		      </p>
 		    </div>
-		  </div>
+		  </section>
 		<% } %>
 		
-		<!-- asistente NO registrado registrarse -->
-              <% if (mostrarRegistrar) { %>
-                <button class="btn btn-primary fw-semibold ms-2 mt-4"
-                        type="button"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modalRegistroAedicion">
-                  Registrarse a la edición
-                </button>
-              <% } %>
-
-  
-	        </div>
-	      </div>
 	    </div>
 			</div>
 
@@ -186,13 +168,6 @@
       </div>
 
       <hr class="my-3">
-      <% if (listarRegistros) { %>
-      <!-- IF ES ORGANIZADOR Y A SU VEZ ESTA CONSULTANDO SU PROPIA EDICION MUESTRO ESTE BOTON, SINO NO -->
-     <!-- Botón para abrir el modal de alta tipo de registro -->
-<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAltaTipoRegistro">
-        Agregar nuevo tipo de Registro
-      </button>
-      	<% } %>
 
   <%!
 // Helpers para usar en el tipo de registro (que viene ahora)
@@ -211,7 +186,21 @@ String money(Object o) {
 %>
 
 <!-- Tipos de registro -->
-<h6 class="mb-2">Tipos de registro</h6>
+<div class="d-flex align-items-center justify-content-between mb-2">
+  <h6 class="mb-0">Tipos de registro</h6>
+  <% if (listarRegistros) { %>
+    <button type="button"
+            class="btn btn-sm btn-outline-primary rounded-2 d-inline-flex align-items-center justify-content-center p-0"
+            style="width: 32px; height: 32px;"
+            title="Agregar tipo de registro"
+            data-bs-toggle="modal"
+            data-bs-target="#modalAltaTipoRegistro">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span class="visually-hidden">Agregar</span>
+    </button>
+  <% } %>
+</div>
+
 
 <div class="list-group mb-3">
 <%
@@ -270,19 +259,23 @@ String money(Object o) {
   } // else
 %>
 </div>
- <% if (listarRegistros) { %>
-       <!-- IF ES ORGANIZADOR MUESTRO ESTO (ESTE CONSULTANDO LA EDICION QUE SEA) -->
-      <!-- Botón para abrir el modal de Alta de Patrocinio (falta conectarlo con la logica para que realmente se haga el alta de ese patrocinio) -->
-<button type="button"
-        class="btn btn-primary mb-3 w-100"
-        data-bs-toggle="modal"
-        data-bs-target="#modalAltaPatrocinio">
-  Agregar patrocinio
-</button>
-	<% } %>
      
       <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
-      <h6 class="mb-2">Patrocinios</h6>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+  <h6 class="mb-0">Patrocinios</h6>
+  <% if (listarRegistros) { %>
+    <button type="button"
+            class="btn btn-sm btn-outline-primary rounded-2 d-inline-flex align-items-center justify-content-center p-0"
+            style="width: 32px; height: 32px;"
+            title="Agregar patrocinio"
+            data-bs-toggle="modal"
+            data-bs-target="#modalAltaPatrocinio">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
+      <span class="visually-hidden">Agregar</span>
+    </button>
+  <% } %>
+</div>
+
 
 <div class="list-group mb-3">
 <%
@@ -377,7 +370,7 @@ String money(Object o) {
 		</div>
 	</div>
 	
-	<!-- contenido de los modals aca -->>
+	<!-- contenido de los modals aca -->
 <!--modal Alta Tipo de Registro-->
 <jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
   <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
