@@ -1,6 +1,8 @@
 package com.eventosuy.controllers;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +17,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
 import logica.Factory;
@@ -63,18 +66,21 @@ public class PatrociniosServlet extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		    String accion = request.getParameter("accion"); //con esto identifico la accion del form que me llemo al servlet
-		
-			
 			Factory factory = Factory.getInstance();
 			ControladorPatrocinioInstitucion controladorP = factory.getControladorPatrocinioInstitucion();
 			ControladorEvento cont = factory.getControladorEventoImpl();
 			String nombre = request.getParameter("nombre");
 			String sitio = request.getParameter("sitio");
 			String descripcion = request.getParameter("descripcion");
+			Part imgPart = request.getPart("imagen");
+		    String img = "noimage.png"; 
+		    if (imgPart != null && imgPart.getSize() > 0)
+		        img = handleImagePost(nombre, imgPart);
+			                   
 			
 			try {
 				//chequear tema imagen , ahora todas las que demos de alta a mano van a tener noimage
-				controladorP.altaInstitucion(nombre, sitio, descripcion,"noimage.png");
+				controladorP.altaInstitucion(nombre, sitio, descripcion,img);
 				HttpSession sesion = request.getSession(true);
 				sesion.setAttribute("toastMessage", "✅ Institucion creada exitosamente.");
 				sesion.setAttribute("toastType", "success");
@@ -91,6 +97,19 @@ public class PatrociniosServlet extends HttpServlet {
 			
 			
 			
+	}
+	private String handleImagePost(String nombreinstitucion, Part imgPart) throws IOException {
+		String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
+		String fileExtension = fileName.substring(fileName.lastIndexOf("."));
+		String newFileName = nombreinstitucion + fileExtension;
+		String uploadDir = getServletContext().getRealPath("/media/");
+		File uploadFolder = new File(uploadDir);
+		
+		if (!uploadFolder.exists()) 
+			uploadFolder.mkdirs();
+		
+		imgPart.write(uploadDir + newFileName);
+		return newFileName;
 	}
 
 }

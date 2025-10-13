@@ -46,4 +46,5 @@ public interface ControladorUsuario {
 	public DTInstitucion getDTInstitucionById(int idInstitucion);
 
 	public DTUsuario getUsuario(String nickname);
+	public DTUsuario getUsuarioPorMail(String email);
 }

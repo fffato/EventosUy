@@ -23,8 +23,8 @@
 
 <div class="container mt-4">
     <h2>Editar Perfil: <%= usuario.getNombre() %></h2>
-    <form method="post" action="usuarios" enctype="multipart/form-data" id="editarPerfilForm">
-        <input type="hidden" name="nickname" value="<%= usuario.getNickname() %>">
+    <form action="usuarios" method="post"  enctype="multipart/form-data" id="editarPerfilForm">
+        <input type="hidden" name="accion" value="modificar">
 
         <!-- Imagen -->
         <div class="mb-3 text-center">
@@ -72,9 +72,10 @@
                 <label for="webSite" class="form-label">Website</label>
                 <input type="text" class="form-control" id="webSite" name="webSite" 
                        value="<%= org.getWebSite() %>" 
-                       pattern="^([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
-                       title="Ingrese un sitio web válido, por ejemplo: example.com o www.example.com">
-                <div class="form-text">Debe ingresar un sitio web válido (ej: example.com o www.example.com). Opcional.</div>
+                       pattern="^(https?:\/\/)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
+					   title="Ingrese un sitio web válido, por ejemplo: https://www.example.com, http://example.com o www.example.com">
+					   <div class="form-text">Debe ingresar un sitio web válido (ej: https://www.example.com o example.com). Opcional.</div>
+                       
             </div>
         <% } %>
 
@@ -85,22 +86,52 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Guardar cambios</button>
-        <a href="usuarios" class="btn btn-secondary">Cancelar</a>
+        <a href="eventos" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 
 <script>
     const profileInput = document.getElementById('profileImage');
     const profilePreview = document.getElementById('profilePreview');
+    const form = document.getElementById('editarPerfilForm');
 
-    // Mostrar vista previa de la nueva imagen antes de guardar
-    profileInput.addEventListener('change', function() {
+    // Crear alerta de error reutilizable
+    let errorCliente = document.createElement('div');
+    errorCliente.className = 'alert alert-danger d-none';
+    errorCliente.id = 'errorCliente';
+    errorCliente.role = 'alert';
+    form.parentNode.insertBefore(errorCliente, form);
+
+    // Vista previa de imagen
+    profileInput.addEventListener('change', function () {
         const file = this.files[0];
         if (file) {
             const reader = new FileReader();
             reader.onload = e => profilePreview.src = e.target.result;
             reader.readAsDataURL(file);
         }
+    });
+
+  	//Validacion de la fecha
+    form.addEventListener('submit', function (e) {
+        const fechaNacInput = document.getElementById('fechaNac');
+
+        if (fechaNacInput && fechaNacInput.value) {
+            const fechaNac = new Date(fechaNacInput.value);
+            const hoy = new Date();
+            hoy.setHours(0, 0, 0, 0); // ignorar hora
+
+            if (fechaNac > hoy) {
+                e.preventDefault();
+                errorCliente.textContent = "La fecha de nacimiento no puede ser posterior a la actual.";
+                errorCliente.classList.remove('d-none');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+        }
+
+        //ocultar el error si todo esta bien
+        errorCliente.classList.add('d-none');
     });
 </script>
 

@@ -285,6 +285,10 @@ public class ControladorEventoImpl implements ControladorEvento {
 	}
 
 	@Override
+	public Map<String, DTEdicion> getEdiciones() {
+		return ManejadorEdicion.getInstance().getTodos();
+	}
+	@Override
 	public Map<String, DTEdicion> getTodosEdiciones() {
 		ManejadorEdicion mjdrEdicion = ManejadorEdicion.getInstance();
 		return mjdrEdicion.getTodos();
