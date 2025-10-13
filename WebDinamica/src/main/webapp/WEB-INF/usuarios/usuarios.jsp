@@ -85,7 +85,7 @@
                                     
                                 %>
                                     <p><strong>Apellido:</strong> <%= asistente.getApellido() %></p>
-                                    <p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac() %></p>
+                                    <p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac().format(formatoFecha) %></p>
                                     <p><strong>Institucion:</strong> <%=nombreInsti%></p>
                                     <h6 class="mt-3">Registros:</h6>
                                     <% if (registros != null && !registros.isEmpty()) {
