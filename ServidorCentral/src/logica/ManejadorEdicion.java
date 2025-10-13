@@ -1,17 +1,14 @@
 package logica;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.List;
 import java.util.ArrayList;
-
-import datatypes.EstadoEdicion;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
 
 public class ManejadorEdicion {
 	private static ManejadorEdicion instance;
