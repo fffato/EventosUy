@@ -1,16 +1,8 @@
 package com.eventosuy.controllers;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URLDecoder;
-import java.net.URLEncoder;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -19,12 +11,25 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
+import datatypes.DTAsistente;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
+import datatypes.DTEvento;
+import datatypes.DTInstitucion;
+import datatypes.DTPatrocinio;
+import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
+import datatypes.DTUsuario;
+import datatypes.NivelPatrocinio;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import logica.ControladorEvento;
-import logica.ControladorEventoImpl;
 import logica.ControladorPatrocinioInstitucion;
-import datatypes.*;
+import logica.Factory;
 
 /**
  * Servlet implementation class EdicionesServlet
@@ -175,7 +180,8 @@ public class EdicionesServlet extends HttpServlet {
 
 			boolean mostrarRegistrar = esAsistente && miRegistro == null;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-
+			List<String>categorias = Factory.getInstance().getControladorEventoImpl().getCategorias();
+			request.setAttribute("categorias", categorias);
 			// forward a la vista
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
