@@ -30,7 +30,8 @@
 	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 	crossorigin="anonymous"></script>
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <title>Eventos UY</title>
 </head>
 <body>
@@ -41,7 +42,7 @@
 				<jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" />
 			</div>
 			<div class="col-6 p-2">
-					
+
 				<!--Contenido central aqui-->
 				<div class="container">
 					<div class="row">
@@ -60,14 +61,16 @@
 						<%
 						}
 						%>
-						
+
 					</div>
 
-					<% if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) { %> 	
-							<div class="alert alert-success" role="alert" id="alertaExito">
-								<%= request.getParameter("succ") %>
-							</div>
-						    	<script>
+					<%
+					if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) {
+					%>
+					<div class="alert alert-success" role="alert" id="alertaExito">
+						<%=request.getParameter("succ")%>
+					</div>
+					<script>
 								    setTimeout(() => {
 								      const alerta = document.getElementById("alertaExito");
 								      if (alerta) {
@@ -77,14 +80,18 @@
 								      }
 								    }, 3000);
 	 						 	</script>
-					
-					 <% } %>
-					 
-					 <% if (request.getParameter("err") != null && !request.getParameter("err").equals("")) { %> 	
-							<div class="alert alert-danger" role="alert" id="alertaError">
-								<%= request.getParameter("err") %>
-							</div>
-						    	<script>
+
+					<%
+					}
+					%>
+
+					<%
+					if (request.getParameter("err") != null && !request.getParameter("err").equals("")) {
+					%>
+					<div class="alert alert-danger" role="alert" id="alertaError">
+						<%=request.getParameter("err")%>
+					</div>
+					<script>
 								    setTimeout(() => {
 								      const alerta = document.getElementById("alertaError");
 								      if (alerta) {
@@ -94,19 +101,21 @@
 								      }
 								    }, 3000);
 	 						 	</script>
-					
-					 <% } %>
+
+					<%
+					}
+					%>
 				</div>
 
 				<%
-					Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
-					String categoriaElegida = request.getParameter("cat");
-					List<DTEvento> eventosFiltrados;
-					if (categoriaElegida != null)
-						eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
-					else
-						eventosFiltrados = eventos.values().stream().toList();
-					for (DTEvento evento : eventosFiltrados) {
+				Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
+				String categoriaElegida = request.getParameter("cat");
+				List<DTEvento> eventosFiltrados;
+				if (categoriaElegida != null)
+					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
+				else
+					eventosFiltrados = eventos.values().stream().toList();
+				for (DTEvento evento : eventosFiltrados) {
 				%>
 				<div class="card mb-3">
 					<div class="row g-0 align-items-center">
@@ -126,10 +135,10 @@
 								<p class="card-text"><%=evento.getDescripcion()%></p>
 								<p class="card-text">
 									<small class="text-body-secondary"> <%
-										for (String categoria : evento.getCategorias()) {
-										%> <%=categoria.toString()%> <%
-										}
-										%>
+ for (String categoria : evento.getCategorias()) {
+ %> <%=categoria.toString()%> <%
+ }
+ %>
 
 									</small><br>
 									<%
@@ -166,8 +175,8 @@
 											.toList();
 									List<DTEdicion> edicionesDisponibles;
 									if ("organizador".equals(request.getSession(false).getAttribute("rol")))
-										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA ||
-                                        e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
+										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
+										|| e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
 									else
 										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
 									for (DTEdicion edicion : edicionesDisponibles) {
@@ -183,7 +192,7 @@
 												<form action="eventos" method="post">
 													<input type="hidden" name="accion" value="consultarEdicion"
 														required /> <input type="hidden" name="edicion"
-														value="<%= edicion.getNombre() %>" required />
+														value="<%=edicion.getNombre()%>" required />
 
 													<h5 class="card-title">
 														<button type="submit" class="btn btn-outline-dark"
@@ -191,10 +200,12 @@
 															<%=edicion.getNombre()%>
 															(<%=edicion.getSigla()%>)
 															<%
-																if (request.getSession(false).getAttribute("nickname").equals(edicion.getNombreOrganizador())) {
+															if (request.getSession(false).getAttribute("nickname").equals(edicion.getNombreOrganizador())) {
 															%>
-																<%=edicion.getEstado().toString()%>
-															<% } %>
+															<%=edicion.getEstado().toString()%>
+															<%
+															}
+															%>
 														</button>
 													</h5>
 												</form>
@@ -204,6 +215,52 @@
 									<%
 									}
 									%>
+
+									<%
+									if (edicionesDisponibles.isEmpty()) {
+									%>
+									<div class="col">
+										<div class="card text-center border-0 shadow-sm my-3">
+											<div class="card-body py-4">
+												<h5 class="card-title fw-semibold text-secondary mb-2">
+													No hay ediciones disponibles</h5>
+												<p class="card-text text-muted mb-3">
+													<%
+													if ("organizador".equals(request.getSession(false).getAttribute("rol"))) {
+													%>
+													Todavía no has creado ninguna edición para este evento.
+													<%
+													} else {
+													%>
+													Este evento aún no tiene ediciones publicadas.
+													<%
+													}
+													%>
+												</p>
+												<div class="mt-2">
+													<i class="bi bi-calendar2-x text-muted"
+														style="font-size: 2.5rem;"></i>
+												</div>
+
+												<%
+												if ("organizador".equals(request.getSession(false).getAttribute("rol"))) {
+												%>
+												<div class="mt-4">
+													<button class="btn btn-outline-primary fw-semibold"
+														data-bs-toggle="modal" data-bs-target="#modalEdicion"
+														data-evento-nombre="<%=evento.getNombre()%>">+
+														Crear edición</button>
+												</div>
+												<%
+												}
+												%>
+											</div>
+										</div>
+									</div>
+									<%
+}
+%>
+
 
 								</div>
 							</div>
@@ -215,25 +272,31 @@
 				<%
 				}
 				%>
-				
+
 				<%
 				if (eventosFiltrados.isEmpty()) {
 				%>
 				<div class="card text-center border-0 shadow-sm my-5">
-				  <div class="card-body py-5">
-				    <h3 class="card-title fw-semibold text-secondary mb-3">No hay eventos disponibles</h3>
-				    <p class="card-text text-muted fs-5">
-				      <% if (categoriaElegida != null) { %>
-				        Aún no existen eventos en la categoría 
-				        <span class="fw-bold"><%= categoriaElegida %></span>.
-				      <% } else { %>
-				        Aún no hay eventos registrados en la plataforma.
-				      <% } %>
-				    </p>
-				    <div class="mt-4">
-				      <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
-				    </div>
-				  </div>
+					<div class="card-body py-5">
+						<h3 class="card-title fw-semibold text-secondary mb-3">No hay
+							eventos disponibles</h3>
+						<p class="card-text text-muted fs-5">
+							<%
+							if (categoriaElegida != null) {
+							%>
+							Aún no existen eventos en la categoría <span class="fw-bold"><%=categoriaElegida%></span>.
+							<%
+							} else {
+							%>
+							Aún no hay eventos registrados en la plataforma.
+							<%
+							}
+							%>
+						</p>
+						<div class="mt-4">
+							<i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+						</div>
+					</div>
 				</div>
 				<%
 				}
@@ -472,8 +535,8 @@
 
 		<script>
 		  document.addEventListener("DOMContentLoaded", () => {
-		    const message = "<%= request.getAttribute("toastMessage") %>";
-		    const type = "<%= request.getAttribute("toastType") %>";
+		    const message = "<%=request.getAttribute("toastMessage")%>";
+		    const type = "<%=request.getAttribute("toastType")%>";
 		
 		    if (message && message.trim() !== "null") {
 		      const toastEl = document.getElementById("mainToast");
