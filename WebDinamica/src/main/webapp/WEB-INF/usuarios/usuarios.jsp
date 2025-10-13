@@ -79,7 +79,7 @@
                                     if(idInsti == -1){
                                     	nombreInsti= "El asistente no pertenece a una institución";
                                     }else{
-                                    	DTInstitucion dtinsti = instituciones.get(idInsti);
+                                    	DTInstitucion dtinsti = instituciones.stream().filter(i -> i.getId() == idInsti).findFirst().get();
                                     	nombreInsti = dtinsti.getNombre();
                                     }
                                     
