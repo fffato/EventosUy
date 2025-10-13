@@ -20,6 +20,8 @@
 			integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 			crossorigin="anonymous">
 		</script>
+		<link rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 		
 		<title>Consulta de registros</title>
 	</head>
@@ -36,7 +38,11 @@
 					<div class="container">
 	                    <div class="row">
 	                        <div class="col">
-	                            <h2 class="fs-1 fw-bold">Registros</h2>
+	                    		<%if("asistente".equals(request.getSession(false).getAttribute("rol"))) {%>
+	                           		 <h2 class="fs-1 fw-bold">Registros</h2>
+	                           	<%} else{ %>
+	                            	<h2 class="fs-1 fw-bold">Mis Ediciones</h2>
+	                            	<%} %>
 	                        </div>
 	                        
 	                    </div>
@@ -51,7 +57,7 @@
 					  		Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
 							List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
 				
-							if(registrosAsistente != null) {
+							if(registrosAsistente != null && !registrosAsistente.isEmpty()) {
 								for(DTRegistro registro:registrosAsistente){
 									String nombreed = registro.getNombreEdicion();
 									DTEdicion dted = TodasEdiciones.get(nombreed);
@@ -114,12 +120,22 @@
 						<!-- FIN -->
 						
 						<%   }
+							}else {
+								%>
+							    <div class="card mb-3 text-center border-secondary">
+							        <div class="card-body">
+							            <h5 class="card-title text-muted">No hay registros para mostrar</h5>
+							            <p> Registrate en una edición!</p>
+							            <a href="<%= request.getContextPath() %>/home" class="btn btn-primary btn-sm">Página Principal</a>
+							        </div>
+							    </div>
+							<%
 							}
 							
 							}else{ 
 								Map<String,List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
 								List<DTEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
-								if(ediciones != null) {
+								if(ediciones != null && !ediciones.isEmpty()) {
 									for(DTEdicionExtendido edicion : ediciones) {
 										Set<DTRegistro> registrosDeLaEdicion =  (Set<DTRegistro>)edicion.getRegistros();
 										
@@ -161,7 +177,7 @@
 	                                <div class="row g-2">
 	                                    <div class="col">
 	                                        <%
-	                                        	if(registrosDeLaEdicion != null) {
+	                                        	if(registrosDeLaEdicion != null && !registrosDeLaEdicion.isEmpty()) {
 		                                        	Map<String,DTUsuario> users = (Map<String,DTUsuario>)request.getAttribute("usuarios");
 		                                        	for(DTRegistro reg: registrosDeLaEdicion) {
 		                                        		String nameedicion = edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
@@ -198,6 +214,19 @@
 	                                         </div>
 	                                         <%
 	                                        	}
+	                                        	}else {
+	    											%>
+	    											<!-- Mensaje cuando no hay patrocinios -->
+	    											<div class="accordion-item">
+	    												<h2 class="accordion-header">
+	    													<button class="accordion-button text-secondary bg-light"
+	    														type="button" disabled>
+	    														<i class="bi bi-emoji-frown me-2"></i> Esta edición
+	    														aún no tiene registrados.
+	    													</button>
+	    												</h2>
+	    											</div>
+	    											<%
 	                                        	}
 	                                         %>
 	
@@ -213,7 +242,17 @@
 					
 					<!-- FIN DE USUARIO ORGANIZADOR -->
 					<%      }
-						  } 
+						  } else {
+								%>
+							    <div class="card mb-3 text-center border-secondary">
+							        <div class="card-body">
+							            <h5 class="card-title text-muted">No hay ediciones para mostrar</h5>
+							            <p>Organizá una edición ahora!</p>
+							            <a href="<%= request.getContextPath() %>/home" class="btn btn-primary btn-sm">Página Principal</a>
+							        </div>
+							    </div>
+							<%
+							}
 							   
 						}
 					%>
