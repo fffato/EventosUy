@@ -10,7 +10,7 @@
   <div class="container-fluid position-relative">
 
     <!-- Marca centrada -->
-    <a class="navbar-brand mx-auto fw-semibold" href="<%= request.getContextPath() %>/ediciones">
+    <a class="navbar-brand mx-auto fw-semibold" href="<%= request.getContextPath() %>/eventos">
        Eventos UY
     </a>
 

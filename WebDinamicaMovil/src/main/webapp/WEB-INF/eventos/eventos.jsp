@@ -36,6 +36,7 @@
 <title>Eventos UY</title>
 </head>
 <body>
+	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	
 	<div class="container">
 		<div class="row">

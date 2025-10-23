@@ -60,7 +60,9 @@ public class UsuariosServlet extends HttpServlet {
 
 
 		String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
-		request.getRequestDispatcher("/WEB-INF/usuarios/inicioSesion.jsp").forward(request, response);
+		if(loggedUserNickname.equals(""))
+			request.getRequestDispatcher("/WEB-INF/usuarios/inicioSesion.jsp").forward(request, response);
+		
 		switch (request.getParameter("action")) {
 
 		
@@ -71,9 +73,12 @@ public class UsuariosServlet extends HttpServlet {
 		
 		case "registros":
 			obtenerDetallesUsuarios(request, loggedUserNickname);
+			System.out.println("entre en registos del do get");
 			request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
 			return;
+		
 		}
+		
 
 	}
 
@@ -180,7 +185,7 @@ public class UsuariosServlet extends HttpServlet {
 			sesion.setAttribute("email", usuario.getMail());
 			sesion.setAttribute("img", usuario.getImg());
 
-			response.sendRedirect(request.getContextPath() + "/ediciones");
+			response.sendRedirect(request.getContextPath() + "/eventos");
 		}
 
 	}
