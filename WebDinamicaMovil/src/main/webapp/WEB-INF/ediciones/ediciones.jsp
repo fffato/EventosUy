@@ -407,44 +407,10 @@ String money(Object o) {
 	</div>
 	
 	<!-- contenido de los modals aca -->
-<!--modal Alta Tipo de Registro-->
-<jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
-  <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
-  <jsp:param name="nombreEdicion" value="${nombre}" />
-</jsp:include>
-<!--  Modal Alta Patrocinio OJO ACA NO LLAMA A /EDICIONES, DEBE REDIRECCIONAR A LA PAGE DE SERVLET PATROCINIO Y HAY QUE VER COMO MANEJAR BIEN AHI EL LINK   -->
-<jsp:include page="/WEB-INF/templates/modals/AltaPatrocinio.jsp">
-<jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
-  <jsp:param name="nombreEdicion"  value="${nombre}" />
-</jsp:include>
-
-
-<!-- Modal Registro a Edición -->
-  <jsp:include page="/WEB-INF/templates/modals/AltaRegistroAEdicion.jsp">
-    <jsp:param name="postActionRegistro" value="${pageContext.request.contextPath}/ediciones" />
-    <jsp:param name="nombreEdicionRegistro" value="${nombre}" />
-  </jsp:include>
-  
+}
   
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const p = new URLSearchParams(location.search);
-  if (p.get('openModalTR') === '1') {
-    const el = document.getElementById('modalAltaTipoRegistro');
-    if (el) new bootstrap.Modal(el).show();
-  }
-  if (p.get('openModalPat') === '1') {
-    const el = document.getElementById('modalAltaPatrocinio');
-    if (el) new bootstrap.Modal(el).show();
-  }
-  if (p.get('openModal') === '1') {
-	const el = document.getElementById('modalRegistroAedicion');
-	if (el) new bootstrap.Modal(el).show();
-  }
 
-});
-</script>
 </body>
 </html>
 

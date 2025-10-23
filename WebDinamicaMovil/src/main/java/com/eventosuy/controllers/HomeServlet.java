@@ -36,10 +36,11 @@ public class HomeServlet extends HttpServlet {
 	            sesion.setAttribute("nickname", "");
 	            sesion.setAttribute("email", "");
 	            sesion.setAttribute("img", "");
+	     
 	        }
 
 	        // Redirigir al servlet de eventos
-	        response.sendRedirect(request.getContextPath() + "/eventos");
+	        response.sendRedirect(request.getContextPath() + "/usuarios");
 
 	}
 
