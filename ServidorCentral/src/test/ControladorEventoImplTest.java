@@ -391,7 +391,7 @@ public class ControladorEventoImplTest {
 
 		int tipoId = ManejadorTipoRegistro.getInstance().crear("VIP", "Acceso completo", BigDecimal.TEN, 100, "Ed1");
 
-		ManejadorRegistro.getInstance().addRegistro(1, tipoId, "pepe", "Ed1", BigDecimal.TEN, LocalDateTime.now());
+		ManejadorRegistro.getInstance().addRegistro(1, tipoId, "pepe", "Ed1", BigDecimal.TEN, LocalDateTime.now(), false);
 
 		DTConsultaRegistroAEvento consulta = controladorEvento.consultaRegistroAEvento();
 

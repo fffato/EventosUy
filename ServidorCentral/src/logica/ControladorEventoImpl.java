@@ -177,8 +177,9 @@ public class ControladorEventoImpl implements ControladorEvento {
 		if (yaEstaRegistrado)
 			throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
 
+		//cuando se da de alta un registro, se envia false para la asistencia ya que tiene que ser marcada por el asistente
 		mjdrRegistro.addRegistro(NO_PATROCINIO, idTipoRegistro, nicknameAsistente, nombreEdicion,
-				tipoRegistro.getCosto(), fechaRegistro);
+				tipoRegistro.getCosto(), fechaRegistro, false);
 	}
 
 	@Override
@@ -269,8 +270,9 @@ public class ControladorEventoImpl implements ControladorEvento {
 		if (yaEstaRegistrado)
 			throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
 
+		//cuando se da de alta un registro, se envia false para la asistencia ya que tiene que ser marcada por el asistente
 		mjdrRegistro.addRegistro(idPatrocinio, idTipoRegistro, nicknameAsistente, nombreEdicion, new BigDecimal("0"),
-				fechaRegistro);
+				fechaRegistro, false);
 
 	}
 
@@ -338,4 +340,13 @@ public class ControladorEventoImpl implements ControladorEvento {
 		}
 		return ManejadorEdicion.getInstance().obtener(nombreEdicion);
 	}
+	
+	@Override
+	public void marcarAsistencia(int idRegistro, boolean asistencia) {
+	    boolean existe = ManejadorRegistro.getInstance().marcarAsistencia(idRegistro, asistencia);
+	    if (!existe) {
+	    	throw new IllegalArgumentException("No existe registro con id " + idRegistro);
+	    }
+	}
+
 }
