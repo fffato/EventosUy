@@ -415,7 +415,7 @@ public class EdicionesServlet extends HttpServlet {
 			return;
 		}
 
-		redirectOk(request, response, nombreEdicion, null);
+		redirectOk(request, response, nombreEdicion, "Tipo de registro creado con éxito.");
 	}
 
 	private void darDeAltaPatrocinio(HttpServletRequest req, HttpServletResponse resp) throws Exception {
@@ -507,7 +507,7 @@ public class EdicionesServlet extends HttpServlet {
 			redirectErrorPat(req, resp, nombreEdicion, e.getMessage());
 			return;
 		}
-		redirectOk(req, resp, nombreEdicion, null);
+		redirectOk(req, resp, nombreEdicion, "Patrocinio creado con éxito.");
 	}
 
 //ESTAS SON FUNCIONES GENERALES QUE SUPER USE PARA REDIRECCIONAR A LAS PAGINAS
