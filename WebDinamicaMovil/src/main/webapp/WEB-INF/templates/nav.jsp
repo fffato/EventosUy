@@ -7,17 +7,12 @@
 %>
 
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
-    <div class="container-fluid">
-        <a class="navbar-brand fw-semibold" href="<%= request.getContextPath() %>/home">Eventos UY</a>
+  <div class="container-fluid position-relative">
 
-        <!-- Icono hamburguesa -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false"
-            aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
+    <!-- Marca centrada -->
+    <a class="navbar-brand mx-auto fw-semibold" href="<%= request.getContextPath() %>/ediciones">
+       Eventos UY
+    </a>
 
     <% if (!"visitante".equals(rol)) { %>
       <!-- Usuario desde móvil -->
@@ -30,13 +25,33 @@
                  class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
           </a>
           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUsuarioBtn">
-            <li><a class="dropdown-item" href="usuarios?accion=registros">Mis registros</a></li>
+     		<li><a class="dropdown-item" href="usuarios?action=registros">Mis registros</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="usuarios?accion=logout">Cerrar sesión</a></li>
+            <li><a class="dropdown-item text-danger" href="usuarios?action=logout">Cerrar sesión</a></li>
           </ul>
-
         </div>
-      
-    </div>
-    <%} %>
+      </div>
+
+      <!-- drop de usuario desde pc -->
+      <div class="d-none d-lg-flex ms-auto align-items-center">
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+             id="dropdownUsuarioDesktop" data-bs-toggle="dropdown" aria-expanded="false"
+             style="cursor: pointer;">
+              <img src="./media/<%= sesion.getAttribute("img") %>" 
+                   alt="Usuario"
+                   class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
+              <span class="fw-semibold"><%= sesion.getAttribute("nickname") %></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownUsuarioDesktop">
+              <li><a class="dropdown-item" href="usuarios?action=registros">Mis registros</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="usuarios?action=logout">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
 </nav>
+

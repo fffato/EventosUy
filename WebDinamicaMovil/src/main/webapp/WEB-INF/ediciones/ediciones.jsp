@@ -378,6 +378,7 @@ String money(Object o) {
 	
 	<!-- contenido de los modals aca -->
 
+
 </body>
 </html>
 
