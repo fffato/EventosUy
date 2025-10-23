@@ -118,6 +118,6 @@
                 <% } %>
             </div>
         </div>
-       	<jsp:include page="/WEB-INF/templates/modals/InicioSesion.jsp" />
+      
     </div>
 </nav>
