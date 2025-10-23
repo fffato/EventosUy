@@ -1,6 +1,8 @@
 package logica;
 
 import datatypes.DTEvento;
+import datatypes.EstadoEvento;
+
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -23,8 +25,8 @@ public class ManejadorEvento {
 		eventos = new HashMap<>();
 	}
 
-	public void crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) {
-		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img);
+	public void crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado) {
+		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img, estado);
 		eventos.put(nom, evento);
 	}
 
@@ -105,6 +107,16 @@ public class ManejadorEvento {
 			return;
 
 		evento.agregarEdicion(nombreEdicion);
+	}
+
+	//logica para caso de uso finalizar evento
+	public boolean setEstadoEvento(String nombre, EstadoEvento nuevoEstado) {
+	    Evento ev = eventos.get(nombre);
+	    if (ev == null) 
+	    	return false;
+	    
+	    ev.setEstado(nuevoEstado);
+	    return true;
 	}
 
 }

@@ -22,6 +22,7 @@ import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
+import datatypes.EstadoEvento;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.NombreCategoriaExistenteException;
@@ -39,7 +40,9 @@ public class ControladorEventoImpl implements ControladorEvento {
 			Set<String> categorias, String img) throws NombreEventoExistenteException {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		if (!manejadorEvento.existe(nombre)) {
-			manejadorEvento.crear(nombre, descripcion, sigla, fechaAlta, categorias, img); // crea y agrega al manejdaor
+			
+			//al crear un evento, setteamos el estado en EnCurso
+			manejadorEvento.crear(nombre, descripcion, sigla, fechaAlta, categorias, img, EstadoEvento.ENCURSO); // crea y agrega al manejdaor
 																							// el evento creado
 		} else {
 			throw new NombreEventoExistenteException("Ya existe un evento de nombre  " + nombre);
@@ -348,5 +351,17 @@ public class ControladorEventoImpl implements ControladorEvento {
 	    	throw new IllegalArgumentException("No existe registro con id " + idRegistro);
 	    }
 	}
+	
+	@Override
+	public void finalizarEvento(String nombreEvento) {
+	    if (nombreEvento == null || nombreEvento.isBlank())
+	        throw new IllegalArgumentException("Nombre de evento vacio");
+
+	    boolean existe = ManejadorEvento.getInstance().setEstadoEvento(nombreEvento, EstadoEvento.FINALIZADO);
+	    
+	    if (!existe)
+	        throw new IllegalArgumentException("No existe evento " + nombreEvento);
+	}
+
 
 }
