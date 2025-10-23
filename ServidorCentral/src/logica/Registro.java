@@ -13,12 +13,13 @@ public class Registro {
 	private String nombreEdicion;
 	private BigDecimal costo;
 	private LocalDateTime fecha;
+	private boolean asistencia;
 
 	public Registro() {
 	}
 
 	public Registro(int idRegistro, int idPatrocinio, int idTipoRegistro, String nicknameAsistente, String nombreEdicion,
-			BigDecimal costo, LocalDateTime fecha) {
+			BigDecimal costo, LocalDateTime fecha, boolean asistencia) {
 		this.idRegistro = idRegistro;
 		this.idPatrocinio = idPatrocinio;
 		this.idTipoRegistro = idTipoRegistro;
@@ -26,6 +27,8 @@ public class Registro {
 		this.nombreEdicion = nombreEdicion;
 		this.costo = costo;
 		this.fecha = fecha;
+		//con parametro de asistencia, chequear si queremos que este en el constructor o setteamos siempre falso cuando se construye
+		this.asistencia = asistencia;
 	}
 
 	public int getId() {
@@ -82,6 +85,14 @@ public class Registro {
 
 	public DTRegistro getDTRegistro() {
 		return new DTRegistro(this.idRegistro, this.idPatrocinio, this.idTipoRegistro, this.nicknameAsistente,
-				this.nombreEdicion, this.costo, this.fecha);
+				this.nombreEdicion, this.costo, this.fecha, this.asistencia);
+	}
+
+	public boolean getAsistencia() {
+		return asistencia;
+	}
+
+	public void setAsistencia(boolean asistencia) {
+		this.asistencia = asistencia;
 	}
 }
