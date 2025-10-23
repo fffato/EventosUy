@@ -144,4 +144,6 @@ public interface ControladorEvento {
 	public DTEdicion obtenerDTEdicion(String nombreEdicion);
 
 	public void marcarAsistencia(int idRegistro, boolean asistencia);
+	
+	public void finalizarEvento(String nombreEvento);
 }

@@ -25,6 +25,7 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEvento;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
+import datatypes.EstadoEvento;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.NombreCategoriaExistenteException;
@@ -139,7 +140,7 @@ public class ControladorEventoImplTest {
 	}
 
 	private void inicializarTestsAltaDeEdicion() {
-		manejadorEvento.crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"), "noimage.png");
+		manejadorEvento.crear("EventoTest", "Un evento", "E", LocalDate.now(), Set.of("Tech"), "noimage.png", EstadoEvento.ENCURSO);
 		manejadorUsuario.crearOrganizador("organizador1", "Organizador", "org@gmail.com", "contrasena", "Desc",
 				"website.com", "noimage.png");
 	}
@@ -282,7 +283,7 @@ public class ControladorEventoImplTest {
 				"noimage.png");
 
 		manejadorEvento.crear("Evento2025", "Un evento que sucede en 2025.", "E", LocalDate.now(), Set.of("Tecnologia"),
-				"noimage.png");
+				"noimage.png", EstadoEvento.ENCURSO);
 
 		manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now(), "Montevideo", "Uruguay",
 				"asistente", LocalDateTime.now(), "noimage.png");
@@ -310,7 +311,7 @@ public class ControladorEventoImplTest {
 				"noimage.png");
 
 		manejadorEvento.crear("Evento2025", "Un evento que sucede en 2025.", "E", LocalDate.now(), Set.of("Tecnologia"),
-				"noimage.png");
+				"noimage.png", EstadoEvento.ENCURSO);
 
 		manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now(), "Montevideo", "Uruguay",
 				"asistente", LocalDateTime.now(), "noimage.png");
@@ -341,7 +342,7 @@ public class ControladorEventoImplTest {
 				"noimage.png");
 
 		manejadorEvento.crear("Evento2025", "Un evento que sucede en 2025.", "E", LocalDate.now(), Set.of("Tecnologia"),
-				"noimage.png");
+				"noimage.png", EstadoEvento.ENCURSO);
 
 		manejadorEdicion.crear(edicion, "E2025", LocalDateTime.now(), LocalDateTime.now(), "Montevideo", "Uruguay",
 				"asistente", LocalDateTime.now(), "noimage.png");
@@ -367,7 +368,7 @@ public class ControladorEventoImplTest {
 				"noimage.png");
 
 		// Arrange
-		ManejadorEvento.getInstance().crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"), "noimage.png");
+		ManejadorEvento.getInstance().crear("Evento1", "Desc", "E1", LocalDate.now(), Set.of("Tech"), "noimage.png", EstadoEvento.ENCURSO);
 		ManejadorEdicion.getInstance().crear("Ed1", "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1),
 				"Montevideo", "UY", "asistente", LocalDateTime.now(), "noimage.png");
 		ManejadorTipoRegistro.getInstance().crear("VIP", "desc", BigDecimal.TEN, 100, "Ed1");
