@@ -209,7 +209,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testGetRegistrosAsistenteConRegistros() {
 		int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
-				LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+				LocalDateTime.of(2000, 12, 5, 10, 30, 15), false);
 
 		List<DTRegistro> reg = controlador.getRegistrosAsistente("holaNombre");
 		assertEquals(1, reg.size());
@@ -225,7 +225,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testGetRegistroByIDexiste() {
 		int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
-				LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+				LocalDateTime.of(2000, 12, 5, 10, 30, 15), false);
 
 		DTRegistro reg = controlador.getRegistrobyId(id);
 		assertNotNull(reg);
@@ -251,7 +251,7 @@ class ControladorUsuarioImplTest {
 		manejadorE.agregarTipoAEdicion("ed1", idTipo1);
 		manejadorE.agregarTipoAEdicion("ed1", idTipo2);
 
-		manejadorR.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now());
+		manejadorR.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now(), false);
 
 		DTEdicionExtendido dt = controlador.obtenerDTExtendidoEdicion("ed1");
 		assertNotNull(dt);

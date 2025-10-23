@@ -39,7 +39,7 @@ class DTEdicionExtendidoTest {
 	}
 
 	private DTRegistro reg(int id, int idPat, int idTipo, String nick, String ed, String costo, LocalDateTime fecha) {
-		return new DTRegistro(id, idPat, idTipo, nick, ed, new BigDecimal(costo), fecha);
+		return new DTRegistro(id, idPat, idTipo, nick, ed, new BigDecimal(costo), fecha, false);
 	}
 
 	private DTPatrocinio pat(int id, int idInst, String ed, String aporte, String cod, LocalDate fecha, int maxEntradas,

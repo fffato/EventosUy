@@ -53,9 +53,9 @@ class AsistenteTest {
 	@Test
 	public void testGetRegistrosAndIdsRegistros() {
 		// Uso el addRegistro real de tu ManejadorRegistro
-		int id1 = manejador.addRegistro(10, 100, "nick123", "Edicion1", new BigDecimal("150.50"), LocalDateTime.now());
+		int id1 = manejador.addRegistro(10, 100, "nick123", "Edicion1", new BigDecimal("150.50"), LocalDateTime.now(), false);
 
-		int id2 = manejador.addRegistro(20, 200, "nick123", "Edicion2", new BigDecimal("200.00"), LocalDateTime.now());
+		int id2 = manejador.addRegistro(20, 200, "nick123", "Edicion2", new BigDecimal("200.00"), LocalDateTime.now(), false);
 
 		List<DTRegistro> registros = asistente.getRegistros();
 		assertEquals(2, registros.size());
