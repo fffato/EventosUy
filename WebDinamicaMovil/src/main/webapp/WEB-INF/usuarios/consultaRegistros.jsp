@@ -70,7 +70,7 @@
 									String collapseId = "detallesDeRegistro_" + registro.getId();
 								%>
 
-								<a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#<%= collapseId %>" 
+								<a class="btn btn-primary btn-sm" data-bs-toggle="collapse" href="#<%= collapseId %>" 
 								   role="button" aria-expanded="false" aria-controls="<%= collapseId %>">
 									Ver detalles del registro
 								</a>
@@ -87,7 +87,12 @@
 								<div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
 								<div class="col"><p><strong>Costo:</strong> <%= registro.getCosto() %></p></div>
 								<div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "No" : "Sí") %></p></div>
+								<div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia() ? "SI" : "NO") %></p></div>
 							</div>
+							<form action="usuarios?action=confirmarAsistencia" method="post" class="mt-3">
+						      <input type="hidden" name="idRegistro" value="<%= registro.getId() %>">
+						      <button type="submit" class="btn btn-success btn-sm w-100">Confirmar asistencia</button>
+						    </form>
 						</div>
 					</div>
 				</div>

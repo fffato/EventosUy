@@ -74,7 +74,6 @@ public class UsuariosServlet extends HttpServlet {
 		
 		case "registros":
 			obtenerDetallesUsuarios(request, loggedUserNickname);
-			System.out.println("entre en registos del do get");
 			request.getRequestDispatcher("/WEB-INF/usuarios/consultaRegistros.jsp").forward(request, response);
 			return;
 		
@@ -134,12 +133,21 @@ public class UsuariosServlet extends HttpServlet {
 		String action = request.getParameter("action");
 
 		switch (action) {
-		case "login":
-			handleLoginPost(request, response);
-			return;
-
+			case "login":
+				handleLoginPost(request, response);
+				return;
+			case "confirmarAsistencia":
+				int idReg = Integer.parseInt(request.getParameter("idRegistro"));
+				try {
+					ce.marcarAsistencia(idReg, true);
+					
+					response.sendRedirect(request.getContextPath()+"/usuarios?action=registros");
+					return;
+				}catch(IllegalArgumentException e) {
+					
+					return;
+				}
 		}
-
 	}
 
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response)
