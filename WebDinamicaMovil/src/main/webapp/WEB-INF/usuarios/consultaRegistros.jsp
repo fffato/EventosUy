@@ -89,10 +89,12 @@
 								<div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "No" : "Sí") %></p></div>
 								<div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia() ? "SI" : "NO") %></p></div>
 							</div>
+							<%if(!registro.getAsistencia()){ %>
 							<form action="usuarios?action=confirmarAsistencia" method="post" class="mt-3">
 						      <input type="hidden" name="idRegistro" value="<%= registro.getId() %>">
 						      <button type="submit" class="btn btn-success btn-sm w-100">Confirmar asistencia</button>
 						    </form>
+						    <%} %>
 						</div>
 					</div>
 				</div>
