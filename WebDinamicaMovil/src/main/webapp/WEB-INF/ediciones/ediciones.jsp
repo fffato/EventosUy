@@ -67,45 +67,34 @@
 	 <%
 	    }
 	 %>
-		<div class="row">
-			<div class=" gy-3 col-3">
-				 <jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" /> 
-			</div>
-
-			<div class="col-6 p-2">
+	<div class="row justify-content-center">
+  <div class="col-12 col-lg-10 p-2">
 			<div class="py-4">
-      <div class="row g-4 align-items-start">
-        <!-- Imagen, falta esto -->
-        <div class="col-md-4">
-          <img src="${pageContext.request.contextPath}/media/${imgEdicion}"
-               class="card-img-top img-thumbnail" alt="Imagen de la edición">
-        </div>
+     <div class="row g-3 align-items-start mb-4">
+  <!-- Imagen -->
+  <div class="col-auto">
+    <img src="${pageContext.request.contextPath}/media/${imgEdicion}"
+         alt="Imagen de la edición"
+         class="img-thumbnail"
+         style="width: 220px; height: 180px; object-fit: cover;">
+  </div>
+  </div>
 
-        <!-- Texto y datos funcionan menos fecha alta-->
-        <div class="col-md-8">
-          <h2 class="mb-3">${nombre}</h2>
+  <!-- Texto e info -->
+  <div class="col">
+  <h2 class="h4 fw-semibold mb-3">${nombre}</h2>
 
-          <dl class="row mb-0">
-            <dt class="col-sm-3">Ciudad</dt>
-            <dd class="col-sm-9">${ciudad}</dd>
+  <div class="fs-6 lh-base">
+    <div><span class="text-body-secondary fw-semibold">Ciudad:</span> ${ciudad}</div>
+    <div><span class="text-body-secondary fw-semibold">País:</span> ${pais}</div>
+    <div><span class="text-body-secondary fw-semibold">Sigla:</span> ${sigla}</div>
+    <div><span class="text-body-secondary fw-semibold">Inicio:</span> ${inicio}</div>
+    <div><span class="text-body-secondary fw-semibold">Fin:</span> ${fin}</div>
+    <div><span class="text-body-secondary fw-semibold">Alta:</span> ${fechaAlta}</div>
+  </div>
 
-            <dt class="col-sm-3">País</dt>
-            <dd class="col-sm-9">${pais}</dd>
-
-            <dt class="col-sm-3">Sigla</dt>
-            <dd class="col-sm-9">${sigla}</dd>
-
-            <dt class="col-sm-3">Fecha inicio</dt>
-            <dd class="col-sm-9">${inicio}</dd>
-
-            <dt class="col-sm-3">Fecha fin</dt>
-            <dd class="col-sm-9">${fin}</dd>
-
-            <dt class="col-sm-3">Fecha alta</dt>
-            <dd class="col-sm-9">${fechaAlta}</dd>
-          </dl>
-
-		<%
+  
+   <%
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
           boolean mostrarRegistrar  = Boolean.TRUE.equals(request.getAttribute("mostrarRegistrar"));
@@ -117,17 +106,13 @@
 		  DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		%>
 
-		<!-- asistente NO registrado registrarse -->
-              <% if (mostrarRegistrar) { %>
-                <button class="btn btn-primary fw-semibold ms-2 mt-4"
-                        type="button"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modalRegistroAedicion">
-                  Registrarse a la edición
-                </button>
-              <% } %>
-	        </div>
-	      </div>
+</div>
+   
+
+  </div>
+
+
+
 	      
 	      <!-- organizador de la edicion, cambio para que no tenga boton el listado -->
 	      <% if (listarRegistros) { %>
@@ -159,7 +144,7 @@
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
 		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= tiposRegistro.get(miRegistro.getIdTipoRegistro()).getNombre() %></p>
-		
+			  <p class="mb-2"><strong>Asistencia:</strong> <%= (miRegistro.getAsistencia())?"SI":"NO" %></p>
 		      <%
 		        boolean esPatro = false;
 		        try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}
@@ -178,10 +163,6 @@
 		<% } %>
 		
 	    </div>
-			</div>
-
-			<div class="col-3">
-			<aside class="p-3 border rounded bg-light h-100">
 
       <!-- evento funciona -->
       <div class="mb-3">
@@ -299,17 +280,6 @@ String money(Object o) {
       <!-- logica para obtener patrocinios (esto nos falta ya que necesitamos del servlet de patrocinio) -->
       <div class="d-flex align-items-center justify-content-between mb-2">
   <h6 class="mb-0">Patrocinios</h6>
-  <% if (listarRegistros) { %>
-    <button type="button"
-            class="btn btn-sm btn-outline-primary rounded-2 d-inline-flex align-items-center justify-content-center p-0"
-            style="width: 32px; height: 32px;"
-            title="Agregar patrocinio"
-            data-bs-toggle="modal"
-            data-bs-target="#modalAltaPatrocinio">
-      <i class="bi bi-plus-lg" aria-hidden="true"></i>
-      <span class="visually-hidden">Agregar</span>
-    </button>
-  <% } %>
 </div>
 
 
@@ -401,50 +371,14 @@ String money(Object o) {
 %>
 </div>
 
-    </aside>
-			</div>
+			
 		</div>
-	</div>
+		</div>
+	
 	
 	<!-- contenido de los modals aca -->
-<!--modal Alta Tipo de Registro-->
-<jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
-  <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
-  <jsp:param name="nombreEdicion" value="${nombre}" />
-</jsp:include>
-<!--  Modal Alta Patrocinio OJO ACA NO LLAMA A /EDICIONES, DEBE REDIRECCIONAR A LA PAGE DE SERVLET PATROCINIO Y HAY QUE VER COMO MANEJAR BIEN AHI EL LINK   -->
-<jsp:include page="/WEB-INF/templates/modals/AltaPatrocinio.jsp">
-<jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
-  <jsp:param name="nombreEdicion"  value="${nombre}" />
-</jsp:include>
 
 
-<!-- Modal Registro a Edición -->
-  <jsp:include page="/WEB-INF/templates/modals/AltaRegistroAEdicion.jsp">
-    <jsp:param name="postActionRegistro" value="${pageContext.request.contextPath}/ediciones" />
-    <jsp:param name="nombreEdicionRegistro" value="${nombre}" />
-  </jsp:include>
-  
-  
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const p = new URLSearchParams(location.search);
-  if (p.get('openModalTR') === '1') {
-    const el = document.getElementById('modalAltaTipoRegistro');
-    if (el) new bootstrap.Modal(el).show();
-  }
-  if (p.get('openModalPat') === '1') {
-    const el = document.getElementById('modalAltaPatrocinio');
-    if (el) new bootstrap.Modal(el).show();
-  }
-  if (p.get('openModal') === '1') {
-	const el = document.getElementById('modalRegistroAedicion');
-	if (el) new bootstrap.Modal(el).show();
-  }
-
-});
-</script>
 </body>
 </html>
 
