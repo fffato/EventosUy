@@ -1,12 +1,14 @@
 package logica;
 
 import java.util.Map;
+import java.util.Set;
 
 import datatypes.DTUsuario;
 import datatypes.DTAsistente;
 import datatypes.DTOrganizador;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.time.LocalDate;
@@ -164,4 +166,81 @@ public class ManejadorUsuario {
 			}
 		return organizadores;
 	}
+	
+	// seguir
+	public void seguir(String followerNickname, String targetNickname) {
+	    if (followerNickname == null || targetNickname == null)
+	        throw new IllegalArgumentException("Nicknames no pueden ser null");
+	    if (followerNickname.equals(targetNickname))
+	        throw new IllegalArgumentException("Un usuario no puede seguirse a sí mismo");
+
+	    Usuario follower = usuarios.get(followerNickname);
+	    Usuario target   = usuarios.get(targetNickname);
+	    if (follower == null) throw new IllegalArgumentException("No existe follower: " + followerNickname);
+	    if (target   == null) throw new IllegalArgumentException("No existe target: " + targetNickname);
+
+	    Set<String> seguidosFollower = null;
+	    if (follower instanceof Asistente) seguidosFollower = ((Asistente) follower).getSeguidos();
+	    else if (follower instanceof Organizador) seguidosFollower = ((Organizador) follower).getSeguidos();
+
+	    Set<String> seguidoresDeTarget = null;
+	    if (target instanceof Asistente) seguidoresDeTarget = ((Asistente) target).getSeguidores();
+	    else if (target instanceof Organizador) seguidoresDeTarget = ((Organizador) target).getSeguidores();
+
+	    seguidosFollower.add(targetNickname);
+	    seguidoresDeTarget.add(followerNickname);
+	}
+	
+	// dejar de seguir
+	public void dejarDeSeguir(String followerNickname, String targetNickname) {
+	    if (followerNickname == null || targetNickname == null)
+	        throw new IllegalArgumentException("Nicknames no pueden ser null");
+	    if (followerNickname.equals(targetNickname)) 
+	    	throw new IllegalArgumentException("Un usuario no puede seguirse a sí mismo");
+	    
+	    Usuario follower = usuarios.get(followerNickname);
+	    Usuario target   = usuarios.get(targetNickname);
+	    if (follower == null) throw new IllegalArgumentException("No existe follower: " + followerNickname);
+	    if (target   == null) throw new IllegalArgumentException("No existe target: " + targetNickname);
+
+	    Set<String> seguidosFollower = null;
+	    if (follower instanceof Asistente) seguidosFollower = ((Asistente) follower).getSeguidos();
+	    else if (follower instanceof Organizador) seguidosFollower = ((Organizador) follower).getSeguidos();
+	    
+	    Set<String> seguidoresDeTarget = null;
+	    if (target instanceof Asistente) seguidoresDeTarget = ((Asistente) target).getSeguidores();
+	    else if (target instanceof Organizador) seguidoresDeTarget = ((Organizador) target).getSeguidores();
+	    
+	   seguidosFollower.remove(targetNickname);
+	   seguidoresDeTarget.remove(followerNickname);
+	}
+	
+	// listar seguidos
+	public Set<String> getSeguidosNicknames(String nickname) {
+	    Usuario u = usuarios.get(nickname);
+	    if (u == null) throw new IllegalArgumentException("No existe usuario: " + nickname);
+	    
+	    Set<String> seguidos = null;
+	    
+	    if (u instanceof Asistente) seguidos = ((Asistente) u).getSeguidos();
+	    if (u instanceof Organizador) seguidos = ((Organizador) u).getSeguidos();
+	    
+	    return seguidos;
+	}
+	
+	// listar seguidores 
+	public Set<String> getSeguidoresNicknames(String nickname) {
+	    Usuario u = usuarios.get(nickname);
+	    if (u == null) throw new IllegalArgumentException("No existe usuario: " + nickname);
+
+	    Set<String> seguidores = null;
+
+	    if (u instanceof Asistente) seguidores = ((Asistente) u).getSeguidores();
+	    if (u instanceof Organizador) seguidores = ((Organizador) u).getSeguidores();
+
+	    return seguidores;
+	}
+
+
+
 }
