@@ -116,6 +116,8 @@
 				else
 					eventosFiltrados = eventos.values().stream().toList();
 				for (DTEvento evento : eventosFiltrados) {
+					
+					if("ENCURSO".equals(evento.getEstado().toString())){
 				%>
 				<div class="card mb-3">
 					<div class="row g-0 align-items-center">
@@ -126,19 +128,29 @@
 						</div>
 						<div class="col-md-8">
 							<div class="card-body">
+								<button type="button"
+					                class="btn btn-sm btn-outline-primary rounded-2 d-inline-flex align-items-center justify-content-center p-0 position-absolute top-0 end-0 m-2"
+					                style="width: 32px; height: 32px;"
+					                title="Finalizar Evento"
+					                data-bs-toggle="modal"
+					                data-bs-target="#modalFinalizarEvento"data-nombre-evento="<%= evento.getNombre() %>">
+						            <i class="bi bi-dash-lg" aria-hidden="true"></i>
+						            <span class="visually-hidden">Agregar</span>
+					        	</button>
 								<a href="">
 									<h5 class="card-title">
 										<%=evento.getNombre()%>
 										(<%=evento.getSigla()%>)
 									</h5>
 								</a>
+								
 								<p class="card-text"><%=evento.getDescripcion()%></p>
 								<p class="card-text">
 									<small class="text-body-secondary"> <%
- for (String categoria : evento.getCategorias()) {
- %> <%=categoria.toString()%> <%
- }
- %>
+									 for (String categoria : evento.getCategorias()) {
+									 %> <%=categoria.toString()%> <%
+									 }
+									 %>
 
 									</small><br>
 									<%
@@ -270,6 +282,7 @@
 
 
 				<%
+					}
 				}
 				%>
 
@@ -434,6 +447,19 @@
 			</div>
 		</div>
 		<!-- toast termina aqui -->
+		<jsp:include page="/WEB-INF/templates/modals/FinalizarEvento.jsp"></jsp:include>>
+		<script>
+			const modalFinalizarEvento = document.getElementById('modalFinalizarEvento');
+			modalFinalizarEvento.addEventListener('show.bs.modal', function (event) {
+			    
+			    const button = event.relatedTarget;
+			   
+			    const nombreEvento = button.getAttribute('data-nombre-evento');
+			    
+			    const input = modalFinalizarEvento.querySelector('#nombreEventoInput');
+			    input.value = nombreEvento;
+			});
+		</script>
 		<!-- MODAL de alta de edicion -->
 		<div class="modal fade" id="modalEdicion" tabindex="-1"
 			aria-labelledby="modalEdicionLabel" aria-hidden="true">
