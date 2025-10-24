@@ -159,7 +159,7 @@
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
 		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= tiposRegistro.get(miRegistro.getIdTipoRegistro()).getNombre() %></p>
-		
+			  <p class="mb-2"><strong>Asistencia:</strong> <%= (miRegistro.getAsistencia())?"SI":"NO" %></p>
 		      <%
 		        boolean esPatro = false;
 		        try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}

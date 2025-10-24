@@ -97,6 +97,16 @@ public class EventosServlet extends HttpServlet {
 					response.sendRedirect(request.getContextPath() + "/ediciones?ed="+URLEncoder.encode(edicion, "UTF-8"));
 					return;
 				}
+			case "finalizarEvento":
+				String nombreEvento = request.getParameter("nombreEvento");
+				try {
+					controladorEvento.finalizarEvento(nombreEvento);
+					response.sendRedirect(request.getContextPath() + "/eventos");
+					return;
+				
+				}catch(IllegalArgumentException e) {
+					return;
+				}
 			default:
 				request.setAttribute("toastMessage", "Acción desconocida: " + accion);
 				request.setAttribute("toastType", "warning");
