@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import datatypes.DTAltaEdicionEvento;
 import datatypes.DTAsistente;
@@ -130,7 +131,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 	@Override
 	public void altaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
 			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
-			String img) throws NombreEdicionYaExiste {
+			String img, String urlVideo) throws NombreEdicionYaExiste {
 		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
 		if (manejadorEdicion.existe(nombreEdicion))
 			throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
@@ -139,7 +140,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 			throw new IllegalArgumentException("La fecha de inicio debe ser anterior a la de fin");
 
 		manejadorEdicion.crear(nombreEdicion, sigla, inicio, fin, ciudad, pais, nicknameOrganizador, fechaCreacion,
-				img);
+				img, urlVideo);
 
 		ManejadorEvento.getInstance().agregarEdicionAEvento(nombreEvento, nombreEdicion);
 		ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
@@ -362,6 +363,34 @@ public class ControladorEventoImpl implements ControladorEvento {
 	    if (!existe)
 	        throw new IllegalArgumentException("No existe evento " + nombreEvento);
 	}
+	
+	public void archivarEdicion(String nombreEdicion) {
+		if (nombreEdicion == null || nombreEdicion.isBlank()) {
+			throw new IllegalArgumentException("Nombre de edicion vacio");
+		}
+		ManejadorEdicion.getInstance().archivarEdicion(nombreEdicion);
+	}
+	
+	public Set<String> obtenerEdicionesArchivadasOrganizador(String nombreOrganizador){//obtengo todas las ediciones y me quedo con las son del organizador y estan archivadas
+		Map<String, DTEdicion> ediciones = ManejadorEdicion.getInstance().getTodos();
+	    Set<String> resultado = ediciones.entrySet().stream()
+	        .filter(e -> e.getValue().getNombreOrganizador().equals(nombreOrganizador)
+	                && ManejadorEdicion.getInstance().estaArchivada(e.getKey()))
+	        .map(Map.Entry::getKey)
+	        .collect(Collectors.toSet());
+	    return resultado;
+	}
+	
+	public Set<String> obtenerEdicionesArchivadasEvento(String nombreEvento){
+		Set<String> ediciones = ManejadorEvento.getInstance().getEdicionesDeEvento(nombreEvento);
+		Set<String> resultado = new HashSet<String>();
+		
+		for (String edicion : ediciones)
+			if (ManejadorEdicion.getInstance().estaArchivada(edicion))
+				resultado.add(edicion);
 
+		return resultado;
+	}
 
 }
+
