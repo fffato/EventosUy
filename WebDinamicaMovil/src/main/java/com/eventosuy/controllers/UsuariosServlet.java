@@ -60,6 +60,7 @@ public class UsuariosServlet extends HttpServlet {
 
 
 		String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
+
 		if(loggedUserNickname.equals(""))
 			request.getRequestDispatcher("/WEB-INF/usuarios/inicioSesion.jsp").forward(request, response);
 		
@@ -178,7 +179,10 @@ public class UsuariosServlet extends HttpServlet {
 		}
 
 		HttpSession sesion = request.getSession(false);
-
+		
+		if(usuario instanceof DTOrganizador)
+			sesion.setAttribute("rol", "organizador");
+		
 		if (usuario instanceof DTAsistente) {
 			sesion.setAttribute("rol", "asistente");
 			sesion.setAttribute("nickname", usuario.getNickname());
