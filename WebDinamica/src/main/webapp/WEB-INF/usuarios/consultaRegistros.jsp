@@ -109,6 +109,7 @@
 		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
 		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
+		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia()  ? "SI" : "NO") %></p></div>
 		                                    </div>
 		                                    
 		                                </div>
