@@ -31,9 +31,9 @@ public class ManejadorEdicion {
 	}
 
 	public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
-			String nombreOrganizador, LocalDateTime fechaCreacion, String img) {
+			String nombreOrganizador, LocalDateTime fechaCreacion, String img, String urlVideo) {
 		Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion,
-				EstadoEdicion.INGRESADA, img);
+				EstadoEdicion.INGRESADA, img, urlVideo);
 		agregar(edi);
 	}
 
@@ -114,9 +114,22 @@ public class ManejadorEdicion {
 
 		return this.ediciones.get(edicion).getEstado() == EstadoEdicion.ACEPTADA;
 	}
-
+	
 	public List<DTEdicion> obtenerEdiciones() {
 		return this.ediciones.values().stream().map(e -> e.getDt()).toList();
 	}
-
+	
+	public void archivarEdicion(String nombreEdicion) throws IllegalArgumentException{
+		if (!this.ediciones.containsKey(nombreEdicion))
+			throw new IllegalArgumentException("La edicion " + nombreEdicion + "no existe.");
+		this.ediciones.get(nombreEdicion).setArchivada(true);
+	}
+	
+	public boolean estaArchivada(String edicion) throws IllegalArgumentException{
+		if (!this.ediciones.containsKey(edicion))
+			throw new IllegalArgumentException("La edicion " + edicion + "no existe.");
+		
+		return this.ediciones.get(edicion).estaArchivada();
+		
+	}
 }

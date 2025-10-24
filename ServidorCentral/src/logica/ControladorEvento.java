@@ -59,7 +59,7 @@ public interface ControladorEvento {
 
 	public void altaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
 			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
-			String img) throws NombreEdicionYaExiste;
+			String img, String urlVideo) throws NombreEdicionYaExiste;
 
 	public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion);
 
@@ -146,4 +146,10 @@ public interface ControladorEvento {
 	public void marcarAsistencia(int idRegistro, boolean asistencia);
 	
 	public void finalizarEvento(String nombreEvento);
+	
+	public void archivarEdicion(String nombreEdicion);
+	
+	public Set<String> obtenerEdicionesArchivadasOrganizador(String nombreOrganizador); //Devuelve las ediciones archivadas de un organizador 
+	
+	public Set<String> obtenerEdicionesArchivadasEvento(String nombreOrganizador); //Devuelve las ediciones archivadas de un evento
 }

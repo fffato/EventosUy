@@ -22,9 +22,11 @@ public class Edicion {
 	private final Set<Integer> tiposRegistro = new HashSet<>();
 	private EstadoEdicion estado;
 	private String img;
+	private String urlVideo;
+	private boolean archivada;
 
 	public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
-			String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado, String img) {
+			String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado, String img, String urlvideo) {
 		this.nombre = nombre;
 		this.sigla = sigla;
 		this.inicio = inicio;
@@ -35,6 +37,8 @@ public class Edicion {
 		this.fechaCreacion = fechaCreacion;
 		this.estado = estado;
 		this.img = img;
+		this.urlVideo = urlvideo;
+		this.archivada = false;
 	}
 
 	public boolean agregarTipoRegistroId(int idTipo) {
@@ -104,7 +108,15 @@ public class Edicion {
 	public String getPais() {
 		return pais;
 	}
+	
+	public boolean estaArchivada() {
+		return this.archivada;	
+	}
 
+	public void setArchivada(boolean archivada) {
+		this.archivada = archivada;
+	}
+	
 	public void setPais(String pais) {
 		this.pais = pais;
 	}
@@ -123,7 +135,7 @@ public class Edicion {
 
 	public DTEdicion getDt() {
 		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro,
-				this.estado, img);
+				this.estado, img, urlVideo, archivada);
 	}
 
 	public LocalDateTime getFechaCreacion() {
@@ -144,6 +156,14 @@ public class Edicion {
 
 	public void setImg(String img) {
 		this.img = img;
+	}
+	
+	public String getUrlVideo() {
+		return this.urlVideo;
+	}
+	
+	public void setUrlVideo(String urlVideo) {
+		this.urlVideo = urlVideo;
 	}
 
 }
