@@ -104,6 +104,8 @@
             <dt class="col-sm-3">Fecha alta</dt>
             <dd class="col-sm-9">${fechaAlta}</dd>
           </dl>
+          </div>
+          </div>
           <%
 Object videoAttr = request.getAttribute("urlVideo");
 String videoUrl = null;
@@ -114,7 +116,7 @@ if (videoAttr != null && videoAttr instanceof String) {
 
     // ACA VOY A CHEQUEAR LA URL, primero veo que no este vacia.
     if (!raw.isEmpty()) {
-        // intento hacer que sea un link embebido valido, osea lo transformo
+        // intento hacer un link valido
         if (raw.contains("youtube.com/watch?v=")) {
             String videoId = raw.substring(raw.indexOf("watch?v=") + 8);
             int amp = videoId.indexOf('&');
@@ -130,7 +132,7 @@ if (videoAttr != null && videoAttr instanceof String) {
             videoUrl = raw;
         }
 
-        // chequeo que realmente sea un link embebible
+        // Validamos que realmente sea un link embebible
         if (videoUrl != null &&
            (videoUrl.startsWith("https://www.youtube.com/embed/")
          || videoUrl.startsWith("https://www.youtube-nocookie.com/embed/"))) {
@@ -141,11 +143,11 @@ if (videoAttr != null && videoAttr instanceof String) {
 %>
 
 <% if (hayVideo) { %>
-  <div class="mt-4 w-100">
+    <div class="mt-4">
+    <div class="ratio ratio-16x9">
     <div class="text-muted small fw-semibold mb-2 d-flex align-items-center" style="letter-spacing: .02em;">
       <i class="bi bi-play-btn-fill me-2"></i> Video de la edición
     </div>
-    <div class="ratio ratio-16x9">
       <iframe
         src="<%= videoUrl %>"
         title="Video de la edición"
@@ -177,8 +179,7 @@ if (videoAttr != null && videoAttr instanceof String) {
                   Registrarse a la edición
                 </button>
               <% } %>
-	        </div>
-	      </div>
+	       
 	      
 	      <!-- organizador de la edicion, cambio para que no tenga boton el listado -->
 	      <% if (listarRegistros) { %>

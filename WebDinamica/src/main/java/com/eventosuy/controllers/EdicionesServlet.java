@@ -62,6 +62,7 @@ public class EdicionesServlet extends HttpServlet {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 			return;
 		}
+		
 
 		HttpSession session = request.getSession();
 
