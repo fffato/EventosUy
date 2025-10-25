@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.*, java.time.format.DateTimeFormatter" %>
+<%@ page import="datatypes.*, java.time.format.DateTimeFormatter, java.util.*" %>
 
 <%
     DTUsuario usuario = (DTUsuario) request.getAttribute("usuarioEditar");
@@ -7,6 +7,12 @@
         response.sendRedirect("usuarios");
         return;
     }
+
+    Map<String, Set<String>> seguidoresPorUsuario = (Map<String, Set<String>>) request.getAttribute("seguidoresPorUser");
+    Map<String, Set<String>> seguidosPorUsuario = (Map<String, Set<String>>) request.getAttribute("seguidosPorUser");
+    String nickname = usuario.getNickname();
+    Set<String> seguidores = seguidoresPorUsuario != null ? seguidoresPorUsuario.get(nickname) : new HashSet<>();
+    Set<String> seguidos = seguidosPorUsuario != null ? seguidosPorUsuario.get(nickname) : new HashSet<>();
 %>
 
 <!DOCTYPE html>
@@ -19,14 +25,17 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+
 <jsp:include page="/WEB-INF/templates/nav.jsp" />
 
 <div class="container mt-4">
     <h2>Editar Perfil: <%= usuario.getNombre() %></h2>
-    <form action="usuarios" method="post"  enctype="multipart/form-data" id="editarPerfilForm">
+
+    <!-- Formulario de edición -->
+    <form action="usuarios" method="post" enctype="multipart/form-data" id="editarPerfilForm">
         <input type="hidden" name="accion" value="modificar">
 
-        <!-- Imagen -->
+        <!-- Imagen de perfil -->
         <div class="mb-3 text-center">
             <img id="profilePreview" 
                  src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
@@ -61,7 +70,7 @@
         <% } else if(usuario instanceof DTOrganizador) {
             DTOrganizador org = (DTOrganizador) usuario;
         %>
-            <!-- Descripcion -->
+            <!-- Descripción -->
             <div class="mb-3">
                 <label for="descripcion" class="form-label">Descripción</label>
                 <textarea class="form-control" id="descripcion" name="descripcion" rows="3" required><%= org.getDescripcion() %></textarea>
@@ -73,9 +82,8 @@
                 <input type="text" class="form-control" id="webSite" name="webSite" 
                        value="<%= org.getWebSite() %>" 
                        pattern="^(https?:\/\/)?([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}(/.*)?$"
-					   title="Ingrese un sitio web válido, por ejemplo: https://www.example.com, http://example.com o www.example.com">
-					   <div class="form-text">Debe ingresar un sitio web válido (ej: https://www.example.com o example.com). Opcional.</div>
-                       
+                       title="Ingrese un sitio web válido, por ejemplo: https://www.example.com, http://example.com o www.example.com">
+                <div class="form-text">Debe ingresar un sitio web válido (ej: https://www.example.com o example.com). Opcional.</div>
             </div>
         <% } %>
 
@@ -88,6 +96,50 @@
         <button type="submit" class="btn btn-primary">Guardar cambios</button>
         <a href="eventos" class="btn btn-secondary">Cancelar</a>
     </form>
+
+    <!-- Listado de Seguidores y Seguidos -->
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <h4>Seguidores (<%= seguidores.size() %>)</h4>
+            <% if (seguidores.isEmpty()) { %>
+                <p class="text-muted">No tienes seguidores</p>
+                
+					   
+            <% } else { %>
+                <ul class="list-group">
+                    <% for(String s : seguidores) { %>
+                        <li class="list-group-item"><%= s %></li>
+                    <% } %>
+                </ul>
+            <% } %>
+        </div>
+        <div class="col-md-6">
+            <h4>Seguidos (<%= seguidos.size() %>)</h4>
+            <% if (seguidos.isEmpty()) { %>
+                <p class="text-muted">No sigues a nadie</p>
+                		<form action="<%=request.getContextPath()%>/usuarios" method="get" class="m-0">
+					            
+					     <input type="hidden" name="action" value="consultaUsuarios">
+					     <button type="submit" class="btn btn-primary btn-sm">ver Usuarios</button>
+					    </form>
+            <% } else { %>
+                <ul class="list-group">
+                    <% for(String s : seguidos) { %>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <%= s %>
+                    <!-- Form para dejar de seguir -->
+                    <form action="<%=request.getContextPath()%>/usuarios" method="post" class="m-0">
+                        <input type="hidden" name="accion" value="dejarDeSeguirUsuarioperfil">
+                        <input type="hidden" name="nicknameDejarDeSeguir" value="<%= s %>">
+                        <button type="submit" class="btn btn-danger btn-sm">Dejar de seguir</button>
+                    </form>
+                </li>
+                    <% } %>
+                </ul>
+            <% } %>
+        </div>
+    </div>
+
 </div>
 
 <script>
@@ -95,7 +147,7 @@
     const profilePreview = document.getElementById('profilePreview');
     const form = document.getElementById('editarPerfilForm');
 
-    // Crear alerta de error reutilizable
+    // Alerta de error reutilizable
     let errorCliente = document.createElement('div');
     errorCliente.className = 'alert alert-danger d-none';
     errorCliente.id = 'errorCliente';
@@ -112,15 +164,13 @@
         }
     });
 
-  	//Validacion de la fecha
+    // Validación de fecha
     form.addEventListener('submit', function (e) {
         const fechaNacInput = document.getElementById('fechaNac');
-
         if (fechaNacInput && fechaNacInput.value) {
             const fechaNac = new Date(fechaNacInput.value);
             const hoy = new Date();
             hoy.setHours(0, 0, 0, 0); // ignorar hora
-
             if (fechaNac > hoy) {
                 e.preventDefault();
                 errorCliente.textContent = "La fecha de nacimiento no puede ser posterior a la actual.";
@@ -129,8 +179,6 @@
                 return;
             }
         }
-
-        //ocultar el error si todo esta bien
         errorCliente.classList.add('d-none');
     });
 </script>

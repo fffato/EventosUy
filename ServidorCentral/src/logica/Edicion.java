@@ -5,12 +5,10 @@ import java.util.HashSet;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
 
-@Entity
 public class Edicion {
 	private String nombre;
 	private String sigla;
