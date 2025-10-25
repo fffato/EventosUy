@@ -16,7 +16,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import datatypes.DTEvento;
-import datatypes.EstadoEvento;
 import logica.Evento;
 import logica.ManejadorEvento;
 
@@ -37,7 +36,7 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		m.agregar(ev);
 		DTEvento resu = m.obtener("Inteligencia artificial");
 		assertNotNull(resu);
@@ -52,14 +51,14 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 
 		m.agregar(ev);
 
 		Set<String> cat = new HashSet<>();
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
-		Evento eve = new Evento("Conferencia", "Charla de java", "CCJ", fecha2, cat, "noimage.png", EstadoEvento.ENCURSO);
+		Evento eve = new Evento("Conferencia", "Charla de java", "CCJ", fecha2, cat, "noimage.png");
 
 		m.agregar(eve);
 
@@ -76,7 +75,7 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 
 		m.agregar(ev);
 
@@ -84,7 +83,7 @@ class ManejadorEventoTest {
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
 		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat,
-				"noimage.png", EstadoEvento.ENCURSO);
+				"noimage.png");
 
 		m.agregar(eve);
 
@@ -101,7 +100,7 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		m.agregar(ev);
 		assertTrue(m.existe("Inteligencia artificial"));
 		assertFalse(m.existe("Conferencia"));
@@ -115,13 +114,13 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		m.agregar(ev);
 		Set<String> cat = new HashSet<>();
 		cat.add("Academico");
 		LocalDate fecha2 = LocalDate.of(2015, 8, 23);
 		Evento eve = new Evento("Conferencia", "Charla completa de lenguages de programacion", "CLP", fecha2, cat,
-				"noimage.png", EstadoEvento.ENCURSO);
+				"noimage.png");
 		m.agregar(eve);
 		m.clear();
 		assertFalse(m.existe("Inteligencia artificial")); // chequeo que no exista en el manejador el Evento
@@ -135,7 +134,7 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		m.agregar(ev);
 		assertEquals(categorias, ev.getCategorias());
 		Set<String> cats = new HashSet<>();
@@ -154,7 +153,7 @@ class ManejadorEventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		m.agregar(ev);
 		Set<String> ediciones = new HashSet<>();
 		ediciones.add("edicion1");
@@ -169,7 +168,7 @@ class ManejadorEventoTest {
 		categorias.add("Academico");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		m.crear("Inteligencia Art", "Aprende de forma facil la IA", "IA", fecha, categorias, "noimage.png", EstadoEvento.ENCURSO);
+		m.crear("Inteligencia Art", "Aprende de forma facil la IA", "IA", fecha, categorias, "noimage.png");
 		assertEquals(Set.of("Academico", "Robotica"), m.getCategoriasDeEvento("Inteligencia Art"));
 		assertTrue(m.existe("Inteligencia Art"));
 

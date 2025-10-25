@@ -6,33 +6,19 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
-import datatypes.EstadoEvento;
 import logica.Edicion;
-import logica.ManejadorEvento;
 import logica.ManejadorTipoRegistro;
 import logica.TipoRegistro;
 
 class EdicionTest {
-	
-	private String evento = "ev";
-	
-	@BeforeEach
-	void inicializar() {
-		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
-		mjdrEvento.clear();
-		mjdrEvento.crear(evento, "desc", "E", LocalDate.now(), Set.of("cat"), "img", EstadoEvento.ENCURSO);
-	}
 
 	@Test
 	void testConstructorYGetters() {
@@ -41,7 +27,7 @@ class EdicionTest {
 		LocalDateTime fechaCreacion = LocalDateTime.now();
 
 		Edicion ed = new Edicion("Jornadas 2025", "J25", inicio, fin, "Montevideo", "Uruguay", "Org A", fechaCreacion,
-				EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				EstadoEdicion.INGRESADA, "noimage.png");
 
 		assertEquals("Jornadas 2025", ed.getNombre());
 		assertEquals("J25", ed.getSigla());
@@ -59,7 +45,7 @@ class EdicionTest {
 		LocalDateTime fin = LocalDateTime.of(2025, 6, 3, 18, 0);
 
 		Edicion ed = new Edicion("Original", "O25", inicio, fin, "Ciudad A", "Pais A", "Org A", LocalDateTime.now(),
-				EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				EstadoEdicion.INGRESADA, "noimage.png");
 
 		ed.setNombre("Nueva");
 		ed.setSigla("N25");
@@ -82,7 +68,7 @@ class EdicionTest {
 	@Test
 	void testToString() {
 		Edicion ed = new Edicion("Conf 2025", "C25", LocalDateTime.now(), LocalDateTime.now().plusDays(2), "MVD", "UY",
-				"Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				"Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png");
 
 		String s = ed.toString();
 		assertTrue(s.contains("Edicion"));
@@ -93,7 +79,7 @@ class EdicionTest {
 	@Test
 	void testIDs() {
 		Edicion ed = new Edicion("Evento X", "X1", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "Ciudad",
-				"Pais", "Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				"Pais", "Org X", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png");
 
 		assertTrue(ed.agregarTipoRegistroId(10));
 		assertTrue(ed.agregarTipoRegistroId(20));
@@ -107,7 +93,7 @@ class EdicionTest {
 		var mt = ManejadorTipoRegistro.getInstance();
 
 		Edicion ed = new Edicion("Jornadas", "J25", LocalDateTime.now(), LocalDateTime.now().plusDays(2), "Montevideo",
-				"Uruguay", "Org J", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				"Uruguay", "Org J", LocalDateTime.now(), EstadoEdicion.INGRESADA, "noimage.png");
 
 		TipoRegistro trG = new TipoRegistro("General", "Acceso", new BigDecimal("1000.00"), 200, "Jornadas");
 		mt.agregar(trG);
@@ -134,7 +120,7 @@ class EdicionTest {
 		LocalDateTime fechaCreacion = LocalDateTime.now();
 
 		Edicion ed = new Edicion("Jornadas de Software", "JS25", inicio, fin, "Montevideo", "Uruguay", "Org JS",
-				fechaCreacion, EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				fechaCreacion, EstadoEdicion.INGRESADA, "noimage.png");
 
 		DTEdicion dto = ed.getDt();
 

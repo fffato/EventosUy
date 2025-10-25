@@ -9,7 +9,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -20,14 +19,12 @@ import datatypes.DTEdicion;
 import datatypes.DTInstitucion;
 import datatypes.DTPatrocinio;
 import datatypes.DTTipoRegistro;
-import datatypes.EstadoEvento;
 import datatypes.NivelPatrocinio;
 import excepciones.CostoExcedidoException;
 import excepciones.InstitucionYaExisteExcepcion;
 import excepciones.PatrocinioYaExiste;
 import logica.ControladorPatrocinioInstitucionImpl;
 import logica.ManejadorEdicion;
-import logica.ManejadorEvento;
 import logica.ManejadorInstitucion;
 import logica.ManejadorPatrocinio;
 import logica.ManejadorTipoRegistro;
@@ -35,8 +32,6 @@ import logica.ManejadorTipoRegistro;
 class ControladorPatrocinioInstitucionImplTest {
 
     private ControladorPatrocinioInstitucionImpl ctrl;
-    
-    private String evento;
 
     // Helpers
     private int crearInstitucion(String nombre) {
@@ -47,7 +42,7 @@ class ControladorPatrocinioInstitucionImplTest {
         return ManejadorTipoRegistro.getInstance().crear(nom, "desc", costo, cupo, nombreEdicion);
     }
 
-    private void crearEdicion(String nombre, String evento) {
+    private void crearEdicion(String nombre) {
         // La existencia de la edición alcanza
         ManejadorEdicion.getInstance().crear(
                 nombre, /*sigla*/ "SIG",
@@ -55,7 +50,7 @@ class ControladorPatrocinioInstitucionImplTest {
                 LocalDateTime.now().plusDays(12),
                 "MVD", "UY", "org1",
                 LocalDateTime.now(),
-                "img", "urlVideo", evento
+                "img"
         );
     }
 
@@ -68,11 +63,8 @@ class ControladorPatrocinioInstitucionImplTest {
         ManejadorTipoRegistro.getInstance().clear();    // (por si tu reset no limpia IDs)
         ManejadorPatrocinio.getInstance().clear();      // borra patrocinios
         ManejadorEdicion.getInstance().clear();         // borra ediciones
-        ManejadorEvento.getInstance().clear();
         // (No necesitamos ManejadorEvento/Categoria/Usuario/Registro para estos tests)
         ctrl = new ControladorPatrocinioInstitucionImpl();
-        ManejadorEvento.getInstance().crear("ev", "desc", "E", LocalDate.now(), Set.of("img"), "img", EstadoEvento.ENCURSO);
-        this.evento = "ev";
     }
 
     @Nested
@@ -80,7 +72,7 @@ class ControladorPatrocinioInstitucionImplTest {
 
         @Test
         @DisplayName("altaInstitucion: OK crea una institución nueva")
-        void altaInstitucionOk() throws Exception {
+        void altaInstitucion_ok() throws Exception {
             ctrl.altaInstitucion("Intendencia", "web", "desc", "img");
             List<DTInstitucion> insts = ctrl.obtenerInstituciones();
             assertEquals(1, insts.size());
@@ -104,7 +96,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void altaPatrocinio_ok() throws Exception {
             int idInst = crearInstitucion("Antel");
             String ed = "EDEV01";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             // 20% de 10000 = 2000.  costo tipo = 500 ⇒ con 4 entradas = 2000 (válido)
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("500"), 100);
 
@@ -124,7 +116,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void altaPatrocinio_aporteCero() {
             int idInst = crearInstitucion("MIEM");
             String ed = "EDEV02";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "VIP", new BigDecimal("100"), 50);
 
             assertThrows(IllegalArgumentException.class, () ->
@@ -134,10 +126,10 @@ class ControladorPatrocinioInstitucionImplTest {
 
         @Test
         @DisplayName("altaPatrocinio: código de patrocinio repetido lanza IllegalArgumentException")
-        void altaPatrocinioCodigoRepetido() throws Exception {
+        void altaPatrocinio_codigoRepetido() throws Exception {
             int idInst = crearInstitucion("BSE");
             String ed = "EDEV03";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("1000"), 100);
 
             ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.BRONCE, new BigDecimal("10000"),
@@ -145,7 +137,7 @@ class ControladorPatrocinioInstitucionImplTest {
 
             // mismo código en otro patrocinio (aunque sea otra institución/edición) debería fallar
             int idInst2 = crearInstitucion("BROU");
-            crearEdicion("EDEV04", evento);
+            crearEdicion("EDEV04");
             int idTipo2 = crearTipoRegistro("EDEV04", "General", new BigDecimal("1000"), 100);
 
             assertThrows(IllegalArgumentException.class, () ->
@@ -155,10 +147,10 @@ class ControladorPatrocinioInstitucionImplTest {
 
         @Test
         @DisplayName("altaPatrocinio: tipo inexistente lanza IllegalArgumentException")
-        void altaPatrocinioTipoInexistente() {
+        void altaPatrocinio_tipoInexistente() {
             int idInst = crearInstitucion("CUTCSA");
             String ed = "EDEV05";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
 
             assertThrows(IllegalArgumentException.class, () ->
                     ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.PLATA, new BigDecimal("10000"),
@@ -170,7 +162,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void altaPatrocinio_costoExcede20() {
             int idInst = crearInstitucion("ANCAP");
             String ed = "EDEV06";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             // 20% de 1000 = 200. tipo = 60 ⇒ 4 entradas = 240 > 200 ⇒ debe fallar
             int idTipo = crearTipoRegistro(ed, "Estudiante", new BigDecimal("60"), 100);
 
@@ -184,7 +176,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void altaPatrocinio_duplicadoMismaInstitucionYEdicion() throws Exception {
             int idInst = crearInstitucion("UTE");
             String ed = "EDEV07";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("100"), 100);
 
             ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.PLATA, new BigDecimal("2000"),
@@ -204,7 +196,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void obtenerDetalles_ok() throws Exception {
             int idInst = crearInstitucion("Antel");
             String ed = "EDEV08";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("100"), 10);
 
             ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.BRONCE, new BigDecimal("2000"),
@@ -220,7 +212,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void obtenerPatrocinioPorId_okYError() throws Exception {
             int idInst = crearInstitucion("BROU");
             String ed = "EDEV09";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("100"), 10);
 
             ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.BRONCE, new BigDecimal("2000"),
@@ -239,7 +231,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void obtenerPatrocinioPorInstitucionEvento_error() {
             int idInst = crearInstitucion("MIEM");
             String ed = "EDEV10";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
 
             assertThrows(IllegalArgumentException.class,
                     () -> ctrl.obtenerPatrocinioPorInstitucionEvento(idInst, ed));
@@ -250,7 +242,7 @@ class ControladorPatrocinioInstitucionImplTest {
         void obtenerIdPorCodigo_okYErrores() throws Exception {
             int idInst = crearInstitucion("CUTCSA");
             String ed = "EDEV11";
-            crearEdicion(ed, evento);
+            crearEdicion(ed);
             int idTipo = crearTipoRegistro(ed, "General", new BigDecimal("100"), 10);
 
             ctrl.altaPatrocinio(ed, idInst, NivelPatrocinio.PLATA, new BigDecimal("2000"),
@@ -269,7 +261,7 @@ class ControladorPatrocinioInstitucionImplTest {
     @Test
     @DisplayName("obtenerTiposRegistro: devuelve la lista de TR creados (vía manejador)")
     void obtenerTiposRegistro_ok() {
-        crearEdicion("EDEV12", evento);
+        crearEdicion("EDEV12");
         int id1 = crearTipoRegistro("EDEV12", "Gen", new BigDecimal("50"), 100);
         int id2 = crearTipoRegistro("EDEV12", "VIP", new BigDecimal("100"), 50);
 
@@ -282,7 +274,7 @@ class ControladorPatrocinioInstitucionImplTest {
     @Test
     @DisplayName("obtenerDTEdicion: devuelve la edición creada en el manejador")
     void obtenerDTEdicion_ok() {
-        crearEdicion("EDEV13", evento);
+        crearEdicion("EDEV13");
         DTEdicion dt = ctrl.obtenerDTEdicion("EDEV13");
         assertNotNull(dt);
         assertEquals("EDEV13", dt.getNombre());

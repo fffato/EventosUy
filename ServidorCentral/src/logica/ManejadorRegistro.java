@@ -29,9 +29,9 @@ public class ManejadorRegistro {
 	}
 
 	public int addRegistro(int idPatrocinio, int idTipoRegistro, String nicknameAsistente, String nombreEdicion,
-			BigDecimal costo, LocalDateTime fecha, boolean asistencia) {
+			BigDecimal costo, LocalDateTime fecha) {
 		Registro registro = new Registro(this.firstAvailableId, idPatrocinio, idTipoRegistro, nicknameAsistente, nombreEdicion,
-				costo, fecha, asistencia);
+				costo, fecha);
 		this.registros.put(registro.getId(), registro);
 		this.firstAvailableId++;
 		return registro.getId();
@@ -44,7 +44,7 @@ public class ManejadorRegistro {
 			return null;
 
 		return new DTRegistro(registro.getId(), registro.getIdPatrocinio(), registro.getIdTipoRegistro(),
-				registro.getNicknameAsistente(), registro.getNombreEdicion(), registro.getCosto(), registro.getFecha(), registro.getAsistencia());
+				registro.getNicknameAsistente(), registro.getNombreEdicion(), registro.getCosto(), registro.getFecha());
 	}
 
 	public List<DTRegistro> getRegistrosDeAsistente(String nicknameAsistente) {
@@ -93,13 +93,5 @@ public class ManejadorRegistro {
 
 	public boolean estaRegistradoAsistenteAEdicion(String nicknameAsistente, String nombreEdicion) {
 		return this.getRegistroPorNombreEdicionYNicknameAsistente(nicknameAsistente, nombreEdicion) != null;
-	}
-	
-	//logica para marcar la asistencia desde el WebDinamicaMovil
-	public boolean marcarAsistencia(int idRegistro, boolean asistencia) {
-	    Registro r = registros.get(idRegistro);
-	    if (r == null) return false;
-	    r.setAsistencia(asistencia);
-	    return true;
 	}
 }

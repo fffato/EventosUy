@@ -1,14 +1,11 @@
 package test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import datatypes.DTOrganizador;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import org.junit.jupiter.api.Test;
-
-import datatypes.DTOrganizador;
 
 class DTOrganizadorTest {
 
@@ -20,7 +17,7 @@ class DTOrganizadorTest {
 		Ediciones.add("segunda edicion");
 
 		DTOrganizador organizadorDTO = new DTOrganizador("organizador1", "Organizador1", "mail@organizador.com",
-				"contr", "Organizador de eventos de prueba", "www.organizador.com", Ediciones, "noimage.png", null, null);
+				"contr", "Organizador de eventos de prueba", "www.organizador.com", Ediciones, "noimage.png");
 
 		assertEquals("organizador1", organizadorDTO.getNickname(), "El nickname del organizador esta mal.");
 		assertEquals("Organizador1", organizadorDTO.getNombre(), "El nombre del organizador esta mal.");

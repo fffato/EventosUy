@@ -15,10 +15,9 @@ public class DTEvento {
 	private Set<String> ediciones;
 	private Set<String> categorias;
 	private String img;
-	private EstadoEvento estado;
 
 	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias,
-			Set<String> ediciones, String img, EstadoEvento estado) {
+			Set<String> ediciones, String img) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.sigla = sigla;
@@ -26,7 +25,6 @@ public class DTEvento {
 		this.categorias = new HashSet<>(categorias);
 		this.ediciones = new HashSet<>(ediciones);
 		this.img = img;
-		this.estado = estado;
 	}
 
 	public String getNombre() {
@@ -80,7 +78,4 @@ public class DTEvento {
 		return img;
 	}
 
-	public EstadoEvento getEstado() {
-		return estado;
-	}
 }

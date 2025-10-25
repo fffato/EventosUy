@@ -17,7 +17,7 @@ class RegistroTest {
 	void testConstructorCompletoYGetters() {
 		LocalDateTime fecha = LocalDateTime.of(2025, 8, 23, 15, 30);
 
-		Registro r = new Registro(1, 10, 20, "asistente123", "Edicion2025", new BigDecimal("250.75"), fecha, false);
+		Registro r = new Registro(1, 10, 20, "asistente123", "Edicion2025", new BigDecimal("250.75"), fecha);
 
 		assertEquals(1, r.getId());
 		assertEquals(10, r.getIdPatrocinio());
@@ -26,7 +26,6 @@ class RegistroTest {
 		assertEquals("Edicion2025", r.getNombreEdicion());
 		assertEquals(new BigDecimal("250.75"), r.getCosto());
 		assertEquals(fecha, r.getFecha());
-		assertEquals(false, r.getAsistencia());
 	}
 
 	@Test
@@ -51,7 +50,7 @@ class RegistroTest {
 
 	@Test
 	void testIdSoloTieneGetter() {
-		Registro r = new Registro(5, 50, 60, "nick", "EdicionX", new BigDecimal("10.00"), LocalDateTime.now(), false);
+		Registro r = new Registro(5, 50, 60, "nick", "EdicionX", new BigDecimal("10.00"), LocalDateTime.now());
 		assertEquals(5, r.getId());
 
 		assertThrows(NoSuchMethodException.class, () -> Registro.class.getDeclaredMethod("setId", int.class));
@@ -60,7 +59,7 @@ class RegistroTest {
 	@Test
 	void testGetDTRegistro() {
 		LocalDateTime fecha = LocalDateTime.now();
-		Registro r = new Registro(5, 50, 60, "nick", "EdicionX", new BigDecimal("10.00"), fecha, false);
+		Registro r = new Registro(5, 50, 60, "nick", "EdicionX", new BigDecimal("10.00"), fecha);
 
 		DTRegistro dt = r.getDTRegistro();
 		assertEquals(5, dt.getId());
@@ -70,6 +69,5 @@ class RegistroTest {
 		assertEquals("EdicionX", dt.getNombreEdicion());
 		assertEquals(new BigDecimal("10.00"), dt.getCosto());
 		assertEquals(fecha, dt.getFecha());
-		assertEquals(false, dt.getAsistencia());
 	}
 }

@@ -16,11 +16,10 @@ public class DTEdicion {
 	private final Set<Integer> tiposRegistro;
 	private EstadoEdicion estado;
 	private String img;
-	private String urlVideo;
 
 	public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
 			String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado,
-			String img, String urlVideo) {
+			String img) {
 		this.nombre = nombre;
 		this.sigla = sigla;
 		this.inicio = inicio;
@@ -32,7 +31,6 @@ public class DTEdicion {
 		this.tiposRegistro = tiposRegistro;
 		this.estado = estado;
 		this.img = img;
-		this.urlVideo = urlVideo;
 	}
 
 	public String getNombre() {
@@ -58,7 +56,7 @@ public class DTEdicion {
 	public String getPais() {
 		return this.pais;
 	}
-	
+
 	public String getNombreOrganizador() {
 		return this.nombreOrganizador;
 	}
@@ -102,9 +100,5 @@ public class DTEdicion {
 	public String getImg() {
 		return img;
 	}
-	
-	public String getUrlVideo() {
-		return this.urlVideo;
-	}
-	
+
 }

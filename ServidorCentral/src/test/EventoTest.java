@@ -9,7 +9,6 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 import datatypes.DTEvento;
-import datatypes.EstadoEvento;
 import logica.Evento;
 
 class EventoTest {
@@ -21,7 +20,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals("Inteligencia artificial", ev.getNombre());
 	}
 
@@ -32,7 +31,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals("IA", ev.getSigla());
 	}
 
@@ -43,7 +42,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals("Para aprender de inteligencia artificial", ev.getDescripcion());
 	}
 
@@ -54,7 +53,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals(fecha, ev.getFechaAlta());
 	}
 
@@ -65,7 +64,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals(categorias, ev.getCategorias());
 	}
 
@@ -76,7 +75,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		ev.setNombre("Inteligencia Artificial 2.0");
 		assertEquals("Inteligencia Artificial 2.0", ev.getNombre());
 
@@ -89,7 +88,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		ev.setDescripcion("Aprende a utilizar la IA");
 		assertEquals("Aprende a utilizar la IA", ev.getDescripcion());
 	}
@@ -101,7 +100,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		ev.setFechaAlta(LocalDate.of(2020, 4, 3));
 		assertEquals(LocalDate.of(2020, 4, 3), ev.getFechaAlta());
 	}
@@ -113,7 +112,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		categorias.add("Integracion");
 		ev.setCategorias(categorias);
 		assertEquals(categorias, ev.getCategorias());
@@ -126,7 +125,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		ev.setSigla("IA 2.0");
 		assertEquals("IA 2.0", ev.getSigla());
 		Set<String> ediciones = new HashSet<>();
@@ -143,7 +142,7 @@ class EventoTest {
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("Inteligencia artificial", "Para aprender de inteligencia artificial", "IA", fecha,
-				categorias, "noimage.png", EstadoEvento.ENCURSO);
+				categorias, "noimage.png");
 		assertEquals("Inteligencia artificial", ev.toString());
 	}
 
@@ -153,10 +152,10 @@ class EventoTest {
 		categorias.add("Aprendizaje");
 		categorias.add("Robotica");
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
-		Evento ev = new Evento("IA", "Para aprender", "IA", fecha, categorias, "noimage.png", EstadoEvento.ENCURSO);
+		Evento ev = new Evento("IA", "Para aprender", "IA", fecha, categorias, "noimage.png");
 		DTEvento dte = ev.getDT();
 		Set<String> ediciones = new HashSet<>();
-		DTEvento dteEsperado = new DTEvento("IA", "Para aprender", "IA", fecha, categorias, ediciones, "noimage.png", EstadoEvento.ENCURSO);
+		DTEvento dteEsperado = new DTEvento("IA", "Para aprender", "IA", fecha, categorias, ediciones, "noimage.png");
 		assertEquals(dte, dteEsperado);
 	}
 

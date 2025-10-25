@@ -9,17 +9,6 @@
 <%@ page import="datatypes.DTInstitucion" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 
-	<%!
-	String html(String s){
-	  if (s == null) return "";
-	  return s.replace("&","&amp;")
-	          .replace("<","&lt;")
-	          .replace(">","&gt;")
-	          .replace("\"","&quot;")
-	          .replace("'","&#39;");
-	}
-	%>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,31 +31,6 @@
 <body>
 	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	<div class="container">
-	 <%
-	    String ok = request.getParameter("ok");
-	    String okMsg = request.getParameter("msg");
-	    if ("1".equals(ok)) {
-	%>
-	    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-    <%= (okMsg != null && !okMsg.isBlank()) ? html(okMsg) : "Registro creado con éxito." %>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-
-    <script>
-      setTimeout(() => {
-        const al = document.querySelector('.alert.alert-success');
-        if (al) al.classList.remove('show');
-      }, 5000);
-      (function(){
-        const url = new URL(location.href);
-        url.searchParams.delete('ok');
-        url.searchParams.delete('msg');
-        history.replaceState({}, "", url);
-      })();
-    </script>
-	 <%
-	    }
-	 %>
 		<div class="row">
 			<div class=" gy-3 col-3">
 				 <jsp:include page="/WEB-INF/templates/SelectorCategoria.jsp" /> 

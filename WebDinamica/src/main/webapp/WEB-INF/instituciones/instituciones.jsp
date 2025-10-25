@@ -51,46 +51,6 @@
 								+ Institución</button>
 						</div>
 					</div>
-					<%
-					if (request.getParameter("succ") != null && !request.getParameter("succ").equals("")) {
-					%>
-					<div class="alert alert-success" role="alert" id="alertaExito">
-						<%=request.getParameter("succ")%>
-					</div>
-					<script>
-								    setTimeout(() => {
-								      const alerta = document.getElementById("alertaExito");
-								      if (alerta) {
-								        alerta.style.transition = "opacity 0.8s ease";
-								        alerta.style.opacity = "0";
-								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
-								      }
-								    }, 3000);
-	 						 	</script>
-
-					<%
-					}
-					%>
-					<%
-					if (request.getParameter("err") != null && !request.getParameter("err").equals("")) {
-					%>
-					<div class="alert alert-danger" role="alert" id="alertaError">
-						<%=request.getParameter("err")%>
-					</div>
-					<script>
-								    setTimeout(() => {
-								      const alerta = document.getElementById("alertaError");
-								      if (alerta) {
-								        alerta.style.transition = "opacity 0.8s ease";
-								        alerta.style.opacity = "0";
-								        setTimeout(() => alerta.remove(), 800); // elimina del DOM tras desvanecerse
-								      }
-								    }, 3000);
-	 						 	</script>
-
-					<%
-					}
-					%>
 
 					<%
 					List<DTInstitucion> instituciones = (List<DTInstitucion>) request.getAttribute("instituciones");
@@ -234,7 +194,47 @@
 	<jsp:include page="/WEB-INF/templates/modals/AltaInstitucion.jsp" />
 	<jsp:include page="/WEB-INF/templates/modals/InicioSesion.jsp" />
 
-	
+	<div class="toast-container position-fixed bottom-0 end-0 p-3">
+		<div id="mainToast"
+			class="toast align-items-center text-white border-0" role="alert"
+			aria-live="assertive" aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body">
+
+					<%=(request.getSession().getAttribute("toastMessage") != null)
+		? request.getSession().getAttribute("toastMessage")
+		: ""%>
+				</div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto"
+					data-bs-dismiss="toast" aria-label="Close"></button>
+			</div>
+		</div>
+	</div>
+	<script>
+		  document.addEventListener("DOMContentLoaded", () => {
+		    const message = "<%=request.getSession().getAttribute("toastMessage")%>";
+		    const type = "<%=request.getSession().getAttribute("toastType")%>";
+		
+		    if (message && message.trim() !== "null") {
+		      const toastEl = document.getElementById("mainToast");
+		      const toastBody = toastEl.querySelector(".toast-body");
+		
+		      if (type === "success") toastEl.classList.add("bg-success");
+		      else if (type === "error") toastEl.classList.add("bg-danger");
+		      else if (type === "warning") toastEl.classList.add("bg-warning", "text-dark");
+		      else toastEl.classList.add("bg-secondary");
+		
+		      const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+		      toast.show();
+		    }
+		  });
+	</script>
+	<%
+	if (request.getSession().getAttribute("toastMessage") != null) {
+		request.getSession().removeAttribute("toastMessage");
+		request.getSession().removeAttribute("toastType");
+	}
+	%>
 
 </body>
 </html>

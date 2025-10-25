@@ -2,9 +2,6 @@ package com.eventosuy.controllers;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.file.Paths;
@@ -130,21 +127,10 @@ public class EventosServlet extends HttpServlet {
 				
 				img = manejarImagen(request, response);
 			}
-			String urlVideo = request.getParameter("urlVideo");
-	        if (urlVideo != null && !urlVideo.isBlank()) {
-	            try {
-	                URI uri = new URI(urlVideo);
-	                uri.toURL(); // convierte a URL valida, lanza una excepcion si no es válida
-	            } catch (URISyntaxException | MalformedURLException e) {
-	                enviarToastConError(request, response, "La URL del video no es valida.");
-	                return;
-	            }
-	        }
-			
 			controladorEvento.altaDeEdicion(request.getParameter("eventoNombre"),
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
-					fin, LocalDateTime.now(), img, urlVideo);
+					fin, LocalDateTime.now(), img);
 			response.sendRedirect(request.getContextPath() + "/eventos?succ=" + "Edicion exitosamente creada");
 		} catch (NombreEdicionYaExiste e) {
 			enviarToastConError(request, response, "Ya existe una edicion con ese nombre.");

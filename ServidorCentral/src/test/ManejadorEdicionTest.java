@@ -8,11 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,31 +18,27 @@ import org.junit.jupiter.api.Test;
 import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
-import datatypes.EstadoEvento;
 import logica.Edicion;
 import logica.ManejadorEdicion;
-import logica.ManejadorEvento;
 import logica.ManejadorTipoRegistro;
 
 public class ManejadorEdicionTest {
 
-	private ManejadorEdicion mjdrEdicion;
-	private String evento = "ev";
+	private ManejadorEdicion manejador;
 
 	@BeforeEach
 	public void setUp() {
-		mjdrEdicion = ManejadorEdicion.getInstance();
-		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
-		mjdrEvento.clear();
-		mjdrEdicion.clear();
-		mjdrEvento.crear(evento, "desc", "E", LocalDate.now(), Set.of("cat"), "img", EstadoEvento.ENCURSO);
-		
+		manejador = ManejadorEdicion.getInstance();
+		for (String k : manejador.getTodos().keySet()) {
+			manejador.borrar(k);
+		}
+		assertEquals(0, manejador.getTodos().size());
 	}
 
 	private Edicion nuevaEdicion() {
 		return new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0),
 				LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(),
-				EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				EstadoEdicion.INGRESADA, "noimage.png");
 	}
 
 	@Test
@@ -57,10 +51,10 @@ public class ManejadorEdicionTest {
 	@Test
 	public void testAgregarYObtener() {
 		Edicion ed = nuevaEdicion();
-		mjdrEdicion.agregar(ed);
+		manejador.agregar(ed);
 
-		assertTrue(mjdrEdicion.existe("Jornadas 2025"));
-		DTEdicion obtenido = mjdrEdicion.obtener("Jornadas 2025");
+		assertTrue(manejador.existe("Jornadas 2025"));
+		DTEdicion obtenido = manejador.obtener("Jornadas 2025");
 		assertNotNull(obtenido);
 		assertEquals("J25", obtenido.getSigla());
 		assertEquals("Montevideo", obtenido.getCiudad());
@@ -70,16 +64,16 @@ public class ManejadorEdicionTest {
 
 	@Test
 	public void testCrear() {
-		mjdrEdicion.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0),
-				"MVD", "UY", "Org Conf", LocalDateTime.now(), "noimage.png", "urlVideo", evento);
+		manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0),
+				"MVD", "UY", "Org Conf", LocalDateTime.now(), "noimage.png");
 
-		assertTrue(mjdrEdicion.existe("Conf 2025"));
-		DTEdicion e = mjdrEdicion.obtener("Conf 2025");
+		assertTrue(manejador.existe("Conf 2025"));
+		DTEdicion e = manejador.obtener("Conf 2025");
 		assertNotNull(e);
 		assertEquals("C25", e.getSigla());
 		assertEquals("Org Conf", e.getNombreOrganizador());
 
-		Map<String, DTEdicion> todos = mjdrEdicion.getTodos();
+		Map<String, DTEdicion> todos = manejador.getTodos();
 		assertEquals(1, todos.size());
 		assertEquals("Org Conf", todos.get("Conf 2025").getNombreOrganizador());
 	}
@@ -87,21 +81,21 @@ public class ManejadorEdicionTest {
 	@Test
 	public void testBorrar() {
 		Edicion ed = nuevaEdicion();
-		mjdrEdicion.agregar(ed);
+		manejador.agregar(ed);
 
-		assertTrue(mjdrEdicion.existe("Jornadas 2025"));
-		mjdrEdicion.borrar("Jornadas 2025");
-		assertFalse(mjdrEdicion.existe("Jornadas 2025"));
-		assertNull(mjdrEdicion.obtener("Jornadas 2025"));
-		assertEquals(0, mjdrEdicion.getTodos().size());
+		assertTrue(manejador.existe("Jornadas 2025"));
+		manejador.borrar("Jornadas 2025");
+		assertFalse(manejador.existe("Jornadas 2025"));
+		assertNull(manejador.obtener("Jornadas 2025"));
+		assertEquals(0, manejador.getTodos().size());
 	}
 
 	@Test
 	public void testGetTodos() {
-		mjdrEdicion.agregar(nuevaEdicion());
-		mjdrEdicion.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0),
-				"MVD", "UY", "Org", LocalDateTime.now(), "noimage.png", "urlVideo", evento);
-		Map<String, DTEdicion> todos = mjdrEdicion.getTodos();
+		manejador.agregar(nuevaEdicion());
+		manejador.crear("Conf 2025", "C25", LocalDateTime.of(2025, 6, 1, 9, 0), LocalDateTime.of(2025, 6, 3, 18, 0),
+				"MVD", "UY", "Org", LocalDateTime.now(), "noimage.png");
+		Map<String, DTEdicion> todos = manejador.getTodos();
 		assertEquals(2, todos.size());
 		assertEquals("Org", todos.get("Jornadas 2025").getNombreOrganizador());
 		assertEquals("Org", todos.get("Conf 2025").getNombreOrganizador());
@@ -110,27 +104,27 @@ public class ManejadorEdicionTest {
 	@Test
 	public void testEdicionTieneTipoParametrosNulos() {
 		// nombreEdicion nulo
-		assertFalse(mjdrEdicion.edicionTieneTipo(null, "General"));
+		assertFalse(manejador.edicionTieneTipo(null, "General"));
 		// nombreTipoRegistro nulo
-		mjdrEdicion.agregar(nuevaEdicion());
-		assertFalse(mjdrEdicion.edicionTieneTipo("Jornadas 2025", null));
+		manejador.agregar(nuevaEdicion());
+		assertFalse(manejador.edicionTieneTipo("Jornadas 2025", null));
 	}
 
 	@Test
 	public void testEdicionTieneTipoEdicionInexistente() {
-		assertFalse(mjdrEdicion.edicionTieneTipo("NoExiste", "General"));
+		assertFalse(manejador.edicionTieneTipo("NoExiste", "General"));
 	}
 
 	@Test
 	public void testEdicionTieneTipoSinTipos() {
-		mjdrEdicion.agregar(nuevaEdicion()); // Edición sin tipos asociados
-		assertFalse(mjdrEdicion.edicionTieneTipo("Jornadas 2025", "General"));
+		manejador.agregar(nuevaEdicion()); // Edición sin tipos asociados
+		assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "General"));
 	}
 
 	@Test
 	public void testEdicionTieneTipoExisteporId() {
 		Edicion ed = nuevaEdicion();
-		mjdrEdicion.agregar(ed);
+		manejador.agregar(ed);
 
 		var mTR = ManejadorTipoRegistro.getInstance();
 		int idGeneral = mTR.crear("General", "Acceso a charlas", new BigDecimal("1000.00"), 200, "Jornadas 2025");
@@ -139,21 +133,21 @@ public class ManejadorEdicionTest {
 		ed.agregarTipoRegistroId(idGeneral);
 		ed.agregarTipoRegistroId(idVip);
 
-		assertTrue(mjdrEdicion.edicionTieneTipo("Jornadas 2025", "General"));
-		assertTrue(mjdrEdicion.edicionTieneTipo("Jornadas 2025", "VIP"));
-		assertFalse(mjdrEdicion.edicionTieneTipo("Jornadas 2025", "Estudiante"));
+		assertTrue(manejador.edicionTieneTipo("Jornadas 2025", "General"));
+		assertTrue(manejador.edicionTieneTipo("Jornadas 2025", "VIP"));
+		assertFalse(manejador.edicionTieneTipo("Jornadas 2025", "Estudiante"));
 	}
 
 	@Test
 	public void testGetTiposRegistroDeEdicion() {
 		// edición inexistente, lista vacía
-		List<DTTipoRegistro> tiposInexistente = mjdrEdicion.getTiposRegistroDeEdicion("NoExiste");
+		List<DTTipoRegistro> tiposInexistente = manejador.getTiposRegistroDeEdicion("NoExiste");
 		assertNotNull(tiposInexistente);
 		assertTrue(tiposInexistente.isEmpty());
 
 		// edición sin tipos, lista vacía
-		mjdrEdicion.agregar(nuevaEdicion());
-		List<DTTipoRegistro> tiposVacia = mjdrEdicion.getTiposRegistroDeEdicion("Jornadas 2025");
+		manejador.agregar(nuevaEdicion());
+		List<DTTipoRegistro> tiposVacia = manejador.getTiposRegistroDeEdicion("Jornadas 2025");
 		assertNotNull(tiposVacia);
 		assertTrue(tiposVacia.isEmpty());
 
@@ -164,13 +158,13 @@ public class ManejadorEdicionTest {
 
 		Edicion ed = new Edicion("Jornadas 2025", "J25", LocalDateTime.of(2025, 5, 10, 9, 0),
 				LocalDateTime.of(2025, 5, 12, 18, 0), "Montevideo", "Uruguay", "Org", LocalDateTime.now(),
-				EstadoEdicion.INGRESADA, "noimage.png", "video", evento);
+				EstadoEdicion.INGRESADA, "noimage.png");
 		ed.agregarTipoRegistroId(idGeneral);
 		ed.agregarTipoRegistroId(idVip);
-		mjdrEdicion.borrar("Jornadas 2025"); // reemplazo por la edición con tipos
-		mjdrEdicion.agregar(ed);
+		manejador.borrar("Jornadas 2025"); // reemplazo por la edición con tipos
+		manejador.agregar(ed);
 
-		List<DTTipoRegistro> tipos = mjdrEdicion.getTiposRegistroDeEdicion("Jornadas 2025");
+		List<DTTipoRegistro> tipos = manejador.getTiposRegistroDeEdicion("Jornadas 2025");
 		assertEquals(2, tipos.size());
 		assertTrue(tipos.stream().anyMatch(t -> "General".equals(t.getNombre())));
 		assertTrue(tipos.stream().anyMatch(t -> "VIP".equals(t.getNombre())));
@@ -180,23 +174,23 @@ public class ManejadorEdicionTest {
 	public void testAgregarTipoAEdicionOk() {
 		// edición vacía
 		String nombreEdicion = "Expo 2025";
-		mjdrEdicion.crear(nombreEdicion, "E25", LocalDateTime.of(2025, 7, 1, 9, 0), LocalDateTime.of(2025, 7, 3, 18, 0),
-				"Montevideo", "Uruguay", "Org Expo", LocalDateTime.now(), "noimage.png", "urlVideo", evento);
+		manejador.crear(nombreEdicion, "E25", LocalDateTime.of(2025, 7, 1, 9, 0), LocalDateTime.of(2025, 7, 3, 18, 0),
+				"Montevideo", "Uruguay", "Org Expo", LocalDateTime.now(), "noimage.png");
 
 		// tipo de registro asociado a esa edición
 		ManejadorTipoRegistro mTR = ManejadorTipoRegistro.getInstance();
 		int idGeneral = mTR.crear("General", "Acceso base", new BigDecimal("1500.00"), 300, nombreEdicion);
 
 		// agrego el tipo a la edición
-		boolean agregado = mjdrEdicion.agregarTipoAEdicion(nombreEdicion, idGeneral);
+		boolean agregado = manejador.agregarTipoAEdicion(nombreEdicion, idGeneral);
 		assertTrue(agregado, "Debería agregar el id de tipo a la edición");
 
-		assertTrue(mjdrEdicion.edicionTieneTipo(nombreEdicion, "General"));
+		assertTrue(manejador.edicionTieneTipo(nombreEdicion, "General"));
 	}
 
 	@Test
 	public void testAgregarTipoAEdicionEdicionInexistente() {
-		boolean result = mjdrEdicion.agregarTipoAEdicion("NoExiste", 12345);
+		boolean result = manejador.agregarTipoAEdicion("NoExiste", 12345);
 		assertFalse(result);
 	}
 

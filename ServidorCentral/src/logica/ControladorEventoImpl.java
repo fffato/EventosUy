@@ -22,7 +22,6 @@ import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
-import datatypes.EstadoEvento;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 import excepciones.NombreCategoriaExistenteException;
@@ -40,9 +39,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 			Set<String> categorias, String img) throws NombreEventoExistenteException {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		if (!manejadorEvento.existe(nombre)) {
-			
-			//al crear un evento, setteamos el estado en EnCurso
-			manejadorEvento.crear(nombre, descripcion, sigla, fechaAlta, categorias, img, EstadoEvento.ENCURSO); // crea y agrega al manejdaor
+			manejadorEvento.crear(nombre, descripcion, sigla, fechaAlta, categorias, img); // crea y agrega al manejdaor
 																							// el evento creado
 		} else {
 			throw new NombreEventoExistenteException("Ya existe un evento de nombre  " + nombre);
@@ -130,27 +127,16 @@ public class ControladorEventoImpl implements ControladorEvento {
 	@Override
 	public void altaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
 			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
-			String img, String urlVideo) throws NombreEdicionYaExiste, IllegalArgumentException {
+			String img) throws NombreEdicionYaExiste {
 		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
 		if (manejadorEdicion.existe(nombreEdicion))
 			throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
 
 		if (inicio.compareTo(fin) > 0)
 			throw new IllegalArgumentException("La fecha de inicio debe ser anterior a la de fin");
-		
-		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
-		
-		if (!mjdrEvento.existe(nombreEvento))
-			throw new IllegalArgumentException("El evento " + nombreEvento + 
-					" no existe");
-		
-		DTEvento evento = mjdrEvento.obtener(nombreEvento);
-		if (evento.getEstado() == EstadoEvento.FINALIZADO)
-			throw new IllegalArgumentException("El evento " + nombreEvento + 
-					" fue finalizado");
 
 		manejadorEdicion.crear(nombreEdicion, sigla, inicio, fin, ciudad, pais, nicknameOrganizador, fechaCreacion,
-				img, urlVideo, nombreEvento);
+				img);
 
 		ManejadorEvento.getInstance().agregarEdicionAEvento(nombreEvento, nombreEdicion);
 		ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
@@ -191,9 +177,8 @@ public class ControladorEventoImpl implements ControladorEvento {
 		if (yaEstaRegistrado)
 			throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
 
-		//cuando se da de alta un registro, se envia false para la asistencia ya que tiene que ser marcada por el asistente
 		mjdrRegistro.addRegistro(NO_PATROCINIO, idTipoRegistro, nicknameAsistente, nombreEdicion,
-				tipoRegistro.getCosto(), fechaRegistro, false);
+				tipoRegistro.getCosto(), fechaRegistro);
 	}
 
 	@Override
@@ -284,9 +269,8 @@ public class ControladorEventoImpl implements ControladorEvento {
 		if (yaEstaRegistrado)
 			throw new AsistenteYaEstaRegistradoException("El asistente ya esta registrado a esa edicion.");
 
-		//cuando se da de alta un registro, se envia false para la asistencia ya que tiene que ser marcada por el asistente
 		mjdrRegistro.addRegistro(idPatrocinio, idTipoRegistro, nicknameAsistente, nombreEdicion, new BigDecimal("0"),
-				fechaRegistro, false);
+				fechaRegistro);
 
 	}
 
@@ -354,61 +338,4 @@ public class ControladorEventoImpl implements ControladorEvento {
 		}
 		return ManejadorEdicion.getInstance().obtener(nombreEdicion);
 	}
-	
-	@Override
-	public void marcarAsistencia(int idRegistro, boolean asistencia) {
-	    boolean existe = ManejadorRegistro.getInstance().marcarAsistencia(idRegistro, asistencia);
-	    if (!existe) {
-	    	throw new IllegalArgumentException("No existe registro con id " + idRegistro);
-	    }
-	}
-	
-	@Override
-	public void finalizarEvento(String nombreEvento) {
-		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
-		
-	    if (!mjdrEvento.existe(nombreEvento))
-	        throw new IllegalArgumentException("No existe el evento " + nombreEvento);
-
-		mjdrEvento.setEstadoEvento(nombreEvento, EstadoEvento.FINALIZADO);
-	}
-	
-	@Override
-	public void archivarEdicion(String nombreEdicion) {
-		ManejadorEdicion mjdrEdicion = ManejadorEdicion.getInstance();
-		
-		if (!mjdrEdicion.existe(nombreEdicion))
-			throw new IllegalArgumentException("No existe la edicion " + nombreEdicion);
-		
-		DTEdicion edicion = mjdrEdicion.obtener(nombreEdicion);
-		
-		if (edicion.getEstado() != EstadoEdicion.ACEPTADA)
-			throw new IllegalArgumentException("La edicion " + nombreEdicion + 
-					" debe tener estado Aceptada para poder ser archivada");
-		
-		if (edicion.getFin().isAfter(LocalDateTime.now()))
-			throw new IllegalArgumentException("La edicion " + nombreEdicion +
-					" debe haber finalizado para poder ser archivada.");
-		
-		mjdrEdicion.archivarEdicion(nombreEdicion);
-	}
-	
-	@Override
-	public List<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String nombreOrganizador) {
-		if (!ManejadorUsuario.getInstance().existe(nombreOrganizador))
-			throw new IllegalArgumentException("No existe el organizador " + nombreOrganizador);
-		
-	    return ManejadorEdicion.getInstance().getEdicionesArchivadasPorOrganizador(nombreOrganizador);
-	}
-	
-	@Override
-	public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento) {
-		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
-		
-		if (!mjdrEvento.existe(evento))
-			throw new IllegalArgumentException("No existe el Evento " + evento);
-		
-		return mjdrEvento.getEdicionesArchivadasPorEvento(evento);
-	}
-
 }

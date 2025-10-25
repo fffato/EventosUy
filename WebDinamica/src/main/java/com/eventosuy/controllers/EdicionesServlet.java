@@ -107,7 +107,6 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("organizador", edx.getOrganizador());
 			request.setAttribute("imgEdicion", base.getImg());
 			request.setAttribute("evento", eve);
-			request.setAttribute("urlVideo",base.getUrlVideo());
 
 			// imagen del organizador
 			String nombreOrganizador = edx.getOrganizador();
@@ -179,12 +178,7 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("detallarRegistro", miRegistro != null);
 			request.setAttribute("miRegistro", miRegistro);
 
-			//arreglos despues de la defensa: no permitir registros si la edicion finalizo
-			LocalDateTime hoy = LocalDateTime.now();
-			boolean edicionFinalizada = (edx.getFin() != null) && edx.getFin().isBefore(hoy);
-			request.setAttribute("edicionFinalizada", edicionFinalizada);
-			
-			boolean mostrarRegistrar = esAsistente && miRegistro == null && !edicionFinalizada;
+			boolean mostrarRegistrar = esAsistente && miRegistro == null;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
 			List<String>categorias = Factory.getInstance().getControladorEventoImpl().getCategorias();
 			request.setAttribute("categorias", categorias);
@@ -253,19 +247,6 @@ public class EdicionesServlet extends HttpServlet {
 			redirectError(request, response, nombreEdicion, "Datos incompletos para registrar");
 			return;
 		}
-		
-		// agregado despues de la defensa para evitar registro si ya finalizo la edicion
-	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
-	    DTEdicion edBase = controladorEvento.obtenerDTEdicion(nombreEdicion);
-	    if (edBase == null) {
-	        redirectError(request, response, nombreEdicion, "Edición inexistente.");
-	        return;
-	    }
-	    java.time.LocalDateTime hoy = java.time.LocalDateTime.now();
-	    if (edBase.getFin() != null && edBase.getFin().isBefore(hoy)) {
-	        redirectError(request, response, nombreEdicion, "La edición ya finalizó: no se pueden crear registros.");
-	        return;
-	    }
 
 		int idTipoRegistro;
 		try {
@@ -363,7 +344,7 @@ public class EdicionesServlet extends HttpServlet {
 
 		// redirigimos al GET porque ahora miRegistro != null y mostramos Detalles
 		// Registro
-		redirectOk(request, response, nombreEdicion, "Registro creado con éxito.");
+		redirectOk(request, response, nombreEdicion, "Registro creado");
 	}
 
 	private boolean usuarioTrabajaEnInstitucionDelPatrocinio(String nickname, DTPatrocinio patrocinio) {
@@ -416,7 +397,7 @@ public class EdicionesServlet extends HttpServlet {
 			return;
 		}
 
-		redirectOk(request, response, nombreEdicion, "Tipo de registro creado con éxito.");
+		redirectOk(request, response, nombreEdicion, null);
 	}
 
 	private void darDeAltaPatrocinio(HttpServletRequest req, HttpServletResponse resp) throws Exception {
@@ -508,7 +489,7 @@ public class EdicionesServlet extends HttpServlet {
 			redirectErrorPat(req, resp, nombreEdicion, e.getMessage());
 			return;
 		}
-		redirectOk(req, resp, nombreEdicion, "Patrocinio creado con éxito.");
+		redirectOk(req, resp, nombreEdicion, null);
 	}
 
 //ESTAS SON FUNCIONES GENERALES QUE SUPER USE PARA REDIRECCIONAR A LAS PAGINAS

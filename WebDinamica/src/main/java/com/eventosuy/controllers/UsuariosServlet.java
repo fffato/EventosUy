@@ -275,10 +275,7 @@ public class UsuariosServlet extends HttpServlet {
 		HttpSession sesion = request.getSession(false);
 		setSession(nuevoUsuario, sesion);
 		
-		response.sendRedirect(request.getContextPath() + "/eventos?succ=" 
-			    + URLEncoder.encode("Usuario creado con éxito.", "UTF-8"));
-
-
+		response.sendRedirect(request.getContextPath() + "/home");
 	}
 
 	private Map<String, String> validarAltaPost(HttpServletRequest request) {

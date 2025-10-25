@@ -178,28 +178,4 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		return user;
 	}
 
-	@Override
-	public void seguirUsuario(String followerNick, String targetNick) {
-	    manejador = ManejadorUsuario.getInstance();
-	    manejador.seguir(followerNick, targetNick);
-	}
-
-	@Override
-	public void dejarDeSeguirUsuario(String followerNick, String targetNick) {
-	    manejador = ManejadorUsuario.getInstance();
-	    manejador.dejarDeSeguir(followerNick, targetNick);
-	}
-
-	@Override
-	public Set<String> listarSeguidosNicknames(String nickname) {
-	    manejador = ManejadorUsuario.getInstance();
-	    return manejador.getSeguidosNicknames(nickname);
-	}
-
-	@Override
-	public Set<String> listarSeguidoresNicknames(String nickname) {
-	    manejador = ManejadorUsuario.getInstance();
-	    return manejador.getSeguidoresNicknames(nickname);
-	}
-
 }

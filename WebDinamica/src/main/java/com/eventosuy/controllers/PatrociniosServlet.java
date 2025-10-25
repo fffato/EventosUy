@@ -81,20 +81,18 @@ public class PatrociniosServlet extends HttpServlet {
 			try {
 				//chequear tema imagen , ahora todas las que demos de alta a mano van a tener noimage
 				controladorP.altaInstitucion(nombre, sitio, descripcion,img);
-				/*
 				HttpSession sesion = request.getSession(true);
 				sesion.setAttribute("toastMessage", "✅ Institucion creada exitosamente.");
 				sesion.setAttribute("toastType", "success");
-				*/
-				response.sendRedirect(request.getContextPath()+"/PatrociniosServlet?succ="+"Institucion creada exitosamente");
+				response.sendRedirect(request.getContextPath()+"/PatrociniosServlet");
 				return;
 			} catch (InstitucionYaExisteExcepcion e) {
-				/*
+			
 				HttpSession sesion = request.getSession(true);
 				sesion.setAttribute("toastMessage", "Ya existe una institucion con ese nombre");
 				sesion.setAttribute("toastType", "error");
-				*/
-			    response.sendRedirect(request.getContextPath()+"/PatrociniosServlet?err="+"Ya existe una institucion con ese nombre");
+				
+			    response.sendRedirect(request.getContextPath()+"/PatrociniosServlet");
 			}
 			
 			
