@@ -104,7 +104,58 @@
             <dt class="col-sm-3">Fecha alta</dt>
             <dd class="col-sm-9">${fechaAlta}</dd>
           </dl>
+          <%
+Object videoAttr = request.getAttribute("urlVideo");
+String videoUrl = null;
+boolean hayVideo = false;
 
+if (videoAttr != null && videoAttr instanceof String) {
+    String raw = ((String) videoAttr).trim();
+
+    // ACA VOY A CHEQUEAR LA URL, primero veo que no este vacia.
+    if (!raw.isEmpty()) {
+        // intento hacer que sea un link embebido valido, osea lo transformo
+        if (raw.contains("youtube.com/watch?v=")) {
+            String videoId = raw.substring(raw.indexOf("watch?v=") + 8);
+            int amp = videoId.indexOf('&');
+            if (amp != -1) videoId = videoId.substring(0, amp);
+            videoUrl = "https://www.youtube.com/embed/" + videoId;
+        } else if (raw.contains("youtu.be/")) {
+            String videoId = raw.substring(raw.indexOf("youtu.be/") + 9);
+            int q = videoId.indexOf('?');
+            if (q != -1) videoId = videoId.substring(0, q);
+            videoUrl = "https://www.youtube.com/embed/" + videoId;
+        } else if (raw.startsWith("https://www.youtube.com/embed/")
+                || raw.startsWith("https://www.youtube-nocookie.com/embed/")) {
+            videoUrl = raw;
+        }
+
+        // chequeo que realmente sea un link embebible
+        if (videoUrl != null &&
+           (videoUrl.startsWith("https://www.youtube.com/embed/")
+         || videoUrl.startsWith("https://www.youtube-nocookie.com/embed/"))) {
+            hayVideo = true;
+        }
+    }
+}
+%>
+
+<% if (hayVideo) { %>
+  <div class="mt-4 w-100">
+    <div class="text-muted small fw-semibold mb-2 d-flex align-items-center" style="letter-spacing: .02em;">
+      <i class="bi bi-play-btn-fill me-2"></i> Video de la edición
+    </div>
+    <div class="ratio ratio-16x9">
+      <iframe
+        src="<%= videoUrl %>"
+        title="Video de la edición"
+        style="border:0;"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+<% } %>
 		<%
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
