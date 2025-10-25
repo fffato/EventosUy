@@ -203,7 +203,7 @@ public class CargadorDatosPrueba {
 						this.string2LocalDateTime(edicion.get("FechaInicio")),
 						this.string2LocalDateTime(edicion.get("FechaFin")),
 						this.string2LocalDateTime(edicion.get("FechaAlta")),
-						edicion.get("Imagen").equals("-") ? "noimage.png" : edicion.get("Imagen"));
+						edicion.get("Imagen").equals("-") ? "noimage.png" : edicion.get("Imagen"), "video");
 
 				// El estado por defecto es Ingresada
 				if ("Aceptada".equals(edicion.get("Estado")))

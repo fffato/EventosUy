@@ -17,11 +17,10 @@ public class DTEdicion {
 	private EstadoEdicion estado;
 	private String img;
 	private String urlVideo;
-	private boolean archivada;
 
 	public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
 			String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado,
-			String img, String urlVideo, boolean archivada) {
+			String img, String urlVideo) {
 		this.nombre = nombre;
 		this.sigla = sigla;
 		this.inicio = inicio;
@@ -34,7 +33,6 @@ public class DTEdicion {
 		this.estado = estado;
 		this.img = img;
 		this.urlVideo = urlVideo;
-		this.archivada = archivada;
 	}
 
 	public String getNombre() {
@@ -89,8 +87,7 @@ public class DTEdicion {
 				&& Objects.equals(inicio, other.inicio) && Objects.equals(fin, other.fin)
 				&& Objects.equals(ciudad, other.ciudad) && Objects.equals(pais, other.pais)
 				&& Objects.equals(tiposRegistro, other.tiposRegistro)
-				&& Objects.equals(nombreOrganizador, other.nombreOrganizador)
-				&& Objects.equals(archivada, other.archivada);	
+				&& Objects.equals(nombreOrganizador, other.nombreOrganizador);
 	}
 
 	@Override
@@ -110,9 +107,4 @@ public class DTEdicion {
 		return this.urlVideo;
 	}
 	
-	public boolean estaArchivada() {
-		return this.archivada;
-	}
-	
-
 }

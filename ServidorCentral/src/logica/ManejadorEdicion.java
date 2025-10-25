@@ -31,9 +31,9 @@ public class ManejadorEdicion {
 	}
 
 	public void crear(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
-			String nombreOrganizador, LocalDateTime fechaCreacion, String img, String urlVideo) {
+			String nombreOrganizador, LocalDateTime fechaCreacion, String img, String urlVideo, String nombreEvento) {
 		Edicion edi = new Edicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion,
-				EstadoEdicion.INGRESADA, img, urlVideo);
+				EstadoEdicion.INGRESADA, img, urlVideo, nombreEvento);
 		agregar(edi);
 	}
 
@@ -122,14 +122,11 @@ public class ManejadorEdicion {
 	public void archivarEdicion(String nombreEdicion) throws IllegalArgumentException{
 		if (!this.ediciones.containsKey(nombreEdicion))
 			throw new IllegalArgumentException("La edicion " + nombreEdicion + "no existe.");
-		this.ediciones.get(nombreEdicion).setArchivada(true);
+	}
+
+	public List<DTEdicion> getEdicionesArchivadasPorOrganizador(String nombreOrganizador) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
-	public boolean estaArchivada(String edicion) throws IllegalArgumentException{
-		if (!this.ediciones.containsKey(edicion))
-			throw new IllegalArgumentException("La edicion " + edicion + "no existe.");
-		
-		return this.ediciones.get(edicion).estaArchivada();
-		
-	}
 }

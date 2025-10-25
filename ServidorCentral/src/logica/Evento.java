@@ -1,12 +1,11 @@
 package logica;
 
-import datatypes.DTEvento;
-import datatypes.EstadoEdicion;
-import datatypes.EstadoEvento;
-
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+
+import datatypes.DTEvento;
+import datatypes.EstadoEvento;
 
 public class Evento {
 	private String nombre;

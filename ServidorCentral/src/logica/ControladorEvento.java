@@ -107,14 +107,7 @@ public interface ControladorEvento {
 	 * @param idTipoRegistro    el identificador del tipo de registro que se desea
 	 *                          utilizar
 	 * @param fechaRegistro     la fecha y hora en la que se realiza el registro
-	 *                          <<<<<<< HEAD
 	 * @param idPatrocinio      el identificador del patrocinio asociado al registro
-	 *                          =======
-	 * @param costo             el costo asociado al registro (aunque el método
-	 *                          utiliza el costo definido en el tipo de registro)
-	 * @param idPatrocinio      el identificador del patrocinio asociado al registro
-	 *
-	 *                          >>>>>>> usuarios-dinamica
 	 * @throws NoHayCuposTipoRegistroException    si el tipo de registro no tiene
 	 *                                            cupos disponibles
 	 * @throws AsistenteYaEstaRegistradoException si el asistente ya se encuentra
@@ -145,11 +138,46 @@ public interface ControladorEvento {
 
 	public void marcarAsistencia(int idRegistro, boolean asistencia);
 	
-	public void finalizarEvento(String nombreEvento);
+	/**
+	 * Dado un evento lo marca como finalizado.
+	 * Asegura que ya no se podra dar de alta ediciones asociadas a este evento
+	 * 
+	 * @param evento nombre del evento que se quiere finalizar.
+	 * @throws IllegalArgumentException si el evento no existe.
+	 */
+	public void finalizarEvento(String evento) throws IllegalArgumentException;
 	
-	public void archivarEdicion(String nombreEdicion);
+	/**
+	 * Dado el nombre de una edicion archiva la edicion.
+	 * Requiere que la edicion tenga estado Aceptada y su fecha de finalizacion
+	 * previa a la fecha actual.
+	 * Asegura que la memoria asociada a la Edicion fue liberada y es 
+	 * persistida en la base de datos del sistema.
+	 * 
+	 * @param edicion nombre de la edicion a archivar.
+	 * @throws IllegalArgumentException si la edicion no existe, su estado no
+	 *                                  es Aceptada o su fecha de finalizacion
+	 *                                  no es previa a la fecha actual.
+	 */
+	public void archivarEdicion(String edicion) throws IllegalArgumentException;
 	
-	public Set<String> obtenerEdicionesArchivadasOrganizador(String nombreOrganizador); //Devuelve las ediciones archivadas de un organizador 
+	/**
+	 * Dado el nombre de un organizador devuelve una lista conteniendo todas
+	 * las ediciones archivadas asociadas al organizador.
+	 * 
+	 * @param nombreOrganizador nombre del organizador.
+	 * @return lista de {@link DTEdicion} representando las ediciones archivadas.
+	 * @throws IllegalArgumentException si el organizador no existe
+	 */
+	public List<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String organizador) throws IllegalArgumentException; 
 	
-	public Set<String> obtenerEdicionesArchivadasEvento(String nombreOrganizador); //Devuelve las ediciones archivadas de un evento
+	/**
+	 * Dado el nombre de un evento devuelve una lista conteniendo todas las
+	 * ediciones archivadas del evento.
+	 * 
+	 * @param evento nombre del evento
+	 * @return lista de {@link DTEdicion} representando las ediciones archivadas.
+	 * @throws IllegalArgumentException si el evento no existe
+	 */
+	public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento) throws IllegalArgumentException;
 }

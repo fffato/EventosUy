@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import datatypes.DTAltaEdicionEvento;
 import datatypes.DTAsistente;
@@ -131,16 +130,27 @@ public class ControladorEventoImpl implements ControladorEvento {
 	@Override
 	public void altaDeEdicion(String nombreEvento, String nicknameOrganizador, String nombreEdicion, String sigla,
 			String ciudad, String pais, LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
-			String img, String urlVideo) throws NombreEdicionYaExiste {
+			String img, String urlVideo) throws NombreEdicionYaExiste, IllegalArgumentException {
 		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
 		if (manejadorEdicion.existe(nombreEdicion))
 			throw new NombreEdicionYaExiste("La edicion " + nombreEdicion + " ya existe.");
 
 		if (inicio.compareTo(fin) > 0)
 			throw new IllegalArgumentException("La fecha de inicio debe ser anterior a la de fin");
+		
+		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
+		
+		if (!mjdrEvento.existe(nombreEvento))
+			throw new IllegalArgumentException("El evento " + nombreEvento + 
+					" no existe");
+		
+		DTEvento evento = mjdrEvento.obtener(nombreEvento);
+		if (evento.getEstado() == EstadoEvento.FINALIZADO)
+			throw new IllegalArgumentException("El evento " + nombreEvento + 
+					" fue finalizado");
 
 		manejadorEdicion.crear(nombreEdicion, sigla, inicio, fin, ciudad, pais, nicknameOrganizador, fechaCreacion,
-				img, urlVideo);
+				img, urlVideo, nombreEvento);
 
 		ManejadorEvento.getInstance().agregarEdicionAEvento(nombreEvento, nombreEdicion);
 		ManejadorUsuario.getInstance().agregarEdicionAOrganizador(nicknameOrganizador, nombreEdicion);
@@ -355,42 +365,50 @@ public class ControladorEventoImpl implements ControladorEvento {
 	
 	@Override
 	public void finalizarEvento(String nombreEvento) {
-	    if (nombreEvento == null || nombreEvento.isBlank())
-	        throw new IllegalArgumentException("Nombre de evento vacio");
-
-	    boolean existe = ManejadorEvento.getInstance().setEstadoEvento(nombreEvento, EstadoEvento.FINALIZADO);
-	    
-	    if (!existe)
-	        throw new IllegalArgumentException("No existe evento " + nombreEvento);
-	}
-	
-	public void archivarEdicion(String nombreEdicion) {
-		if (nombreEdicion == null || nombreEdicion.isBlank()) {
-			throw new IllegalArgumentException("Nombre de edicion vacio");
-		}
-		ManejadorEdicion.getInstance().archivarEdicion(nombreEdicion);
-	}
-	
-	public Set<String> obtenerEdicionesArchivadasOrganizador(String nombreOrganizador){//obtengo todas las ediciones y me quedo con las son del organizador y estan archivadas
-		Map<String, DTEdicion> ediciones = ManejadorEdicion.getInstance().getTodos();
-	    Set<String> resultado = ediciones.entrySet().stream()
-	        .filter(e -> e.getValue().getNombreOrganizador().equals(nombreOrganizador)
-	                && ManejadorEdicion.getInstance().estaArchivada(e.getKey()))
-	        .map(Map.Entry::getKey)
-	        .collect(Collectors.toSet());
-	    return resultado;
-	}
-	
-	public Set<String> obtenerEdicionesArchivadasEvento(String nombreEvento){
-		Set<String> ediciones = ManejadorEvento.getInstance().getEdicionesDeEvento(nombreEvento);
-		Set<String> resultado = new HashSet<String>();
+		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
 		
-		for (String edicion : ediciones)
-			if (ManejadorEdicion.getInstance().estaArchivada(edicion))
-				resultado.add(edicion);
+	    if (!mjdrEvento.existe(nombreEvento))
+	        throw new IllegalArgumentException("No existe el evento " + nombreEvento);
 
-		return resultado;
+		mjdrEvento.setEstadoEvento(nombreEvento, EstadoEvento.FINALIZADO);
+	}
+	
+	@Override
+	public void archivarEdicion(String nombreEdicion) {
+		ManejadorEdicion mjdrEdicion = ManejadorEdicion.getInstance();
+		
+		if (!mjdrEdicion.existe(nombreEdicion))
+			throw new IllegalArgumentException("No existe la edicion " + nombreEdicion);
+		
+		DTEdicion edicion = mjdrEdicion.obtener(nombreEdicion);
+		
+		if (edicion.getEstado() != EstadoEdicion.ACEPTADA)
+			throw new IllegalArgumentException("La edicion " + nombreEdicion + 
+					" debe tener estado Aceptada para poder ser archivada");
+		
+		if (edicion.getFin().isAfter(LocalDateTime.now()))
+			throw new IllegalArgumentException("La edicion " + nombreEdicion +
+					" debe haber finalizado para poder ser archivada.");
+		
+		mjdrEdicion.archivarEdicion(nombreEdicion);
+	}
+	
+	@Override
+	public List<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String nombreOrganizador) {
+		if (!ManejadorUsuario.getInstance().existe(nombreOrganizador))
+			throw new IllegalArgumentException("No existe el organizador " + nombreOrganizador);
+		
+	    return ManejadorEdicion.getInstance().getEdicionesArchivadasPorOrganizador(nombreOrganizador);
+	}
+	
+	@Override
+	public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento) {
+		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
+		
+		if (!mjdrEvento.existe(evento))
+			throw new IllegalArgumentException("No existe el Evento " + evento);
+		
+		return mjdrEvento.getEdicionesArchivadasPorEvento(evento);
 	}
 
 }
-

@@ -10,6 +10,7 @@ import datatypes.DTEdicion;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
 
+@Entity
 public class Edicion {
 	private String nombre;
 	private String sigla;
@@ -23,10 +24,10 @@ public class Edicion {
 	private EstadoEdicion estado;
 	private String img;
 	private String urlVideo;
-	private boolean archivada;
+	private String nombreEvento;
 
 	public Edicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
-			String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado, String img, String urlvideo) {
+			String nombreOrganizador, LocalDateTime fechaCreacion, EstadoEdicion estado, String img, String urlvideo, String nombreEvento) {
 		this.nombre = nombre;
 		this.sigla = sigla;
 		this.inicio = inicio;
@@ -38,7 +39,7 @@ public class Edicion {
 		this.estado = estado;
 		this.img = img;
 		this.urlVideo = urlvideo;
-		this.archivada = false;
+		this.nombreEvento = nombreEvento;
 	}
 
 	public boolean agregarTipoRegistroId(int idTipo) {
@@ -109,14 +110,6 @@ public class Edicion {
 		return pais;
 	}
 	
-	public boolean estaArchivada() {
-		return this.archivada;	
-	}
-
-	public void setArchivada(boolean archivada) {
-		this.archivada = archivada;
-	}
-	
 	public void setPais(String pais) {
 		this.pais = pais;
 	}
@@ -135,7 +128,7 @@ public class Edicion {
 
 	public DTEdicion getDt() {
 		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro,
-				this.estado, img, urlVideo, archivada);
+				this.estado, img, urlVideo);
 	}
 
 	public LocalDateTime getFechaCreacion() {
@@ -164,6 +157,10 @@ public class Edicion {
 	
 	public void setUrlVideo(String urlVideo) {
 		this.urlVideo = urlVideo;
+	}
+
+	public String getNombreEvento() {
+		return nombreEvento;
 	}
 
 }

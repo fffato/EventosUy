@@ -1,17 +1,15 @@
 package logica;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import datatypes.DTUsuario;
 import datatypes.DTAsistente;
 import datatypes.DTOrganizador;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.time.LocalDate;
+import datatypes.DTUsuario;
 
 public class ManejadorUsuario {
 	private static ManejadorUsuario instance = null;

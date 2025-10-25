@@ -1,11 +1,13 @@
 package logica;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import datatypes.EstadoEvento;
 
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -110,13 +112,16 @@ public class ManejadorEvento {
 	}
 
 	//logica para caso de uso finalizar evento
-	public boolean setEstadoEvento(String nombre, EstadoEvento nuevoEstado) {
-	    Evento ev = eventos.get(nombre);
-	    if (ev == null) 
-	    	return false;
-	    
-	    ev.setEstado(nuevoEstado);
-	    return true;
+	public void setEstadoEvento(String nombreEvento, EstadoEvento nuevoEstado) {
+		if (!existe(nombreEvento))
+			throw new IllegalArgumentException("El evento " + nombreEvento + " no existe.");
+		
+	    eventos.get(nombreEvento).setEstado(nuevoEstado);
+	}
+
+	public List<DTEdicion> getEdicionesArchivadasPorEvento(String evento) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }
