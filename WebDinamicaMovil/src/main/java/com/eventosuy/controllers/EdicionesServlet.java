@@ -107,6 +107,7 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("organizador", edx.getOrganizador());
 			request.setAttribute("imgEdicion", base.getImg());
 			request.setAttribute("evento", eve);
+			request.setAttribute("urlVideo",base.getUrlVideo());
 
 			// imagen del organizador
 			String nombreOrganizador = edx.getOrganizador();
