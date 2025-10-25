@@ -285,7 +285,7 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 			this.controladorEvento.altaDeEdicion(nombreEvento, nicknameOrganizador,
 					this.nombreEdicionTextField.getText(), this.siglaTextField.getText(),
 					this.ciudadTextField.getText(), this.paisTextField.getText(), inicio, fin, LocalDateTime.now(),
-					"noimage.png");
+					"noimage.png", "video");
 			JOptionPane.showMessageDialog(this, "La edicion del evento fue dada de alta exitosamente",
 					"Alta de edicion de evento", JOptionPane.INFORMATION_MESSAGE);
 			this.comboBoxEventos.setSelectedIndex(-1);

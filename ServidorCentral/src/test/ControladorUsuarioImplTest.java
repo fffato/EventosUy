@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,10 +21,12 @@ import datatypes.DTEdicionExtendido;
 import datatypes.DTInstitucion;
 import datatypes.DTRegistro;
 import datatypes.DTUsuario;
+import datatypes.EstadoEvento;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 import logica.ControladorUsuarioImpl;
 import logica.ManejadorEdicion;
+import logica.ManejadorEvento;
 import logica.ManejadorInstitucion;
 import logica.ManejadorPatrocinio;
 import logica.ManejadorRegistro;
@@ -41,6 +44,8 @@ class ControladorUsuarioImplTest {
 	private ManejadorEdicion manejadorE;
 	private ManejadorTipoRegistro manejadorT;
 	private ManejadorPatrocinio manejadorP;
+	
+	private String nombreEvento = "ev";
 
 	@BeforeEach
 	void setUp() {
@@ -61,6 +66,10 @@ class ControladorUsuarioImplTest {
 		manejadorE.clear();
 		manejadorT.reset();
 		manejadorP.clear();
+		
+		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
+		mjdrEvento.clear();
+		mjdrEvento.crear(nombreEvento, "desc", "E", LocalDate.now(), Set.of("cat"), "img", EstadoEvento.ENCURSO);
 	}
 
 	@Test
@@ -209,7 +218,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testGetRegistrosAsistenteConRegistros() {
 		int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
-				LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+				LocalDateTime.of(2000, 12, 5, 10, 30, 15), false);
 
 		List<DTRegistro> reg = controlador.getRegistrosAsistente("holaNombre");
 		assertEquals(1, reg.size());
@@ -225,7 +234,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testGetRegistroByIDexiste() {
 		int id = manejadorR.addRegistro(1, 2, "holaNombre", "edicion1", new BigDecimal("100.50"),
-				LocalDateTime.of(2000, 12, 5, 10, 30, 15));
+				LocalDateTime.of(2000, 12, 5, 10, 30, 15), false);
 
 		DTRegistro reg = controlador.getRegistrobyId(id);
 		assertNotNull(reg);
@@ -247,11 +256,11 @@ class ControladorUsuarioImplTest {
 		LocalDateTime fin = LocalDateTime.of(2025, 9, 1, 18, 0);
 		LocalDateTime fechaCreacion = LocalDateTime.now();
 
-		manejadorE.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion, "noimage.png");
+		manejadorE.crear("ed1", "SIGLA", inicio, fin, "Montevideo", "Uruguay", "Org1", fechaCreacion, "noimage.png", "urlVideo", nombreEvento);
 		manejadorE.agregarTipoAEdicion("ed1", idTipo1);
 		manejadorE.agregarTipoAEdicion("ed1", idTipo2);
 
-		manejadorR.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now());
+		manejadorR.addRegistro(0, idTipo1, "asistente1", "ed1", new BigDecimal("100"), LocalDateTime.now(), false);
 
 		DTEdicionExtendido dt = controlador.obtenerDTExtendidoEdicion("ed1");
 		assertNotNull(dt);
@@ -264,7 +273,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testObtenerDTExtendidoEdicionSinDatos() {
 		LocalDateTime ahora = LocalDateTime.now();
-		manejadorE.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora, "noimage.png");
+		manejadorE.crear("edVacia", "SIG", ahora, ahora.plusDays(1), "Ciudad", "Pais", "Org", ahora, "noimage.png", "urlVideo", nombreEvento);
 
 		DTEdicionExtendido dt = controlador.obtenerDTExtendidoEdicion("edVacia");
 		assertNotNull(dt);
@@ -306,7 +315,7 @@ class ControladorUsuarioImplTest {
 	@Test
 	void testGetUsuarioPorMailAsistenteYOrganizador() throws MailExistenteExcepcion, UsuarioExistenteExcepcion {
 	    // asistente
-	    controlador.altaDeAsistente("asis1", "Ana", "ana@mail.com", "pw", "Pérez",LocalDate.of(1999, 1, 1), null, "img.png");
+	    controlador.altaDeAsistente("asis1", "Ana", "ana@mail.com", "pw", "Pérez", LocalDate.of(1999, 1, 1), null, "img.png");
 	    DTUsuario ua = controlador.getUsuarioPorMail("ana@mail.com");
 	    assertNotNull(ua);
 	    assertEquals("asis1", ua.getNickname());

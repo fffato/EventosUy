@@ -3,6 +3,7 @@ package logica;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import datatypes.DTEdicionExtendido;
 import datatypes.DTInstitucion;
@@ -47,4 +48,10 @@ public interface ControladorUsuario {
 
 	public DTUsuario getUsuario(String nickname);
 	public DTUsuario getUsuarioPorMail(String email);
+	
+	
+	public void seguirUsuario(String followerNick, String targetNick);
+	public void dejarDeSeguirUsuario(String followerNick, String targetNick);
+	public Set<String> listarSeguidosNicknames(String nickname);
+	public Set<String> listarSeguidoresNicknames(String nickname);
 }

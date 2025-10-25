@@ -11,9 +11,10 @@ public class DTRegistro {
 	private String nombreEdicion;
 	private BigDecimal costo;
 	private LocalDateTime fecha;
+	private boolean asistencia;
 
 	public DTRegistro(int id, int idPatrocinio, int idTipoRegistro, String nicknameAsistente, String nombreEdicion,
-			BigDecimal costo, LocalDateTime fecha) {
+			BigDecimal costo, LocalDateTime fecha, boolean asistencia) {
 		this.id = id;
 		this.idPatrocinio = idPatrocinio;
 		this.idTipoRegistro = idTipoRegistro;
@@ -21,6 +22,7 @@ public class DTRegistro {
 		this.nombreEdicion = nombreEdicion;
 		this.costo = costo;
 		this.fecha = fecha;
+		this.asistencia = asistencia;
 	}
 
 	public int getId() {
@@ -53,5 +55,9 @@ public class DTRegistro {
 
 	public String toString() {
 		return this.nombreEdicion;
+	}
+	
+	public boolean getAsistencia() {
+		return this.asistencia;
 	}
 }

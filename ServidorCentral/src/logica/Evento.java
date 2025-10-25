@@ -1,9 +1,11 @@
 package logica;
 
-import datatypes.DTEvento;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+
+import datatypes.DTEvento;
+import datatypes.EstadoEvento;
 
 public class Evento {
 	private String nombre;
@@ -13,8 +15,9 @@ public class Evento {
 	private Set<String> ediciones;  // los nombres de ediciones son unicos
 	private Set<String> categorias;  // nombres de categoria unicos
 	private String img;
+	private EstadoEvento estado;
 
-	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) {
+	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado) {
 		this.nombre = nom;
 		this.descripcion = desc;
 		this.sigla = sigla;
@@ -22,6 +25,7 @@ public class Evento {
 		this.categorias = new HashSet<>(categorias);
 		this.ediciones = new HashSet<>(); // no acepta repetidos, es mas rapido, NO se guardan en orden
 		this.img = img;
+		this.estado = estado;
 	}
 
 	public String getNombre() {
@@ -79,12 +83,12 @@ public class Evento {
 
 	public DTEvento getDT() {
 		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.categorias,
-				this.ediciones, img);
+				this.ediciones, img, estado);
 		return dtevento;
 	}
 
 	public DTEvento getDt() {
-		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img);
+		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img, estado);
 	}
 
 	public void agregarEdicion(String nombreEdicion) {
@@ -97,5 +101,13 @@ public class Evento {
 
 	public void setImg(String img) {
 		this.img = img;
+	}
+	
+	public EstadoEvento getEstado() {
+		return estado;
+	}
+
+	public void setEstado(EstadoEvento estado) {
+		this.estado = estado;
 	}
 }

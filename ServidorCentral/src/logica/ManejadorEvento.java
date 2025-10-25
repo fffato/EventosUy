@@ -1,9 +1,13 @@
 package logica;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
+import datatypes.EstadoEvento;
+
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -23,8 +27,8 @@ public class ManejadorEvento {
 		eventos = new HashMap<>();
 	}
 
-	public void crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img) {
-		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img);
+	public void crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado) {
+		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img, estado);
 		eventos.put(nom, evento);
 	}
 
@@ -105,6 +109,19 @@ public class ManejadorEvento {
 			return;
 
 		evento.agregarEdicion(nombreEdicion);
+	}
+
+	//logica para caso de uso finalizar evento
+	public void setEstadoEvento(String nombreEvento, EstadoEvento nuevoEstado) {
+		if (!existe(nombreEvento))
+			throw new IllegalArgumentException("El evento " + nombreEvento + " no existe.");
+		
+	    eventos.get(nombreEvento).setEstado(nuevoEstado);
+	}
+
+	public List<DTEdicion> getEdicionesArchivadasPorEvento(String evento) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

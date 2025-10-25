@@ -18,7 +18,7 @@ class DTAsistenteTest {
 		List<Integer> registros = Arrays.asList(100, 200, 300);
 
 		DTAsistente asistenteDTO = new DTAsistente("asist002", "Lucia", "lucia@mail.com", "contr", "Fernandez",
-				LocalDate.of(2000, 3, 15), 5, registros, "noimage.png");
+				LocalDate.of(2000, 3, 15), 5, registros, "noimage.png", null, null);
 
 		assertEquals("asist002", asistenteDTO.getNickname(), "El nickname esta mal");
 		assertEquals("Lucia", asistenteDTO.getNombre(), "El nombre esta mal");
