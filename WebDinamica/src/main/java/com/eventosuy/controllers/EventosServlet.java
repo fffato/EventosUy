@@ -7,16 +7,20 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
+import datatypes.EstadoEdicion;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import jakarta.servlet.ServletException;
@@ -52,20 +56,48 @@ public class EventosServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
 	 *      response)
 	 */
+	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		
-		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+	        throws ServletException, IOException {
 
-		List<String> categorias = controladorEvento.getCategorias();
-		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
+	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
-		request.setAttribute("categorias", categorias);
-		request.setAttribute("eventos", eventos);
-		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+	    String accion = request.getParameter("accion");
+	    if ("obtenerEdicionesParaArchivar".equals(accion)) {
+	        manejarAjaxEdicionesParaArchivar(request, response, controladorEvento);
+	        return;
+	    }
 
-		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
+	    //  Flujo normal del JSP
+	    List<String> categorias = controladorEvento.getCategorias();
+	    Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
+
+	    HttpSession sesion = request.getSession(false);
+	    String nicknameSesion = sesion != null ? (String) sesion.getAttribute("nickname") : null;
+	    
+	    Map<String, List<DTEdicion>> edicionesParaArchivar = new HashMap<>();
+
+	    for (DTEvento evento : eventos.values()) {
+	        List<DTEdicion> disponibles = controladorEvento.obtenerEdiciones().stream()
+	            .filter(e -> {
+	                String nombreEventoDeEdicion = controladorEvento.obtenerNombreEventoDeEdicion(e.getNombre());
+	                boolean perteneceAlEvento = evento.getNombre().equals(nombreEventoDeEdicion);
+	                boolean esDelOrganizador = nicknameSesion != null && nicknameSesion.equals(e.getNombreOrganizador());
+	                boolean finalizo = e.getFin().isBefore(LocalDateTime.now());
+	                return perteneceAlEvento && esDelOrganizador && finalizo;
+	            })
+	            .toList();
+	        edicionesParaArchivar.put(evento.getNombre(), disponibles);
+	    }
+
+	    request.setAttribute("categorias", categorias);
+	    request.setAttribute("eventos", eventos);
+	    request.setAttribute("edicionesParaArchivar", edicionesParaArchivar);
+	    request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+
+	    request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
+
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
@@ -100,6 +132,20 @@ public class EventosServlet extends HttpServlet {
 					response.sendRedirect(request.getContextPath() + "/ediciones?ed="+URLEncoder.encode(edicion, "UTF-8"));
 					return;
 				}
+	        case "archivarEdicion":
+	            String edicionAArchivar = request.getParameter("edicionNombre");
+	            if (edicionAArchivar != null && !edicionAArchivar.isEmpty()) {
+	                try {
+	                    controladorEvento.archivarEdicion(edicionAArchivar);
+	                    String mensaje = "Edición archivada correctamente";
+	                    response.sendRedirect(request.getContextPath() + "/eventos?succ=" + URLEncoder.encode(mensaje, StandardCharsets.UTF_8));
+	                } catch (IllegalArgumentException e) {
+	                    enviarToastConError(request, response, e.getMessage());
+	                }
+	            } else {
+	                enviarToastConError(request, response, "No se seleccionó ninguna edición para archivar");
+	            }
+	            break;
 			default:
 				request.setAttribute("toastMessage", "Acción desconocida: " + accion);
 				request.setAttribute("toastType", "warning");
@@ -166,7 +212,7 @@ public class EventosServlet extends HttpServlet {
 			throws ServletException, IOException {
 		return request.getParameter(nombreCampoForm) == null || "".equals(request.getParameter(nombreCampoForm));
 	}
-
+ 
 	private void altaEvento(HttpServletRequest request, HttpServletResponse response,
 			ControladorEvento controladorEvento) throws ServletException, IOException {
 		if (!validarAltaEvento(request, response))
@@ -254,5 +300,42 @@ public class EventosServlet extends HttpServlet {
 		
 		return true;
 	}
+	private void manejarAjaxEdicionesParaArchivar(HttpServletRequest request, HttpServletResponse response,
+            												ControladorEvento controladorEvento)
+            throws IOException {
+
+		String nombreEvento = request.getParameter("eventoNombre");
+		
+		HttpSession sesion = request.getSession(false);
+		String nicknameSesion = sesion != null ? (String) sesion.getAttribute("nickname") : null;
+		
+		List<DTEdicion> disponibles = controladorEvento.obtenerEdiciones().stream()
+		.filter(e -> {
+		String nombreEventoDeEdicion = controladorEvento.obtenerNombreEventoDeEdicion(e.getNombre());
+		boolean perteneceAlEvento = nombreEvento.equals(nombreEventoDeEdicion);
+		boolean esDelOrganizador = nicknameSesion != null && nicknameSesion.equals(e.getNombreOrganizador());
+		boolean finalizo = e.getFin().isBefore(LocalDateTime.now());
+		return perteneceAlEvento && esDelOrganizador && finalizo;
+		})
+		.toList();
+		
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
+		
+		StringBuilder json = new StringBuilder("[");
+		for (int i = 0; i < disponibles.size(); i++) {
+		DTEdicion e = disponibles.get(i);
+		json.append("{")
+		.append("\"nombre\":\"").append(e.getNombre()).append("\",")
+		.append("\"sigla\":\"").append(e.getSigla()).append("\",")
+		.append("\"fin\":\"").append(e.getFin().toLocalDate()).append("\"")
+		.append("}");
+		if (i < disponibles.size() - 1) json.append(",");
+		}
+		json.append("]");
+		
+		response.getWriter().write(json.toString());
+		}
+
 
 }
