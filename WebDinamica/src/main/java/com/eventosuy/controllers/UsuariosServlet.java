@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import datatypes.DTAsistente;
 import datatypes.DTEdicion;
@@ -64,6 +65,7 @@ public class UsuariosServlet extends HttpServlet {
         		handleLogout(request, response);
         		return;
         	case "editar":
+        		obtenerDetallesUsuarios(request, loggedUserNickname);
         		handleEditar(
     				request, 
     				response,
@@ -91,8 +93,11 @@ public class UsuariosServlet extends HttpServlet {
         Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
         Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
         Map<String, DTEdicion> todasEdiciones = ce.getTodosEdiciones();
-
+        Map<String,Set<String>>seguidoresPorUsuario=new HashMap<>();
+        Map<String,Set<String>>seguidosPorUsuario=new HashMap<>();
         for (DTUsuario usuario : usuarios.values()) {
+        	seguidoresPorUsuario.put(usuario.getNickname(), controladorUsuario.listarSeguidoresNicknames(usuario.getNickname()));
+        	seguidosPorUsuario.put(usuario.getNickname(), controladorUsuario.listarSeguidosNicknames(usuario.getNickname()));
             if (usuario instanceof DTAsistente asistente) {
                 registrosPorAsistente.put(asistente.getNickname(), controladorUsuario.getRegistrosAsistente(asistente.getNickname()));
             } else if (usuario instanceof DTOrganizador org) {
@@ -107,12 +112,15 @@ public class UsuariosServlet extends HttpServlet {
                 edicionesPorOrganizador.put(org.getNickname(), ediciones);
             }
         }
-
+        
         request.setAttribute("usuarios", usuarios);
         request.setAttribute("registrosPorAsistente", registrosPorAsistente);
         request.setAttribute("tiposRegistro", tiposRegistro);
         request.setAttribute("edicionesPorOrganizador", edicionesPorOrganizador);
         request.setAttribute("TodasEdiciones", todasEdiciones);
+        request.setAttribute("seguidoresPorUser", seguidoresPorUsuario);
+        request.setAttribute("seguidosPorUser", seguidosPorUsuario);
+        
 	}
 
 	private void handleEditar(HttpServletRequest request, HttpServletResponse response, DTUsuario usuario)
@@ -160,7 +168,24 @@ public class UsuariosServlet extends HttpServlet {
     	            return;
     			}	
     			handleModificarPost(request,  response,  loggedUserDetails);
-    		}
+    			return;
+    		case "seguirUsuario":
+    			String userSeguir = request.getParameter("nicknameSeguir");
+    			controladorUsuario.seguirUsuario((String)request.getSession(false).getAttribute("nickname"), userSeguir);
+    			response.sendRedirect(request.getContextPath() + "/usuarios?action="+"consultaUsuarios");
+    			
+    			return;
+    		case "dejarDeSeguirUsuario":
+    				String userDejarDeSeguir = request.getParameter("nicknameDejarDeSeguir");
+    				controladorUsuario.dejarDeSeguirUsuario((String)request.getSession(false).getAttribute("nickname"), userDejarDeSeguir);
+    				response.sendRedirect(request.getContextPath() + "/usuarios?action="+"consultaUsuarios");
+    				return;
+    		case "dejarDeSeguirUsuarioperfil":
+    			String userDejarDeSeguirperfil = request.getParameter("nicknameDejarDeSeguir");
+				controladorUsuario.dejarDeSeguirUsuario((String)request.getSession(false).getAttribute("nickname"), userDejarDeSeguirperfil);
+				response.sendRedirect(request.getContextPath() + "/usuarios?action="+"editar");
+    			
+    			}
 
     }
 
