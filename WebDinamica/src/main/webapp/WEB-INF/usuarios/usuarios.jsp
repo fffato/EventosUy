@@ -26,7 +26,9 @@
 
             <%
                 DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+           		
                 if (usuarioSesion != null) {
+                	
             %>
                
             <% } %>
@@ -39,9 +41,15 @@
                 Map<String, DTEdicion> todasEdiciones = (Map<String, DTEdicion>) request.getAttribute("TodasEdiciones");
                 DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 				List<DTInstitucion> instituciones = (List<DTInstitucion>)request.getAttribute("instituciones");
+				Map<String,Set<String>> seguidoresPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidoresPorUser");
+				Map<String,Set<String>> seguidosPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidosPorUser");
+				Set<String>seguidosLogueado = seguidosPorUsuario.get(request.getSession(false).getAttribute("nickname"));
+				
+				
                 if (usuarios != null && !usuarios.isEmpty()) {
                     for (DTUsuario usuario : usuarios.values()) {
                         String nickname = usuario.getNickname();
+                        Set<String> seguidoresNickname = seguidoresPorUsuario.get(nickname);
             %>
 
             <div class="accordion mb-3" id="accordion<%=nickname%>">
@@ -52,11 +60,33 @@
                             aria-expanded="false" aria-controls="collapse<%=nickname%>">
                             <%= usuario.getNombre() %> (<%= usuario.getNickname() %>)
                         </button>
+                        
                     </h2>
 
                     <div id="collapse<%=nickname%>" class="accordion-collapse collapse"
                         aria-labelledby="heading<%=nickname%>" data-bs-parent="#accordion<%=nickname%>">
-                        <div class="accordion-body d-flex">
+                        <div class="accordion-body d-flex flex-column position-relative">
+                        <% if (!nickname.equals(request.getSession(false).getAttribute("nickname"))&& !seguidosLogueado.contains(nickname)){ %>
+                        <div class="position-absolute top-0 end-0 p-2">
+					        <form action="<%=request.getContextPath()%>/usuarios" method="post" class="m-0">
+					            
+					            <input type="hidden" name="accion" value="seguirUsuario">
+					            <input type="hidden" name="nicknameSeguir" value="<%= nickname %>">
+					            <button type="submit" class="btn btn-primary btn-sm">Seguir</button>
+					        </form>
+					    </div>
+					    <%}else{
+					    	if (!nickname.equals(request.getSession(false).getAttribute("nickname"))&& seguidosLogueado.contains(nickname)){%> 
+					    	<div class="position-absolute top-0 end-0 p-2">
+						        <form action="<%=request.getContextPath()%>/usuarios" method="post" class="m-0">
+						            
+						            <input type="hidden" name="accion" value="dejarDeSeguirUsuario">
+						            <input type="hidden" name="nicknameDejarDeSeguir" value="<%= nickname %>">
+						            <button type="submit" class="btn btn-primary btn-sm">Dejar de Seguir</button>
+						        </form>
+					   		 </div>
+					   <%}
+					    }%>
 
                             <!-- Imagen -->
                            <div class="me-3">
@@ -108,7 +138,9 @@
                                               <%
         									  }
     										  %>
+    										  
                                         </div>
+                                       
 
                                         <!-- Modal Registro -->
                                         <div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
@@ -175,10 +207,22 @@
                                           </div>
                                         </div>
                                     <%
-                                        }
-                                    } else {
+                                        }%>
+								        <button class="btn btn-primary btn-sm"
+										        data-bs-toggle="modal"
+										        data-bs-target="#modalSeguidores"
+										        data-usuario="<%= nickname %>">
+										    Seguidores
+										</button>
+                                    <%} else {
                                     %>
                                         <p class="text-muted">No hay registros disponibles.</p>
+                                        <button class="btn btn-primary btn-sm"
+										        data-bs-toggle="modal"
+										        data-bs-target="#modalSeguidores"
+										        data-usuario="<%= nickname %>">
+										    Seguidores
+										</button>
                                     <%
                                     }
                                 } else if (usuario instanceof DTOrganizador) {
@@ -188,6 +232,7 @@
                                     <p><strong>Descripción:</strong> <%= org.getDescripcion() %></p>
                                     <p><strong>Website:</strong> <a href="<%= org.getWebSite() %>" target="_blank"><%= org.getWebSite() %></a></p>
                                     <h6 class="mt-3">Ediciones:</h6>
+                                    
                                     <% if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
                                         for (DTEdicionExtendido ed : edicionesOrg) {
                                             String modalId = "modalEd" + ed.getNombre().replaceAll("[^a-zA-Z0-9]", "");
@@ -196,6 +241,7 @@
                                             <span><%= ed.getNombre() %></span>
                                             <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
                                         </div>
+                                        
 
                                         <!-- Modal Edición -->
                                         <div class="modal fade" id="<%=modalId%>" tabindex="-1" aria-labelledby="<%=modalId%>Label" aria-hidden="true">
@@ -229,13 +275,28 @@
                                             </div>
                                           </div>
                                         </div>
+                                        
+                                        
                                     <%
-                                        }
-                                    } else {
+                                        }%>
+                                        <button class="btn btn-primary btn-sm"
+										        data-bs-toggle="modal"
+										        data-bs-target="#modalSeguidores"
+										        data-usuario="<%= nickname %>">
+										    Seguidores
+										</button>
+                                    <% } else {
                                     %>
                                         <p class="text-muted">No hay ediciones registradas.</p>
+                                        <button class="btn btn-primary btn-sm"
+										        data-bs-toggle="modal"
+										        data-bs-target="#modalSeguidores"
+										        data-usuario="<%= nickname %>">
+										    Seguidores
+										</button>
                                     <%
                                     }
+                                    
                                 }
                                 %>
                             </div>
@@ -246,7 +307,9 @@
 
             <%
                     }
-                } else {
+                    
+       
+               } else {
             %>
             <div class="alert alert-secondary">No hay usuarios registrados.</div>
             <%
@@ -259,6 +322,62 @@
         </div>
     </div>
 </div>
+   <div class="modal fade" id="modalSeguidores" tabindex="-1" aria-labelledby="modalSeguidoresLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalSeguidoresLabel">Seguidores</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Lista de seguidores se rellena dinámicamente -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>                       
+<script>
+// Obtenemos el modal
+var modal = document.getElementById('modalSeguidores');
 
+modal.addEventListener('show.bs.modal', function (event) {
+    var button = event.relatedTarget; // Botón que disparó el modal
+    var nickname = button.getAttribute('data-usuario'); // Obtenemos el usuario
+
+    var modalBody = modal.querySelector('.modal-body');
+
+    // Map de seguidores desde JSP a JS
+    var seguidoresMap = {
+        <% for (Map.Entry<String, Set<String>> entry : seguidoresPorUsuario.entrySet()) {
+            String nick = entry.getKey();
+            Set<String> segs = entry.getValue();
+        %>
+        "<%= nick %>": [
+            <% for (String s : segs) { %>
+                "<%= s %>",
+            <% } %>
+        ],
+        <% } %>
+    };
+
+    var seguidores = seguidoresMap[nickname] || [];
+
+    if (seguidores.length === 0) {
+        modalBody.innerHTML = '<p class="text-muted">No tiene seguidores</p>';
+    } else {
+        var html = '<ul class="list-group">';
+        seguidores.forEach(function(seg) {
+            html += '<li class="list-group-item">' + seg + '</li>';
+        });
+        html += '</ul>';
+        modalBody.innerHTML = html;
+    }
+
+    // Cambiamos el título del modal
+    modal.querySelector('.modal-title').textContent = 'Seguidores de ' + nickname;
+});
+</script>
 </body>
 </html>

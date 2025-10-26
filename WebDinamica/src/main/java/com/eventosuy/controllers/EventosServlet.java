@@ -154,7 +154,9 @@ public class EventosServlet extends HttpServlet {
 			controladorEvento.altaDeEdicion(request.getParameter("eventoNombre"),
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
+
 					fin, LocalDateTime.now(), img, urlVideo);
+
 			response.sendRedirect(request.getContextPath() + "/eventos?succ=" + "Edicion exitosamente creada");
 		} catch (NombreEdicionYaExiste e) {
 			enviarToastConError(request, response, "Ya existe una edicion con ese nombre.");
