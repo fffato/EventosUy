@@ -28,7 +28,7 @@ public class ManejadorEvento {
 	}
 
 	public void crear(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado) {
-		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img, estado);
+		Evento evento = new Evento(nom, desc, sigla, fechaAlta, categorias, img, estado, 0);
 		eventos.put(nom, evento);
 	}
 
@@ -122,6 +122,10 @@ public class ManejadorEvento {
 	public List<DTEdicion> getEdicionesArchivadasPorEvento(String evento) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	public void agregarVisita(String evento) {
+		eventos.get(evento).aumentarVisitas();
 	}
 
 }

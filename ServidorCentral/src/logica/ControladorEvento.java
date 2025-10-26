@@ -180,4 +180,26 @@ public interface ControladorEvento {
 	 * @throws IllegalArgumentException si el evento no existe
 	 */
 	public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento) throws IllegalArgumentException;
+	
+	/**
+	 * Dado el nombre de un evento aumenta en 1 sus visitas.
+	 * 
+	 * @param evento el nombre del evento
+	 * @throws IllegalArgumentException si no existe un Evento con el 
+	 *                                  nombre recibido
+	 */
+	public void agregarVisita(String evento) throws IllegalArgumentException;
+
+	/**
+	 * Devuelve una lista de largo a lo sumo cantidad formada por los Eventos
+	 * mas visitados del sistema, ordenados respecto de sus visitas de forma
+	 * decreciente.
+	 * cantidad debe ser mayor igual a 1.
+	 * 
+	 * @param cantidad la cota superior para el largo de la lista resutado
+	 * @return lista de {@link DTEvento} representando los Eventos ordenada
+	 *         respecto de las visitas, de mayor a menor.
+	 * @throws IllegalArgumentException si cantidad menor igual a cero
+	 */
+	public List<DTEvento> obtenerEventosMasVisitados(int cantidad) throws IllegalArgumentException;
 }

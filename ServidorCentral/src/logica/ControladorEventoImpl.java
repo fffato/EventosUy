@@ -4,8 +4,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -409,6 +412,35 @@ public class ControladorEventoImpl implements ControladorEvento {
 			throw new IllegalArgumentException("No existe el Evento " + evento);
 		
 		return mjdrEvento.getEdicionesArchivadasPorEvento(evento);
+	}
+
+	@Override
+	public void agregarVisita(String evento) throws IllegalArgumentException {
+		ManejadorEvento mjdrEvento = ManejadorEvento.getInstance();
+		
+		if (!mjdrEvento.existe(evento))
+			throw new IllegalArgumentException("No existe un evento con nombre " + evento);
+		
+		mjdrEvento.agregarVisita(evento);
+	}
+
+	@Override
+	public List<DTEvento> obtenerEventosMasVisitados(int cantidad) throws IllegalArgumentException {
+		if (cantidad < 1)
+			throw new IllegalArgumentException("La cantidad de eventos mas visitados debe ser mayor igual a 1");
+		
+		List<DTEvento> eventos = ManejadorEvento.getInstance().get().values().stream().toList();
+		Collections.sort(eventos, Comparator.comparingInt(DTEvento::getVisitas));
+		
+		List<DTEvento> eventosMasVisitados = new ArrayList<DTEvento>();
+
+		for (DTEvento evento : eventos) {
+			if (eventosMasVisitados.size() == cantidad)
+				break;
+			eventosMasVisitados.add(evento);
+		}
+		
+		return eventosMasVisitados;
 	}
 
 }

@@ -16,8 +16,9 @@ public class Evento {
 	private Set<String> categorias;  // nombres de categoria unicos
 	private String img;
 	private EstadoEvento estado;
+	private int visitas;
 
-	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado) {
+	public Evento(String nom, String desc, String sigla, LocalDate fechaAlta, Set<String> categorias, String img, EstadoEvento estado, int visitas) {
 		this.nombre = nom;
 		this.descripcion = desc;
 		this.sigla = sigla;
@@ -26,6 +27,7 @@ public class Evento {
 		this.ediciones = new HashSet<>(); // no acepta repetidos, es mas rapido, NO se guardan en orden
 		this.img = img;
 		this.estado = estado;
+		this.visitas = visitas;
 	}
 
 	public String getNombre() {
@@ -83,12 +85,12 @@ public class Evento {
 
 	public DTEvento getDT() {
 		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.categorias,
-				this.ediciones, img, estado);
+				this.ediciones, img, estado, this.visitas);
 		return dtevento;
 	}
 
 	public DTEvento getDt() {
-		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img, estado);
+		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img, estado, this.visitas);
 	}
 
 	public void agregarEdicion(String nombreEdicion) {
@@ -110,4 +112,17 @@ public class Evento {
 	public void setEstado(EstadoEvento estado) {
 		this.estado = estado;
 	}
+
+	public int getVisitas() {
+		return visitas;
+	}
+
+	public void setVisitas(int visitas) {
+		this.visitas = visitas;
+	}
+	
+	public void aumentarVisitas() {
+		this.visitas++;
+	}
+	
 }

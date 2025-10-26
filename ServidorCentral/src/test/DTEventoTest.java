@@ -24,7 +24,7 @@ class DTEventoTest {
 		ediciones.add("edicion2");
 		LocalDate fechaAlta = LocalDate.of(2020, 4, 5);
 		DTEvento dte = new DTEvento("inteligencia artificial", "para aprender", "IA", fechaAlta, categorias, ediciones,
-				"noimage.png", EstadoEvento.ENCURSO);
+				"noimage.png", EstadoEvento.ENCURSO, 0);
 		assertEquals("inteligencia artificial", dte.getNombre());
 		assertEquals("para aprender", dte.getDescripcion());
 		assertEquals("IA", dte.getSigla());
@@ -40,13 +40,13 @@ class DTEventoTest {
 	void testEqualsAndHashCode() {
 		// Dos objetos con los mismos datos
 		DTEvento e1 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		DTEvento e2 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		DTEvento e3 = new DTEvento("Conferencia", "Charla completa", "CLP", LocalDate.of(2015, 8, 23),
-				Set.of("Academico"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Academico"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		assertEquals(e1, e1);
 
@@ -54,7 +54,7 @@ class DTEventoTest {
 		assertEquals(e2, e1);
 
 		DTEvento e2igual = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 		assertEquals(e1, e2);
 
 		assertEquals(e2, e2igual);
@@ -70,10 +70,10 @@ class DTEventoTest {
 	@Test
 	void testHashCodeConsistencia() {
 		DTEvento e1 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		DTEvento e2 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO);
+				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		// Si dos objetos son iguales, deben tener el mismo hashCode
 		assertEquals(e1, e2);
