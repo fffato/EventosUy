@@ -155,7 +155,9 @@ public class EventosServlet extends HttpServlet {
 					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
 					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
 
+
 					fin, LocalDateTime.now(), img, urlVideo);
+
 
 			response.sendRedirect(request.getContextPath() + "/eventos?succ=" + "Edicion exitosamente creada");
 		} catch (NombreEdicionYaExiste e) {
