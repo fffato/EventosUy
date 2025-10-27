@@ -516,6 +516,14 @@
 								</div>
 							</div>
 						</div>
+						<div class="mb-3">
+								<label for="urlVideo" class="form-label">URL del video (opcional)</label>
+								<input type="url" class="form-control" id="urlVideo" name="urlVideo"
+									placeholder="https://www.youtube.com/watch?v=..." pattern="https?://.+" />
+								<div class="form-text">Ingresa una URL valida.</div>
+								<div class="invalid-feedback">Por favor, ingresa una URL valida.</div>
+							</div>
+						
 
 						<div class="modal-footer">
 							<button type="button" class="btn btn-secondary"

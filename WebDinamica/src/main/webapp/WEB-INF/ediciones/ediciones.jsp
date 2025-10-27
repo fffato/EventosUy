@@ -83,7 +83,41 @@
 
         <!-- Texto y datos funcionan menos fecha alta-->
         <div class="col-md-8">
-          <h2 class="mb-3">${nombre}</h2>
+          <h2 class="mb-3 d-flex align-items-center justify-content-between">
+  <span>${nombre}</span>
+  <%
+    
+    String estado = (String) request.getAttribute("estado").toString();
+    java.time.LocalDate fechaFin = null;
+    String fechaFinStr = (String) request.getAttribute("fin");
+    if (fechaFinStr != null && !fechaFinStr.isBlank()) {
+        java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        fechaFin = java.time.LocalDate.parse(fechaFinStr, fmt);
+    }
+
+    String organizadorEdicion = (String) request.getAttribute("organizador");
+    String organizadorLogueado = (String) session.getAttribute("nickname");
+
+    boolean mostrarBoton = "aceptada".equalsIgnoreCase(estado)
+                           && fechaFin != null
+                           && fechaFin.isBefore(java.time.LocalDate.now())
+                           && organizadorEdicion != null
+                           && organizadorEdicion.equalsIgnoreCase(organizadorLogueado);
+
+    if (mostrarBoton) {
+  %>
+    <button type="button" 
+        class="btn btn-outline-secondary border-2 btn-sm" 
+        data-bs-toggle="modal" 
+        data-bs-target="#modalArchivarEdicion">
+  <i class="bi bi-archive-fill text-dark fs-5"></i>
+	</button>
+    
+  <%
+    }
+  %>
+</h2>
+          
 
           <dl class="row mb-0">
             <dt class="col-sm-3">Ciudad</dt>
@@ -459,6 +493,32 @@ String money(Object o) {
 	</div>
 	
 	<!-- contenido de los modals aca -->
+	
+	
+	<!-- Modal archivar edicion -->
+<div class="modal fade" id="modalArchivarEdicion" tabindex="-1" aria-labelledby="modalArchivarLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="post" action="${pageContext.request.contextPath}/ediciones">
+        <input type="hidden" name="action" value="archivarEdicion" />
+        <input type="hidden" name="edicionNombre" value="${nombre}" />
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalArchivarLabel">Confirmar archivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Está seguro que desea archivar esta edición?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Archivar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+	
+
 <!--modal Alta Tipo de Registro-->
 <jsp:include page="/WEB-INF/templates/modals/AltaTipoRegistro.jsp">
   <jsp:param name="postAction" value="${pageContext.request.contextPath}/ediciones" />
@@ -494,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const el = document.getElementById('modalRegistroAedicion');
 	if (el) new bootstrap.Modal(el).show();
   }
+  
 
 });
 </script>

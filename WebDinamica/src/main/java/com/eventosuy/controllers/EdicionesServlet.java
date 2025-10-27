@@ -3,6 +3,8 @@ package com.eventosuy.controllers;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -227,6 +229,10 @@ public class EdicionesServlet extends HttpServlet {
 			}
 			case "registrarseEdicion": {
 				registrarAsistente(request, response);
+				return;
+			}
+			case "archivarEdicion":{
+				archivarEdicion(request,response);
 				return;
 			}
 
@@ -551,5 +557,22 @@ public class EdicionesServlet extends HttpServlet {
 	private static String trim(String s) {
 		return (s == null) ? null : s.trim();
 	}
+	private void archivarEdicion(HttpServletRequest request, HttpServletResponse response) throws IOException {
+	    String edicionAArchivar = request.getParameter("edicionNombre");
+	    if (edicionAArchivar != null && !edicionAArchivar.isEmpty()) {
+	        try {
+	            Factory.getInstance().getControladorEventoImpl().archivarEdicion(edicionAArchivar);
+	            String mensaje = "Edición archivada correctamente";
+	            response.sendRedirect(request.getContextPath() + "/ediciones?ed=" + URLEncoder.encode(edicionAArchivar, StandardCharsets.UTF_8)
+	                    + "&ok=1&msg=" + URLEncoder.encode(mensaje, StandardCharsets.UTF_8));
+	        } catch (IllegalArgumentException e) {
+	            response.sendRedirect(request.getContextPath() + "/ediciones?ed=" + URLEncoder.encode(edicionAArchivar, StandardCharsets.UTF_8)
+	                    + "&err=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8));
+	        }
+	    } else {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'edicionNombre'");
+	    }
+	}
+
 
 }
