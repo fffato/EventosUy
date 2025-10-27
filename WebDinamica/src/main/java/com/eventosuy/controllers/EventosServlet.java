@@ -5,18 +5,24 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import datatypes.DTEdicion;
 import datatypes.DTEvento;
+import datatypes.EstadoEdicion;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import jakarta.servlet.ServletException;
@@ -52,20 +58,27 @@ public class EventosServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
 	 *      response)
 	 */
+	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		
-		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+	        throws ServletException, IOException {
 
-		List<String> categorias = controladorEvento.getCategorias();
-		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
+	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
-		request.setAttribute("categorias", categorias);
-		request.setAttribute("eventos", eventos);
-		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+	    String accion = request.getParameter("accion");
+	    List<String> categorias = controladorEvento.getCategorias();
+	    Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
 
-		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
+	    HttpSession sesion = request.getSession(false);
+	    String nicknameSesion = sesion != null ? (String) sesion.getAttribute("nickname") : null;
+	    
+
+	    request.setAttribute("categorias", categorias);
+	    request.setAttribute("eventos", eventos);
+	    request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+
+	    request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
+
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
@@ -166,7 +179,7 @@ public class EventosServlet extends HttpServlet {
 			throws ServletException, IOException {
 		return request.getParameter(nombreCampoForm) == null || "".equals(request.getParameter(nombreCampoForm));
 	}
-
+ 
 	private void altaEvento(HttpServletRequest request, HttpServletResponse response,
 			ControladorEvento controladorEvento) throws ServletException, IOException {
 		if (!validarAltaEvento(request, response))
@@ -254,5 +267,4 @@ public class EventosServlet extends HttpServlet {
 		
 		return true;
 	}
-
 }
