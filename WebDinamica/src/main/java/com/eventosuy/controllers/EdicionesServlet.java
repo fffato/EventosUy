@@ -69,11 +69,12 @@ public class EdicionesServlet extends HttpServlet {
 		HttpSession session = request.getSession();
 
 		try {
-			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl()
+			ControladorEvento ctrlEvento = Factory.getInstance().getControladorEventoImpl();
+			DTEdicionExtendido edx = ctrlEvento
 					.obtenerDTExtendidoEdicion(nomEdicion);
 
-			DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
-			String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
+			DTEdicion base = ctrlEvento.obtenerDTEdicion(nomEdicion);
+			String eve = ctrlEvento.obtenerNombreEventoDeEdicion(nomEdicion);
 
 			if (edx == null) {
 				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Edición no encontrada");
@@ -117,8 +118,9 @@ public class EdicionesServlet extends HttpServlet {
 			DTUsuario organizador = Factory.getInstance().getControladorUsuario().leer(nombreOrganizador);
 			request.setAttribute("imgOrganizador", organizador.getImg());
 
-			Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().obtenerEventos();
+			Map<String, DTEvento> eventos = ctrlEvento.obtenerEventos();
 			DTEvento eventoReal = eventos.get(eve);
+			ctrlEvento.agregarVisita(eve);
 			request.setAttribute("imgEvento", eventoReal.getImg());
 
 			Set<DTTipoRegistro> setTipos = edx.getTiposRegistro(); // viene como Set
@@ -133,7 +135,7 @@ public class EdicionesServlet extends HttpServlet {
 
 			request.setAttribute("patrocinios", listaPatrocinios); // List<DTPatrocinio>
 
-			Map<Integer, DTTipoRegistro> tiposRegistro = Factory.getInstance().getControladorEventoImpl()
+			Map<Integer, DTTipoRegistro> tiposRegistro = ctrlEvento
 					.getTodosTipoRegistro();
 			request.setAttribute("tiposRegistro", tiposRegistro);
 
@@ -189,7 +191,7 @@ public class EdicionesServlet extends HttpServlet {
 			
 			boolean mostrarRegistrar = esAsistente && miRegistro == null && !edicionFinalizada;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-			List<String>categorias = Factory.getInstance().getControladorEventoImpl().getCategorias();
+			List<String>categorias = ctrlEvento.getCategorias();
 			request.setAttribute("categorias", categorias);
 			// forward a la vista
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
