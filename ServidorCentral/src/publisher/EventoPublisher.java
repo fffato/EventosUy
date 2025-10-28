@@ -25,17 +25,21 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
+import jakarta.jws.soap.SOAPBinding;
+import jakarta.jws.soap.SOAPBinding.ParameterStyle;
+import jakarta.jws.soap.SOAPBinding.Style;
 import jakarta.xml.ws.Endpoint;
 import logica.Factory;
 
 @WebService
+@SOAPBinding(style = Style.RPC, parameterStyle = ParameterStyle.WRAPPED)
 public class EventoPublisher {
 	private Endpoint endpoint;
     private final String name = "evento-pub";
 
     @WebMethod(exclude = true)
     public void publish() {
-        String addr = Env.get("HOSTNAME") + "/" + name;
+        String addr = Env.get("HOSTNAME") + ":" + Env.get("PORT") + "/" + name;
         endpoint = Endpoint.publish(addr, this);
     }
 

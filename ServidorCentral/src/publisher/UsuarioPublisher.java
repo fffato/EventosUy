@@ -15,10 +15,14 @@ import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
+import jakarta.jws.soap.SOAPBinding;
+import jakarta.jws.soap.SOAPBinding.ParameterStyle;
+import jakarta.jws.soap.SOAPBinding.Style;
 import jakarta.xml.ws.Endpoint;
 import logica.Factory;
 
 @WebService
+@SOAPBinding(style = Style.RPC, parameterStyle = ParameterStyle.WRAPPED)
 public class UsuarioPublisher {
 	private Endpoint endpoint;
     private final String name = "user-pub";
