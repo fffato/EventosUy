@@ -61,6 +61,7 @@ public class EventosServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	        throws ServletException, IOException {
+		final int CANTIDAD_EVENTOS_HOT = 3;
 
 	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
 
@@ -75,6 +76,7 @@ public class EventosServlet extends HttpServlet {
 	    request.setAttribute("categorias", categorias);
 	    request.setAttribute("eventos", eventos);
 	    request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+        request.setAttribute("eventosHot", controladorEvento.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
 
 	    request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
