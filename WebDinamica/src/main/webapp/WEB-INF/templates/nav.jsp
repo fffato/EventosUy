@@ -44,9 +44,16 @@
 
             <!-- Barra de búsqueda -->
             <div class="d-flex mx-auto">
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search"
-                        placeholder="Eventos, ediciones..." aria-label="Search" />
+                <form class="d-flex" action="<%= request.getContextPath() %>/eventos" role="search">
+                    <input class="form-control me-2" name="q" type="search"
+                        placeholder="Eventos, ediciones..." aria-label="Search" 
+                        <%
+                          String query = request.getParameter("q");
+                          if (query != null && !"".equals(query)) {
+                        %>
+                        value="<%= query %>"
+                        <% } %>
+                        />
                     <button class="btn btn-outline-success" type="submit">Buscar</button>
                 </form>
             </div>

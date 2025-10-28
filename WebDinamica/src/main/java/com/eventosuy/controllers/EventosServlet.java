@@ -77,6 +77,12 @@ public class EventosServlet extends HttpServlet {
 	    request.setAttribute("eventos", eventos);
 	    request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
         request.setAttribute("eventosHot", controladorEvento.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
+        
+        String query = request.getParameter("q");
+		if (query != null && !"".equals(query)) {
+		    request.getRequestDispatcher("/WEB-INF/eventos/queried_eventos.jsp").forward(request, response);
+		    return;
+		}
 
 	    request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
