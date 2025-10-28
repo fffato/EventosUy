@@ -1,0 +1,237 @@
+package publisher;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import datatypes.DTAltaEdicionEvento;
+import datatypes.DTCategoria;
+import datatypes.DTConsultaRegistroAEvento;
+import datatypes.DTDatosRegistroAEdicionDeEvento;
+import datatypes.DTEdicion;
+import datatypes.DTEdicionExtendido;
+import datatypes.DTEvento;
+import datatypes.DTTipoRegistro;
+import datatypes.EstadoEdicion;
+import excepciones.AsistenteYaEstaRegistradoException;
+import excepciones.NoHayCuposTipoRegistroException;
+import excepciones.NombreCategoriaExistenteException;
+import excepciones.NombreEdicionYaExiste;
+import excepciones.NombreEventoExistenteException;
+import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebService;
+import logica.Factory;
+
+@WebService
+public class EventoPublisher {
+
+    @WebMethod
+    public void altaDeEvento(String nombre, String descripcion, String sigla,
+            LocalDate fechaAlta, Set<String> categorias, String img)
+            throws NombreEventoExistenteException {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaDeEvento(nombre, descripcion, sigla, fechaAlta, categorias, img);
+    }
+
+    @WebMethod
+    public void altaDeCategoria(String nombre)
+            throws NombreCategoriaExistenteException {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaDeCategoria(nombre);
+    }
+
+    @WebMethod
+    public Map<String, DTEvento> obtenerEventos() {
+        return Factory.getInstance().getControladorEventoImpl().obtenerEventos();
+    }
+
+    @WebMethod
+    public Map<String, DTCategoria> obtenerCategorias() {
+        return Factory.getInstance().getControladorEventoImpl().obtenerCategorias();
+    }
+
+    @WebMethod
+    public DTEvento consultaDeEvento(String nombre) {
+        return Factory.getInstance().getControladorEventoImpl().consultaDeEvento(nombre);
+    }
+
+    @WebMethod
+    public DTEdicionExtendido obtenerDTExtendidoEdicion(String nombreEdicion) {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerDTExtendidoEdicion(nombreEdicion);
+    }
+
+    @WebMethod
+    public Set<String> listarEventos() {
+        return Factory.getInstance().getControladorEventoImpl().listarEventos();
+    }
+
+    @WebMethod
+    public Set<String> obtenerEdiciones(String nombreEvento) {
+        return Factory.getInstance().getControladorEventoImpl().obtenerEdiciones(nombreEvento);
+    }
+
+    @WebMethod
+    public void altaDeTipoDeRegistro(String nombre, String descripcion,
+            BigDecimal costo, int cupo, String nombreEdicion)
+            throws NombreTipoDeRegistroParaEdicionExistenteException {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
+    }
+
+    @WebMethod
+    public void altaRegistroAEvento(String nicknameAsistente, String nombreEdicion,
+            int idTipoRegistro, LocalDateTime fechaRegistro, BigDecimal costo)
+            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaRegistroAEvento(nicknameAsistente, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
+    }
+
+    @WebMethod
+    public DTDatosRegistroAEdicionDeEvento getDatosRegistroAEdicionDeEvento() {
+        return Factory.getInstance().getControladorEventoImpl().getDatosRegistroAEdicionDeEvento();
+    }
+
+    @WebMethod
+    public DTConsultaRegistroAEvento consultaRegistroAEvento() {
+        return Factory.getInstance().getControladorEventoImpl().consultaRegistroAEvento();
+    }
+
+    @WebMethod
+    public void altaDeEdicion(String nombreEvento, String nicknameOrganizador,
+            String nombreEdicion, String sigla, String ciudad, String pais,
+            LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
+            String img, String urlVideo)
+            throws NombreEdicionYaExiste {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaDeEdicion(nombreEvento, nicknameOrganizador, nombreEdicion, sigla,
+                    ciudad, pais, inicio, fin, fechaCreacion, img, urlVideo);
+    }
+
+    @WebMethod
+    public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
+        return Factory.getInstance().getControladorEventoImpl()
+            .listarTiposRegistroDeEdicion(nombreEdicion);
+    }
+
+    @WebMethod
+    public DTAltaEdicionEvento getDatosAltaEdicionEvento() {
+        return Factory.getInstance().getControladorEventoImpl().getDatosAltaEdicionEvento();
+    }
+
+    @WebMethod
+    public Map<String, DTEdicion> getEdiciones(String nombre) {
+        return Factory.getInstance().getControladorEventoImpl().getEdiciones(nombre);
+    }
+
+    @WebMethod
+    public Set<String> obtenerEdicionesAceptadas(String nombreEvento)
+            throws IllegalArgumentException {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerEdicionesAceptadas(nombreEvento);
+    }
+
+    @WebMethod
+    public Map<String, DTEdicion> getEdiciones() {
+        return Factory.getInstance().getControladorEventoImpl().getEdiciones();
+    }
+
+    @WebMethod
+    public void actualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado) {
+        Factory.getInstance().getControladorEventoImpl()
+            .actualizarEstadoEdicion(edicion, nuevoEstado);
+    }
+
+    @WebMethod
+    public List<String> getCategorias() {
+        return Factory.getInstance().getControladorEventoImpl().getCategorias();
+    }
+
+    @WebMethod
+    public void altaRegistroAEventoPatrocinado(String nicknameAsistente,
+            String nombreEdicion, int idTipoRegistro, LocalDateTime fechaRegistro,
+            int idPatrocinio)
+            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
+        Factory.getInstance().getControladorEventoImpl()
+            .altaRegistroAEventoPatrocinado(nicknameAsistente, nombreEdicion,
+                    idTipoRegistro, fechaRegistro, idPatrocinio);
+    }
+
+    @WebMethod
+    public List<DTEdicion> obtenerEdiciones() {
+        return Factory.getInstance().getControladorEventoImpl().obtenerEdiciones();
+    }
+
+    @WebMethod
+    public Map<Integer, DTTipoRegistro> getTodosTipoRegistro() {
+        return Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+    }
+
+    @WebMethod
+    public Map<String, DTEdicion> getTodosEdiciones() {
+        return Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
+    }
+
+    @WebMethod
+    public String obtenerNombreEventoDeEdicion(String nombreEdicion) {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerNombreEventoDeEdicion(nombreEdicion);
+    }
+
+    @WebMethod
+    public BigDecimal obtenerCostoTipoRegistro(int idTipoRegistro) {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerCostoTipoRegistro(idTipoRegistro);
+    }
+
+    @WebMethod
+    public DTEdicion obtenerDTEdicion(String nombreEdicion) {
+        return Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nombreEdicion);
+    }
+
+    @WebMethod
+    public void marcarAsistencia(int idRegistro, boolean asistencia) {
+        Factory.getInstance().getControladorEventoImpl().marcarAsistencia(idRegistro, asistencia);
+    }
+
+    @WebMethod
+    public void finalizarEvento(String evento) throws IllegalArgumentException {
+        Factory.getInstance().getControladorEventoImpl().finalizarEvento(evento);
+    }
+
+    @WebMethod
+    public void archivarEdicion(String edicion) throws IllegalArgumentException {
+        Factory.getInstance().getControladorEventoImpl().archivarEdicion(edicion);
+    }
+
+    @WebMethod
+    public List<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String organizador)
+            throws IllegalArgumentException {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerEdicionesArchivadasPorOrganizador(organizador);
+    }
+
+    @WebMethod
+    public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento)
+            throws IllegalArgumentException {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerEdicionesArchivadasPorEvento(evento);
+    }
+
+    @WebMethod
+    public void agregarVisita(String evento) throws IllegalArgumentException {
+        Factory.getInstance().getControladorEventoImpl().agregarVisita(evento);
+    }
+
+    @WebMethod
+    public List<DTEvento> obtenerEventosMasVisitados(int cantidad)
+            throws IllegalArgumentException {
+        return Factory.getInstance().getControladorEventoImpl()
+            .obtenerEventosMasVisitados(cantidad);
+    }
+}
+
