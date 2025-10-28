@@ -130,9 +130,7 @@
 						<div class="col-md-8">
 							<div class="card-body">
 
-
 								<%if ("organizador".equals(request.getSession(false).getAttribute("rol"))){ %>
-
 
 								<button type="button"
 					                class="btn btn-sm btn-outline-primary rounded-2 d-inline-flex align-items-center justify-content-center p-0 position-absolute top-0 end-0 m-2"
@@ -143,7 +141,6 @@
 						            <i class="bi bi-dash-lg" aria-hidden="true"></i>
 						            <span class="visually-hidden">Agregar</span>
 					        	</button>
-
 
 					        	<%} %>
 					        	
