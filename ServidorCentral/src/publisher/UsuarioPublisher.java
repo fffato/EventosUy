@@ -29,7 +29,8 @@ public class UsuarioPublisher {
 
     @WebMethod(exclude = true)
     public void publish() {
-        String addr = Env.get("HOSTNAME") + ":" + Env.get("PORT") + "/" + name;
+        String addr = Env.get("HTTP_PREFIX") + Env.get("HOSTNAME") 
+            + ":" + Env.get("PORT") + "/" + name;
         endpoint = Endpoint.publish(addr, this);
     }
 
