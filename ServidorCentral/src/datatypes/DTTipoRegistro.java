@@ -2,6 +2,10 @@ package datatypes;
 
 import java.math.BigDecimal;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTTipoRegistro {
 
 	private int id;
@@ -10,6 +14,8 @@ public class DTTipoRegistro {
 	private BigDecimal costo;
 	private int cupo;
 	private String nombreEdicion;
+
+    public DTTipoRegistro() {}
 
 	public DTTipoRegistro(int id, String nombre, String descripcion, BigDecimal costo, int cupo, String nombreEdicion) {
 		this.id = id; // una vez que creamos el DTTipoRegistro, el TipoRegistro correspondiente ya
@@ -66,6 +72,30 @@ public class DTTipoRegistro {
 	@Override
 	public int hashCode() {
 		return Integer.hashCode(id);
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public void setCosto(BigDecimal costo) {
+		this.costo = costo;
+	}
+
+	public void setCupo(int cupo) {
+		this.cupo = cupo;
+	}
+
+	public void setNombreEdicion(String nombreEdicion) {
+		this.nombreEdicion = nombreEdicion;
 	}
 
 }

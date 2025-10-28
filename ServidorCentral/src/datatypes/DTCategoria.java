@@ -4,9 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTCategoria {
 	private String nombre;
 	private List<String> eventos; // Lista de nombres de los eventos
+    
+    public DTCategoria() {}
 
 	public DTCategoria(String nombre, List<String> events) {
 		this.nombre = nombre;
@@ -42,4 +48,13 @@ public class DTCategoria {
 	public int hashCode() {
 		return Objects.hash(nombre, eventos);
 	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setEventos(List<String> eventos) {
+		this.eventos = eventos;
+	}
+
 }

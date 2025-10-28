@@ -3,6 +3,10 @@ package datatypes;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTRegistro {
 	private int id;
 	private int idPatrocinio;
@@ -12,6 +16,8 @@ public class DTRegistro {
 	private BigDecimal costo;
 	private LocalDateTime fecha;
 	private boolean asistencia;
+
+    public DTRegistro() {}
 
 	public DTRegistro(int id, int idPatrocinio, int idTipoRegistro, String nicknameAsistente, String nombreEdicion,
 			BigDecimal costo, LocalDateTime fecha, boolean asistencia) {
@@ -60,4 +66,37 @@ public class DTRegistro {
 	public boolean getAsistencia() {
 		return this.asistencia;
 	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public void setIdPatrocinio(int idPatrocinio) {
+		this.idPatrocinio = idPatrocinio;
+	}
+
+	public void setIdTipoRegistro(int idTipoRegistro) {
+		this.idTipoRegistro = idTipoRegistro;
+	}
+
+	public void setNicknameAsistente(String nicknameAsistente) {
+		this.nicknameAsistente = nicknameAsistente;
+	}
+
+	public void setNombreEdicion(String nombreEdicion) {
+		this.nombreEdicion = nombreEdicion;
+	}
+
+	public void setCosto(BigDecimal costo) {
+		this.costo = costo;
+	}
+
+	public void setFecha(LocalDateTime fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setAsistencia(boolean asistencia) {
+		this.asistencia = asistencia;
+	}
+
 }

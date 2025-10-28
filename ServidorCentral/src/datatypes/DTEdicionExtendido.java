@@ -7,6 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicionExtendido {
 	private String nombre;
 	private String sigla;
@@ -20,6 +24,8 @@ public class DTEdicionExtendido {
 	private List<DTPatrocinio> patrocinios;
 	private EstadoEdicion estado;
 	private String img;
+
+    public DTEdicionExtendido() {}
 
 	public DTEdicionExtendido(DTEdicion edicionSimple, List<DTTipoRegistro> tiposreg, List<DTRegistro> regs,
 			List<DTPatrocinio> patrocinios) {
@@ -105,6 +111,58 @@ public class DTEdicionExtendido {
 
 	public String getImg() {
 		return img;
+	}
+
+	public String getNomorganizador() {
+		return nomorganizador;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setSigla(String sigla) {
+		this.sigla = sigla;
+	}
+
+	public void setInicio(LocalDateTime inicio) {
+		this.inicio = inicio;
+	}
+
+	public void setFin(LocalDateTime fin) {
+		this.fin = fin;
+	}
+
+	public void setCiudad(String ciudad) {
+		this.ciudad = ciudad;
+	}
+
+	public void setPais(String pais) {
+		this.pais = pais;
+	}
+
+	public void setNomorganizador(String nomorganizador) {
+		this.nomorganizador = nomorganizador;
+	}
+
+	public void setTiposRegistro(List<DTTipoRegistro> tiposRegistro) {
+		this.tiposRegistro = tiposRegistro;
+	}
+
+	public void setRegistros(List<DTRegistro> registros) {
+		this.registros = registros;
+	}
+
+	public void setPatrocinios(List<DTPatrocinio> patrocinios) {
+		this.patrocinios = patrocinios;
+	}
+
+	public void setEstado(EstadoEdicion estado) {
+		this.estado = estado;
+	}
+
+	public void setImg(String img) {
+		this.img = img;
 	}
 
 }

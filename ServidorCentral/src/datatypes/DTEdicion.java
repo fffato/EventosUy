@@ -4,6 +4,10 @@ import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.Objects;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicion {
 	private String nombre;
 	private String sigla;
@@ -13,10 +17,12 @@ public class DTEdicion {
 	private String pais;
 	private String nombreOrganizador;
 	private LocalDateTime fechaCreacion;
-	private final Set<Integer> tiposRegistro;
+	private Set<Integer> tiposRegistro;
 	private EstadoEdicion estado;
 	private String img;
 	private String urlVideo;
+
+    public DTEdicion() {}
 
 	public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
 			String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado,
@@ -105,6 +111,54 @@ public class DTEdicion {
 	
 	public String getUrlVideo() {
 		return this.urlVideo;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setSigla(String sigla) {
+		this.sigla = sigla;
+	}
+
+	public void setInicio(LocalDateTime inicio) {
+		this.inicio = inicio;
+	}
+
+	public void setFin(LocalDateTime fin) {
+		this.fin = fin;
+	}
+
+	public void setCiudad(String ciudad) {
+		this.ciudad = ciudad;
+	}
+
+	public void setPais(String pais) {
+		this.pais = pais;
+	}
+
+	public void setNombreOrganizador(String nombreOrganizador) {
+		this.nombreOrganizador = nombreOrganizador;
+	}
+
+	public void setFechaCreacion(LocalDateTime fechaCreacion) {
+		this.fechaCreacion = fechaCreacion;
+	}
+
+	public void setTiposRegistro(Set<Integer> tiposRegistro) {
+		this.tiposRegistro = tiposRegistro;
+	}
+
+	public void setEstado(EstadoEdicion estado) {
+		this.estado = estado;
+	}
+
+	public void setImg(String img) {
+		this.img = img;
+	}
+
+	public void setUrlVideo(String urlVideo) {
+		this.urlVideo = urlVideo;
 	}
 	
 }

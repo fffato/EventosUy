@@ -3,6 +3,10 @@ package datatypes;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTPatrocinio {
 	private int id;
 	private int idInstitucion;
@@ -14,6 +18,8 @@ public class DTPatrocinio {
 	private int maxEntradasPatrocinadas;
 	private NivelPatrocinio nivel;
 	private int idTipoRegistro;
+
+    public DTPatrocinio() {}
 
 	public DTPatrocinio(int id, int idInstitucion, String nombreEdicion, BigDecimal aporte, String codigoPromocional,
 			LocalDate fecha, int maxEntradasPatrocinadas, NivelPatrocinio nivel, String nombreInstitucion,
@@ -78,6 +84,46 @@ public class DTPatrocinio {
 
 	public int getIdTipoRegistro() {
 		return idTipoRegistro;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public void setIdInstitucion(int idInstitucion) {
+		this.idInstitucion = idInstitucion;
+	}
+
+	public void setNombreInstitucion(String nombreInstitucion) {
+		this.nombreInstitucion = nombreInstitucion;
+	}
+
+	public void setNombreEdicion(String nombreEdicion) {
+		this.nombreEdicion = nombreEdicion;
+	}
+
+	public void setAporte(BigDecimal aporte) {
+		this.aporte = aporte;
+	}
+
+	public void setCodigoPromocional(String codigoPromocional) {
+		this.codigoPromocional = codigoPromocional;
+	}
+
+	public void setFecha(LocalDate fecha) {
+		this.fecha = fecha;
+	}
+
+	public void setMaxEntradasPatrocinadas(int maxEntradasPatrocinadas) {
+		this.maxEntradasPatrocinadas = maxEntradasPatrocinadas;
+	}
+
+	public void setNivel(NivelPatrocinio nivel) {
+		this.nivel = nivel;
+	}
+
+	public void setIdTipoRegistro(int idTipoRegistro) {
+		this.idTipoRegistro = idTipoRegistro;
 	}
 
 }

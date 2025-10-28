@@ -4,6 +4,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTAsistente extends DTUsuario {
 	private String apellido;
 	private LocalDate fechaNac;
@@ -11,6 +15,8 @@ public class DTAsistente extends DTUsuario {
 	private List<Integer> idRegistros;
 	private Set<String> seguidos;    
     private Set<String> seguidores;
+
+    public DTAsistente() {}
 
 	public DTAsistente(String nickname, String nombre, String mail, String password, String apellido,
 			LocalDate fechaNac, int idInstitucion, List<Integer> idRegistros, String img, Set<String> seguidos, Set<String> seguidores) {
@@ -47,4 +53,29 @@ public class DTAsistente extends DTUsuario {
     public List<String> listarSeguidoresNicknames() {
     	return List.copyOf(seguidores); 
     }
+
+	public void setApellido(String apellido) {
+		this.apellido = apellido;
+	}
+
+	public void setFechaNac(LocalDate fechaNac) {
+		this.fechaNac = fechaNac;
+	}
+
+	public void setIdInstitucion(int idInstitucion) {
+		this.idInstitucion = idInstitucion;
+	}
+
+	public void setIdRegistros(List<Integer> idRegistros) {
+		this.idRegistros = idRegistros;
+	}
+
+	public void setSeguidos(Set<String> seguidos) {
+		this.seguidos = seguidos;
+	}
+
+	public void setSeguidores(Set<String> seguidores) {
+		this.seguidores = seguidores;
+	}
+
 }

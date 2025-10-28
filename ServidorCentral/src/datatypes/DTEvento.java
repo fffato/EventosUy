@@ -2,11 +2,13 @@ package datatypes;
 
 import java.time.LocalDate;
 import java.util.HashSet;
-
 import java.util.Objects;
-
 import java.util.Set;
 
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlAccessType;
+
+@XmlAccessorType(XmlAccessType.FIELD)
 public class DTEvento {
 	private String nombre;
 	private String descripcion;
@@ -17,6 +19,8 @@ public class DTEvento {
 	private String img;
 	private EstadoEvento estado;
 	private int visitas;
+
+    public DTEvento() {}
 
 	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias,
 			Set<String> ediciones, String img, EstadoEvento estado, int visitas) {
@@ -88,6 +92,42 @@ public class DTEvento {
 
 	public int getVisitas() {
 		return visitas;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public void setDescripcion(String descripcion) {
+		this.descripcion = descripcion;
+	}
+
+	public void setSigla(String sigla) {
+		this.sigla = sigla;
+	}
+
+	public void setFechaAlta(LocalDate fechaAlta) {
+		this.fechaAlta = fechaAlta;
+	}
+
+	public void setEdiciones(Set<String> ediciones) {
+		this.ediciones = ediciones;
+	}
+
+	public void setCategorias(Set<String> categorias) {
+		this.categorias = categorias;
+	}
+
+	public void setImg(String img) {
+		this.img = img;
+	}
+
+	public void setEstado(EstadoEvento estado) {
+		this.estado = estado;
+	}
+
+	public void setVisitas(int visitas) {
+		this.visitas = visitas;
 	}
 	
 }
