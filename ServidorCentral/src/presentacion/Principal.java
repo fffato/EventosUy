@@ -14,7 +14,6 @@ import logica.ControladorEvento;
 import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
 import logica.Factory;
-import persistencia.CargadorDatosPrueba;
 
 public class Principal {
 	private AltaDeUsuario altaUsuario;
@@ -39,17 +38,8 @@ public class Principal {
 	private ControladorPatrocinioInstitucion ICPI;
 
 	private ControladorEvento ICE;
-
-	// private ControladorEvento ctrlevent;
-
-	public static void main(String[] args) {
-		Principal miventana = new Principal();
-		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba(
-				"../DatosPrueba/Tarea2/Parte2/datos-prueba-tarea2p2-csv-v1_1/2025", false);
-		datosPrueba.cargarTareaUnoEntregaTres();
-	}
-
-	public Principal() {///// ES EL MAIN
+	
+	public Principal() {
 		Factory fabrica = Factory.getInstance();
 		ICE = Factory.getInstance().getControladorEventoImpl();
 		ICU = fabrica.getControladorUsuario();
