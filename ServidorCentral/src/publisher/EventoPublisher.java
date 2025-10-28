@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import config.Env;
 import datatypes.DTAltaEdicionEvento;
 import datatypes.DTCategoria;
 import datatypes.DTConsultaRegistroAEvento;
@@ -24,10 +25,24 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
+import jakarta.xml.ws.Endpoint;
 import logica.Factory;
 
 @WebService
 public class EventoPublisher {
+	private Endpoint endpoint;
+    private final String name = "evento-pub";
+
+    @WebMethod(exclude = true)
+    public void publish() {
+        String addr = Env.get("HOSTNAME") + "/" + name;
+        endpoint = Endpoint.publish(addr, this);
+    }
+
+    @WebMethod(exclude = true)
+	public Endpoint getEndpoint() {
+		return endpoint;
+	}
 
     @WebMethod
     public void altaDeEvento(String nombre, String descripcion, String sigla,
@@ -233,5 +248,6 @@ public class EventoPublisher {
         return Factory.getInstance().getControladorEventoImpl()
             .obtenerEventosMasVisitados(cantidad);
     }
+
 }
 

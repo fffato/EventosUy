@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import config.Env;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTInstitucion;
 import datatypes.DTRegistro;
@@ -14,11 +15,24 @@ import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
+import jakarta.xml.ws.Endpoint;
 import logica.Factory;
 
 @WebService
 public class UsuarioPublisher {
+	private Endpoint endpoint;
+    private final String name = "user-pub";
 
+    @WebMethod(exclude = true)
+    public void publish() {
+        String addr = Env.get("HOSTNAME") + ":" + Env.get("PORT") + "/" + name;
+        endpoint = Endpoint.publish(addr, this);
+    }
+
+    @WebMethod(exclude = true)
+	public Endpoint getEndpoint() {
+		return endpoint;
+	}
     @WebMethod
     public Map<String, DTUsuario> listar() {
         return Factory.getInstance().getControladorUsuario().listar();

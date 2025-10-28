@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
+import config.Env;
 import datatypes.DTEdicion;
 import datatypes.DTInstitucion;
 import datatypes.DTPatrocinio;
@@ -15,11 +16,24 @@ import excepciones.InstitucionYaExisteExcepcion;
 import excepciones.PatrocinioYaExiste;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebService;
-
+import jakarta.xml.ws.Endpoint;
 import logica.Factory;
 
 @WebService
 public class PatrocinioInstitucionPublisher {
+	private Endpoint endpoint;
+    private final String name = "pat-inst-pub";
+
+    @WebMethod(exclude = true)
+    public void publish() {
+        String addr = Env.get("HOSTNAME") + "/" + name;
+        endpoint = Endpoint.publish(addr, this);
+    }
+
+    @WebMethod(exclude = true)
+	public Endpoint getEndpoint() {
+		return endpoint;
+	}
 
     @WebMethod
     public void altaInstitucion(String nombre, String website, String descripcion, String img)
