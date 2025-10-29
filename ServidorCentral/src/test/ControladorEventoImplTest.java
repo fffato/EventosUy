@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -397,7 +398,7 @@ public class ControladorEventoImplTest {
 		DTConsultaRegistroAEvento consulta = controladorEvento.consultaRegistroAEvento();
 
 		Map<String, DTAsistente> asistentes = consulta.getUsuarios();
-		Map<String, List<DTRegistro>> registros = consulta.getRegistros();
+		HashMap<String, ArrayList<DTRegistro>> registros = consulta.getRegistros();
 		Map<Integer, DTTipoRegistro> tipos = consulta.getTiposDeRegistro();
 
 		assertTrue(asistentes.containsKey("pepe"), "El asistente 'pepe' debería estar en la consulta");

@@ -209,14 +209,21 @@ public class ControladorEventoImpl implements ControladorEvento {
 		ManejadorUsuario mjdrUsuarios = ManejadorUsuario.getInstance();
 		ManejadorRegistro mjdrRegistros = ManejadorRegistro.getInstance();
 
-		Map<String, DTAsistente> asistentes = mjdrUsuarios.getAsistentes();
-		Map<String, List<DTRegistro>> registrosDeUsuario = new HashMap<>();
+		HashMap<String, DTAsistente> asistentes = (HashMap<String, DTAsistente>) mjdrUsuarios.getAsistentes();
+		HashMap<String, ArrayList<DTRegistro>> registrosDeUsuario = new HashMap<>();
+		HashMap<Integer, DTTipoRegistro> tiposDeRegistro = 
+				(HashMap<Integer, DTTipoRegistro>) ManejadorTipoRegistro
+												   .getInstance()
+												   .getTodos();
 
 		for (String nickname : asistentes.keySet())
-			registrosDeUsuario.put(nickname, mjdrRegistros.getRegistrosDeAsistente(nickname));
+			registrosDeUsuario.put(
+				nickname, 
+				(ArrayList<DTRegistro>) 
+				    mjdrRegistros.getRegistrosDeAsistente(nickname)
+			);
 
-		return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario,
-				ManejadorTipoRegistro.getInstance().getTodos());
+		return new DTConsultaRegistroAEvento(asistentes, registrosDeUsuario, tiposDeRegistro);
 	}
 
 	@Override

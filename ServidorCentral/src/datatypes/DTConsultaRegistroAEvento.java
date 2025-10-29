@@ -2,8 +2,6 @@ package datatypes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
@@ -16,42 +14,41 @@ public class DTConsultaRegistroAEvento {
 
     public DTConsultaRegistroAEvento() {}
 
-	public DTConsultaRegistroAEvento(Map<String, DTAsistente> asistentes, Map<String, List<DTRegistro>> registros,
-			Map<Integer, DTTipoRegistro> tiposDeRegistro) {
-		this.asistentes = new HashMap<String, DTAsistente>(asistentes);
-		
-		this.registros = new HashMap<String, ArrayList<DTRegistro>>();
-		for (String key : registros.keySet())
-			this.registros.put(key, new ArrayList<DTRegistro>(registros.get(key)));
-		
-		this.tiposDeRegistro = new HashMap<Integer, DTTipoRegistro>(tiposDeRegistro);
+	public DTConsultaRegistroAEvento(
+			HashMap<String, DTAsistente> asistentes,
+			HashMap<String, ArrayList<DTRegistro>> registros,
+			HashMap<Integer, DTTipoRegistro> tiposDeRegistro) 
+	{
+		this.asistentes = asistentes;
+		this.registros = registros;
+		this.tiposDeRegistro = tiposDeRegistro;
 	}
 
-	public Map<String, DTAsistente> getUsuarios() {
+	public HashMap<String, DTAsistente> getUsuarios() {
 		return asistentes;
 	}
 
-	public Map<String, ArrayList<DTRegistro>> getRegistros() {
+	public HashMap<String, ArrayList<DTRegistro>> getRegistros() {
 		return registros;
 	}
 
-	public Map<Integer, DTTipoRegistro> getTiposDeRegistro() {
+	public HashMap<Integer, DTTipoRegistro> getTiposDeRegistro() {
 		return tiposDeRegistro;
 	}
 
-	public Map<String, DTAsistente> getAsistentes() {
+	public HashMap<String, DTAsistente> getAsistentes() {
 		return asistentes;
 	}
 
-	public void setAsistentes(Map<String, DTAsistente> asistentes) {
+	public void setAsistentes(HashMap<String, DTAsistente> asistentes) {
 		this.asistentes = asistentes;
 	}
 
-	public void setRegistros(Map<String, ArrayList<DTRegistro>> registros) {
+	public void setRegistros(HashMap<String, ArrayList<DTRegistro>> registros) {
 		this.registros = registros;
 	}
 
-	public void setTiposDeRegistro(Map<Integer, DTTipoRegistro> tiposDeRegistro) {
+	public void setTiposDeRegistro(HashMap<Integer, DTTipoRegistro> tiposDeRegistro) {
 		this.tiposDeRegistro = tiposDeRegistro;
 	}
 
