@@ -1,6 +1,6 @@
 package datatypes;
 
-import java.util.Set;
+import java.util.ArrayList;
 
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
@@ -11,12 +11,12 @@ public class DTInstitucion {
 	private String nombre;
 	private String website;
 	private String descripcion;
-	private Set<String> asistentes; // coleccion de identificadores de asistentes
+	private ArrayList<String> asistentes; // coleccion de identificadores de asistentes
 	private String img;
 
     public DTInstitucion() {}
 
-	public DTInstitucion(int id, String nombre, String website, String descripcion, Set<String> asistentes,
+	public DTInstitucion(int id, String nombre, String website, String descripcion, ArrayList<String> asistentes,
 			String img) {
 		this.nombre = nombre;
 		this.website = website;
@@ -42,7 +42,7 @@ public class DTInstitucion {
 		return descripcion;
 	}
 
-	public Set<String> getAsistentes() {
+	public ArrayList<String> getAsistentes() {
 		return asistentes;
 	}
 
@@ -66,7 +66,7 @@ public class DTInstitucion {
 		this.descripcion = descripcion;
 	}
 
-	public void setAsistentes(Set<String> asistentes) {
+	public void setAsistentes(ArrayList<String> asistentes) {
 		this.asistentes = asistentes;
 	}
 

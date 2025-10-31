@@ -59,7 +59,7 @@ public class ManejadorTipoRegistro {
 		for (var e : tipos.entrySet()) {
 			copia.put(e.getKey(), e.getValue().getDt());
 		}
-		return Map.copyOf(copia);
+		return copia;
 	}
 
 	public void reset() {

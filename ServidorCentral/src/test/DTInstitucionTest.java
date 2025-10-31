@@ -3,7 +3,7 @@ package test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,7 @@ public class DTInstitucionTest {
 
 	@Test
 	public void testConstructorYGetters() {
-		Set<String> asistentes = new HashSet<>();
+		ArrayList<String> asistentes = new ArrayList<>();
 		asistentes.add("asistente1");
 		asistentes.add("asistente2");
 
@@ -32,7 +32,7 @@ public class DTInstitucionTest {
 
 	@Test
 	public void testAsistentesVacio() {
-		DTInstitucion institucion = new DTInstitucion(2, "Instituto Vacío", "www.vacio.com", "Sin asistentes", Set.of(),
+		DTInstitucion institucion = new DTInstitucion(2, "Instituto Vacío", "www.vacio.com", "Sin asistentes", new ArrayList<>(),
 				"noimage.png");
 
 		assertEquals(0, institucion.getAsistentes().size());

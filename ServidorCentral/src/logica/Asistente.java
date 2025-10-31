@@ -1,6 +1,7 @@
 package logica;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -79,8 +80,19 @@ public class Asistente extends Usuario {
 	}
 
 	public DTAsistente getDT() {
-		return new DTAsistente(this.getNickname(), this.getNombre(), this.getMail(), this.getPassword(), this.apellido,
-				this.fechaNac, this.idInstitucion, this.getIdsRegistros(), getImg(), this.getSeguidos(), this.getSeguidores());
+		return new DTAsistente(
+				this.getNickname(),
+				this.getNombre(),
+				this.getMail(),
+				this.getPassword(),
+				this.apellido,
+				this.fechaNac, 
+				this.idInstitucion, 
+				new ArrayList<>(this.getIdsRegistros()), 
+				getImg(), 
+				new ArrayList<>(this.getSeguidos()), 
+				new ArrayList<>(this.getSeguidores())
+			);
 	}
 	
 	//nuevas funciones para seguir

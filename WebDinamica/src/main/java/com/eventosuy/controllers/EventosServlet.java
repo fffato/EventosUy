@@ -6,25 +6,13 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import datatypes.DTEdicion;
-import datatypes.DTEvento;
-import datatypes.EstadoEdicion;
-import excepciones.NombreEdicionYaExiste;
-import excepciones.NombreEventoExistenteException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -33,9 +21,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
-import logica.ControladorEvento;
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
+import java.util.ArrayList;
+
+import publisher.EventoPublisher;
+import publisher.EventoPublisherService;
+import publisher.HashMap;
+import publisher.NombreEdicionYaExiste;
+import publisher.NombreEventoExistenteException;
 
 /**
  * Servlet implementation class EventosServlet
@@ -50,8 +42,6 @@ public class EventosServlet extends HttpServlet {
 	 */
 	public EventosServlet() {
 		super();
-		CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
-		datos.cargarTareaUnoEntregaTres();
 	}
 
 	/**
@@ -63,11 +53,12 @@ public class EventosServlet extends HttpServlet {
 	        throws ServletException, IOException {
 		final int CANTIDAD_EVENTOS_HOT = 3;
 
-	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
-
+	    EventoPublisherService service = new EventoPublisherService();
+	    EventoPublisher eventoPublisher = service.getEventoPublisherPort();
+	    
 	    String accion = request.getParameter("accion");
-	    List<String> categorias = controladorEvento.getCategorias();
-	    Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
+	    publisher.ArrayList categorias = eventoPublisher.getCategorias();
+	    HashMap eventos = eventoPublisher.obtenerEventos();
 
 	    HttpSession sesion = request.getSession(false);
 	    String nicknameSesion = sesion != null ? (String) sesion.getAttribute("nickname") : null;
@@ -75,8 +66,8 @@ public class EventosServlet extends HttpServlet {
 
 	    request.setAttribute("categorias", categorias);
 	    request.setAttribute("eventos", eventos);
-	    request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
-        request.setAttribute("eventosHot", controladorEvento.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
+	    request.setAttribute("ediciones", eventoPublisher.obtenerEdiciones());
+        request.setAttribute("eventosHot", eventoPublisher.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
         
         String query = request.getParameter("q");
 		if (query != null && !"".equals(query)) {
@@ -94,7 +85,7 @@ public class EventosServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-			ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+			EventoPublisher controladorEvento;
 			String accion = (String) request.getParameter("accion");
 	
 			if (accion == null) {
@@ -203,11 +194,11 @@ public class EventosServlet extends HttpServlet {
 	}
  
 	private void altaEvento(HttpServletRequest request, HttpServletResponse response,
-			ControladorEvento controladorEvento) throws ServletException, IOException {
+			EventoPublisher eventoPublisher) throws ServletException, IOException {
 		if (!validarAltaEvento(request, response))
 			return;
 
-		Set<String> categorias = new HashSet<String>();
+		ArrayList<String> categorias = new ArrayList<String>();
 		if (request.getParameter("categorias") != null)
 			for (String categoriaElegida : request.getParameterValues("categorias"))
 				categorias.add(categoriaElegida);
@@ -223,8 +214,14 @@ public class EventosServlet extends HttpServlet {
 				img = manejarImagen(request, response);
 			}
 			
-			controladorEvento.altaDeEvento(request.getParameter("nombre"), request.getParameter("descripcion"),
-					request.getParameter("sigla"), LocalDate.now(), categorias, img);
+			eventoPublisher.altaDeEvento(
+					request.getParameter("nombre"), 
+					request.getParameter("descripcion"),
+					request.getParameter("sigla"), 
+					LocalDate.now(),
+					categorias, 
+					img
+				);
 			response.sendRedirect(request.getContextPath() + "/eventos?succ="+"Evento creado exitosamente.");
 		} catch (NombreEventoExistenteException e) {
 			enviarToastConError(request, response, e.getMessage());

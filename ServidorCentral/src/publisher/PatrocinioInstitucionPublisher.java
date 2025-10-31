@@ -2,8 +2,10 @@ package publisher;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 import config.Env;
 import datatypes.DTEdicion;
@@ -27,6 +29,8 @@ import logica.Factory;
 public class PatrocinioInstitucionPublisher {
 	private Endpoint endpoint;
     private final String name = "pat-inst-pub";
+    
+    public PatrocinioInstitucionPublisher() {}
 
     @WebMethod(exclude = true)
     public void publish() {
@@ -64,23 +68,36 @@ public class PatrocinioInstitucionPublisher {
     }
 
     @WebMethod
-    public List<DTInstitucion> obtenerInstituciones() {
-        return Factory.getInstance().getControladorPatrocinioInstitucion().obtenerInstituciones();
+    public ArrayList<DTInstitucion> obtenerInstituciones() {
+        return (ArrayList<DTInstitucion>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerInstituciones();
     }
 
     @WebMethod
-    public List<DTTipoRegistro> obtenerTiposRegistro() {
-        return Factory.getInstance().getControladorPatrocinioInstitucion().obtenerTiposRegistro();
+    public ArrayList<DTTipoRegistro> obtenerTiposRegistro() {
+        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerTiposRegistro();
     }
 
     @WebMethod
-    public Map<String, List<String>> listarEventosYEdiciones() {
-        return Factory.getInstance().getControladorPatrocinioInstitucion().listarEventosYEdiciones();
+    public HashMap<String, ArrayList<String>> listarEventosYEdiciones() {
+    	HashMap<String, ArrayList<String>> eventosYEdiciones = new HashMap<String, ArrayList<String>>();
+    	Map<String, List<String>> eventosYEdicionesSinCast = 
+    			Factory
+    			.getInstance()
+    			.getControladorPatrocinioInstitucion()
+    			.listarEventosYEdiciones();
+    	
+    	for (String nombreEvento : eventosYEdicionesSinCast.keySet())
+    		eventosYEdiciones.put(
+    				nombreEvento, 
+    				new ArrayList<String>(eventosYEdicionesSinCast.get(nombreEvento))
+    			);
+    	
+        return eventosYEdiciones;
     }
 
     @WebMethod
-    public List<DTTipoRegistro> obtenerTiposRegistroPorEdicion(String nombreEdicion) {
-        return Factory.getInstance().getControladorPatrocinioInstitucion()
+    public ArrayList<DTTipoRegistro> obtenerTiposRegistroPorEdicion(String nombreEdicion) {
+        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorPatrocinioInstitucion()
             .obtenerTiposRegistroPorEdicion(nombreEdicion);
     }
 
@@ -90,8 +107,8 @@ public class PatrocinioInstitucionPublisher {
     }
 
     @WebMethod
-    public List<DTPatrocinio> obtenerPatrocinios() {
-        return Factory.getInstance().getControladorPatrocinioInstitucion().obtenerPatrocinios();
+    public ArrayList<DTPatrocinio> obtenerPatrocinios() {
+        return (ArrayList<DTPatrocinio>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerPatrocinios();
     }
 
     @WebMethod
@@ -114,8 +131,8 @@ public class PatrocinioInstitucionPublisher {
     }
 
     @WebMethod
-    public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int idInstitucion) {
-        return Factory.getInstance().getControladorPatrocinioInstitucion()
+    public ArrayList<DTPatrocinio> obtenerPatrociniosIdInstitucion(int idInstitucion) {
+        return (ArrayList<DTPatrocinio>) Factory.getInstance().getControladorPatrocinioInstitucion()
             .obtenerPatrociniosIdInstitucion(idInstitucion);
     }
 }

@@ -37,7 +37,7 @@ public class Categoria {
 	}
 
 	public DTCategoria getDT() {
-		return new DTCategoria(nombre, eventos);
+		return new DTCategoria(nombre, (ArrayList<String>) eventos);
 	}
 
 }

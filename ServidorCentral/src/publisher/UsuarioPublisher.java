@@ -1,9 +1,8 @@
 package publisher;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import config.Env;
 import datatypes.DTEdicionExtendido;
@@ -26,6 +25,8 @@ import logica.Factory;
 public class UsuarioPublisher {
 	private Endpoint endpoint;
     private final String name = "user-pub";
+    
+    public UsuarioPublisher() {}
 
     @WebMethod(exclude = true)
     public void publish() {
@@ -39,13 +40,13 @@ public class UsuarioPublisher {
 		return endpoint;
 	}
     @WebMethod
-    public Map<String, DTUsuario> listar() {
-        return Factory.getInstance().getControladorUsuario().listar();
+    public HashMap<String, DTUsuario> listar() {
+        return (HashMap<String, DTUsuario>) Factory.getInstance().getControladorUsuario().listar();
     }
 
     @WebMethod
-    public List<DTRegistro> getRegistrosAsistente(String nickname) {
-        return Factory.getInstance().getControladorUsuario()
+    public ArrayList<DTRegistro> getRegistrosAsistente(String nickname) {
+        return (ArrayList<DTRegistro>) Factory.getInstance().getControladorUsuario()
             .getRegistrosAsistente(nickname);
     }
 
@@ -62,8 +63,8 @@ public class UsuarioPublisher {
     }
 
     @WebMethod
-    public List<String> listarIds() {
-        return Factory.getInstance().getControladorUsuario().listarIds();
+    public ArrayList<String> listarIds() {
+        return (ArrayList<String>) Factory.getInstance().getControladorUsuario().listarIds();
     }
 
     @WebMethod
@@ -146,15 +147,15 @@ public class UsuarioPublisher {
     }
 
     @WebMethod
-    public Set<String> listarSeguidosNicknames(String nickname) {
-        return Factory.getInstance().getControladorUsuario()
-            .listarSeguidosNicknames(nickname);
+    public ArrayList<String> listarSeguidosNicknames(String nickname) {
+        return new ArrayList<>(Factory.getInstance().getControladorUsuario()
+            .listarSeguidosNicknames(nickname));
     }
 
     @WebMethod
-    public Set<String> listarSeguidoresNicknames(String nickname) {
-        return Factory.getInstance().getControladorUsuario()
-            .listarSeguidoresNicknames(nickname);
+    public ArrayList<String> listarSeguidoresNicknames(String nickname) {
+        return new ArrayList<>(Factory.getInstance().getControladorUsuario()
+            .listarSeguidoresNicknames(nickname));
     }
 }
 

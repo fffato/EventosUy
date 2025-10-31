@@ -123,13 +123,13 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		DTEdicion edicion = mjdrEdicion.obtener(nomEdicion);
 		if (edicion != null) {
 			ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
-			List<DTRegistro> regs = mjdrRegistro.getRegistrosDeEdicion(nomEdicion);
+			ArrayList<DTRegistro> regs = (ArrayList<DTRegistro>) mjdrRegistro.getRegistrosDeEdicion(nomEdicion);
 
 			ManejadorPatrocinio mjdrPatrocinio = ManejadorPatrocinio.getInstance();
-			List<DTPatrocinio> patrocinios = mjdrPatrocinio.getPatrociniosPorNombreEdicion(nomEdicion);
+			ArrayList<DTPatrocinio> patrocinios = (ArrayList<DTPatrocinio>) mjdrPatrocinio.getPatrociniosPorNombreEdicion(nomEdicion);
 
-			Set<Integer> idstpr = edicion.getTiposRegistro(); // obtengo los id's de tiporegistro
-			List<DTTipoRegistro> tiposreg = new ArrayList<>();
+			ArrayList<Integer> idstpr = edicion.getTiposRegistro(); // obtengo los id's de tiporegistro
+			ArrayList<DTTipoRegistro> tiposreg = new ArrayList<>();
 			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); // para cada id busca el DTTipoRegistro
 			for (Integer id : idstpr) {
 				DTTipoRegistro dtt = mtp.obtener(id);

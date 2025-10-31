@@ -1,12 +1,15 @@
 package logica;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
 import datatypes.DTEvento;
 import datatypes.EstadoEvento;
+import jakarta.persistence.Entity;
 
+@Entity
 public class Evento {
 	private String nombre;
 	private String descripcion;
@@ -84,13 +87,32 @@ public class Evento {
 	}
 
 	public DTEvento getDT() {
-		DTEvento dtevento = new DTEvento(this.nombre, this.descripcion, this.sigla, this.fechaAlta, this.categorias,
-				this.ediciones, img, estado, this.visitas);
+		DTEvento dtevento = new DTEvento(
+				this.nombre, 
+				this.descripcion, 
+				this.sigla, 
+				this.fechaAlta, 
+				new ArrayList<>(this.categorias),
+				new ArrayList<>(this.ediciones), 
+				img, 
+				estado, 
+				this.visitas
+			);
 		return dtevento;
 	}
 
 	public DTEvento getDt() {
-		return new DTEvento(nombre, descripcion, sigla, fechaAlta, categorias, ediciones, img, estado, this.visitas);
+		return new DTEvento(
+				nombre, 
+				descripcion, 
+				sigla, 
+				fechaAlta, 
+				new ArrayList<>(categorias), 
+				new ArrayList<>(ediciones), 
+				img, 
+				estado, 
+				this.visitas
+			);
 	}
 
 	public void agregarEdicion(String nombreEdicion) {

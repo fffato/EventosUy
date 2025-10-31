@@ -3,6 +3,7 @@ package test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -155,8 +156,8 @@ class EventoTest {
 		LocalDate fecha = LocalDate.of(2025, 8, 23);
 		Evento ev = new Evento("IA", "Para aprender", "IA", fecha, categorias, "noimage.png", EstadoEvento.ENCURSO, 0);
 		DTEvento dte = ev.getDT();
-		Set<String> ediciones = new HashSet<>();
-		DTEvento dteEsperado = new DTEvento("IA", "Para aprender", "IA", fecha, categorias, ediciones, "noimage.png", EstadoEvento.ENCURSO, 0);
+		ArrayList<String> ediciones = new ArrayList<>();
+		DTEvento dteEsperado = new DTEvento("IA", "Para aprender", "IA", fecha, new ArrayList<>(categorias), ediciones, "noimage.png", EstadoEvento.ENCURSO, 0);
 		assertEquals(dte, dteEsperado);
 	}
 

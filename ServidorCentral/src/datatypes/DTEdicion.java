@@ -1,7 +1,7 @@
 package datatypes;
 
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.ArrayList;
 import java.util.Objects;
 
 import jakarta.xml.bind.annotation.XmlAccessorType;
@@ -17,7 +17,7 @@ public class DTEdicion {
 	private String pais;
 	private String nombreOrganizador;
 	private LocalDateTime fechaCreacion;
-	private Set<Integer> tiposRegistro;
+	private ArrayList<Integer> tiposRegistro;
 	private EstadoEdicion estado;
 	private String img;
 	private String urlVideo;
@@ -25,7 +25,7 @@ public class DTEdicion {
     public DTEdicion() {}
 
 	public DTEdicion(String nombre, String sigla, LocalDateTime inicio, LocalDateTime fin, String ciudad, String pais,
-			String nombreOrganizador, LocalDateTime fechaCreacion, Set<Integer> tiposRegistro, EstadoEdicion estado,
+			String nombreOrganizador, LocalDateTime fechaCreacion, ArrayList<Integer> tiposRegistro, EstadoEdicion estado,
 			String img, String urlVideo) {
 		this.nombre = nombre;
 		this.sigla = sigla;
@@ -69,8 +69,8 @@ public class DTEdicion {
 		return this.nombreOrganizador;
 	}
 
-	public Set<Integer> getTiposRegistro() {
-		return Set.copyOf(tiposRegistro);
+	public ArrayList<Integer> getTiposRegistro() {
+		return new ArrayList<Integer>(tiposRegistro);
 	}
 
 	public LocalDateTime getFechaCreacion() {
@@ -145,7 +145,7 @@ public class DTEdicion {
 		this.fechaCreacion = fechaCreacion;
 	}
 
-	public void setTiposRegistro(Set<Integer> tiposRegistro) {
+	public void setTiposRegistro(ArrayList<Integer> tiposRegistro) {
 		this.tiposRegistro = tiposRegistro;
 	}
 

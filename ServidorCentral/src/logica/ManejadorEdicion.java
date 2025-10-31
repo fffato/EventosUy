@@ -59,7 +59,7 @@ public class ManejadorEdicion {
 		for (Map.Entry<String, Edicion> e : ediciones.entrySet()) {
 			copia.put(e.getKey(), e.getValue().getDt());
 		}
-		return Map.copyOf(copia);
+		return copia;
 	}
 
 	public boolean edicionTieneTipo(String nombreEdicion, String nombreTipoRegistro) {

@@ -14,7 +14,7 @@ class DTCategoriaTest {
 
 	@Test
 	void testCreadorGeters() {
-		List<String> events = new ArrayList<>();
+		ArrayList<String> events = new ArrayList<>();
 		events.add("evento1");
 		DTCategoria dtc = new DTCategoria("categoria1", events);
 		assertEquals("categoria1", dtc.getNombre());
@@ -24,7 +24,7 @@ class DTCategoriaTest {
 
 	@Test
 	void testToStringEqualsHash() {
-		List<String> events = new ArrayList<>();
+		ArrayList<String> events = new ArrayList<>();
 		events.add("evento1");
 		events.add("evento2");
 		DTCategoria dtc = new DTCategoria("categoria1", events);

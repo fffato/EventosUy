@@ -3,8 +3,9 @@ package publisher;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Set;
 
 import config.Env;
@@ -36,6 +37,8 @@ import logica.Factory;
 public class EventoPublisher {
 	private Endpoint endpoint;
     private final String name = "evento-pub";
+    
+    public EventoPublisher() {}
 
     @WebMethod(exclude = true)
     public void publish() {
@@ -51,10 +54,14 @@ public class EventoPublisher {
 
     @WebMethod
     public void altaDeEvento(String nombre, String descripcion, String sigla,
-            LocalDate fechaAlta, Set<String> categorias, String img)
+            LocalDate fechaAlta, ArrayList<String> categorias, String img)
             throws NombreEventoExistenteException {
+    	Set<String> categoriasSet = new HashSet<String>();
+    	for (String categoria : categorias)
+    		categoriasSet.add(categoria);
+    	
         Factory.getInstance().getControladorEventoImpl()
-            .altaDeEvento(nombre, descripcion, sigla, fechaAlta, categorias, img);
+            .altaDeEvento(nombre, descripcion, sigla, fechaAlta, categoriasSet, img);
     }
 
     @WebMethod
@@ -65,13 +72,13 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public Map<String, DTEvento> obtenerEventos() {
-        return Factory.getInstance().getControladorEventoImpl().obtenerEventos();
+    public HashMap<String, DTEvento> obtenerEventos() {
+        return (HashMap<String, DTEvento>) Factory.getInstance().getControladorEventoImpl().obtenerEventos();
     }
 
     @WebMethod
-    public Map<String, DTCategoria> obtenerCategorias() {
-        return Factory.getInstance().getControladorEventoImpl().obtenerCategorias();
+    public HashMap<String, DTCategoria> obtenerCategorias() {
+        return (HashMap<String, DTCategoria>) Factory.getInstance().getControladorEventoImpl().obtenerCategorias();
     }
 
     @WebMethod
@@ -86,13 +93,13 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public Set<String> listarEventos() {
-        return Factory.getInstance().getControladorEventoImpl().listarEventos();
+    public ArrayList<String> listarEventos() {
+        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl().listarEventos());
     }
 
     @WebMethod
-    public Set<String> obtenerEdiciones(String nombreEvento) {
-        return Factory.getInstance().getControladorEventoImpl().obtenerEdiciones(nombreEvento);
+    public ArrayList<String> obtenerEdicionesPorEvento(String nombreEvento) {
+        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl().obtenerEdiciones(nombreEvento));
     }
 
     @WebMethod
@@ -133,8 +140,8 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public List<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
-        return Factory.getInstance().getControladorEventoImpl()
+    public ArrayList<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
+        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorEventoImpl()
             .listarTiposRegistroDeEdicion(nombreEdicion);
     }
 
@@ -144,20 +151,20 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public Map<String, DTEdicion> getEdiciones(String nombre) {
-        return Factory.getInstance().getControladorEventoImpl().getEdiciones(nombre);
+    public HashMap<String, DTEdicion> getEdicionesPorNombreEvento(String nombre) {
+        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getEdiciones(nombre);
     }
 
     @WebMethod
-    public Set<String> obtenerEdicionesAceptadas(String nombreEvento)
+    public ArrayList<String> obtenerEdicionesAceptadas(String nombreEvento)
             throws IllegalArgumentException {
-        return Factory.getInstance().getControladorEventoImpl()
-            .obtenerEdicionesAceptadas(nombreEvento);
+        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl()
+            .obtenerEdicionesAceptadas(nombreEvento));
     }
 
     @WebMethod
-    public Map<String, DTEdicion> getEdiciones() {
-        return Factory.getInstance().getControladorEventoImpl().getEdiciones();
+    public HashMap<String, DTEdicion> getEdiciones() {
+        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getEdiciones();
     }
 
     @WebMethod
@@ -167,8 +174,8 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public List<String> getCategorias() {
-        return Factory.getInstance().getControladorEventoImpl().getCategorias();
+    public ArrayList<String> getCategorias() {
+        return (ArrayList<String>) Factory.getInstance().getControladorEventoImpl().getCategorias();
     }
 
     @WebMethod
@@ -182,18 +189,18 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public List<DTEdicion> obtenerEdiciones() {
-        return Factory.getInstance().getControladorEventoImpl().obtenerEdiciones();
+    public ArrayList<DTEdicion> obtenerEdiciones() {
+        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl().obtenerEdiciones();
     }
 
     @WebMethod
-    public Map<Integer, DTTipoRegistro> getTodosTipoRegistro() {
-        return Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+    public HashMap<Integer, DTTipoRegistro> getTodosTipoRegistro() {
+        return (HashMap<Integer, DTTipoRegistro>) Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
     }
 
     @WebMethod
-    public Map<String, DTEdicion> getTodosEdiciones() {
-        return Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
+    public HashMap<String, DTEdicion> getTodosEdiciones() {
+        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
     }
 
     @WebMethod
@@ -229,16 +236,16 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public List<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String organizador)
+    public ArrayList<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String organizador)
             throws IllegalArgumentException {
-        return Factory.getInstance().getControladorEventoImpl()
+        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl()
             .obtenerEdicionesArchivadasPorOrganizador(organizador);
     }
 
     @WebMethod
-    public List<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento)
+    public ArrayList<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento)
             throws IllegalArgumentException {
-        return Factory.getInstance().getControladorEventoImpl()
+        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl()
             .obtenerEdicionesArchivadasPorEvento(evento);
     }
 
@@ -248,9 +255,9 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public List<DTEvento> obtenerEventosMasVisitados(int cantidad)
+    public ArrayList<DTEvento> obtenerEventosMasVisitados(int cantidad)
             throws IllegalArgumentException {
-        return Factory.getInstance().getControladorEventoImpl()
+        return (ArrayList<DTEvento>) Factory.getInstance().getControladorEventoImpl()
             .obtenerEventosMasVisitados(cantidad);
     }
 

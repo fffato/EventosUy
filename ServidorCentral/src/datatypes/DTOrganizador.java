@@ -1,23 +1,22 @@
 package datatypes;
 
-import java.util.List;
-import java.util.Set;
+import java.util.ArrayList;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTOrganizador extends DTUsuario {
 	private String descripcion;
 	private String webSite;
-	private List<String> nombreEdiciones;
-	private Set<String> seguidos;    
-    private Set<String> seguidores;
+	private ArrayList<String> nombreEdiciones;
+	private ArrayList<String> seguidos;    
+    private ArrayList<String> seguidores;
 
     public DTOrganizador() {}
 
 	public DTOrganizador(String nickname, String nombre, String mail, String password, String descripcion,
-			String webSite, List<String> nombreEdiciones, String img, Set<String> seguidos, Set<String> seguidores) {
+			String webSite, ArrayList<String> nombreEdiciones, String img, ArrayList<String> seguidos, ArrayList<String> seguidores) {
 		super(nickname, nombre, mail, password, img);
 		this.descripcion = descripcion;
 		this.webSite = webSite;
@@ -34,16 +33,16 @@ public class DTOrganizador extends DTUsuario {
 		return this.webSite;
 	}
 
-	public List<String> getEdiciones() {
+	public ArrayList<String> getEdiciones() {
 		return nombreEdiciones;
 	}
 	
-    public List<String> listarSeguidosNicknames() {
-    	return List.copyOf(seguidos); 
+    public ArrayList<String> listarSeguidosNicknames() {
+    	return new ArrayList<>(seguidos); 
     }
     
-    public List<String> listarSeguidoresNicknames() {
-    	return List.copyOf(seguidores); 
+    public ArrayList<String> listarSeguidoresNicknames() {
+    	return new ArrayList<>(seguidores); 
     }
 
 	public void setDescripcion(String descripcion) {
@@ -54,15 +53,15 @@ public class DTOrganizador extends DTUsuario {
 		this.webSite = webSite;
 	}
 
-	public void setNombreEdiciones(List<String> nombreEdiciones) {
+	public void setNombreEdiciones(ArrayList<String> nombreEdiciones) {
 		this.nombreEdiciones = nombreEdiciones;
 	}
 
-	public void setSeguidos(Set<String> seguidos) {
+	public void setSeguidos(ArrayList<String> seguidos) {
 		this.seguidos = seguidos;
 	}
 
-	public void setSeguidores(Set<String> seguidores) {
+	public void setSeguidores(ArrayList<String> seguidores) {
 		this.seguidores = seguidores;
 	}
 

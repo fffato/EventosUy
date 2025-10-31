@@ -1,35 +1,35 @@
 package datatypes;
 
-import java.util.Map;
+import java.util.HashMap;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTAltaEdicionEvento {
-	private Map<String, DTOrganizador> organizadores;
-	private Map<String, DTEvento> eventos;
+	private HashMap<String, DTOrganizador> organizadores;
+	private HashMap<String, DTEvento> eventos;
 
     public DTAltaEdicionEvento() {}
 
-	public DTAltaEdicionEvento(Map<String, DTOrganizador> organizadores, Map<String, DTEvento> eventos) {
+	public DTAltaEdicionEvento(HashMap<String, DTOrganizador> organizadores, HashMap<String, DTEvento> eventos) {
 		this.organizadores = organizadores;
 		this.eventos = eventos;
 	}
 
-	public void setOrganizadores(Map<String, DTOrganizador> organizadores) {
+	public void setOrganizadores(HashMap<String, DTOrganizador> organizadores) {
 		this.organizadores = organizadores;
 	}
 
-	public void setEventos(Map<String, DTEvento> eventos) {
+	public void setEventos(HashMap<String, DTEvento> eventos) {
 		this.eventos = eventos;
 	}
 
-	public Map<String, DTOrganizador> getOrganizadores() {
+	public HashMap<String, DTOrganizador> getOrganizadores() {
 		return this.organizadores;
 	}
 
-	public Map<String, DTEvento> getEventos() {
+	public HashMap<String, DTEvento> getEventos() {
 		return this.eventos;
 	}
 

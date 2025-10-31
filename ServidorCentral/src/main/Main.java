@@ -12,7 +12,7 @@ public class Main {
 		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba(
 				"../DatosPrueba/Tarea2/Parte2/datos-prueba-tarea2p2-csv-v1_1/2025", false);
 		datosPrueba.cargarTareaUnoEntregaTres();
-        //publishWebServices();
+        publishWebServices();
 		new Principal();
 	}
 

@@ -3,6 +3,7 @@ package test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -15,7 +16,9 @@ class DTAsistenteTest {
 	@Test
 	void verificarConstructorYGetters() {
 		// creo una lista de registros para el constructor
-		List<Integer> registros = Arrays.asList(100, 200, 300);
+		ArrayList<Integer> registros = new ArrayList<Integer>(100);
+		registros.add(200);
+		registros.add(300);
 
 		DTAsistente asistenteDTO = new DTAsistente("asist002", "Lucia", "lucia@mail.com", "contr", "Fernandez",
 				LocalDate.of(2000, 3, 15), 5, registros, "noimage.png", null, null);

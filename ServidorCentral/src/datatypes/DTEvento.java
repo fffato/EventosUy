@@ -1,12 +1,11 @@
 package datatypes;
 
 import java.time.LocalDate;
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Objects;
-import java.util.Set;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEvento {
@@ -14,22 +13,22 @@ public class DTEvento {
 	private String descripcion;
 	private String sigla;
 	private LocalDate fechaAlta;
-	private Set<String> ediciones;
-	private Set<String> categorias;
+	private ArrayList<String> ediciones;
+	private ArrayList<String> categorias;
 	private String img;
 	private EstadoEvento estado;
 	private int visitas;
 
     public DTEvento() {}
 
-	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, Set<String> categorias,
-			Set<String> ediciones, String img, EstadoEvento estado, int visitas) {
+	public DTEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta, ArrayList<String> categorias,
+			ArrayList<String> ediciones, String img, EstadoEvento estado, int visitas) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.sigla = sigla;
 		this.fechaAlta = fechaAlta;
-		this.categorias = new HashSet<>(categorias);
-		this.ediciones = new HashSet<>(ediciones);
+		this.categorias = new ArrayList<>(categorias);
+		this.ediciones = new ArrayList<>(ediciones);
 		this.img = img;
 		this.estado = estado;
 		this.visitas = visitas;
@@ -51,12 +50,12 @@ public class DTEvento {
 		return this.fechaAlta;
 	}
 
-	public Set<String> getCategorias() {
-		return new HashSet<>(this.categorias);
+	public ArrayList<String> getCategorias() {
+		return new ArrayList<>(this.categorias);
 	}
 
-	public Set<String> getEdiciones() {
-		return new HashSet<>(this.ediciones);
+	public ArrayList<String> getEdiciones() {
+		return new ArrayList<>(this.ediciones);
 	}
 
 	@Override
@@ -110,11 +109,11 @@ public class DTEvento {
 		this.fechaAlta = fechaAlta;
 	}
 
-	public void setEdiciones(Set<String> ediciones) {
+	public void setEdiciones(ArrayList<String> ediciones) {
 		this.ediciones = ediciones;
 	}
 
-	public void setCategorias(Set<String> categorias) {
+	public void setCategorias(ArrayList<String> categorias) {
 		this.categorias = categorias;
 	}
 

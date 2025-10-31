@@ -36,8 +36,8 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
 	private JComboBox<DTTipoRegistro> comboTiposRegistro;
 	private JComboBox<DTAsistente> comboAsistentes;
 
-	DTDatosRegistroAEdicionDeEvento datos;
-	ControladorEvento controlador;
+	private DTDatosRegistroAEdicionDeEvento datos;
+	private ControladorEvento controlador;
 
 	public RegistroAEdicionDeEvento() {
 		super("Registro a edición de evento", true, true, true, true);
@@ -145,7 +145,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
 		if (e.getSource() == this.comboEventos)
 			comboEventosAction();
 
-		if ((e.getSource() == this.comboEdiciones))
+		if (e.getSource() == this.comboEdiciones)
 			comboEdicionesAction();
 
 		if (e.getSource() == this.btnAceptar)

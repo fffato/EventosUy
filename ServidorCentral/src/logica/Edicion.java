@@ -125,9 +125,21 @@ public class Edicion {
 	}
 
 	public DTEdicion getDt() {
-		return new DTEdicion(nombre, sigla, inicio, fin, ciudad, pais, nombreOrganizador, fechaCreacion, tiposRegistro,
-				this.estado, img, urlVideo);
-	}
+		return new DTEdicion(
+				nombre, 
+				sigla, 
+				inicio, 
+				fin, 
+				ciudad, 
+				pais, 
+				nombreOrganizador, 
+				fechaCreacion, 
+				new ArrayList<>(tiposRegistro),
+				this.estado, 
+				img, 
+				urlVideo
+			);
+	} 
 
 	public LocalDateTime getFechaCreacion() {
 		return this.fechaCreacion;

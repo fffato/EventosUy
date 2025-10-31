@@ -41,7 +41,7 @@ class CategoriaTest {
 	@Test
 	void testGetDt() {
 		Categoria c = new Categoria("categoria");
-		List<String> events = new ArrayList<>();
+		ArrayList<String> events = new ArrayList<>();
 		events.add("IA");
 		events.add("Conferencia");
 		events.add("Evento");

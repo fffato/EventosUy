@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.Set;
+import java.util.ArrayList;
 import java.util.HashSet;
 import datatypes.DTInstitucion;
 
@@ -66,7 +67,7 @@ public class Institucion {
 	}
 
 	public DTInstitucion getDt() {
-		return new DTInstitucion(idInstitucion, nombre, website, descripcion, asistentes, img);
+		return new DTInstitucion(idInstitucion, nombre, website, descripcion, new ArrayList<>(asistentes), img);
 	}
 
 	public String getImg() {

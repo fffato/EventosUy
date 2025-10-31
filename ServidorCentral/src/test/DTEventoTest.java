@@ -4,8 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,12 +15,14 @@ class DTEventoTest {
 
 	@Test
 	void testCreargetersYseters() {
-		Set<String> categorias = new HashSet<>();
+		ArrayList<String> categorias = new ArrayList<>();
 		categorias.add("categoria1");
 		categorias.add("categoria2");
-		Set<String> ediciones = new HashSet<>();
+		
+		ArrayList<String> ediciones = new ArrayList<>();
 		ediciones.add("edicion1");
 		ediciones.add("edicion2");
+		
 		LocalDate fechaAlta = LocalDate.of(2020, 4, 5);
 		DTEvento dte = new DTEvento("inteligencia artificial", "para aprender", "IA", fechaAlta, categorias, ediciones,
 				"noimage.png", EstadoEvento.ENCURSO, 0);
@@ -39,14 +40,21 @@ class DTEventoTest {
 	@Test
 	void testEqualsAndHashCode() {
 		// Dos objetos con los mismos datos
+		ArrayList categorias1 = new ArrayList<String>();
+		categorias1.add("Aprendizaje"); 
+		categorias1.add("Robotica"); 
+		
 		DTEvento e1 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias1, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		DTEvento e2 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias1, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
+		ArrayList categorias2 = new ArrayList<String>();
+		categorias2.add("Academico");
+		
 		DTEvento e3 = new DTEvento("Conferencia", "Charla completa", "CLP", LocalDate.of(2015, 8, 23),
-				Set.of("Academico"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias2, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		assertEquals(e1, e1);
 
@@ -54,7 +62,7 @@ class DTEventoTest {
 		assertEquals(e2, e1);
 
 		DTEvento e2igual = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias1, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 		assertEquals(e1, e2);
 
 		assertEquals(e2, e2igual);
@@ -69,11 +77,15 @@ class DTEventoTest {
 
 	@Test
 	void testHashCodeConsistencia() {
+		ArrayList<String> categorias = new ArrayList<String>();
+		categorias.add("Aprendizaje");
+		categorias.add("Robotica");
+		
 		DTEvento e1 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		DTEvento e2 = new DTEvento("IA", "Para aprender", "IA", LocalDate.of(2025, 8, 23),
-				Set.of("Aprendizaje", "Robotica"), Set.of(), "noimage.png", EstadoEvento.ENCURSO, 0);
+				categorias, new ArrayList<>(), "noimage.png", EstadoEvento.ENCURSO, 0);
 
 		// Si dos objetos son iguales, deben tener el mismo hashCode
 		assertEquals(e1, e2);

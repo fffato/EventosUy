@@ -70,8 +70,18 @@ public class Organizador extends Usuario {
 	}
 	
 	public DTOrganizador getDT() {
-		return new DTOrganizador(this.getNickname(), this.getNombre(), this.getMail(), this.getPassword(), this.descripcion, this.webSite,
-				this.getEdiciones(), getImg(), this.getSeguidos(), this.getSeguidores());
+		return new DTOrganizador(
+				this.getNickname(),
+				this.getNombre(), 
+				this.getMail(), 
+				this.getPassword(), 
+				this.descripcion, 
+				this.webSite,
+				new ArrayList<>(this.getEdiciones()), 
+				getImg(), 
+				new ArrayList<>(this.getSeguidos()), 
+				new ArrayList<>(this.getSeguidores())
+			);
 	}
 
 //nuevas funciones para seguir

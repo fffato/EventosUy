@@ -1,20 +1,19 @@
 package datatypes;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTCategoria {
 	private String nombre;
-	private List<String> eventos; // Lista de nombres de los eventos
+	private ArrayList<String> eventos; // Lista de nombres de los eventos
     
     public DTCategoria() {}
 
-	public DTCategoria(String nombre, List<String> events) {
+	public DTCategoria(String nombre, ArrayList<String> events) {
 		this.nombre = nombre;
 		this.eventos = new ArrayList<>(events);
 	}
@@ -23,7 +22,7 @@ public class DTCategoria {
 		return this.nombre;
 	}
 
-	public List<String> getEventos() {
+	public ArrayList<String> getEventos() {
 		return new ArrayList<>(this.eventos);
 	}
 
@@ -53,7 +52,7 @@ public class DTCategoria {
 		this.nombre = nombre;
 	}
 
-	public void setEventos(List<String> eventos) {
+	public void setEventos(ArrayList<String> eventos) {
 		this.eventos = eventos;
 	}
 

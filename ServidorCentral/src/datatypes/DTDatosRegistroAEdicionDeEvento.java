@@ -1,56 +1,56 @@
 package datatypes;
 
-import java.util.Map;
+import java.util.HashMap;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTDatosRegistroAEdicionDeEvento {
-	private Map<String, DTEvento> eventos;
-	private Map<String, DTEdicion> ediciones;
-	private Map<Integer, DTTipoRegistro> tiposDeRegistro;
-	private Map<String, DTAsistente> asistentes;
+	private HashMap<String, DTEvento> eventos;
+	private HashMap<String, DTEdicion> ediciones;
+	private HashMap<Integer, DTTipoRegistro> tiposDeRegistro;
+	private HashMap<String, DTAsistente> asistentes;
 
     public DTDatosRegistroAEdicionDeEvento() {}
 
-	public DTDatosRegistroAEdicionDeEvento(Map<String, DTEvento> eventos, Map<String, DTEdicion> ediciones,
-			Map<Integer, DTTipoRegistro> tiposDeRegistro, Map<String, DTAsistente> asistentes) {
+	public DTDatosRegistroAEdicionDeEvento(HashMap<String, DTEvento> eventos, HashMap<String, DTEdicion> ediciones,
+			HashMap<Integer, DTTipoRegistro> tiposDeRegistro, HashMap<String, DTAsistente> asistentes) {
 		this.eventos = eventos;
 		this.ediciones = ediciones;
 		this.tiposDeRegistro = tiposDeRegistro;
 		this.asistentes = asistentes;
 	}
 
-	public Map<String, DTEvento> getEventos() {
+	public HashMap<String, DTEvento> getEventos() {
 		return eventos;
 	}
 
-	public Map<String, DTEdicion> getEdiciones() {
+	public HashMap<String, DTEdicion> getEdiciones() {
 		return ediciones;
 	}
 
-	public Map<Integer, DTTipoRegistro> getTiposDeRegistro() {
+	public HashMap<Integer, DTTipoRegistro> getTiposDeRegistro() {
 		return tiposDeRegistro;
 	}
 
-	public Map<String, DTAsistente> getAsistentes() {
+	public HashMap<String, DTAsistente> getAsistentes() {
 		return asistentes;
 	}
 
-	public void setEventos(Map<String, DTEvento> eventos) {
+	public void setEventos(HashMap<String, DTEvento> eventos) {
 		this.eventos = eventos;
 	}
 
-	public void setEdiciones(Map<String, DTEdicion> ediciones) {
+	public void setEdiciones(HashMap<String, DTEdicion> ediciones) {
 		this.ediciones = ediciones;
 	}
 
-	public void setTiposDeRegistro(Map<Integer, DTTipoRegistro> tiposDeRegistro) {
+	public void setTiposDeRegistro(HashMap<Integer, DTTipoRegistro> tiposDeRegistro) {
 		this.tiposDeRegistro = tiposDeRegistro;
 	}
 
-	public void setAsistentes(Map<String, DTAsistente> asistentes) {
+	public void setAsistentes(HashMap<String, DTAsistente> asistentes) {
 		this.asistentes = asistentes;
 	}
 

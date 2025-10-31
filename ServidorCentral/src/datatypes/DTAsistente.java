@@ -1,31 +1,30 @@
 package datatypes;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTAsistente extends DTUsuario {
 	private String apellido;
 	private LocalDate fechaNac;
 	private int idInstitucion;
-	private List<Integer> idRegistros;
-	private Set<String> seguidos;    
-    private Set<String> seguidores;
+	private ArrayList<Integer> idRegistros;
+	private ArrayList<String> seguidos;    
+    private ArrayList<String> seguidores;
 
     public DTAsistente() {}
 
 	public DTAsistente(String nickname, String nombre, String mail, String password, String apellido,
-			LocalDate fechaNac, int idInstitucion, List<Integer> idRegistros, String img, Set<String> seguidos, Set<String> seguidores) {
+			LocalDate fechaNac, int idInstitucion, ArrayList<Integer> idRegistros, String img, ArrayList<String> seguidos, ArrayList<String> seguidores) {
 		super(nickname, nombre, mail, password, img);
 		this.apellido = apellido;
 		this.fechaNac = fechaNac;
 		this.idInstitucion = idInstitucion;
-		this.idRegistros = idRegistros;  // o es mejor hacerlo con un setter nomas, x si no trae ninguno???
-		// this.idRegistros= new ArrayList<>();
+		this.idRegistros = idRegistros;
 		this.seguidos = seguidos;
         this.seguidores = seguidores;
 	}
@@ -66,15 +65,15 @@ public class DTAsistente extends DTUsuario {
 		this.idInstitucion = idInstitucion;
 	}
 
-	public void setIdRegistros(List<Integer> idRegistros) {
+	public void setIdRegistros(ArrayList<Integer> idRegistros) {
 		this.idRegistros = idRegistros;
 	}
 
-	public void setSeguidos(Set<String> seguidos) {
+	public void setSeguidos(ArrayList<String> seguidos) {
 		this.seguidos = seguidos;
 	}
 
-	public void setSeguidores(Set<String> seguidores) {
+	public void setSeguidores(ArrayList<String> seguidores) {
 		this.seguidores = seguidores;
 	}
 

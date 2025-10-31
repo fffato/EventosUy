@@ -3,12 +3,11 @@ package datatypes;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicionExtendido {
@@ -19,16 +18,16 @@ public class DTEdicionExtendido {
 	private String ciudad;
 	private String pais;
 	private String nomorganizador;
-	private List<DTTipoRegistro> tiposRegistro;
-	private List<DTRegistro> registros;
-	private List<DTPatrocinio> patrocinios;
+	private ArrayList<DTTipoRegistro> tiposRegistro;
+	private ArrayList<DTRegistro> registros;
+	private ArrayList<DTPatrocinio> patrocinios;
 	private EstadoEdicion estado;
 	private String img;
 
     public DTEdicionExtendido() {}
 
-	public DTEdicionExtendido(DTEdicion edicionSimple, List<DTTipoRegistro> tiposreg, List<DTRegistro> regs,
-			List<DTPatrocinio> patrocinios) {
+	public DTEdicionExtendido(DTEdicion edicionSimple, ArrayList<DTTipoRegistro> tiposreg, ArrayList<DTRegistro> regs,
+			ArrayList<DTPatrocinio> patrocinios) {
 		this.nombre = edicionSimple.getNombre();
 		this.sigla = edicionSimple.getSigla();
 		this.inicio = edicionSimple.getInicio();
@@ -145,15 +144,15 @@ public class DTEdicionExtendido {
 		this.nomorganizador = nomorganizador;
 	}
 
-	public void setTiposRegistro(List<DTTipoRegistro> tiposRegistro) {
+	public void setTiposRegistro(ArrayList<DTTipoRegistro> tiposRegistro) {
 		this.tiposRegistro = tiposRegistro;
 	}
 
-	public void setRegistros(List<DTRegistro> registros) {
+	public void setRegistros(ArrayList<DTRegistro> registros) {
 		this.registros = registros;
 	}
 
-	public void setPatrocinios(List<DTPatrocinio> patrocinios) {
+	public void setPatrocinios(ArrayList<DTPatrocinio> patrocinios) {
 		this.patrocinios = patrocinios;
 	}
 

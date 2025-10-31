@@ -19,6 +19,7 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
+import datatypes.DTOrganizador;
 import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
@@ -85,13 +86,13 @@ public class ControladorEventoImpl implements ControladorEvento {
 		DTEdicion edicion = mjdrEdicion.obtener(nomEdicion);
 		if (edicion != null) {
 			ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
-			List<DTRegistro> regs = mjdrRegistro.getRegistrosDeEdicion(nomEdicion);
+			ArrayList<DTRegistro> regs = (ArrayList<DTRegistro>) mjdrRegistro.getRegistrosDeEdicion(nomEdicion);
 
 			ManejadorPatrocinio mjdrPatrocinio = ManejadorPatrocinio.getInstance();
-			List<DTPatrocinio> patrocinios = mjdrPatrocinio.getPatrociniosPorNombreEdicion(nomEdicion);
+			ArrayList<DTPatrocinio> patrocinios = (ArrayList<DTPatrocinio>) mjdrPatrocinio.getPatrociniosPorNombreEdicion(nomEdicion);
 
-			Set<Integer> idstpr = edicion.getTiposRegistro(); // obtengo los id's de tiporegistro
-			List<DTTipoRegistro> tiposreg = new ArrayList<>();
+			ArrayList<Integer> idstpr = edicion.getTiposRegistro(); // obtengo los id's de tiporegistro
+			ArrayList<DTTipoRegistro> tiposreg = new ArrayList<>();
 			ManejadorTipoRegistro mtp = ManejadorTipoRegistro.getInstance(); // para cada id busca el DTTipoRegistro
 			for (Integer id : idstpr) {
 				DTTipoRegistro dtt = mtp.obtener(id);
@@ -199,9 +200,12 @@ public class ControladorEventoImpl implements ControladorEvento {
 
 	@Override
 	public DTDatosRegistroAEdicionDeEvento getDatosRegistroAEdicionDeEvento() {
-		return new DTDatosRegistroAEdicionDeEvento(ManejadorEvento.getInstance().get(),
-				ManejadorEdicion.getInstance().getTodos(), ManejadorTipoRegistro.getInstance().getTodos(),
-				ManejadorUsuario.getInstance().getAsistentes());
+		return new DTDatosRegistroAEdicionDeEvento(
+					(HashMap<String, DTEvento>) ManejadorEvento.getInstance().get(),
+					(HashMap<String, DTEdicion>) ManejadorEdicion.getInstance().getTodos(), 
+					(HashMap<Integer, DTTipoRegistro>) ManejadorTipoRegistro.getInstance().getTodos(),
+					(HashMap<String, DTAsistente>) ManejadorUsuario.getInstance().getAsistentes()
+				);
 	}
 
 	@Override
@@ -228,8 +232,9 @@ public class ControladorEventoImpl implements ControladorEvento {
 
 	@Override
 	public DTAltaEdicionEvento getDatosAltaEdicionEvento() {
-		return new DTAltaEdicionEvento(ManejadorUsuario.getInstance().getOrganizadores(),
-				ManejadorEvento.getInstance().get());
+		return new DTAltaEdicionEvento(
+				(HashMap<String, DTOrganizador>) ManejadorUsuario.getInstance().getOrganizadores(),
+				(HashMap<String, DTEvento>) ManejadorEvento.getInstance().get());
 	}
 
 	public Map<String, DTEdicion> getEdiciones(String nombre) {
@@ -237,7 +242,7 @@ public class ControladorEventoImpl implements ControladorEvento {
 		ManejadorEdicion mjdrEdi = ManejadorEdicion.getInstance();
 		DTEvento event = mjdrEvent.obtener(nombre);
 		Map<String, DTEdicion> ediciones = new HashMap<>();
-		Set<String> edis = event.getEdiciones();
+		ArrayList<String> edis = event.getEdiciones();
 		for (String ed : edis) {
 			DTEdicion edi = mjdrEdi.obtener(ed);
 			ediciones.put(ed, edi);
