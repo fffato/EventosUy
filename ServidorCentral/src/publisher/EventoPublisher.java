@@ -75,7 +75,7 @@ public class EventoPublisher {
     @WebMethod
     public HashMap<String, DTEvento> obtenerEventos() { //en ediciones
         return (HashMap<String, DTEvento>) Factory.getInstance().getControladorEventoImpl().obtenerEventos();
-    } //DtParEvento
+    } //DTParEvento para crear List<DTParEventos>
 
 /*
     @WebMethod
@@ -219,7 +219,7 @@ public class EventoPublisher {
     @WebMethod
     public HashMap<Integer, DTTipoRegistro> getTodosTipoRegistro() { //ediciones
         return (HashMap<Integer, DTTipoRegistro>) Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
-    }
+    }//DTParTipoRegistro para crear List<DTParTipoRegistro>
 
     @WebMethod
     public HashMap<String, DTEdicion> getTodosEdiciones() { //usuarios
