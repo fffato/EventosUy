@@ -3,10 +3,14 @@ package publisher;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import config.Env;
+import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTInstitucion;
+import datatypes.DTParEdicion;
+import datatypes.DTParUsuario;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
@@ -40,9 +44,17 @@ public class UsuarioPublisher {
 		return endpoint;
 	}
     @WebMethod
-    public HashMap<String, DTUsuario> listar() {
-        return (HashMap<String, DTUsuario>) Factory.getInstance().getControladorUsuario().listar();
-    }
+    public ArrayList<DTParUsuario> listar() {
+    	Map<String, DTUsuario> base = Factory.getInstance().getControladorUsuario().listar();
+    	ArrayList<DTParUsuario> res = new ArrayList<>();
+    	
+    	    if (base != null) {
+    	        for (Map.Entry<String, DTUsuario> e : base.entrySet()) {
+    	            res.add(new DTParUsuario(e.getKey(), e.getValue()));
+    	        }
+    	    }
+    	    return res; 
+    } //DTParUsuario para crear List<DTParUsuario>
 
     @WebMethod
     public ArrayList<DTRegistro> getRegistrosAsistente(String nickname) { //usuariosservlet

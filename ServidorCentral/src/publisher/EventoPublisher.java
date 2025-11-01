@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import config.Env;
@@ -16,6 +17,9 @@ import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
+import datatypes.DTParEdicion;
+import datatypes.DTParEvento;
+import datatypes.DTParTipoRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
 import excepciones.AsistenteYaEstaRegistradoException;
@@ -73,9 +77,18 @@ public class EventoPublisher {
     }
 */
     @WebMethod
-    public HashMap<String, DTEvento> obtenerEventos() { //en ediciones
-        return (HashMap<String, DTEvento>) Factory.getInstance().getControladorEventoImpl().obtenerEventos();
-    } //DTParEvento para crear List<DTParEventos>
+    public ArrayList<DTParEvento> obtenerEventos() { //en ediciones
+    	
+       	Map<String, DTEvento> base = Factory.getInstance().getControladorEventoImpl().obtenerEventos();
+    	ArrayList<DTParEvento> res = new ArrayList<>();
+    	
+    	    if (base != null) {
+    	        for (Map.Entry<String, DTEvento> e : base.entrySet()) {
+    	            res.add(new DTParEvento(e.getKey(), e.getValue()));
+    	        }
+    	    }
+    	    return res; 
+    } //DTParEvento para crear ArrayList<DTParEventos>
 
 /*
     @WebMethod
@@ -184,8 +197,17 @@ public class EventoPublisher {
 */
 
     @WebMethod
-    public HashMap<String, DTEdicion> getEdiciones() { //usuariosservlet 
-        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getEdiciones();
+    public ArrayList<DTParEdicion> getEdiciones() { //usuariosservlet 
+    	
+       	Map<String, DTEdicion> base = Factory.getInstance().getControladorEventoImpl().getEdiciones();
+    	ArrayList<DTParEdicion> res = new ArrayList<>();
+    	
+    	    if (base != null) {
+    	        for (Map.Entry<String, DTEdicion> e : base.entrySet()) {
+    	            res.add(new DTParEdicion(e.getKey(), e.getValue()));
+    	        }
+    	    }
+    	    return res; 
     }
 
 /*
@@ -217,8 +239,17 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public HashMap<Integer, DTTipoRegistro> getTodosTipoRegistro() { //ediciones
-        return (HashMap<Integer, DTTipoRegistro>) Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+    public ArrayList<DTParTipoRegistro> getTodosTipoRegistro() { //ediciones
+    	
+    	Map<Integer, DTTipoRegistro> base = Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
+    	ArrayList<DTParTipoRegistro> res = new ArrayList<>();
+    	
+    	    if (base != null) {
+    	        for (Map.Entry<Integer, DTTipoRegistro> e : base.entrySet()) {
+    	            res.add(new DTParTipoRegistro(e.getKey(), e.getValue()));
+    	        }
+    	    }
+    	    return res; 
     }//DTParTipoRegistro para crear List<DTParTipoRegistro>
 
     @WebMethod

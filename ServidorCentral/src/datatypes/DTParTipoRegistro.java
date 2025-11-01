@@ -12,7 +12,7 @@ public class DTParTipoRegistro {
 
 	public DTParTipoRegistro() {}
 	
-	public DTParTipoRegistro(Integer key, DTEdicion edicion) {
+	public DTParTipoRegistro(Integer key, DTTipoRegistro tipoRegistro) {
 		this.setKey(key);
 		this.setTipoRegistro(tipoRegistro);
 	}
