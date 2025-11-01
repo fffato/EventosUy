@@ -253,8 +253,16 @@ public class EventoPublisher {
     }//DTParTipoRegistro para crear List<DTParTipoRegistro>
 
     @WebMethod
-    public HashMap<String, DTEdicion> getTodosEdiciones() { //usuarios
-        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
+    public ArrayList<DTParEdicion> getTodosEdiciones() { //usuarios
+    	Map<String, DTEdicion> base = Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
+    	ArrayList<DTParEdicion> res = new ArrayList<>();
+    	
+    	    if (base != null) {
+    	        for (Map.Entry<String, DTEdicion> e : base.entrySet()) {
+    	            res.add(new DTParEdicion(e.getKey(), e.getValue()));
+    	        }
+    	    }
+    	    return res; 
     }
 
     @WebMethod
