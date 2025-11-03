@@ -38,6 +38,20 @@
 	integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 	crossorigin="anonymous"></script>
 <title>Eventos UY</title>
+<style>
+  /* Tamaño general de imágenes de eventos */
+  .card img {
+    object-fit: cover;
+    max-height: 220px;
+  }
+
+  /* Si el nombre del archivo contiene 'noimage', la imagen se hace más chica */
+  .card img[src*="noimage"] {
+    max-height: 120px; /* ajustá este valor si querés más o menos chica */
+    opacity: 0.85;     /* opcional: la hace visualmente más suave */
+  }
+</style>
+
 </head>
 <body>
 	<jsp:include page="/WEB-INF/templates/nav.jsp" />
