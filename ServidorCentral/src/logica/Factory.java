@@ -17,7 +17,7 @@ public class Factory {
 		return new ControladorUsuarioImpl();
 	}
 
-	public ControladorEvento getControladorEventoImpl() {
+	public EventoPublisher getControladorEventoImpl() {
 		return new ControladorEventoImpl();
 	}
 

@@ -8,13 +8,19 @@ import java.util.Set;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicionExtendido {
 	private String nombre;
 	private String sigla;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
 	private LocalDateTime inicio;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
 	private LocalDateTime fin;
+	
 	private String ciudad;
 	private String pais;
 	private String nomorganizador;

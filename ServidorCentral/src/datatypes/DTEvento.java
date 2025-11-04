@@ -6,13 +6,17 @@ import java.util.Objects;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEvento {
 	private String nombre;
 	private String descripcion;
 	private String sigla;
+	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fechaAlta;
+	
 	private ArrayList<String> ediciones;
 	private ArrayList<String> categorias;
 	private String img;

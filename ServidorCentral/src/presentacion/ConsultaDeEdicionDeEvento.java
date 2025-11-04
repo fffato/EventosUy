@@ -29,12 +29,12 @@ import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 @SuppressWarnings("serial")
 public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 
-	private final ControladorEvento controladorE;
+	private final EventoPublisher controladorE;
 	private final JComboBox<String> cboEventos = new JComboBox<>();
 	private final JComboBox<String> cboEdiciones = new JComboBox<>();
 	private final JTextArea taDetalles = new JTextArea(5, 40);
@@ -44,7 +44,7 @@ public class ConsultaDeEdicionDeEvento extends JInternalFrame {
 	private final JTextArea taTipo = new JTextArea(6, 30);
 	private final JButton btnCerrar = new JButton("Cerrar");
 
-	public ConsultaDeEdicionDeEvento(ControladorEvento controladorE, String EventoPreseleccionado,
+	public ConsultaDeEdicionDeEvento(EventoPublisher controladorE, String EventoPreseleccionado,
 			String EdicionPreseleccionada) {
 		super("Consulta de Edición de Evento", true, true, true, true);
 		this.controladorE = controladorE;

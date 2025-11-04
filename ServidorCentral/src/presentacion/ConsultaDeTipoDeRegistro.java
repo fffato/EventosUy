@@ -23,10 +23,10 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import datatypes.DTTipoRegistro;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 public class ConsultaDeTipoDeRegistro extends JInternalFrame {
-	private final ControladorEvento controlador;
+	private final EventoPublisher controlador;
 
 	private final JComboBox<String> cboEventos = new JComboBox<>();
 	private final JComboBox<String> cboEdiciones = new JComboBox<>();
@@ -39,7 +39,7 @@ public class ConsultaDeTipoDeRegistro extends JInternalFrame {
 
 	private final JButton btnCerrar = new JButton("Cerrar");
 
-	public ConsultaDeTipoDeRegistro(ControladorEvento controlador) {
+	public ConsultaDeTipoDeRegistro(EventoPublisher controlador) {
 		super("Consulta de Tipo de Registro", true, true, true, true);
 		this.controlador = controlador;
 

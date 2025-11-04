@@ -30,12 +30,12 @@ import javax.swing.SpinnerDateModel;
 
 import datatypes.DTCategoria;
 import excepciones.NombreEventoExistenteException;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 @SuppressWarnings("serial")
 public class AltaDeEvento extends JInternalFrame {
 
-	private ControladorEvento ctrlevent;
+	private EventoPublisher ctrlevent;
 
 	private JTextField tNombre;
 	private JTextArea tDescripcion;
@@ -44,7 +44,7 @@ public class AltaDeEvento extends JInternalFrame {
 	private JList<DTCategoria> lCategorias;
 	private DefaultListModel<DTCategoria> cat;
 
-	public AltaDeEvento(ControladorEvento ctrl) {
+	public AltaDeEvento(EventoPublisher ctrl) {
 		ctrlevent = ctrl;
 		setTitle("Alta de Evento");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);

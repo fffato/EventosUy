@@ -10,7 +10,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
 import logica.Factory;
@@ -37,7 +37,7 @@ public class Principal {
 
 	private ControladorPatrocinioInstitucion ICPI;
 
-	private ControladorEvento ICE;
+	private EventoPublisher ICE;
 	
 	public Principal() {
 		Factory fabrica = Factory.getInstance();

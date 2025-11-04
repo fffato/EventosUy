@@ -16,11 +16,11 @@ import javax.swing.JPanel;
 import datatypes.DTEdicion;
 import datatypes.DTEvento;
 import datatypes.EstadoEdicion;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 @SuppressWarnings("serial")
 public class AceptarRechazarEdicion extends JInternalFrame {
-	private ControladorEvento ctrlEvent;
+	private EventoPublisher ctrlEvent;
 	private JLabel lblEventos;
 	private JLabel lblEdiciones;
 	private JComboBox<Object> ComboEventos;
@@ -29,7 +29,7 @@ public class AceptarRechazarEdicion extends JInternalFrame {
 	private JButton BtnAceptar;
 	private DTEvento eventoSeleccionado;
 
-	public AceptarRechazarEdicion(ControladorEvento ctrlE) {
+	public AceptarRechazarEdicion(EventoPublisher ctrlE) {
 		ctrlEvent = ctrlE;
 		setTitle("Aceptar/RechazarEdicion");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);

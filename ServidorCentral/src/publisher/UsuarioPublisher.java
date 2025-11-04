@@ -1,18 +1,10 @@
 package publisher;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 import config.Env;
-import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
-import datatypes.DTInstitucion;
-import datatypes.DTParEdicion;
-import datatypes.DTParUsuario;
 import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
@@ -43,115 +35,137 @@ public class UsuarioPublisher {
 	public Endpoint getEndpoint() {
 		return endpoint;
 	}
+    
     @WebMethod
-    public ArrayList<DTParUsuario> listar() {
-    	Map<String, DTUsuario> base = Factory.getInstance().getControladorUsuario().listar();
-    	ArrayList<DTParUsuario> res = new ArrayList<>();
-    	
-    	    if (base != null) {
-    	        for (Map.Entry<String, DTUsuario> e : base.entrySet()) {
-    	            res.add(new DTParUsuario(e.getKey(), e.getValue()));
-    	        }
-    	    }
-    	    return res; 
-    } //DTParUsuario para crear List<DTParUsuario>
-
-    @WebMethod
-    public ArrayList<DTRegistro> getRegistrosAsistente(String nickname) { //usuariosservlet
-        return (ArrayList<DTRegistro>) Factory.getInstance().getControladorUsuario()
-            .getRegistrosAsistente(nickname);
+    public DTUsuario[] listar() {
+    	return Factory.getInstance()
+    			      .getControladorUsuario()
+    			      .listar()
+    			      .values()
+    			      .toArray(new DTUsuario[0]);
     }
 
     @WebMethod
-    public DTEdicionExtendido obtenerDTExtendidoEdicion(String nomEdicion) { //usuario y edicion
+    public DTRegistro[] getRegistrosAsistente(String nickname) {
+        return Factory.getInstance()
+        		      .getControladorUsuario()
+        		      .getRegistrosAsistente(nickname)
+        		      .toArray(new DTRegistro[0]);
+    }
+
+    @WebMethod
+    public DTEdicionExtendido obtenerDTExtendidoEdicion(String nomEdicion) {
         return Factory.getInstance().getControladorUsuario()
             .obtenerDTExtendidoEdicion(nomEdicion);
     }
 
-/*
     @WebMethod
-    public DTRegistro getRegistrobyId(Integer idReg) { //?
-        return Factory.getInstance().getControladorUsuario()
-            .getRegistrobyId(idReg);
-    }
-*/
-
-/*
-    @WebMethod
-    public ArrayList<String> listarIds() {
-        return (ArrayList<String>) Factory.getInstance().getControladorUsuario().listarIds();
-    }
-*/
-
-/*
-    @WebMethod
-    public boolean existeInstitucion(String idInstitucion) {
-        return Factory.getInstance().getControladorUsuario()
-            .existeInstitucion(idInstitucion);
-    }
-*/
-
-    @WebMethod
-    public void modificarAsistente(String nickname, String nombre, String password,
-            String apellido, LocalDate fechaNacimiento, String img) { //usuariosservlet
-        Factory.getInstance().getControladorUsuario()
-            .modificarAsistente(nickname, nombre, password, apellido, fechaNacimiento, img);
+    public void modificarAsistente(
+    		String nickname,
+    		String nombre,
+    		String password,
+            String apellido,
+            LocalDate fechaNacimiento,
+            String img) 
+    {
+        Factory.getInstance()
+               .getControladorUsuario()
+               .modificarAsistente(
+            		   nickname, 
+            		   nombre, 
+            		   password, 
+            		   apellido, 
+            		   fechaNacimiento, 
+            		   img
+               );
     }
 
     @WebMethod
-    public void modificarOrganizador(String nickname, String nombre, String password,
-            String descripcion, String webSite, String img) { //usuariosservlet
-        Factory.getInstance().getControladorUsuario()
-            .modificarOrganizador(nickname, nombre, password, descripcion, webSite, img);
+    public void modificarOrganizador(
+    		String nickname,
+    		String nombre,
+    		String password,
+            String descripcion,
+            String webSite,
+            String img) 
+    {
+        Factory.getInstance()
+               .getControladorUsuario()
+               .modificarOrganizador(
+            		   nickname,
+            		   nombre,
+            		   password, 
+            		   descripcion,
+            		   webSite, 
+            		   img
+               );
     }
 
     @WebMethod
-    public DTUsuario leer(String nickname) { //edicionesservlet
+    public DTUsuario leer(String nickname) {
         return Factory.getInstance().getControladorUsuario().leer(nickname);
     }
 
     @WebMethod
-    public void altaDeAsistente(String nickname, String nombre, String mail,
-            String password, String apellido, LocalDate fechaNacimiento,
-            String nombreInstitucion, String img)
-            throws MailExistenteExcepcion, UsuarioExistenteExcepcion { //usuarioservlet
-        Factory.getInstance().getControladorUsuario()
-            .altaDeAsistente(nickname, nombre, mail, password, apellido,
-                    fechaNacimiento, nombreInstitucion, img);
+    public void altaDeAsistente(
+    		String nickname,
+    		String nombre,
+    		String mail,
+            String password,
+            String apellido,
+            String fechaNacimientoPlana,
+            String nombreInstitucion,
+            String img)
+            throws MailExistenteExcepcion, 
+            UsuarioExistenteExcepcion 
+    {
+        Factory.getInstance()
+               .getControladorUsuario()
+               .altaDeAsistente(
+            		   nickname,
+            		   nombre,
+            		   mail,
+            		   password,
+            		   apellido, 
+            		   DateUtils.toLocalDate(fechaNacimientoPlana), 
+            		   nombreInstitucion, 
+            		   img
+               );
     }
 
     @WebMethod
-    public void altaDeOrganizador(String nickname, String nombre, String mail,
-            String password, String descripcion, String webSite, String img)
-            throws MailExistenteExcepcion, UsuarioExistenteExcepcion { //usuariosserlvet
-        Factory.getInstance().getControladorUsuario()
-            .altaDeOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
+    public void altaDeOrganizador(
+    		String nickname, 
+    		String nombre, 
+    		String mail,
+            String password,
+            String descripcion,
+            String webSite, 
+            String img)
+            throws MailExistenteExcepcion, 
+            UsuarioExistenteExcepcion 
+    {
+        Factory.getInstance()
+               .getControladorUsuario()
+               .altaDeOrganizador(
+            		   nickname, 
+            		   nombre, 
+            		   mail, 
+            		   password, 
+            		   descripcion, 
+            		   webSite, 
+            		   img
+               );
     }
 
-/*
     @WebMethod
-    public DTTipoRegistro obtenerdtTipoRegistroId(Integer idTipoReg) {
-        return Factory.getInstance().getControladorUsuario()
-            .obtenerdtTipoRegistroId(idTipoReg);
-    }
-*/
-
-/*
-    @WebMethod
-    public DTInstitucion getDTInstitucionById(int idInstitucion) {
-        return Factory.getInstance().getControladorUsuario()
-            .getDTInstitucionById(idInstitucion);
-    }
-*/
-
-    @WebMethod
-    public DTUsuario getUsuario(String nickname) { //ediciones
+    public DTUsuario getUsuario(String nickname) {
         return Factory.getInstance().getControladorUsuario()
             .getUsuario(nickname);
     }
 
     @WebMethod
-    public DTUsuario getUsuarioPorMail(String email) { //usuarios
+    public DTUsuario getUsuarioPorMail(String email) {
         return Factory.getInstance().getControladorUsuario()
             .getUsuarioPorMail(email);
     }
@@ -169,15 +183,19 @@ public class UsuarioPublisher {
     }
 
     @WebMethod
-    public ArrayList<String> listarSeguidosNicknames(String nickname) {
-        return new ArrayList<>(Factory.getInstance().getControladorUsuario()
-            .listarSeguidosNicknames(nickname));
+    public String[] listarSeguidosNicknames(String nickname) {
+        return Factory.getInstance()
+        		      .getControladorUsuario()
+        		      .listarSeguidosNicknames(nickname)
+        		      .toArray(new String[0]);
     }
 
     @WebMethod
-    public ArrayList<String> listarSeguidoresNicknames(String nickname) {
-        return new ArrayList<>(Factory.getInstance().getControladorUsuario()
-            .listarSeguidoresNicknames(nickname));
+    public String[] listarSeguidoresNicknames(String nickname) {
+        return Factory.getInstance()
+        		      .getControladorUsuario()
+        		      .listarSeguidoresNicknames(nickname)
+        		      .toArray(new String[0]);
     }
 }
 

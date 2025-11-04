@@ -32,7 +32,7 @@ import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 
-public class ControladorEventoImpl implements ControladorEvento {
+public class ControladorEventoImpl implements EventoPublisher {
 
 	public ControladorEventoImpl() {
 	}

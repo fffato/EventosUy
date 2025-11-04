@@ -27,10 +27,10 @@ import javax.swing.text.Document;
 import javax.swing.text.DocumentFilter;
 
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 public class AltaDeTipoDeRegistro extends JInternalFrame {
-	private ControladorEvento controlador;
+	private EventoPublisher controlador;
 	private final JComboBox<String> cbEvento = new JComboBox<>();
 	private final JComboBox<String> cbEdicion = new JComboBox<>();
 	private final JTextField tfNombre = new JTextField();
@@ -40,7 +40,7 @@ public class AltaDeTipoDeRegistro extends JInternalFrame {
 	private final JButton btnAceptar = new JButton("Aceptar");
 	private final JButton btnCancelar = new JButton("Cancelar");
 
-	public AltaDeTipoDeRegistro(ControladorEvento controlador) {
+	public AltaDeTipoDeRegistro(EventoPublisher controlador) {
 		super("Alta de Tipo de Registro", true, true, true, true);
 		this.controlador = controlador;
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);

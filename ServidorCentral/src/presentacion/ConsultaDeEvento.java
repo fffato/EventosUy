@@ -18,11 +18,11 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 import datatypes.DTEvento;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 
 @SuppressWarnings("serial")
 public class ConsultaDeEvento extends JInternalFrame {
-	private ControladorEvento ctrlEvent;
+	private EventoPublisher ctrlEvent;
 	private JTextField txfnombre;
 	private JTextField txfSigla;
 	private JTextArea txAdescripcion;
@@ -41,7 +41,7 @@ public class ConsultaDeEvento extends JInternalFrame {
 	private JTextArea areacategorias;
 	private JButton BotonCancelar;
 
-	public ConsultaDeEvento(ControladorEvento ctrlE) {
+	public ConsultaDeEvento(EventoPublisher ctrlE) {
 		ctrlEvent = ctrlE;
 		setTitle("Consulta de evento");
 		setDefaultCloseOperation(JInternalFrame.DISPOSE_ON_CLOSE);

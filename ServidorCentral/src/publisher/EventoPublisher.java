@@ -1,30 +1,17 @@
 package publisher;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import config.Env;
-import datatypes.DTAltaEdicionEvento;
-import datatypes.DTCategoria;
-import datatypes.DTConsultaRegistroAEvento;
-import datatypes.DTDatosRegistroAEdicionDeEvento;
 import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTEvento;
 import datatypes.DTParEdicion;
-import datatypes.DTParEvento;
-import datatypes.DTParTipoRegistro;
 import datatypes.DTTipoRegistro;
-import datatypes.EstadoEdicion;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
-import excepciones.NombreCategoriaExistenteException;
 import excepciones.NombreEdicionYaExiste;
 import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
@@ -40,9 +27,9 @@ import logica.Factory;
 @SOAPBinding(style = Style.RPC, parameterStyle = ParameterStyle.WRAPPED)
 public class EventoPublisher {
 	private Endpoint endpoint;
-    private final String name = "evento-pub";
-    
-    public EventoPublisher() {}
+    private String name = "evento-pub";
+
+	public EventoPublisher() {}
 
     @WebMethod(exclude = true)
     public void publish() {
@@ -57,228 +44,213 @@ public class EventoPublisher {
 	}
 
     @WebMethod
-    public void altaDeEvento(String nombre, String descripcion, String sigla,
-            LocalDate fechaAlta, ArrayList<String> categorias, String img)
-            throws NombreEventoExistenteException { //eventosservlet
+    public void altaDeEvento(
+    		String nombre,
+    		String descripcion,
+    		String sigla,
+            String fechaAlta,
+            String[] categorias,
+            String img)
+            throws NombreEventoExistenteException 
+    { //eventosservlet
     	Set<String> categoriasSet = new HashSet<String>();
     	for (String categoria : categorias)
     		categoriasSet.add(categoria);
     	
         Factory.getInstance().getControladorEventoImpl()
-            .altaDeEvento(nombre, descripcion, sigla, fechaAlta, categoriasSet, img);
+            .altaDeEvento(
+            		nombre, 
+            		descripcion, 
+            		sigla, 
+            		DateUtils.toLocalDate(fechaAlta), 
+            		categoriasSet, 
+            		img
+            	);
     } 
-
-/*
+    
+    /**
+     * Devuelve todos los Eventos en el sistema.
+     * @return Un Array de {@link DTEvento}.
+     */
     @WebMethod
-    public void altaDeCategoria(String nombre)
-            throws NombreCategoriaExistenteException {
-        Factory.getInstance().getControladorEventoImpl()
-            .altaDeCategoria(nombre);
+    public DTEvento[] obtenerEventos() {
+       	return Factory.getInstance()
+       			      .getControladorEventoImpl()
+       			      .obtenerEventos()
+       			      .values()
+       			      .toArray(new DTEvento[0]);
     }
-*/
-    @WebMethod
-    public ArrayList<DTParEvento> obtenerEventos() { //en ediciones
-    	
-       	Map<String, DTEvento> base = Factory.getInstance().getControladorEventoImpl().obtenerEventos();
-    	ArrayList<DTParEvento> res = new ArrayList<>();
-    	
-    	    if (base != null) {
-    	        for (Map.Entry<String, DTEvento> e : base.entrySet()) {
-    	            res.add(new DTParEvento(e.getKey(), e.getValue()));
-    	        }
-    	    }
-    	    return res; 
-    } //DTParEvento para crear ArrayList<DTParEventos>
-
-/*
-    @WebMethod
-    public HashMap<String, DTCategoria> obtenerCategorias() {
-        return (HashMap<String, DTCategoria>) Factory.getInstance().getControladorEventoImpl().obtenerCategorias();
-    } //DtParCategoria
-*/
-    
-/*
-    @WebMethod
-    public DTEvento consultaDeEvento(String nombre) {
-        return Factory.getInstance().getControladorEventoImpl().consultaDeEvento(nombre);
-    } 
-*/
     
     @WebMethod
-    public DTEdicionExtendido obtenerDTExtendidoEdicion(String nombreEdicion) { //en ediciones
+    public DTEdicionExtendido obtenerDTExtendidoEdicion(String nombreEdicion) {
         return Factory.getInstance().getControladorEventoImpl()
             .obtenerDTExtendidoEdicion(nombreEdicion);
     }
 
-/*
     @WebMethod
-    public ArrayList<String> listarEventos() {
-        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl().listarEventos());
-    }
-*/
-    
-/*
-    @WebMethod
-    public ArrayList<String> obtenerEdicionesPorEvento(String nombreEvento) {
-        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl().obtenerEdiciones(nombreEvento));
-    }
-*/
-
-    @WebMethod
-    public void altaDeTipoDeRegistro(String nombre, String descripcion,
-            BigDecimal costo, int cupo, String nombreEdicion)
-            throws NombreTipoDeRegistroParaEdicionExistenteException { //en ediciones
+    public void altaDeTipoDeRegistro(
+    		String nombre,
+    		String descripcion,
+            BigDecimal costo,
+            int cupo,
+            String nombreEdicion)
+            throws NombreTipoDeRegistroParaEdicionExistenteException 
+    {
         Factory.getInstance().getControladorEventoImpl()
             .altaDeTipoDeRegistro(nombre, descripcion, costo, cupo, nombreEdicion);
     }
 
     @WebMethod
-    public void altaRegistroAEvento(String nicknameAsistente, String nombreEdicion,
-            int idTipoRegistro, LocalDateTime fechaRegistro, BigDecimal costo)
-            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException { //en ediciones
+    public void altaRegistroAEvento(
+    		String nicknameAsistente,
+    		String nombreEdicion,
+            int idTipoRegistro,
+            String fechaRegistro,
+            BigDecimal costo)
+            throws NoHayCuposTipoRegistroException,
+            AsistenteYaEstaRegistradoException 
+    {
+        Factory.getInstance()
+               .getControladorEventoImpl()
+               .altaRegistroAEvento(
+            		   nicknameAsistente, 
+            		   nombreEdicion, 
+            		   idTipoRegistro, 
+            		   DateUtils.toLocalDateTime(fechaRegistro), 
+            		   costo
+                );
+    }
+
+    @WebMethod
+    public void altaDeEdicion(
+    		String nombreEvento,
+    		String nicknameOrganizador,
+            String nombreEdicion,
+            String sigla,
+            String ciudad,
+            String pais,
+            String inicio,
+            String fin,
+            String fechaCreacion,
+            String img,
+            String urlVideo)
+            throws NombreEdicionYaExiste 
+    {
         Factory.getInstance().getControladorEventoImpl()
-            .altaRegistroAEvento(nicknameAsistente, nombreEdicion, idTipoRegistro, fechaRegistro, costo);
+            .altaDeEdicion(
+            		nombreEvento, 
+            		nicknameOrganizador, 
+            		nombreEdicion, 
+            		sigla,
+                    ciudad, 
+                    pais, 
+                    DateUtils.toLocalDateTime(inicio), 
+                    DateUtils.toLocalDateTime(fin), 
+                    DateUtils.toLocalDateTime(fechaCreacion), 
+                    img, 
+                    urlVideo
+                  );
     }
 
-/*
+    /**
+     * Devuelve todas las ediciones en el sistema.
+     * @return Un array de {@link DTParEdicion}, representando un Map con clave
+     *         el nombre de la Ediciones y valor {@link DTEdicion} respectivo.
+     */
     @WebMethod
-    public DTDatosRegistroAEdicionDeEvento getDatosRegistroAEdicionDeEvento() {
-        return Factory.getInstance().getControladorEventoImpl().getDatosRegistroAEdicionDeEvento();
-    }
-*/
-
-/*
-    @WebMethod
-    public DTConsultaRegistroAEvento consultaRegistroAEvento() {
-        return Factory.getInstance().getControladorEventoImpl().consultaRegistroAEvento();
-    }
-*/
-
-    @WebMethod
-    public void altaDeEdicion(String nombreEvento, String nicknameOrganizador,
-            String nombreEdicion, String sigla, String ciudad, String pais,
-            LocalDateTime inicio, LocalDateTime fin, LocalDateTime fechaCreacion,
-            String img, String urlVideo)
-            throws NombreEdicionYaExiste { //eventosservlet
-        Factory.getInstance().getControladorEventoImpl()
-            .altaDeEdicion(nombreEvento, nicknameOrganizador, nombreEdicion, sigla,
-                    ciudad, pais, inicio, fin, fechaCreacion, img, urlVideo);
+    public DTEdicion[] getEdiciones() { 
+       	return Factory.getInstance()
+       			      .getControladorEventoImpl()
+       			      .getEdiciones()
+       			      .values()
+       			      .toArray(new DTEdicion[0]);
     }
 
-/*    
+    /**
+     * Devuelve todas las categorias en el sistema.
+     * @return Un Array de Strings, los nombres de las categorias.
+     */
     @WebMethod
-    public ArrayList<DTTipoRegistro> listarTiposRegistroDeEdicion(String nombreEdicion) {
-        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorEventoImpl()
-            .listarTiposRegistroDeEdicion(nombreEdicion);
-    }
-*/
-
-/*
-    @WebMethod
-    public DTAltaEdicionEvento getDatosAltaEdicionEvento() {
-        return Factory.getInstance().getControladorEventoImpl().getDatosAltaEdicionEvento();
-    }
-*/
-
-/*
-    @WebMethod
-    public HashMap<String, DTEdicion> getEdicionesPorNombreEvento(String nombre) {
-        return (HashMap<String, DTEdicion>) Factory.getInstance().getControladorEventoImpl().getEdiciones(nombre);
-    }
-*/
-    
-/*
-    @WebMethod
-    public ArrayList<String> obtenerEdicionesAceptadas(String nombreEvento)
-            throws IllegalArgumentException {
-        return new ArrayList<>(Factory.getInstance().getControladorEventoImpl()
-            .obtenerEdicionesAceptadas(nombreEvento));
-    }
-*/
-
-    @WebMethod
-    public ArrayList<DTParEdicion> getEdiciones() { //usuariosservlet 
-    	
-       	Map<String, DTEdicion> base = Factory.getInstance().getControladorEventoImpl().getEdiciones();
-    	ArrayList<DTParEdicion> res = new ArrayList<>();
-    	
-    	    if (base != null) {
-    	        for (Map.Entry<String, DTEdicion> e : base.entrySet()) {
-    	            res.add(new DTParEdicion(e.getKey(), e.getValue()));
-    	        }
-    	    }
-    	    return res; 
-    }
-
-/*
-    @WebMethod
-    public void actualizarEstadoEdicion(String edicion, EstadoEdicion nuevoEstado) {
-        Factory.getInstance().getControladorEventoImpl()
-            .actualizarEstadoEdicion(edicion, nuevoEstado);
-    }
-*/
-
-    @WebMethod
-    public ArrayList<String> getCategorias() { //eventosservlet, patrociniosservlet, ...
-        return (ArrayList<String>) Factory.getInstance().getControladorEventoImpl().getCategorias();
+    public String[] getCategorias() {
+        return Factory.getInstance()
+        		      .getControladorEventoImpl()
+        		      .getCategorias()
+        		      .toArray(new String[0]);
     }
 
     @WebMethod
-    public void altaRegistroAEventoPatrocinado(String nicknameAsistente,
-            String nombreEdicion, int idTipoRegistro, LocalDateTime fechaRegistro,
+    public void altaRegistroAEventoPatrocinado(
+    		String nicknameAsistente,
+            String nombreEdicion,
+            int idTipoRegistro,
+            String fechaRegistro,
             int idPatrocinio)
-            throws NoHayCuposTipoRegistroException, AsistenteYaEstaRegistradoException {
-        Factory.getInstance().getControladorEventoImpl()
-            .altaRegistroAEventoPatrocinado(nicknameAsistente, nombreEdicion,
-                    idTipoRegistro, fechaRegistro, idPatrocinio);
+            throws NoHayCuposTipoRegistroException, 
+            AsistenteYaEstaRegistradoException 
+    {
+        Factory.getInstance()
+               .getControladorEventoImpl()
+               .altaRegistroAEventoPatrocinado(
+            		   nicknameAsistente,
+            		   nombreEdicion,
+                       idTipoRegistro,
+                       DateUtils.toLocalDateTime(fechaRegistro), 
+                       idPatrocinio
+               );
+    }
+
+    /**
+     * Devuelve todas las ediciones en el sistema.
+     * @return un Array de {@link DTEdicion}.
+     */
+    @WebMethod
+    public DTEdicion[] obtenerEdiciones() {
+        return Factory.getInstance()
+        		      .getControladorEventoImpl()
+        		      .obtenerEdiciones()
+        		      .toArray(new DTEdicion[0]);
+    }
+
+    /**
+     * Devuelve todos los Tipos de Registro en el sistema.
+     * @return Un Array de {@link DTTipoRegistro}
+     */
+    @WebMethod
+    public DTTipoRegistro[] getTodosTipoRegistro() {
+	    return Factory.getInstance()
+	    		      .getControladorEventoImpl()
+	    		      .getTodosTipoRegistro()
+	    		      .values()
+	    		      .toArray(new DTTipoRegistro[0]); 
+    }
+
+    /**
+     * Devuelve todas las Ediciones en el sistema.
+     * @return Un array de {@link DTEdicion}
+     */
+    @WebMethod
+    public DTEdicion[] getTodosEdiciones() {
+    	return Factory.getInstance()
+    	       .getControladorEventoImpl()
+    	       .getTodosEdiciones()
+    	       .values()
+    	       .toArray(new DTEdicion[0]);
     }
 
     @WebMethod
-    public ArrayList<DTEdicion> obtenerEdiciones() { //en eventosservlet
-        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl().obtenerEdiciones();
-    }
-
-    @WebMethod
-    public ArrayList<DTParTipoRegistro> getTodosTipoRegistro() { //ediciones
-    	
-    	Map<Integer, DTTipoRegistro> base = Factory.getInstance().getControladorEventoImpl().getTodosTipoRegistro();
-    	ArrayList<DTParTipoRegistro> res = new ArrayList<>();
-    	
-    	    if (base != null) {
-    	        for (Map.Entry<Integer, DTTipoRegistro> e : base.entrySet()) {
-    	            res.add(new DTParTipoRegistro(e.getKey(), e.getValue()));
-    	        }
-    	    }
-    	    return res; 
-    }//DTParTipoRegistro para crear List<DTParTipoRegistro>
-
-    @WebMethod
-    public ArrayList<DTParEdicion> getTodosEdiciones() { //usuarios
-    	Map<String, DTEdicion> base = Factory.getInstance().getControladorEventoImpl().getTodosEdiciones();
-    	ArrayList<DTParEdicion> res = new ArrayList<>();
-    	
-    	    if (base != null) {
-    	        for (Map.Entry<String, DTEdicion> e : base.entrySet()) {
-    	            res.add(new DTParEdicion(e.getKey(), e.getValue()));
-    	        }
-    	    }
-    	    return res; 
-    }
-
-    @WebMethod
-    public String obtenerNombreEventoDeEdicion(String nombreEdicion) { //ediciones
+    public String obtenerNombreEventoDeEdicion(String nombreEdicion) {
         return Factory.getInstance().getControladorEventoImpl()
             .obtenerNombreEventoDeEdicion(nombreEdicion);
     }
 
     @WebMethod
-    public BigDecimal obtenerCostoTipoRegistro(int idTipoRegistro) { //ediciones
+    public BigDecimal obtenerCostoTipoRegistro(int idTipoRegistro) {
         return Factory.getInstance().getControladorEventoImpl()
             .obtenerCostoTipoRegistro(idTipoRegistro);
     }
 
     @WebMethod
-    public DTEdicion obtenerDTEdicion(String nombreEdicion) { //ediciones
+    public DTEdicion obtenerDTEdicion(String nombreEdicion) {
         return Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nombreEdicion);
     }
 
@@ -298,17 +270,21 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public ArrayList<DTEdicion> obtenerEdicionesArchivadasPorOrganizador(String organizador)
+    public DTEdicion[] obtenerEdicionesArchivadasPorOrganizador(String organizador)
             throws IllegalArgumentException {
-        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl()
-            .obtenerEdicionesArchivadasPorOrganizador(organizador);
+        return Factory.getInstance()
+        		      .getControladorEventoImpl()
+                      .obtenerEdicionesArchivadasPorOrganizador(organizador)
+                      .toArray(new DTEdicion[0]);
     }
 
     @WebMethod
-    public ArrayList<DTEdicion> obtenerEdicionesArchivadasPorEvento(String evento)
+    public DTEdicion[] obtenerEdicionesArchivadasPorEvento(String evento)
             throws IllegalArgumentException {
-        return (ArrayList<DTEdicion>) Factory.getInstance().getControladorEventoImpl()
-            .obtenerEdicionesArchivadasPorEvento(evento);
+        return Factory.getInstance()
+        		      .getControladorEventoImpl()
+                      .obtenerEdicionesArchivadasPorEvento(evento)
+                      .toArray(new DTEdicion[0]);
     }
 
     @WebMethod
@@ -317,11 +293,14 @@ public class EventoPublisher {
     }
 
     @WebMethod
-    public ArrayList<DTEvento> obtenerEventosMasVisitados(int cantidad)
-            throws IllegalArgumentException {
-        return (ArrayList<DTEvento>) Factory.getInstance().getControladorEventoImpl()
-            .obtenerEventosMasVisitados(cantidad);
+    public DTEvento[] obtenerEventosMasVisitados(int cantidad)
+            throws IllegalArgumentException 
+    {
+        return Factory.getInstance()
+        		      .getControladorEventoImpl()
+                      .obtenerEventosMasVisitados(cantidad)
+                      .toArray(new DTEvento[0]);
     }
-
+    
 }
 

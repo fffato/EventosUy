@@ -5,18 +5,26 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import jakarta.xml.bind.annotation.XmlAccessType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 public class DTEdicion {
 	private String nombre;
 	private String sigla;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
 	private LocalDateTime inicio;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
 	private LocalDateTime fin;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
+	private LocalDateTime fechaCreacion;
+	
 	private String ciudad;
 	private String pais;
 	private String nombreOrganizador;
-	private LocalDateTime fechaCreacion;
 	private ArrayList<Integer> tiposRegistro;
 	private EstadoEdicion estado;
 	private String img;

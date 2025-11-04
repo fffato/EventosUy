@@ -26,7 +26,7 @@ import datatypes.DTAltaEdicionEvento;
 import datatypes.DTEvento;
 import datatypes.DTOrganizador;
 import excepciones.NombreEdicionYaExiste;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 import logica.Factory;
 
 public class AltaEdicionDeEvento extends JInternalFrame implements ActionListener {
@@ -40,7 +40,7 @@ public class AltaEdicionDeEvento extends JInternalFrame implements ActionListene
 	JComboBox<DTEvento> comboBoxEventos;
 	JComboBox<DTOrganizador> comboBoxOrganizadores;
 
-	private ControladorEvento controladorEvento;
+	private EventoPublisher controladorEvento;
 
 	private DTAltaEdicionEvento datos;
 	private JButton btnAceptar;

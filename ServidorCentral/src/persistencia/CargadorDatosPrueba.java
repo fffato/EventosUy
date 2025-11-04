@@ -33,7 +33,7 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.PatrocinioYaExiste;
 import excepciones.UsuarioExistenteExcepcion;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
 import logica.Factory;
@@ -179,7 +179,7 @@ public class CargadorDatosPrueba {
 
 	// Debe correrse luego de cargas las categorias
 	private void cargarEventos() {
-		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
+		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> evento : this.eventos.values()) {
 			Set<String> nombreCategorias = nombreCategoriasFromRefList(evento.get("Categorias"));
 			try {
@@ -194,7 +194,7 @@ public class CargadorDatosPrueba {
 	}
 
 	private void cargarEdiciones() {
-		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
+		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> edicion : this.ediciones.values())
 			try {
 				contrEvento.altaDeEdicion(this.nombreEventoPorRef(edicion.get("Evento")),
@@ -217,7 +217,7 @@ public class CargadorDatosPrueba {
 	}
 
 	private void cargarTiposRegistro() {
-		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
+		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> tipoRegistro : this.tiposRegistro.values())
 			try {
 				contrEvento.altaDeTipoDeRegistro(tipoRegistro.get("Nombre"), tipoRegistro.get("Descripcion"),
@@ -257,7 +257,7 @@ public class CargadorDatosPrueba {
 	}
 
 	private void cargarRegistros() {
-		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
+		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> registro : this.registros.values())
 			try {
 				if (registro.get("Patrocinio") == "")
@@ -432,7 +432,7 @@ public class CargadorDatosPrueba {
 	}
 
 	private int idTipoRegistroPorRef(String ref) throws IllegalArgumentException {
-		ControladorEvento contrEvento = this.factory.getControladorEventoImpl();
+		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		Map<String, String> tipoRegistroCSV = this.tiposRegistro.get(ref);
 
 		// Es el nombre de la edicion a la que el TipoRegistro

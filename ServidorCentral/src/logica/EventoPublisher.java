@@ -27,7 +27,7 @@ import datatypes.DTEdicion;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
 
-public interface ControladorEvento {
+public interface EventoPublisher {
 
 	public void altaDeEvento(String nombre, String descripcion, String sigla, LocalDate fechaAlta,
 			Set<String> categorias, String img) throws NombreEventoExistenteException;

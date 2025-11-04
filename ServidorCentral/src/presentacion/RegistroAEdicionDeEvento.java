@@ -24,7 +24,7 @@ import datatypes.DTEvento;
 import datatypes.DTTipoRegistro;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.NoHayCuposTipoRegistroException;
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 import logica.Factory;
 
 public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionListener {
@@ -37,7 +37,7 @@ public class RegistroAEdicionDeEvento extends JInternalFrame implements ActionLi
 	private JComboBox<DTAsistente> comboAsistentes;
 
 	private DTDatosRegistroAEdicionDeEvento datos;
-	private ControladorEvento controlador;
+	private EventoPublisher controlador;
 
 	public RegistroAEdicionDeEvento() {
 		super("Registro a edición de evento", true, true, true, true);

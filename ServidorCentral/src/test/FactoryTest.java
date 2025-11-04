@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import logica.ControladorEvento;
+import logica.EventoPublisher;
 import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
 import logica.Factory;
@@ -35,7 +35,7 @@ class FactoryTest {
 	@Test
 	public void testGetControladorEvento() {
 		Factory f = Factory.getInstance();
-		ControladorEvento ce = f.getControladorEventoImpl();
+		EventoPublisher ce = f.getControladorEventoImpl();
 
 		assertNotNull(ce, "ControladorEvento should not be null");
 		assertEquals("ControladorEventoImpl", ce.getClass().getSimpleName());

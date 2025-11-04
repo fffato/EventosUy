@@ -1,11 +1,6 @@
 package publisher;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
 
 import config.Env;
 import datatypes.DTEdicion;
@@ -52,57 +47,56 @@ public class PatrocinioInstitucionPublisher {
     }
 
     @WebMethod
-    public void altaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel,
-            BigDecimal aporte, int idTipoRegistro, LocalDate fecha, int cantidadEntradasPatrocinadas,
-            String codigoPatrocinio, String nombreInstitucion)
-            throws CostoExcedidoException, PatrocinioYaExiste {
-        Factory.getInstance().getControladorPatrocinioInstitucion()
-            .altaPatrocinio(nombreEdicion, idInstitucion, nivel, aporte, idTipoRegistro,
-                    fecha, cantidadEntradasPatrocinadas, codigoPatrocinio, nombreInstitucion);
+    public void altaPatrocinio(
+    		String nombreEdicion,
+    		int idInstitucion,
+    		NivelPatrocinio nivel,
+            BigDecimal aporte,
+            int idTipoRegistro,
+            String fechaPlana,
+            int cantidadEntradasPatrocinadas,
+            String codigoPatrocinio,
+            String nombreInstitucion)
+            throws CostoExcedidoException, 
+            PatrocinioYaExiste 
+    {
+        Factory.getInstance()
+               .getControladorPatrocinioInstitucion()
+	           .altaPatrocinio(
+            		nombreEdicion, 
+            		idInstitucion, 
+            		nivel, 
+            		aporte, 
+            		idTipoRegistro,
+                    DateUtils.toLocalDate(fechaPlana), 
+                    cantidadEntradasPatrocinadas, 
+                    codigoPatrocinio, 
+                    nombreInstitucion
+               );
     }
 
-    /*
     @WebMethod
-    public DTPatrocinio obtenerDetalles(int idInstitucion, String nombreEdicion) {
-        return Factory.getInstance().getControladorPatrocinioInstitucion()
-            .obtenerDetalles(idInstitucion, nombreEdicion);
-    }
-    */
-
-    @WebMethod
-    public ArrayList<DTInstitucion> obtenerInstituciones() {
-        return (ArrayList<DTInstitucion>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerInstituciones();
+    public DTInstitucion[] obtenerInstituciones() {
+        return Factory.getInstance()
+        		      .getControladorPatrocinioInstitucion()
+        		      .obtenerInstituciones()
+        		      .toArray(new DTInstitucion[0]);
     }
 
     @WebMethod
-    public ArrayList<DTTipoRegistro> obtenerTiposRegistro() {
-        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerTiposRegistro();
+    public DTTipoRegistro[] obtenerTiposRegistro() {
+        return Factory.getInstance()
+        		      .getControladorPatrocinioInstitucion()
+        		      .obtenerTiposRegistro()
+        		      .toArray(new DTTipoRegistro[0]);
     }
 
-/*
     @WebMethod
-    public HashMap<String, ArrayList<String>> listarEventosYEdiciones() {
-    	HashMap<String, ArrayList<String>> eventosYEdiciones = new HashMap<String, ArrayList<String>>();
-    	Map<String, List<String>> eventosYEdicionesSinCast = 
-    			Factory
-    			.getInstance()
-    			.getControladorPatrocinioInstitucion()
-    			.listarEventosYEdiciones();
-    	
-    	for (String nombreEvento : eventosYEdicionesSinCast.keySet())
-    		eventosYEdiciones.put(
-    				nombreEvento, 
-    				new ArrayList<String>(eventosYEdicionesSinCast.get(nombreEvento))
-    			);
-    	
-        return eventosYEdiciones;
-    }
-*/
-
-    @WebMethod
-    public ArrayList<DTTipoRegistro> obtenerTiposRegistroPorEdicion(String nombreEdicion) { //edicionesservlet
-        return (ArrayList<DTTipoRegistro>) Factory.getInstance().getControladorPatrocinioInstitucion()
-            .obtenerTiposRegistroPorEdicion(nombreEdicion);
+    public DTTipoRegistro[] obtenerTiposRegistroPorEdicion(String nombreEdicion) {
+        return Factory.getInstance()
+        		      .getControladorPatrocinioInstitucion()
+                      .obtenerTiposRegistroPorEdicion(nombreEdicion)
+                      .toArray(new DTTipoRegistro[0]);
     }
 
     @WebMethod
@@ -110,38 +104,24 @@ public class PatrocinioInstitucionPublisher {
         return Factory.getInstance().getControladorPatrocinioInstitucion().obtenerDTEdicion(nombreEdicion);
     }
 
-    /*
     @WebMethod
-    public ArrayList<DTPatrocinio> obtenerPatrocinios() {
-        return (ArrayList<DTPatrocinio>) Factory.getInstance().getControladorPatrocinioInstitucion().obtenerPatrocinios();
-    }
-    */
-
-    @WebMethod
-    public DTPatrocinio obtenerPatrocinioPorId(int idPatrocinio) throws IllegalArgumentException { //edicionesservlet
+    public DTPatrocinio obtenerPatrocinioPorId(int idPatrocinio) throws IllegalArgumentException {
         return Factory.getInstance().getControladorPatrocinioInstitucion()
             .obtenerPatrocinioPorId(idPatrocinio);
     }
 
-    /*
     @WebMethod
-    public DTPatrocinio obtenerPatrocinioPorInstitucionEvento(int idInstitucion, String nombreEdicion)
-            throws IllegalArgumentException {
-        return Factory.getInstance().getControladorPatrocinioInstitucion()
-            .obtenerPatrocinioPorInstitucionEvento(idInstitucion, nombreEdicion);
-    }
-    */
-
-    @WebMethod
-    public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional) { //edicionesservlet
+    public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional) {
         return Factory.getInstance().getControladorPatrocinioInstitucion()
             .obtenerIdPatrocinioPorCodigoPromocional(codigoPromocional);
     }
 
     @WebMethod
-    public ArrayList<DTPatrocinio> obtenerPatrociniosIdInstitucion(int idInstitucion) { //patrociniosservlet
-        return (ArrayList<DTPatrocinio>) Factory.getInstance().getControladorPatrocinioInstitucion()
-            .obtenerPatrociniosIdInstitucion(idInstitucion);
+    public DTPatrocinio[] obtenerPatrociniosIdInstitucion(int idInstitucion) {
+        return Factory.getInstance()
+        		      .getControladorPatrocinioInstitucion()
+                      .obtenerPatrociniosIdInstitucion(idInstitucion)
+                      .toArray(new DTPatrocinio[0]);
     }
 }
 
