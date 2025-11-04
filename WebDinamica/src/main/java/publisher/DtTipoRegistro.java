@@ -8,9 +8,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtTipoRegistro complex type.
+ * <p>Clase Java para dtTipoRegistro complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>{@code
  * <complexType name="dtTipoRegistro">
@@ -50,7 +50,7 @@ public class DtTipoRegistro {
     protected String nombreEdicion;
 
     /**
-     * Gets the value of the id property.
+     * Obtiene el valor de la propiedad id.
      * 
      */
     public int getId() {
@@ -58,7 +58,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the id property.
+     * Define el valor de la propiedad id.
      * 
      */
     public void setId(int value) {
@@ -66,7 +66,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Gets the value of the nombre property.
+     * Obtiene el valor de la propiedad nombre.
      * 
      * @return
      *     possible object is
@@ -78,7 +78,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the nombre property.
+     * Define el valor de la propiedad nombre.
      * 
      * @param value
      *     allowed object is
@@ -90,7 +90,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Gets the value of the descripcion property.
+     * Obtiene el valor de la propiedad descripcion.
      * 
      * @return
      *     possible object is
@@ -102,7 +102,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the descripcion property.
+     * Define el valor de la propiedad descripcion.
      * 
      * @param value
      *     allowed object is
@@ -114,7 +114,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Gets the value of the costo property.
+     * Obtiene el valor de la propiedad costo.
      * 
      * @return
      *     possible object is
@@ -126,7 +126,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the costo property.
+     * Define el valor de la propiedad costo.
      * 
      * @param value
      *     allowed object is
@@ -138,7 +138,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Gets the value of the cupo property.
+     * Obtiene el valor de la propiedad cupo.
      * 
      */
     public int getCupo() {
@@ -146,7 +146,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the cupo property.
+     * Define el valor de la propiedad cupo.
      * 
      */
     public void setCupo(int value) {
@@ -154,7 +154,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Gets the value of the nombreEdicion property.
+     * Obtiene el valor de la propiedad nombreEdicion.
      * 
      * @return
      *     possible object is
@@ -166,7 +166,7 @@ public class DtTipoRegistro {
     }
 
     /**
-     * Sets the value of the nombreEdicion property.
+     * Define el valor de la propiedad nombreEdicion.
      * 
      * @param value
      *     allowed object is

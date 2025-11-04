@@ -6,9 +6,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for estadoEdicion.
+ * <p>Clase Java para estadoEdicion.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * <pre>{@code
  * <simpleType name="estadoEdicion">
  *   <restriction base="{http://www.w3.org/2001/XMLSchema}string">

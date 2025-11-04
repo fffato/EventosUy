@@ -10,9 +10,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtInstitucion complex type.
+ * <p>Clase Java para dtInstitucion complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>{@code
  * <complexType name="dtInstitucion">
@@ -53,7 +53,7 @@ public class DtInstitucion {
     protected String img;
 
     /**
-     * Gets the value of the id property.
+     * Obtiene el valor de la propiedad id.
      * 
      */
     public int getId() {
@@ -61,7 +61,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Sets the value of the id property.
+     * Define el valor de la propiedad id.
      * 
      */
     public void setId(int value) {
@@ -69,7 +69,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Gets the value of the nombre property.
+     * Obtiene el valor de la propiedad nombre.
      * 
      * @return
      *     possible object is
@@ -81,7 +81,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Sets the value of the nombre property.
+     * Define el valor de la propiedad nombre.
      * 
      * @param value
      *     allowed object is
@@ -93,7 +93,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Gets the value of the website property.
+     * Obtiene el valor de la propiedad website.
      * 
      * @return
      *     possible object is
@@ -105,7 +105,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Sets the value of the website property.
+     * Define el valor de la propiedad website.
      * 
      * @param value
      *     allowed object is
@@ -117,7 +117,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Gets the value of the descripcion property.
+     * Obtiene el valor de la propiedad descripcion.
      * 
      * @return
      *     possible object is
@@ -129,7 +129,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Sets the value of the descripcion property.
+     * Define el valor de la propiedad descripcion.
      * 
      * @param value
      *     allowed object is
@@ -172,7 +172,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Gets the value of the img property.
+     * Obtiene el valor de la propiedad img.
      * 
      * @return
      *     possible object is
@@ -184,7 +184,7 @@ public class DtInstitucion {
     }
 
     /**
-     * Sets the value of the img property.
+     * Define el valor de la propiedad img.
      * 
      * @param value
      *     allowed object is
