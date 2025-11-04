@@ -1,32 +1,18 @@
 package com.eventosuy.controllers;
 
-import java.io.File;
 import java.io.IOException;
-import java.net.URLDecoder;
 import java.net.URLEncoder;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
 
-import datatypes.DTEvento;
-import excepciones.NombreEdicionYaExiste;
-import excepciones.NombreEventoExistenteException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-import jakarta.servlet.http.Part;
-import logica.ControladorEvento;
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
+import publisher.DtEvento;
+import publisher.EventoPublisher;
+import publisher.EventoPublisherService;
 
 /**
  * Servlet implementation class EventosServlet
@@ -41,8 +27,7 @@ public class EventosServlet extends HttpServlet {
 	 */
 	public EventosServlet() {
 		super();
-		CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
-		datos.cargarTareaUnoEntregaTres();
+		
 	}
 
 	/**
@@ -52,14 +37,15 @@ public class EventosServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		
-		ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
-
-		List<String> categorias = controladorEvento.getCategorias();
-		Map<String, DTEvento> eventos = controladorEvento.obtenerEventos();
+		EventoPublisherService service = new EventoPublisherService();
+		EventoPublisher eventoPublisher = service.getEventoPublisherPort();
+		
+		List<String> categorias = eventoPublisher.getCategorias().getItem();
+		List<DtEvento> eventos = eventoPublisher.obtenerEventos().getItem();
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);
-		request.setAttribute("ediciones", controladorEvento.obtenerEdiciones());
+		request.setAttribute("ediciones", eventos);
 
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}
@@ -70,7 +56,7 @@ public class EventosServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-			ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+			
 			String accion = (String) request.getParameter("accion");
 	
 			if (accion == null) {

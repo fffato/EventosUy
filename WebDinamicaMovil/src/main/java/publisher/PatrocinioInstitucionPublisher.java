@@ -94,7 +94,7 @@ public interface PatrocinioInstitucionPublisher {
         @WebParam(name = "arg4", partName = "arg4")
         int arg4,
         @WebParam(name = "arg5", partName = "arg5")
-        LocalDate arg5,
+        String arg5,
         @WebParam(name = "arg6", partName = "arg6")
         int arg6,
         @WebParam(name = "arg7", partName = "arg7")
@@ -107,12 +107,12 @@ public interface PatrocinioInstitucionPublisher {
     /**
      * 
      * @return
-     *     returns publisher.ArrayList
+     *     returns publisher.DtInstitucionArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
-    public ArrayList obtenerTiposRegistro();
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
+    public DtInstitucionArray obtenerInstituciones();
 
     /**
      * 
@@ -130,12 +130,12 @@ public interface PatrocinioInstitucionPublisher {
     /**
      * 
      * @return
-     *     returns publisher.DtInstitucionArray
+     *     returns publisher.DtTipoRegistroArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
-    public DtInstitucionArray obtenerInstituciones();
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
+    public DtTipoRegistroArray obtenerTiposRegistro();
 
     /**
      * 
@@ -154,12 +154,12 @@ public interface PatrocinioInstitucionPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.ArrayList
+     *     returns publisher.DtPatrocinioArray
      */
     @WebMethod
     @WebResult(partName = "return")
     @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionResponse")
-    public ArrayList obtenerPatrociniosIdInstitucion(
+    public DtPatrocinioArray obtenerPatrociniosIdInstitucion(
         @WebParam(name = "arg0", partName = "arg0")
         int arg0);
 
@@ -167,12 +167,12 @@ public interface PatrocinioInstitucionPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.ArrayList
+     *     returns publisher.DtTipoRegistroArray
      */
     @WebMethod
     @WebResult(partName = "return")
     @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroPorEdicionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroPorEdicionResponse")
-    public ArrayList obtenerTiposRegistroPorEdicion(
+    public DtTipoRegistroArray obtenerTiposRegistroPorEdicion(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 

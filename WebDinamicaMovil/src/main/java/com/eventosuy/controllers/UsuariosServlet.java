@@ -11,18 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-
-import datatypes.DTAsistente;
-import datatypes.DTEdicion;
-import datatypes.DTEdicionExtendido;
-import datatypes.DTInstitucion;
-import datatypes.DTOrganizador; 	
-import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
-import datatypes.DTUsuario;
-import datatypes.EstadoEdicion;
-import excepciones.MailExistenteExcepcion;
-import excepciones.UsuarioExistenteExcepcion;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
@@ -31,33 +19,40 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
-import logica.ControladorEvento;
-import logica.ControladorPatrocinioInstitucion;
-import logica.ControladorUsuario;
-import logica.Factory;
-import persistencia.CargadorDatosPrueba;
+import publisher.DtEdicion;
+import publisher.DtEdicionExtendido;
+import publisher.DtRegistro;
+import publisher.DtTipoRegistro;
+import publisher.DtUsuario;
+import publisher.EstadoEdicion;
+import publisher.EventoPublisher;
+import publisher.EventoPublisherService;
+import publisher.PatrocinioInstitucionPublisher;
+import publisher.PatrocinioInstitucionPublisherService;
+import publisher.UsuarioPublisher;
+import publisher.UsuarioPublisherService;
+
 
 @WebServlet("/usuarios")
 @MultipartConfig
 public class UsuariosServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private Factory factory = Factory.getInstance();
-	private ControladorUsuario controladorUsuario = factory.getControladorUsuario();
-	private ControladorEvento ce = factory.getControladorEventoImpl();
-	private ControladorPatrocinioInstitucion ctrlPatInst = factory.getControladorPatrocinioInstitucion();
+	private EventoPublisherService service = new EventoPublisherService();
+	private EventoPublisher eventoPublisher = service.getEventoPublisherPort();
+	private UsuarioPublisherService serviceU= new UsuarioPublisherService();
+	private UsuarioPublisher usuarioPublisher =  serviceU.getUsuarioPublisherPort();
+	private PatrocinioInstitucionPublisherService serviceP = new PatrocinioInstitucionPublisherService();
+	private PatrocinioInstitucionPublisher patrocinioInstiPublisher = serviceP.getPatrocinioInstitucionPublisherPort();
+
 	
 	public UsuariosServlet() {
 		super();
-		CargadorDatosPrueba cargador = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025",true);
-	    cargador.cargarTareaUnoEntregaTres();
 	}
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		List<String> categorias = ce.getCategorias();
-		request.setAttribute("categorias", categorias);
-
+		
 
 		String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
 
@@ -65,8 +60,6 @@ public class UsuariosServlet extends HttpServlet {
 			request.getRequestDispatcher("/WEB-INF/usuarios/inicioSesion.jsp").forward(request, response);
 		
 		switch (request.getParameter("action")) {
-
-		
 		case "logout":
 			handleLogout(request, response);
 			return;
@@ -83,21 +76,34 @@ public class UsuariosServlet extends HttpServlet {
 	}
 
 	private void obtenerDetallesUsuarios(HttpServletRequest request, String loggedUserNickname) {
-		Map<String, DTUsuario> usuarios = controladorUsuario.listar();
-
-		Map<Integer, DTTipoRegistro> tiposRegistro = ce.getTodosTipoRegistro();
-		Map<String, List<DTRegistro>> registrosPorAsistente = new HashMap<>();
-		Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
-		Map<String, DTEdicion> todasEdiciones = ce.getTodosEdiciones();
-
-		for (DTUsuario usuario : usuarios.values()) {
-			if (usuario instanceof DTAsistente asistente) {
+		List<DtUsuario> usuarioslist = usuarioPublisher.listar().getItem();
+		Map<String, DtUsuario> usuarios = new HashMap<>();
+		for(DtUsuario u : usuarioslist){
+			usuarios.put(u.getNickname(), u);
+		}
+		
+		List<DtTipoRegistro>tiposRegistrolist = eventoPublisher.getTodosTipoRegistro().getItem();
+		Map<Integer, DtTipoRegistro> tiposRegistro = new HashMap<>();
+		for(DtTipoRegistro t : tiposRegistrolist){
+			tiposRegistro.put(t.getId(), t);
+		}
+		
+		Map<String, List<DtRegistro>> registrosPorAsistente = new HashMap<>();
+		
+		Map<String, List<DtEdicionExtendido>> edicionesPorOrganizador = new HashMap<>();
+		List<DtEdicion>todasEdicioneslist = eventoPublisher.getTodosEdiciones().getItem();
+		Map<String, DtEdicion> todasEdiciones = new HashMap<>();
+		for(DtEdicion e : todasEdicioneslist){
+			todasEdiciones.put(e.getNombre(), e);
+		}
+		for (DtUsuario usuario : usuarios.values()) {
+			if (usuario instanceof DtAsistente asistente) {
 				registrosPorAsistente.put(asistente.getNickname(),
-						controladorUsuario.getRegistrosAsistente(asistente.getNickname()));
-			} else if (usuario instanceof DTOrganizador org) {
-				List<DTEdicionExtendido> ediciones = new ArrayList<>();
+						usuarioPublisher.getRegistrosAsistente(asistente.getNickname()));
+			} else if (usuario instanceof DtOrganizador org) {
+				List<DtEdicionExtendido> ediciones = new ArrayList<>();
 				for (String nombreEd : org.getEdiciones()) {
-					DTEdicionExtendido ed = controladorUsuario.obtenerDTExtendidoEdicion(nombreEd);
+					DtEdicionExtendido ed = eventoPublisher.obtenerDTExtendidoEdicion(nombreEd);
 					if ((ed.getEstado() == EstadoEdicion.ACEPTADA
 							|| (loggedUserNickname != null && loggedUserNickname.equals(org.getNickname())))) {
 						ediciones.add(ed);
@@ -139,7 +145,7 @@ public class UsuariosServlet extends HttpServlet {
 			case "confirmarAsistencia":
 				int idReg = Integer.parseInt(request.getParameter("idRegistro"));
 				try {
-					ce.marcarAsistencia(idReg, true);
+					eventoPublisher.marcarAsistencia(idReg, true);
 					
 					response.sendRedirect(request.getContextPath()+"/usuarios?action=registros");
 					return;
@@ -153,11 +159,11 @@ public class UsuariosServlet extends HttpServlet {
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
 
-		DTUsuario usuario = null;
+		DtUsuario usuario = null;
 		String parametrologin = request.getParameter("nickmail");
-		usuario = controladorUsuario.getUsuarioPorMail(parametrologin);
+		usuario = usuarioPublisher.getUsuarioPorMail(parametrologin);
 		if (usuario == null) {
-			usuario = controladorUsuario.getUsuario(parametrologin);
+			usuario = usuarioPublisher.getUsuario(parametrologin);
 			if (usuario == null) {
 				setErrorEnSession(request, response, "No existe un usuario con mail/nickname " + parametrologin);
 				return;
@@ -180,7 +186,7 @@ public class UsuariosServlet extends HttpServlet {
 					request.getContextPath() + "/usuarios?err=" + URLEncoder.encode("Contraseña incorrecta", "UTF-8"));
 			return;
 		}
-		if (usuario instanceof DTOrganizador) {
+		if (usuario instanceof DtOrganizador) {
 			response.sendRedirect(request.getContextPath() + "/usuarios?err="
 					+ URLEncoder.encode("El usuario no es un asistente", "UTF-8"));
 			return;
@@ -188,10 +194,10 @@ public class UsuariosServlet extends HttpServlet {
 
 		HttpSession sesion = request.getSession(false);
 		
-		if(usuario instanceof DTOrganizador)
+		if(usuario instanceof DtOrganizador)
 			sesion.setAttribute("rol", "organizador");
 		
-		if (usuario instanceof DTAsistente) {
+		if (usuario instanceof DtAsistente) {
 			sesion.setAttribute("rol", "asistente");
 			sesion.setAttribute("nickname", usuario.getNickname());
 			sesion.setAttribute("email", usuario.getMail());
