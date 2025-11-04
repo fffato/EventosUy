@@ -6,30 +6,20 @@ import java.net.URLDecoder;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-
-import datatypes.DTAsistente;
-import datatypes.DTEdicion;
-import datatypes.DTEdicionExtendido;
-import datatypes.DTEvento;
-import datatypes.DTInstitucion;
-import datatypes.DTPatrocinio;
-import datatypes.DTRegistro;
-import datatypes.DTTipoRegistro;
-import datatypes.DTUsuario;
-import datatypes.NivelPatrocinio;
+import publisher.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import logica.ControladorEvento;
-import logica.ControladorPatrocinioInstitucion;
-import logica.Factory;
+
 
 /**
  * Servlet implementation class EdicionesServlet
@@ -44,18 +34,26 @@ public class EdicionesServlet extends HttpServlet {
 	public EdicionesServlet() {
 		super();
 		// TODO Auto-generated constructor stub
-//		CargadorDatosPrueba datos = new CargadorDatosPrueba("datos-prueba-tarea2p2-csv-v1_1/2025", true);
-//		datos.cargarTareaUnoEntregaTres();
+//		
 	}
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
 	 *      response)
 	 */
+	@SuppressWarnings("unchecked")
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// TODO Auto-generated method stub
-
+		
+		EventoPublisherService service = new EventoPublisherService();
+	    EventoPublisher eventoPublisher = service.getEventoPublisherPort();
+	    UsuarioPublisherService serviceU= new UsuarioPublisherService();
+	    UsuarioPublisher usuarioPublisher =  serviceU.getUsuarioPublisherPort();
+	    PatrocinioInstitucionPublisherService serviceP = new PatrocinioInstitucionPublisherService();
+	    PatrocinioInstitucionPublisher patrocinioInstiPublisher = serviceP.getPatrocinioInstitucionPublisherPort();
+	    
+	    
 		String nomEdicion = URLDecoder.decode(request.getParameter("ed"), "UTF-8");
 //		nomEdicion = "Tecnología Punta del Este 2026"; // prueba
 		if (nomEdicion == null || nomEdicion.isBlank()) {
@@ -66,11 +64,10 @@ public class EdicionesServlet extends HttpServlet {
 		HttpSession session = request.getSession();
 
 		try {
-			DTEdicionExtendido edx = Factory.getInstance().getControladorEventoImpl()
-					.obtenerDTExtendidoEdicion(nomEdicion);
+			DtEdicionExtendido edx = eventoPublisher.obtenerDTExtendidoEdicion(nomEdicion);
 
-			DTEdicion base = Factory.getInstance().getControladorEventoImpl().obtenerDTEdicion(nomEdicion);
-			String eve = Factory.getInstance().getControladorEventoImpl().obtenerNombreEventoDeEdicion(nomEdicion);
+			DtEdicion base = eventoPublisher.obtenerDTEdicion(nomEdicion);
+			String eve = eventoPublisher.obtenerNombreEventoDeEdicion(nomEdicion);
 
 			if (edx == null) {
 				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Edición no encontrada");
@@ -104,34 +101,47 @@ public class EdicionesServlet extends HttpServlet {
 			request.setAttribute("ciudad", edx.getCiudad());
 			request.setAttribute("pais", edx.getPais());
 			request.setAttribute("estado", edx.getEstado());
-			request.setAttribute("organizador", edx.getOrganizador());
+			request.setAttribute("organizador", edx.getNomorganizador());
 			request.setAttribute("imgEdicion", base.getImg());
 			request.setAttribute("evento", eve);
 			request.setAttribute("urlVideo",base.getUrlVideo());
 
 			// imagen del organizador
-			String nombreOrganizador = edx.getOrganizador();
-			DTUsuario organizador = Factory.getInstance().getControladorUsuario().leer(nombreOrganizador);
+			String nombreOrganizador = edx.getNomorganizador();
+			
+			DtUsuario organizador = usuarioPublisher.leer(nombreOrganizador);
+			
 			request.setAttribute("imgOrganizador", organizador.getImg());
 
-			Map<String, DTEvento> eventos = Factory.getInstance().getControladorEventoImpl().obtenerEventos();
-			DTEvento eventoReal = eventos.get(eve);
+			
+			DtParEventoArray events = eventoPublisher.obtenerEventos();
+			List<DtParEvento> lista = events.getItem();
+			Map<String, DtEvento> eventos = new HashMap<>();
+			for (DtParEvento p : lista) {
+			    eventos.put(p.getKey(), p.getEvento());  
+			}
+			
+			DtEvento eventoReal = eventos.get(eve);
 			request.setAttribute("imgEvento", eventoReal.getImg());
 
-			Set<DTTipoRegistro> setTipos = edx.getTiposRegistro(); // viene como Set
-			List<DTTipoRegistro> listaTipos = new ArrayList<>();
+			Set<DtTipoRegistro> setTipos = (Set<DtTipoRegistro>) edx.getTiposRegistro(); 
+			List<DtTipoRegistro> listaTipos = new ArrayList<>();
 			if (setTipos != null)
 				listaTipos.addAll(setTipos);
 			request.setAttribute("tipos", listaTipos);// List<DTTipoRegistro>
-			Set<DTPatrocinio> setPatrocinios = edx.getPatrocinios(); // viene como Set
-			List<DTPatrocinio> listaPatrocinios = new ArrayList<>();
+			
+			Set<DtPatrocinio> setPatrocinios = new HashSet<>(edx.getPatrocinios());
+			List<DtPatrocinio> listaPatrocinios = new ArrayList<>();
 			if (setPatrocinios != null)
 				listaPatrocinios.addAll(setPatrocinios);
 
 			request.setAttribute("patrocinios", listaPatrocinios); // List<DTPatrocinio>
-
-			Map<Integer, DTTipoRegistro> tiposRegistro = Factory.getInstance().getControladorEventoImpl()
-					.getTodosTipoRegistro();
+			DtParTipoRegistroArray tiposreg = eventoPublisher.getTodosTipoRegistro();
+			List<DtParTipoRegistro> listaregs = tiposreg.getItem();
+			Map<Integer, DtTipoRegistro> tiposRegistro = new HashMap<>();
+			for (DtParTipoRegistro p : listaregs) {
+			    tiposRegistro.put(p.getKey(), p.getTipoRegistro());  
+			}
 			request.setAttribute("tiposRegistro", tiposRegistro);
 
 			// aca tuve que obtener las instituciones ya que sino al querer dar de alta a un
@@ -141,8 +151,10 @@ public class EdicionesServlet extends HttpServlet {
 			// y por ende no me aparecia al re llamar a la pagina
 			// uso el controlador de instituciones (y patrocinios) para pedir las
 			// instituciones posibles que patrocinen
-			var ctrlPat = Factory.getInstance().getControladorPatrocinioInstitucion();
-			request.setAttribute("instituciones", ctrlPat.obtenerInstituciones());
+			
+			DtInstitucionArray inst = patrocinioInstiPublisher.obtenerInstituciones();
+			List<DtInstitucion> instituciones = inst.getItem();
+			request.setAttribute("instituciones", instituciones);
 
 			String rol = String.valueOf(session.getAttribute("rol"));
 			String nickname = String.valueOf(session.getAttribute("nickname"));
@@ -154,14 +166,14 @@ public class EdicionesServlet extends HttpServlet {
 
 			// organizador de la edicion?
 			boolean listarRegistros = esOrganizador && nickname != null
-					&& nickname.equalsIgnoreCase(edx.getOrganizador());
+					&& nickname.equalsIgnoreCase(edx.getNomorganizador());
 			boolean listarPatrocinios = esOrganizador;
 			request.setAttribute("listarPatrocinios", listarPatrocinios);
 
 			// asistente registrado en la edicion?
-			DTRegistro miRegistro = null;
+			DtRegistro miRegistro = null;
 			if (esAsistente && edx.getRegistros() != null) {
-				for (DTRegistro r : edx.getRegistros()) {
+				for (DtRegistro r : edx.getRegistros()) {
 					String nick = r.getNicknameAsistente();
 					if (nickname != null && nickname.equalsIgnoreCase(nick)) {
 						miRegistro = r;
@@ -171,9 +183,9 @@ public class EdicionesServlet extends HttpServlet {
 			}
 
 			request.setAttribute("listarRegistros", listarRegistros);
-			Set<DTRegistro> registrosSet = edx.getRegistros();
-			List<DTRegistro> registros = (registrosSet == null) ? java.util.Collections.emptyList()
-					: new java.util.ArrayList<>(registrosSet);
+			
+			List<DtRegistro> registros = edx.getRegistros();
+			
 			request.setAttribute("registros", registros);
 
 			request.setAttribute("detallarRegistro", miRegistro != null);
@@ -186,7 +198,10 @@ public class EdicionesServlet extends HttpServlet {
 			
 			boolean mostrarRegistrar = esAsistente && miRegistro == null && !edicionFinalizada;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-			List<String>categorias = Factory.getInstance().getControladorEventoImpl().getCategorias();
+			
+			List<String>categorias = (List<String>) eventoPublisher.getCategorias(); //chequear
+			
+			
 			request.setAttribute("categorias", categorias);
 			// forward a la vista
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
@@ -256,6 +271,7 @@ public class EdicionesServlet extends HttpServlet {
 		
 		// agregado despues de la defensa para evitar registro si ya finalizo la edicion
 	    ControladorEvento controladorEvento = Factory.getInstance().getControladorEventoImpl();
+	    
 	    DTEdicion edBase = controladorEvento.obtenerDTEdicion(nombreEdicion);
 	    if (edBase == null) {
 	        redirectError(request, response, nombreEdicion, "Edición inexistente.");
