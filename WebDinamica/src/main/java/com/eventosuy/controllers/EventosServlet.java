@@ -9,8 +9,7 @@ import java.net.URLEncoder;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.servlet.ServletException;
@@ -21,13 +20,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
-import java.util.ArrayList;
-
+import net.java.dev.jaxb.array.StringArray;
+import publisher.DtEvento;
 import publisher.EventoPublisher;
 import publisher.EventoPublisherService;
-import publisher.HashMap;
-import publisher.NombreEdicionYaExiste;
-import publisher.NombreEventoExistenteException;
+import publisher.NombreEdicionYaExiste_Exception;
+import publisher.NombreEventoExistenteException_Exception;
 
 /**
  * Servlet implementation class EventosServlet
@@ -56,13 +54,8 @@ public class EventosServlet extends HttpServlet {
 	    EventoPublisherService service = new EventoPublisherService();
 	    EventoPublisher eventoPublisher = service.getEventoPublisherPort();
 	    
-	    String accion = request.getParameter("accion");
-	    publisher.ArrayList categorias = eventoPublisher.getCategorias();
-	    HashMap eventos = eventoPublisher.obtenerEventos();
-
-	    HttpSession sesion = request.getSession(false);
-	    String nicknameSesion = sesion != null ? (String) sesion.getAttribute("nickname") : null;
-	    
+	    List<String> categorias = eventoPublisher.getCategorias().getItem();
+	    List<DtEvento> eventos = eventoPublisher.obtenerEventos().getItem();
 
 	    request.setAttribute("categorias", categorias);
 	    request.setAttribute("eventos", eventos);
@@ -85,7 +78,8 @@ public class EventosServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-			EventoPublisher controladorEvento;
+			EventoPublisherService service = new EventoPublisherService();
+		    EventoPublisher eventoPublisher = service.getEventoPublisherPort();
 			String accion = (String) request.getParameter("accion");
 	
 			if (accion == null) {
@@ -97,10 +91,10 @@ public class EventosServlet extends HttpServlet {
 	
 			switch (accion) {
 			case "altaEvento":
-				altaEvento(request, response, controladorEvento);
+				altaEvento(request, response, eventoPublisher);
 				break;
 			case "altaEdicion":
-				altaEdicion(request, response, controladorEvento);
+				altaEdicion(request, response, eventoPublisher);
 				break;
 			case "consultarEdicion":
 				String edicion = request.getParameter("edicion");
@@ -115,7 +109,7 @@ public class EventosServlet extends HttpServlet {
 			case "finalizarEvento":
 				String nombreEvento = request.getParameter("nombreEvento");
 				try {
-					controladorEvento.finalizarEvento(nombreEvento);
+					eventoPublisher.finalizarEvento(nombreEvento);
 					response.sendRedirect(request.getContextPath() + "/eventos");
 					return;
 				
@@ -130,7 +124,7 @@ public class EventosServlet extends HttpServlet {
 	}
 
 	private void altaEdicion(HttpServletRequest request, HttpServletResponse response,
-			ControladorEvento controladorEvento) throws ServletException, IOException {
+			EventoPublisher eventoPublisher) throws ServletException, IOException {
 		if (!validarAltaEdicion(request, response))
 			return;
 
@@ -139,8 +133,8 @@ public class EventosServlet extends HttpServlet {
 				|| !"organizador".equals((String) sesion.getAttribute("rol")))
 			enviarToastConError(request, response, "Usted no tiene permiso de realizar esta operacion.");
 
-		LocalDateTime inicio = LocalDate.parse(request.getParameter("inicio")).atStartOfDay();
-		LocalDateTime fin = LocalDate.parse(request.getParameter("fin")).atStartOfDay();
+		String inicio = LocalDate.parse(request.getParameter("inicio")).atStartOfDay().toString();
+		String fin = LocalDate.parse(request.getParameter("fin")).atStartOfDay().toString();
 
 		try {
 			String img = "noimage.png";
@@ -163,16 +157,21 @@ public class EventosServlet extends HttpServlet {
 	            }
 	        }
 			
-			controladorEvento.altaDeEdicion(request.getParameter("eventoNombre"),
-					(String) sesion.getAttribute("nickname"), request.getParameter("nombreEdicion"),
-					request.getParameter("sigla"), request.getParameter("ciudad"), request.getParameter("pais"), inicio,
-
-
-					fin, LocalDateTime.now(), img, urlVideo);
-
-
+			eventoPublisher.altaDeEdicion(
+					request.getParameter("eventoNombre"),
+					(String) sesion.getAttribute("nickname"),
+					request.getParameter("nombreEdicion"),
+					request.getParameter("sigla"), 
+					request.getParameter("ciudad"), 
+					request.getParameter("pais"), 
+					inicio,
+					fin, 
+					LocalDateTime.now().toString(), 
+					img, 
+					urlVideo
+				);
 			response.sendRedirect(request.getContextPath() + "/eventos?succ=" + "Edicion exitosamente creada");
-		} catch (NombreEdicionYaExiste e) {
+		} catch (NombreEdicionYaExiste_Exception e) {
 			enviarToastConError(request, response, "Ya existe una edicion con ese nombre.");
 			e.printStackTrace();
 		} catch (IllegalArgumentException e) {
@@ -197,11 +196,10 @@ public class EventosServlet extends HttpServlet {
 			EventoPublisher eventoPublisher) throws ServletException, IOException {
 		if (!validarAltaEvento(request, response))
 			return;
-
-		ArrayList<String> categorias = new ArrayList<String>();
-		if (request.getParameter("categorias") != null)
-			for (String categoriaElegida : request.getParameterValues("categorias"))
-				categorias.add(categoriaElegida);
+		
+		StringArray categorias = new StringArray();
+		for (String categoria : request.getParameterValues("categorias"))
+			categorias.getItem().add(categoria);
 
 		try {
 			String img = "noimage.png";
@@ -218,12 +216,12 @@ public class EventosServlet extends HttpServlet {
 					request.getParameter("nombre"), 
 					request.getParameter("descripcion"),
 					request.getParameter("sigla"), 
-					LocalDate.now(),
+					LocalDate.now().toString(),
 					categorias, 
 					img
 				);
 			response.sendRedirect(request.getContextPath() + "/eventos?succ="+"Evento creado exitosamente.");
-		} catch (NombreEventoExistenteException e) {
+		} catch (NombreEventoExistenteException_Exception e) {
 			enviarToastConError(request, response, e.getMessage());
 			e.printStackTrace();
 		}
