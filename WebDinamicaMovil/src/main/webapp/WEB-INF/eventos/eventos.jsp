@@ -2,9 +2,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%@ page import="datatypes.DTEvento"%>
-<%@ page import="datatypes.DTEdicion"%>
-<%@ page import="datatypes.EstadoEdicion"%>
+<%@ page import="publisher.DtEvento"%>
+<%@ page import="publisher.DtEdicion"%>
+<%@ page import="publisher.EstadoEdicion"%>
 
 
 <%@ page import="java.util.Map"%>
@@ -116,14 +116,14 @@
 				</div>
 
 				<%
-				Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
+				Map<String, DtEvento> eventos = (Map<String, DtEvento>) request.getAttribute("eventos");
 				String categoriaElegida = request.getParameter("cat");
-				List<DTEvento> eventosFiltrados;
+				List<DtEvento> eventosFiltrados;
 				if (categoriaElegida != null)
 					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
 				else
 					eventosFiltrados = eventos.values().stream().toList();
-				for (DTEvento evento : eventosFiltrados) {
+				for (DtEvento evento : eventosFiltrados) {
 					
 					if("ENCURSO".equals(evento.getEstado().toString())){
 				%>
@@ -169,16 +169,16 @@
 								<div class="row g-2">
 
 									<%
-									List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
-									List<DTEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
+									List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
+									List<DtEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
 											.toList();
-									List<DTEdicion> edicionesDisponibles;
+									List<DtEdicion> edicionesDisponibles;
 									if ("organizador".equals(request.getSession(false).getAttribute("rol")))
 										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
 										|| e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
 									else
 										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
-									for (DTEdicion edicion : edicionesDisponibles) {
+									for (DtEdicion edicion : edicionesDisponibles) {
 									%>
 									<div class="col">
 										<div class="card" style="width: 18rem;">

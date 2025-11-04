@@ -134,13 +134,13 @@ public interface EventoPublisher {
 
     /**
      * 
-     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionArray
      */
     @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/archivarEdicionRequest", output = "http://publisher/EventoPublisher/archivarEdicionResponse")
-    public void archivarEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getEdicionesRequest", output = "http://publisher/EventoPublisher/getEdicionesResponse")
+    public DtEdicionArray getEdiciones();
 
     /**
      * 
@@ -157,43 +157,13 @@ public interface EventoPublisher {
 
     /**
      * 
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getTodosEdicionesRequest", output = "http://publisher/EventoPublisher/getTodosEdicionesResponse")
-    public DtEdicionArray getTodosEdiciones();
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getEdicionesRequest", output = "http://publisher/EventoPublisher/getEdicionesResponse")
-    public DtEdicionArray getEdiciones();
-
-    /**
-     * 
      * @param arg0
      */
     @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/agregarVisitaRequest", output = "http://publisher/EventoPublisher/agregarVisitaResponse")
-    public void agregarVisita(
+    @Action(input = "http://publisher/EventoPublisher/finalizarEventoRequest", output = "http://publisher/EventoPublisher/finalizarEventoResponse")
+    public void finalizarEvento(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEventoArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEventosRequest", output = "http://publisher/EventoPublisher/obtenerEventosResponse")
-    public DtEventoArray obtenerEventos();
 
     /**
      * 
@@ -217,6 +187,26 @@ public interface EventoPublisher {
 
     /**
      * 
+     * @return
+     *     returns publisher.DtEventoArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEventosRequest", output = "http://publisher/EventoPublisher/obtenerEventosResponse")
+    public DtEventoArray obtenerEventos();
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getTodosEdicionesRequest", output = "http://publisher/EventoPublisher/getTodosEdicionesResponse")
+    public DtEdicionArray getTodosEdiciones();
+
+    /**
+     * 
      * @param arg0
      * @param arg1
      */
@@ -231,12 +221,51 @@ public interface EventoPublisher {
     /**
      * 
      * @param arg0
+     * @return
+     *     returns publisher.DtEventoArray
      */
     @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/finalizarEventoRequest", output = "http://publisher/EventoPublisher/finalizarEventoResponse")
-    public void finalizarEvento(
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosRequest", output = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosResponse")
+    public DtEventoArray obtenerEventosMasVisitados(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionExtendido
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionResponse")
+    public DtEdicionExtendido obtenerDTExtendidoEdicion(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtTipoRegistroArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getTodosTipoRegistroRequest", output = "http://publisher/EventoPublisher/getTodosTipoRegistroResponse")
+    public DtTipoRegistroArray getTodosTipoRegistro();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns java.math.BigDecimal
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroRequest", output = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroResponse")
+    public BigDecimal obtenerCostoTipoRegistro(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0);
 
     /**
      * 
@@ -296,55 +325,6 @@ public interface EventoPublisher {
 
     /**
      * 
-     * @return
-     *     returns publisher.DtTipoRegistroArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getTodosTipoRegistroRequest", output = "http://publisher/EventoPublisher/getTodosTipoRegistroResponse")
-    public DtTipoRegistroArray getTodosTipoRegistro();
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEdicionExtendido
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionResponse")
-    public DtEdicionExtendido obtenerDTExtendidoEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEventoArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosRequest", output = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosResponse")
-    public DtEventoArray obtenerEventosMasVisitados(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns java.math.BigDecimal
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroRequest", output = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroResponse")
-    public BigDecimal obtenerCostoTipoRegistro(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
      * @param arg0
      * @return
      *     returns publisher.DtEdicionArray
@@ -366,6 +346,26 @@ public interface EventoPublisher {
     @WebResult(partName = "return")
     @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoResponse")
     public DtEdicionArray obtenerEdicionesArchivadasPorEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/agregarVisitaRequest", output = "http://publisher/EventoPublisher/agregarVisitaResponse")
+    public void agregarVisita(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/archivarEdicionRequest", output = "http://publisher/EventoPublisher/archivarEdicionResponse")
+    public void archivarEdicion(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 

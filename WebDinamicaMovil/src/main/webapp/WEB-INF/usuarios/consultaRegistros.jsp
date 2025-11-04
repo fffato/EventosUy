@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
-<%@ page import="datatypes.*" %>
+<%@ page import="publisher.*" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -35,18 +35,18 @@
 
 				<%
 					String rol = (String)request.getSession(false).getAttribute("rol");
-					Map<String,DTEdicion> TodasEdiciones = (Map<String,DTEdicion>) request.getAttribute("TodasEdiciones");
-					Map<Integer,DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>) request.getAttribute("tiposRegistro");
+					Map<String,DtEdicion> TodasEdiciones = (Map<String,DtEdicion>) request.getAttribute("TodasEdiciones");
+					Map<Integer,DtTipoRegistro> tiposRegistro = (Map<Integer,DtTipoRegistro>) request.getAttribute("tiposRegistro");
 
 					if(rol.equals("asistente")) {
-						Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
-						List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
+						Map<String, List<DtRegistro>> regsporasistente = (Map<String,List<DtRegistro>>)request.getAttribute("registrosPorAsistente");
+						List<DtRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
 
 						if(registrosAsistente != null && !registrosAsistente.isEmpty()) {
-							for(DTRegistro registro : registrosAsistente) {
+							for(DtRegistro registro : registrosAsistente) {
 								String nombreed = registro.getNombreEdicion();
-								DTEdicion dted = TodasEdiciones.get(nombreed);
-								DTTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
+								DtEdicion dted = TodasEdiciones.get(nombreed);
+								DtTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
 								DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 				%>
 
@@ -84,12 +84,12 @@
 							<div class="row row-cols-1 row-cols-md-2 g-2">
 								<div class="col"><p><strong>Tipo de registro:</strong> <%= tiporeg.getNombre() %></p></div>
 								<div class="col"><p><strong>Cupos:</strong> <%= tiporeg.getCupo() %></p></div>
-								<div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
+								<div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().toString() %></p></div>
 								<div class="col"><p><strong>Costo:</strong> <%= registro.getCosto() %></p></div>
 								<div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "No" : "Sí") %></p></div>
-								<div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia() ? "SI" : "NO") %></p></div>
+								<div class="col"><p><strong>Asistencia:</strong> <%= (registro.isAsistencia() ? "SI" : "NO") %></p></div>
 							</div>
-							<%if(!registro.getAsistencia()){ %>
+							<%if(!registro.isAsistencia()){ %>
 							<form action="usuarios?action=confirmarAsistencia" method="post" class="mt-3">
 						      <input type="hidden" name="idRegistro" value="<%= registro.getId() %>">
 						      <button type="submit" class="btn btn-success btn-sm w-100">Confirmar asistencia</button>

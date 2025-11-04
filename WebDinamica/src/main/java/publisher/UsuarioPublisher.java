@@ -29,6 +29,16 @@ public interface UsuarioPublisher {
 
     /**
      * 
+     * @return
+     *     returns publisher.DtUsuarioArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
+    public DtUsuarioArray listar();
+
+    /**
+     * 
      * @param arg0
      * @return
      *     returns publisher.DtUsuario
@@ -55,13 +65,80 @@ public interface UsuarioPublisher {
 
     /**
      * 
+     * @param arg0
      * @return
-     *     returns publisher.DtUsuarioArray
+     *     returns net.java.dev.jaxb.array.StringArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
-    public DtUsuarioArray listar();
+    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesResponse")
+    public StringArray listarSeguidosNicknames(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns net.java.dev.jaxb.array.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesResponse")
+    public StringArray listarSeguidoresNicknames(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
+     * @param arg5
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/modificarOrganizadorRequest", output = "http://publisher/UsuarioPublisher/modificarOrganizadorResponse")
+    public void modificarOrganizador(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        String arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        String arg4,
+        @WebParam(name = "arg5", partName = "arg5")
+        String arg5);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/dejarDeSeguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/dejarDeSeguirUsuarioResponse")
+    public void dejarDeSeguirUsuario(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionExtendido
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/UsuarioPublisher/obtenerDTExtendidoEdicionResponse")
+    public DtEdicionExtendido obtenerDTExtendidoEdicion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
 
     /**
      * 
@@ -139,27 +216,15 @@ public interface UsuarioPublisher {
     /**
      * 
      * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @param arg5
+     * @return
+     *     returns publisher.DtRegistroArray
      */
     @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/modificarAsistenteRequest", output = "http://publisher/UsuarioPublisher/modificarAsistenteResponse")
-    public void modificarAsistente(
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getRegistrosAsistenteRequest", output = "http://publisher/UsuarioPublisher/getRegistrosAsistenteResponse")
+    public DtRegistroArray getRegistrosAsistente(
         @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        String arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        LocalDate arg4,
-        @WebParam(name = "arg5", partName = "arg5")
-        String arg5);
+        String arg0);
 
     /**
      * 
@@ -191,27 +256,14 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @param arg1
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/dejarDeSeguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/dejarDeSeguirUsuarioResponse")
-    public void dejarDeSeguirUsuario(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1);
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
      * @param arg2
      * @param arg3
      * @param arg4
      * @param arg5
      */
     @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/modificarOrganizadorRequest", output = "http://publisher/UsuarioPublisher/modificarOrganizadorResponse")
-    public void modificarOrganizador(
+    @Action(input = "http://publisher/UsuarioPublisher/modificarAsistenteRequest", output = "http://publisher/UsuarioPublisher/modificarAsistenteResponse")
+    public void modificarAsistente(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0,
         @WebParam(name = "arg1", partName = "arg1")
@@ -229,12 +281,12 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns net.java.dev.jaxb.array.StringArray
+     *     returns publisher.DtOrganizador
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesResponse")
-    public StringArray listarSeguidoresNicknames(
+    @Action(input = "http://publisher/UsuarioPublisher/getOrganizadorRequest", output = "http://publisher/UsuarioPublisher/getOrganizadorResponse")
+    public DtOrganizador getOrganizador(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 
@@ -242,38 +294,12 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.DtEdicionExtendido
+     *     returns publisher.DtAsistente
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/UsuarioPublisher/obtenerDTExtendidoEdicionResponse")
-    public DtEdicionExtendido obtenerDTExtendidoEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtRegistroArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getRegistrosAsistenteRequest", output = "http://publisher/UsuarioPublisher/getRegistrosAsistenteResponse")
-    public DtRegistroArray getRegistrosAsistente(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns net.java.dev.jaxb.array.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesResponse")
-    public StringArray listarSeguidosNicknames(
+    @Action(input = "http://publisher/UsuarioPublisher/getAsistenteRequest", output = "http://publisher/UsuarioPublisher/getAsistenteResponse")
+    public DtAsistente getAsistente(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 

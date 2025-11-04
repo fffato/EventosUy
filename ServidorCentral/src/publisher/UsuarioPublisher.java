@@ -1,10 +1,15 @@
 package publisher;
 
+import java.util.ArrayList;
+
 import config.Env;
 import datatypes.DTAsistente;
+import datatypes.DTEdicion;
 import datatypes.DTEdicionExtendido;
 import datatypes.DTOrganizador;
+import datatypes.DTPatrocinio;
 import datatypes.DTRegistro;
+import datatypes.DTTipoRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
 import excepciones.UsuarioExistenteExcepcion;
@@ -55,8 +60,11 @@ public class UsuarioPublisher {
 
     @WebMethod
     public DTEdicionExtendido obtenerDTExtendidoEdicion(String nomEdicion) {
-        return Factory.getInstance().getControladorUsuario()
+    	DTEdicionExtendido dted = Factory.getInstance().getControladorUsuario()
             .obtenerDTExtendidoEdicion(nomEdicion);
+    	if (dted==null)
+    		dted = new DTEdicionExtendido(null, new ArrayList<>() , new ArrayList<>() , new ArrayList<>()); 
+        return dted ;
     }
 
     @WebMethod
@@ -103,7 +111,11 @@ public class UsuarioPublisher {
 
     @WebMethod
     public DTUsuario leer(String nickname) {
-        return Factory.getInstance().getControladorUsuario().leer(nickname);
+    	DTUsuario user = Factory.getInstance().getControladorUsuario()
+                .leer(nickname);
+    	if (user == null)
+    		user = new DTUsuario("", "", "", "",  "") ;
+        return user;
     }
 
     @WebMethod
@@ -160,14 +172,20 @@ public class UsuarioPublisher {
 
     @WebMethod
     public DTUsuario getUsuario(String nickname) {
-        return Factory.getInstance().getControladorUsuario()
-            .getUsuario(nickname);
+    	DTUsuario user = Factory.getInstance().getControladorUsuario()
+                .getUsuario(nickname);
+    	if (user == null)
+    		user = new DTUsuario("", "", "", "",  "") ;
+        return user;
     }
 
     @WebMethod
     public DTUsuario getUsuarioPorMail(String email) {
-        return Factory.getInstance().getControladorUsuario()
-            .getUsuarioPorMail(email);
+    	DTUsuario user = Factory.getInstance().getControladorUsuario()
+                .getUsuarioPorMail(email);
+    	if (user == null)
+    		user = new DTUsuario("", "", "", "", "") ;
+        return user;
     }
 
     @WebMethod

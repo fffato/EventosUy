@@ -19,8 +19,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
+import publisher.DtAsistente;
 import publisher.DtEdicion;
 import publisher.DtEdicionExtendido;
+import publisher.DtOrganizador;
 import publisher.DtRegistro;
 import publisher.DtTipoRegistro;
 import publisher.DtUsuario;
@@ -99,10 +101,10 @@ public class UsuariosServlet extends HttpServlet {
 		for (DtUsuario usuario : usuarios.values()) {
 			if (usuario instanceof DtAsistente asistente) {
 				registrosPorAsistente.put(asistente.getNickname(),
-						usuarioPublisher.getRegistrosAsistente(asistente.getNickname()));
+						usuarioPublisher.getRegistrosAsistente(asistente.getNickname()).getItem());
 			} else if (usuario instanceof DtOrganizador org) {
 				List<DtEdicionExtendido> ediciones = new ArrayList<>();
-				for (String nombreEd : org.getEdiciones()) {
+				for (String nombreEd : org.getNombreEdiciones()) {
 					DtEdicionExtendido ed = eventoPublisher.obtenerDTExtendidoEdicion(nombreEd);
 					if ((ed.getEstado() == EstadoEdicion.ACEPTADA
 							|| (loggedUserNickname != null && loggedUserNickname.equals(org.getNickname())))) {
@@ -179,7 +181,7 @@ public class UsuariosServlet extends HttpServlet {
 		response.sendRedirect(request.getContextPath() + "/usuarios?err=" + msgErrorEncoded);
 	}
 
-	private void authenticateUser(HttpServletRequest request, HttpServletResponse response, DTUsuario usuario)
+	private void authenticateUser(HttpServletRequest request, HttpServletResponse response, DtUsuario usuario)
 			throws IOException {
 		if (!usuario.getPassword().equals(request.getParameter("password"))) {
 			response.sendRedirect(

@@ -2,7 +2,9 @@ package com.eventosuy.controllers;
 
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -41,7 +43,12 @@ public class EventosServlet extends HttpServlet {
 		EventoPublisher eventoPublisher = service.getEventoPublisherPort();
 		
 		List<String> categorias = eventoPublisher.getCategorias().getItem();
-		List<DtEvento> eventos = eventoPublisher.obtenerEventos().getItem();
+		List<DtEvento> eventoslist = eventoPublisher.obtenerEventos().getItem();
+		Map<String,DtEvento>eventos = new HashMap<>(); 
+		for(DtEvento e :eventoslist) {
+			eventos.put(e.getNombre(), e);
+			
+		}
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);

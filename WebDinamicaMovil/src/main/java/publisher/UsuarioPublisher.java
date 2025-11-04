@@ -30,42 +30,6 @@ public interface UsuarioPublisher {
     /**
      * 
      * @param arg0
-     * @return
-     *     returns publisher.DtUsuario
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/leerRequest", output = "http://publisher/UsuarioPublisher/leerResponse")
-    public DtUsuario leer(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtUsuario
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioRequest", output = "http://publisher/UsuarioPublisher/getUsuarioResponse")
-    public DtUsuario getUsuario(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtUsuarioArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
-    public DtUsuarioArray listar();
-
-    /**
-     * 
-     * @param arg0
      * @param arg1
      * @param arg2
      * @param arg3
@@ -139,6 +103,32 @@ public interface UsuarioPublisher {
     /**
      * 
      * @param arg0
+     * @return
+     *     returns publisher.DtUsuario
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioPorMailRequest", output = "http://publisher/UsuarioPublisher/getUsuarioPorMailResponse")
+    public DtUsuario getUsuarioPorMail(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/seguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/seguirUsuarioResponse")
+    public void seguirUsuario(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1);
+
+    /**
+     * 
+     * @param arg0
      * @param arg1
      * @param arg2
      * @param arg3
@@ -157,35 +147,9 @@ public interface UsuarioPublisher {
         @WebParam(name = "arg3", partName = "arg3")
         String arg3,
         @WebParam(name = "arg4", partName = "arg4")
-        LocalDate arg4,
+        String arg4,
         @WebParam(name = "arg5", partName = "arg5")
         String arg5);
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/seguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/seguirUsuarioResponse")
-    public void seguirUsuario(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtUsuario
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioPorMailRequest", output = "http://publisher/UsuarioPublisher/getUsuarioPorMailResponse")
-    public DtUsuario getUsuarioPorMail(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
 
     /**
      * 
@@ -199,31 +163,6 @@ public interface UsuarioPublisher {
         String arg0,
         @WebParam(name = "arg1", partName = "arg1")
         String arg1);
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @param arg5
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/modificarOrganizadorRequest", output = "http://publisher/UsuarioPublisher/modificarOrganizadorResponse")
-    public void modificarOrganizador(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        String arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        String arg4,
-        @WebParam(name = "arg5", partName = "arg5")
-        String arg5);
 
     /**
      * 
@@ -267,6 +206,31 @@ public interface UsuarioPublisher {
     /**
      * 
      * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
+     * @param arg5
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/modificarOrganizadorRequest", output = "http://publisher/UsuarioPublisher/modificarOrganizadorResponse")
+    public void modificarOrganizador(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        String arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        String arg4,
+        @WebParam(name = "arg5", partName = "arg5")
+        String arg5);
+
+    /**
+     * 
+     * @param arg0
      * @return
      *     returns net.java.dev.jaxb.array.StringArray
      */
@@ -274,6 +238,68 @@ public interface UsuarioPublisher {
     @WebResult(partName = "return")
     @Action(input = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesResponse")
     public StringArray listarSeguidosNicknames(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtUsuario
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/leerRequest", output = "http://publisher/UsuarioPublisher/leerResponse")
+    public DtUsuario leer(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtUsuario
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioRequest", output = "http://publisher/UsuarioPublisher/getUsuarioResponse")
+    public DtUsuario getUsuario(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtUsuarioArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
+    public DtUsuarioArray listar();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtOrganizador
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getOrganizadorRequest", output = "http://publisher/UsuarioPublisher/getOrganizadorResponse")
+    public DtOrganizador getOrganizador(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtAsistente
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getAsistenteRequest", output = "http://publisher/UsuarioPublisher/getAsistenteResponse")
+    public DtAsistente getAsistente(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 

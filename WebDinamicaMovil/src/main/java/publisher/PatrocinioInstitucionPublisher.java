@@ -107,12 +107,12 @@ public interface PatrocinioInstitucionPublisher {
     /**
      * 
      * @return
-     *     returns publisher.DtInstitucionArray
+     *     returns publisher.DtTipoRegistroArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
-    public DtInstitucionArray obtenerInstituciones();
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
+    public DtTipoRegistroArray obtenerTiposRegistro();
 
     /**
      * 
@@ -130,12 +130,12 @@ public interface PatrocinioInstitucionPublisher {
     /**
      * 
      * @return
-     *     returns publisher.DtTipoRegistroArray
+     *     returns publisher.DtInstitucionArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
-    public DtTipoRegistroArray obtenerTiposRegistro();
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
+    public DtInstitucionArray obtenerInstituciones();
 
     /**
      * 
@@ -154,19 +154,6 @@ public interface PatrocinioInstitucionPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.DtPatrocinioArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionResponse")
-    public DtPatrocinioArray obtenerPatrociniosIdInstitucion(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
      *     returns publisher.DtTipoRegistroArray
      */
     @WebMethod
@@ -175,5 +162,18 @@ public interface PatrocinioInstitucionPublisher {
     public DtTipoRegistroArray obtenerTiposRegistroPorEdicion(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtPatrocinioArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionResponse")
+    public DtPatrocinioArray obtenerPatrociniosIdInstitucion(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0);
 
 }
