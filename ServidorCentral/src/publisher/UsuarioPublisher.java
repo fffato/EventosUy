@@ -1,9 +1,9 @@
 package publisher;
 
-import java.time.LocalDate;
-
 import config.Env;
+import datatypes.DTAsistente;
 import datatypes.DTEdicionExtendido;
+import datatypes.DTOrganizador;
 import datatypes.DTRegistro;
 import datatypes.DTUsuario;
 import excepciones.MailExistenteExcepcion;
@@ -65,7 +65,7 @@ public class UsuarioPublisher {
     		String nombre,
     		String password,
             String apellido,
-            LocalDate fechaNacimiento,
+            String fechaNacimientoPlana,
             String img) 
     {
         Factory.getInstance()
@@ -75,7 +75,7 @@ public class UsuarioPublisher {
             		   nombre, 
             		   password, 
             		   apellido, 
-            		   fechaNacimiento, 
+            		   DateUtils.toLocalDate(fechaNacimientoPlana), 
             		   img
                );
     }
@@ -196,6 +196,36 @@ public class UsuarioPublisher {
         		      .getControladorUsuario()
         		      .listarSeguidoresNicknames(nickname)
         		      .toArray(new String[0]);
+    }
+    
+    @WebMethod
+    public DTAsistente getAsistente(String nickname) {
+    	DTUsuario usuario = Factory.getInstance()
+    			                   .getControladorUsuario()
+    			                   .getUsuario(nickname);
+    	DTAsistente asistente = (DTAsistente) usuario;
+    	
+    	if (asistente == null) 
+    		throw new IllegalArgumentException(
+    				      "No existe un asistente con nickname " + nickname
+    				  );
+    	
+    	return asistente;
+    }
+    
+    @WebMethod
+    public DTOrganizador getOrganizador(String nickname) {
+    	DTUsuario usuario = Factory.getInstance()
+    			                   .getControladorUsuario()
+    			                   .getUsuario(nickname);
+    	DTOrganizador organizador = (DTOrganizador) usuario;
+    	
+    	if (organizador == null) 
+    		throw new IllegalArgumentException(
+    				      "No existe un organizador con nickname " + nickname
+    				  );
+    	
+    	return organizador;
     }
 }
 
