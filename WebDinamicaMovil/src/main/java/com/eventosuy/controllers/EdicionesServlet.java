@@ -52,12 +52,14 @@ public class EdicionesServlet extends HttpServlet {
 	@SuppressWarnings("unchecked")
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		
-		
+		EventoPublisherService service = new EventoPublisherService();
+	    EventoPublisher eventoPublisher = service.getEventoPublisherPort();
+	    UsuarioPublisherService serviceU= new UsuarioPublisherService();
+	    UsuarioPublisher usuarioPublisher =  serviceU.getUsuarioPublisherPort();
+	    PatrocinioInstitucionPublisherService serviceP = new PatrocinioInstitucionPublisherService();
+	    PatrocinioInstitucionPublisher patrocinioInstiPublisher = serviceP.getPatrocinioInstitucionPublisherPort();
 	    
 		String nomEdicion = URLDecoder.decode(request.getParameter("ed"), "UTF-8");
-//		nomEdicion = "Tecnología Punta del Este 2026"; // prueba
 		if (nomEdicion == null || nomEdicion.isBlank()) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 			return;
@@ -112,18 +114,13 @@ public class EdicionesServlet extends HttpServlet {
 			DtUsuario organizador = usuarioPublisher.leer(nombreOrganizador);
 			
 			request.setAttribute("imgOrganizador", organizador.getImg());
-
-			
 			
 			List<DtEvento> lista = eventoPublisher.obtenerEventos().getItem();
 			Map<String, DtEvento> eventos = new HashMap<>();
-			for (DtEvento p : lista) {
+			for (DtEvento p : lista) 
 			    eventos.put(p.getNombre(), p);  
-			}
-			
 			DtEvento eventoReal = eventos.get(eve);
 			request.setAttribute("imgEvento", eventoReal.getImg());
-
 			 
 			List<DtTipoRegistro> listaTipos = edx.getTiposRegistro(); 
 			
@@ -137,9 +134,9 @@ public class EdicionesServlet extends HttpServlet {
 			List<DtTipoRegistro> listaregs = eventoPublisher.getTodosTipoRegistro().getItem();
 			Map<Integer, DtTipoRegistro> tiposRegistro = new HashMap<>();
 			
-			for (DtTipoRegistro p : listaregs) {
+			for (DtTipoRegistro p : listaregs) 
 			    tiposRegistro.put(p.getId(), p);  
-			}
+
 			request.setAttribute("tiposRegistro", tiposRegistro);
 
 			// aca tuve que obtener las instituciones ya que sino al querer dar de alta a un
@@ -151,6 +148,7 @@ public class EdicionesServlet extends HttpServlet {
 			// instituciones posibles que patrocinen
 		
 			List<DtInstitucion> instituciones = patrocinioInstiPublisher.obtenerInstituciones().getItem();
+
 			request.setAttribute("instituciones", instituciones);
 
 			String rol = String.valueOf(session.getAttribute("rol"));
@@ -193,7 +191,7 @@ public class EdicionesServlet extends HttpServlet {
 			LocalDateTime fined = null;
 			try {
 				 fined = LocalDateTime.parse(edx.getFin());
-			}catch(DateTimeParseException exe) {
+			} catch (DateTimeParseException exe) {
 				response.sendError(HttpServletResponse.SC_NOT_FOUND, "La fecha no tiene el formato adecuado");
 				return;
 			}
@@ -202,7 +200,7 @@ public class EdicionesServlet extends HttpServlet {
 			
 			boolean mostrarRegistrar = esAsistente && miRegistro == null && !edicionFinalizada;
 			request.setAttribute("mostrarRegistrar", mostrarRegistrar);
-		
+
 			request.getRequestDispatcher("/WEB-INF/ediciones/ediciones.jsp").forward(request, response);
 
 		} catch (Exception ex) {
@@ -220,6 +218,7 @@ public class EdicionesServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		
+
 	}
 
 
