@@ -12,6 +12,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import publisher.DtEdicion;
 import publisher.DtEvento;
 import publisher.EventoPublisher;
 import publisher.EventoPublisherService;
@@ -49,10 +50,11 @@ public class EventosServlet extends HttpServlet {
 			eventos.put(e.getNombre(), e);
 			
 		}
+		List<DtEdicion> ediciones = eventoPublisher.getEdiciones().getItem();
 
 		request.setAttribute("categorias", categorias);
 		request.setAttribute("eventos", eventos);
-		request.setAttribute("ediciones", eventos);
+		request.setAttribute("ediciones", ediciones);
 
 		request.getRequestDispatcher("/WEB-INF/eventos/eventos.jsp").forward(request, response);
 	}

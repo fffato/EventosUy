@@ -164,9 +164,9 @@ public class UsuariosServlet extends HttpServlet {
 		DtUsuario usuario = null;
 		String parametrologin = request.getParameter("nickmail");
 		usuario = usuarioPublisher.getUsuarioPorMail(parametrologin);
-		if (usuario == null) {
+		if (usuario.getNickname().equals("")) {
 			usuario = usuarioPublisher.getUsuario(parametrologin);
-			if (usuario == null) {
+			if (usuario.getNickname().equals("") ) {
 				setErrorEnSession(request, response, "No existe un usuario con mail/nickname " + parametrologin);
 				return;
 			}
