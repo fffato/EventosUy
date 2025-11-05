@@ -163,9 +163,17 @@
 
 									</small><br>
 									<%
-									LocalDate f = evento.getFechaAlta();
+									String fString = evento.getFechaAlta();
+									LocalDate f = null;
+									if (fString != null && !fString.isEmpty()) {
+									    // compatible con el DateTimeFormatter.ISO_DATE del adapter
+									    f = LocalDate.parse(fString);
+									}
 									%>
+									
+									<% if (f != null) { %>
 									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%></small>
+									<% } %>
 								</p>
 								<p class="card-text"></p>
 								<p class="d-inline-flex gap-1">
