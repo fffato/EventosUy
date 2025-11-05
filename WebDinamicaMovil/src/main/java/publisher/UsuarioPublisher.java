@@ -9,6 +9,7 @@ import jakarta.jws.soap.SOAPBinding;
 import jakarta.xml.bind.annotation.XmlSeeAlso;
 import jakarta.xml.ws.Action;
 import jakarta.xml.ws.FaultAction;
+import net.java.dev.jaxb.array.StringArray;
 
 
 /**
@@ -20,10 +21,49 @@ import jakarta.xml.ws.FaultAction;
 @WebService(name = "UsuarioPublisher", targetNamespace = "http://publisher/")
 @SOAPBinding(style = SOAPBinding.Style.RPC)
 @XmlSeeAlso({
-    ObjectFactory.class
+    net.java.dev.jaxb.array.ObjectFactory.class,
+    publisher.ObjectFactory.class
 })
 public interface UsuarioPublisher {
 
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
+     * @param arg5
+     * @param arg6
+     * @param arg7
+     * @throws MailExistenteExcepcion_Exception
+     * @throws UsuarioExistenteExcepcion_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/altaDeAsistenteRequest", output = "http://publisher/UsuarioPublisher/altaDeAsistenteResponse", fault = {
+        @FaultAction(className = MailExistenteExcepcion_Exception.class, value = "http://publisher/UsuarioPublisher/altaDeAsistente/Fault/MailExistenteExcepcion"),
+        @FaultAction(className = UsuarioExistenteExcepcion_Exception.class, value = "http://publisher/UsuarioPublisher/altaDeAsistente/Fault/UsuarioExistenteExcepcion")
+    })
+    public void altaDeAsistente(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        String arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        String arg4,
+        @WebParam(name = "arg5", partName = "arg5")
+        String arg5,
+        @WebParam(name = "arg6", partName = "arg6")
+        String arg6,
+        @WebParam(name = "arg7", partName = "arg7")
+        String arg7)
+        throws MailExistenteExcepcion_Exception, UsuarioExistenteExcepcion_Exception
+    ;
 
     /**
      * 
@@ -42,12 +82,25 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.ArrayList
+     *     returns net.java.dev.jaxb.array.StringArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getRegistrosAsistenteRequest", output = "http://publisher/UsuarioPublisher/getRegistrosAsistenteResponse")
-    public ArrayList getRegistrosAsistente(
+    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesResponse")
+    public StringArray listarSeguidoresNicknames(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns net.java.dev.jaxb.array.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesResponse")
+    public StringArray listarSeguidosNicknames(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 
@@ -93,12 +146,12 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.ArrayList
+     *     returns publisher.DtRegistroArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidosNicknamesResponse")
-    public ArrayList listarSeguidosNicknames(
+    @Action(input = "http://publisher/UsuarioPublisher/getRegistrosAsistenteRequest", output = "http://publisher/UsuarioPublisher/getRegistrosAsistenteResponse")
+    public DtRegistroArray getRegistrosAsistente(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 
@@ -106,14 +159,88 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.ArrayList
+     *     returns publisher.DtUsuario
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesRequest", output = "http://publisher/UsuarioPublisher/listarSeguidoresNicknamesResponse")
-    public ArrayList listarSeguidoresNicknames(
+    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioRequest", output = "http://publisher/UsuarioPublisher/getUsuarioResponse")
+    public DtUsuario getUsuario(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtUsuarioArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
+    public DtUsuarioArray listar();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtUsuario
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/leerRequest", output = "http://publisher/UsuarioPublisher/leerResponse")
+    public DtUsuario leer(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
+     * @param arg5
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/modificarAsistenteRequest", output = "http://publisher/UsuarioPublisher/modificarAsistenteResponse")
+    public void modificarAsistente(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        String arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        String arg4,
+        @WebParam(name = "arg5", partName = "arg5")
+        String arg5);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtUsuario
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioPorMailRequest", output = "http://publisher/UsuarioPublisher/getUsuarioPorMailResponse")
+    public DtUsuario getUsuarioPorMail(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     */
+    @WebMethod
+    @Action(input = "http://publisher/UsuarioPublisher/seguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/seguirUsuarioResponse")
+    public void seguirUsuario(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1);
 
     /**
      * 
@@ -153,61 +280,13 @@ public interface UsuarioPublisher {
     /**
      * 
      * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @param arg5
-     * @param arg6
-     * @param arg7
-     * @throws MailExistenteExcepcion_Exception
-     * @throws UsuarioExistenteExcepcion_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/altaDeAsistenteRequest", output = "http://publisher/UsuarioPublisher/altaDeAsistenteResponse", fault = {
-        @FaultAction(className = MailExistenteExcepcion_Exception.class, value = "http://publisher/UsuarioPublisher/altaDeAsistente/Fault/MailExistenteExcepcion"),
-        @FaultAction(className = UsuarioExistenteExcepcion_Exception.class, value = "http://publisher/UsuarioPublisher/altaDeAsistente/Fault/UsuarioExistenteExcepcion")
-    })
-    public void altaDeAsistente(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        String arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        String arg4,
-        @WebParam(name = "arg5", partName = "arg5")
-        LocalDate arg5,
-        @WebParam(name = "arg6", partName = "arg6")
-        String arg6,
-        @WebParam(name = "arg7", partName = "arg7")
-        String arg7)
-        throws MailExistenteExcepcion_Exception, UsuarioExistenteExcepcion_Exception
-    ;
-
-    /**
-     * 
      * @return
-     *     returns publisher.DtParUsuarioArray
+     *     returns publisher.DtOrganizador
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
-    public DtParUsuarioArray listar();
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtUsuario
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/leerRequest", output = "http://publisher/UsuarioPublisher/leerResponse")
-    public DtUsuario leer(
+    @Action(input = "http://publisher/UsuarioPublisher/getOrganizadorRequest", output = "http://publisher/UsuarioPublisher/getOrganizadorResponse")
+    public DtOrganizador getOrganizador(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 
@@ -215,64 +294,13 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.DtUsuario
+     *     returns publisher.DtAsistente
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioRequest", output = "http://publisher/UsuarioPublisher/getUsuarioResponse")
-    public DtUsuario getUsuario(
+    @Action(input = "http://publisher/UsuarioPublisher/getAsistenteRequest", output = "http://publisher/UsuarioPublisher/getAsistenteResponse")
+    public DtAsistente getAsistente(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @param arg5
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/modificarAsistenteRequest", output = "http://publisher/UsuarioPublisher/modificarAsistenteResponse")
-    public void modificarAsistente(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        String arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        LocalDate arg4,
-        @WebParam(name = "arg5", partName = "arg5")
-        String arg5);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtUsuario
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getUsuarioPorMailRequest", output = "http://publisher/UsuarioPublisher/getUsuarioPorMailResponse")
-    public DtUsuario getUsuarioPorMail(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     */
-    @WebMethod
-    @Action(input = "http://publisher/UsuarioPublisher/seguirUsuarioRequest", output = "http://publisher/UsuarioPublisher/seguirUsuarioResponse")
-    public void seguirUsuario(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1);
 
 }

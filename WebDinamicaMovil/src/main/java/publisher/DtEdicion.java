@@ -22,12 +22,12 @@ import jakarta.xml.bind.annotation.XmlType;
  *       <sequence>
  *         <element name="nombre" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="sigla" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         <element name="inicio" type="{http://publisher/}localDateTime" minOccurs="0"/>
- *         <element name="fin" type="{http://publisher/}localDateTime" minOccurs="0"/>
+ *         <element name="inicio" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="fin" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="fechaCreacion" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="ciudad" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="pais" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="nombreOrganizador" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         <element name="fechaCreacion" type="{http://publisher/}localDateTime" minOccurs="0"/>
  *         <element name="tiposRegistro" type="{http://www.w3.org/2001/XMLSchema}int" maxOccurs="unbounded" minOccurs="0"/>
  *         <element name="estado" type="{http://publisher/}estadoEdicion" minOccurs="0"/>
  *         <element name="img" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
@@ -46,10 +46,10 @@ import jakarta.xml.bind.annotation.XmlType;
     "sigla",
     "inicio",
     "fin",
+    "fechaCreacion",
     "ciudad",
     "pais",
     "nombreOrganizador",
-    "fechaCreacion",
     "tiposRegistro",
     "estado",
     "img",
@@ -59,12 +59,12 @@ public class DtEdicion {
 
     protected String nombre;
     protected String sigla;
-    protected LocalDateTime inicio;
-    protected LocalDateTime fin;
+    protected String inicio;
+    protected String fin;
+    protected String fechaCreacion;
     protected String ciudad;
     protected String pais;
     protected String nombreOrganizador;
-    protected LocalDateTime fechaCreacion;
     @XmlElement(nillable = true)
     protected List<Integer> tiposRegistro;
     @XmlSchemaType(name = "string")
@@ -125,10 +125,10 @@ public class DtEdicion {
      * 
      * @return
      *     possible object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public LocalDateTime getInicio() {
+    public String getInicio() {
         return inicio;
     }
 
@@ -137,10 +137,10 @@ public class DtEdicion {
      * 
      * @param value
      *     allowed object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public void setInicio(LocalDateTime value) {
+    public void setInicio(String value) {
         this.inicio = value;
     }
 
@@ -149,10 +149,10 @@ public class DtEdicion {
      * 
      * @return
      *     possible object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public LocalDateTime getFin() {
+    public String getFin() {
         return fin;
     }
 
@@ -161,11 +161,35 @@ public class DtEdicion {
      * 
      * @param value
      *     allowed object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public void setFin(LocalDateTime value) {
+    public void setFin(String value) {
         this.fin = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fechaCreacion.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    /**
+     * Define el valor de la propiedad fechaCreacion.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFechaCreacion(String value) {
+        this.fechaCreacion = value;
     }
 
     /**
@@ -238,30 +262,6 @@ public class DtEdicion {
      */
     public void setNombreOrganizador(String value) {
         this.nombreOrganizador = value;
-    }
-
-    /**
-     * Obtiene el valor de la propiedad fechaCreacion.
-     * 
-     * @return
-     *     possible object is
-     *     {@link LocalDateTime }
-     *     
-     */
-    public LocalDateTime getFechaCreacion() {
-        return fechaCreacion;
-    }
-
-    /**
-     * Define el valor de la propiedad fechaCreacion.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link LocalDateTime }
-     *     
-     */
-    public void setFechaCreacion(LocalDateTime value) {
-        this.fechaCreacion = value;
     }
 
     /**

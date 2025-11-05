@@ -3,6 +3,7 @@ package publisher;
 
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlSeeAlso;
 import jakarta.xml.bind.annotation.XmlType;
 
 
@@ -36,6 +37,10 @@ import jakarta.xml.bind.annotation.XmlType;
     "mail",
     "password",
     "img"
+})
+@XmlSeeAlso({
+    DtOrganizador.class,
+    DtAsistente.class
 })
 public class DtUsuario {
 

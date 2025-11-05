@@ -22,8 +22,8 @@ import jakarta.xml.bind.annotation.XmlType;
  *       <sequence>
  *         <element name="nombre" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="sigla" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
- *         <element name="inicio" type="{http://publisher/}localDateTime" minOccurs="0"/>
- *         <element name="fin" type="{http://publisher/}localDateTime" minOccurs="0"/>
+ *         <element name="inicio" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="fin" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="ciudad" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="pais" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
  *         <element name="nomorganizador" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
@@ -59,8 +59,8 @@ public class DtEdicionExtendido {
 
     protected String nombre;
     protected String sigla;
-    protected LocalDateTime inicio;
-    protected LocalDateTime fin;
+    protected String inicio;
+    protected String fin;
     protected String ciudad;
     protected String pais;
     protected String nomorganizador;
@@ -127,10 +127,10 @@ public class DtEdicionExtendido {
      * 
      * @return
      *     possible object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public LocalDateTime getInicio() {
+    public String getInicio() {
         return inicio;
     }
 
@@ -139,10 +139,10 @@ public class DtEdicionExtendido {
      * 
      * @param value
      *     allowed object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public void setInicio(LocalDateTime value) {
+    public void setInicio(String value) {
         this.inicio = value;
     }
 
@@ -151,10 +151,10 @@ public class DtEdicionExtendido {
      * 
      * @return
      *     possible object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public LocalDateTime getFin() {
+    public String getFin() {
         return fin;
     }
 
@@ -163,10 +163,10 @@ public class DtEdicionExtendido {
      * 
      * @param value
      *     allowed object is
-     *     {@link LocalDateTime }
+     *     {@link String }
      *     
      */
-    public void setFin(LocalDateTime value) {
+    public void setFin(String value) {
         this.fin = value;
     }
 
