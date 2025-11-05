@@ -1,10 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ page import="logica.ControladorPatrocinioInstitucion"%>
-<%@ page import="logica.Factory"%>
 <%@ page import="java.util.List"%>
-<%@ page import="datatypes.DTInstitucion"%>
-<%@ page import="datatypes.DTPatrocinio"%>
+<%@ page import="publisher.DtInstitucion"%>
+<%@ page import="publisher.DtPatrocinio"%>
 <%@ page import="java.util.Map"%>
 <%@ page import="java.time.format.DateTimeFormatter"%>
 
@@ -93,12 +91,12 @@
 					%>
 
 					<%
-					List<DTInstitucion> instituciones = (List<DTInstitucion>) request.getAttribute("instituciones");
-					Map<Integer, List<DTPatrocinio>> patrociniosinsti = (Map<Integer, List<DTPatrocinio>>) request
+					List<DtInstitucion> instituciones = (List<DtInstitucion>) request.getAttribute("instituciones");
+					Map<Integer, List<DtPatrocinio>> patrociniosinsti = (Map<Integer, List<DtPatrocinio>>) request
 							.getAttribute("mapPatrocinios");
 
 					if (instituciones != null && !instituciones.isEmpty()) {
-						for (DTInstitucion institucion : instituciones) {
+						for (DtInstitucion institucion : instituciones) {
 							String idInstitucion = String.valueOf(institucion.getId());
 					%>
 
@@ -138,10 +136,10 @@
 										<div class="accordion accordion-flush"
 											id="accordionInstitucion<%=idInstitucion%>">
 											<%
-											List<DTPatrocinio> patrocinios = patrociniosinsti.get(institucion.getId());
+											List<DtPatrocinio> patrocinios = patrociniosinsti.get(institucion.getId());
 											if (patrocinios != null && !patrocinios.isEmpty()) {
 												DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-												for (DTPatrocinio patrocinio : patrocinios) {
+												for (DtPatrocinio patrocinio : patrocinios) {
 													int idPatrocinio = patrocinio.getId();
 											%>
 											<!-- Accordion de patrocinio -->

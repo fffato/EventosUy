@@ -2,6 +2,7 @@
 <%@ page import="java.util.*" %>
 <%@ page import="java.math.BigDecimal" %>
 <%@ page import="java.text.NumberFormat" %>
+<%@ page import="publisher.*" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 
@@ -194,9 +195,9 @@ if (videoAttr != null && videoAttr instanceof String) {
           boolean mostrarRegistrar  = Boolean.TRUE.equals(request.getAttribute("mostrarRegistrar"));
 
 		  @SuppressWarnings("unchecked")
-		  List<DTRegistro> registros = (List<DTRegistro>) request.getAttribute("registros");
-		  DTRegistro miRegistro = (DTRegistro) request.getAttribute("miRegistro");
-		  Map<Integer, DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>)request.getAttribute("tiposRegistro");
+		  List<DtRegistro> registros = (List<DtRegistro>) request.getAttribute("registros");
+		  DtRegistro miRegistro = (DtRegistro) request.getAttribute("miRegistro");
+		  Map<Integer, DtTipoRegistro> tiposRegistro = (Map<Integer,DtTipoRegistro>)request.getAttribute("tiposRegistro");
 		  DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 		%>
 
@@ -220,7 +221,7 @@ if (videoAttr != null && videoAttr instanceof String) {
 		      <p class="mb-0 text-body-secondary">No hay registros en esta edición.</p>
 		    <% } else { %>
 		      <ul class="list-group">
-		        <% for (DTRegistro r : registros) { %>
+		        <% for (DtRegistro r : registros) { %>
 		          <li class="list-group-item">
 		            <div><strong>Usuario:</strong> <%= r.getNicknameAsistente() %></div>
 		            <div><strong>Tipo:</strong> <%= tiposRegistro.get(r.getIdTipoRegistro()).getNombre() %></div>
@@ -322,7 +323,7 @@ String money(Object o) {
 
 <div class="list-group mb-3">
 <%
-  List<DTTipoRegistro> tipos = (List<DTTipoRegistro>) request.getAttribute("tipos");
+  List<DtTipoRegistro> tipos = (List<DtTipoRegistro>) request.getAttribute("tipos");
 
 
   if (tipos == null || tipos.isEmpty()) {
@@ -333,7 +334,7 @@ String money(Object o) {
 <%
   } else {
     for (int recorrer = 0; recorrer < tipos.size(); recorrer++) {
-      DTTipoRegistro t = tipos.get(recorrer);
+      DtTipoRegistro t = tipos.get(recorrer);
       String collapseId = "tr-" + recorrer;  
 %>
   <!-- Link que abre o cierra el collapse -->
@@ -398,7 +399,7 @@ String money(Object o) {
 <div class="list-group mb-3">
 <%
   @SuppressWarnings("unchecked")
-  List<DTPatrocinio> pats = (List<DTPatrocinio>) request.getAttribute("patrocinios");
+  List<DtPatrocinio> pats = (List<DtPatrocinio>) request.getAttribute("patrocinios");
   if (pats == null || pats.isEmpty()) {
 %>
   <div class="text-body-secondary small">
@@ -407,7 +408,7 @@ String money(Object o) {
 <%
   } else {
     for (int i = 0; i < pats.size(); i++) {
-      DTPatrocinio p = pats.get(i);
+      DtPatrocinio p = pats.get(i);
       String collapseId = "pat-" + i;
 %>
   <!-- Ítem que abre/cierra el detalle -->
@@ -426,8 +427,8 @@ String money(Object o) {
             <span><%= s(p.getNombreInstitucion()) %></span>
           </div>
            <div class="col-12 col-md-4">
-            <% DTInstitucion institucion=null;
-            for (DTInstitucion inst : (List<DTInstitucion>) request.getAttribute("instituciones"))
+            <% DtInstitucion institucion=null;
+            for (DtInstitucion inst : (List<DtInstitucion>) request.getAttribute("instituciones"))
             	    if (inst.getNombre().equals(p.getNombreInstitucion())) {
             	        institucion = inst;
             	        break;
@@ -460,7 +461,7 @@ String money(Object o) {
             <span class="fw-semibold">Tipo de registro :</span>
             <%
             int idTipo = p.getIdTipoRegistro();
-            DTTipoRegistro tipo = tiposRegistro.get(idTipo);
+            DtTipoRegistro tipo = tiposRegistro.get(idTipo);
             String nombreTipo = tipo.getNombre();
             %>
             <span><%= nombreTipo %></span>

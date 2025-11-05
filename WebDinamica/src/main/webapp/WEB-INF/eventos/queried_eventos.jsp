@@ -3,9 +3,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%@ page import="datatypes.DTEvento"%>
-<%@ page import="datatypes.DTEdicion"%>
-<%@ page import="datatypes.EstadoEdicion"%>
+<%@ page import="publisher.DtEvento"%>
+<%@ page import="publisher.DtEdicion"%>
+<%@ page import="publisher.EstadoEdicion"%>
 
 
 <%@ page import="java.util.Map"%>
@@ -103,12 +103,12 @@
 
 	<%
 	// --- LÓGICA DE FILTRADO ---
-	Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
-	List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
+	Map<String, DtEvento> eventos = (Map<String, DtEvento>) request.getAttribute("eventos");
+	List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
 	String categoriaElegida = request.getParameter("cat");
 	String query = request.getParameter("q");
 
-	List<DTEvento> eventosFiltrados = eventos.values().stream()
+	List<DtEvento> eventosFiltrados = eventos.values().stream()
 		.filter(e -> categoriaElegida == null || e.getCategorias().contains(categoriaElegida))
 		.filter(e -> {
 		    if (query == null || query.trim().isEmpty())
@@ -157,12 +157,12 @@
 	</div>
 	<%
 	} else {
-		for (DTEvento evento : eventosFiltrados) {
-			List<DTEdicion> edicionesDelEvento = ediciones.stream()
+		for (DtEvento evento : eventosFiltrados) {
+			List<DtEdicion> edicionesDelEvento = ediciones.stream()
 				.filter(e -> evento.getEdiciones().contains(e.getNombre()))
 				.toList();
 
-			List<DTEdicion> edicionesDisponibles;
+			List<DtEdicion> edicionesDisponibles;
 			if (request.getSession(false) != null && "organizador".equals(request.getSession(false).getAttribute("rol"))) {
 				edicionesDisponibles = edicionesDelEvento.stream()
 					.filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
@@ -230,7 +230,7 @@
 				</div>
 				<%
 				} else {
-					for (DTEdicion edicion : edicionesDisponibles) {
+					for (DtEdicion edicion : edicionesDisponibles) {
 				%>
 				<div class="col">
 					<div class="card border-0 shadow-sm">

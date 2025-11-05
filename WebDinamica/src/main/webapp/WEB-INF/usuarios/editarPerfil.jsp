@@ -1,8 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="datatypes.*, java.time.format.DateTimeFormatter, java.util.*" %>
+<%@ page import="publisher.*, java.time.format.DateTimeFormatter, java.util.*" %>
 
 <%
-    DTUsuario usuario = (DTUsuario) request.getAttribute("usuarioEditar");
+    DtUsuario usuario = (DtUsuario) request.getAttribute("usuarioEditar");
     if (usuario == null) {
         response.sendRedirect("usuarios");
         return;
@@ -53,8 +53,8 @@
             <input type="text" class="form-control" id="nombre" name="nombre" value="<%= usuario.getNombre() %>" required>
         </div>
 
-        <% if(usuario instanceof DTAsistente) { 
-            DTAsistente asistente = (DTAsistente) usuario;
+        <% if(usuario instanceof DtAsistente) { 
+            DtAsistente asistente = (DtAsistente) usuario;
         %>
             <!-- Apellido -->
             <div class="mb-3">
@@ -67,8 +67,8 @@
                 <label for="fechaNac" class="form-label">Fecha de nacimiento</label>
                 <input type="date" class="form-control" id="fechaNac" name="fechaNac" value="<%= asistente.getFechaNac() != null ? asistente.getFechaNac().toString() : "" %>" required>
             </div>
-        <% } else if(usuario instanceof DTOrganizador) {
-            DTOrganizador org = (DTOrganizador) usuario;
+        <% } else if(usuario instanceof DtOrganizador) {
+            DtOrganizador org = (DtOrganizador) usuario;
         %>
             <!-- Descripción -->
             <div class="mb-3">
