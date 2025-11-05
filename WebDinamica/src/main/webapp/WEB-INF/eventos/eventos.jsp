@@ -12,6 +12,9 @@
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
+<%@ page import="java.util.Collections, java.util.LinkedHashMap" %>
+<%@ page import="java.util.stream.Collectors" %>
+
 
 <%@ page import="java.net.URLEncoder"%>
 
@@ -109,7 +112,17 @@
 				</div>
 
 				<%
-				Map<String, DtEvento> eventos = (Map<String, DtEvento>) request.getAttribute("eventos");
+				
+				List<DtEvento> eventosLista = (List<DtEvento>) request.getAttribute("eventos");
+				
+				Map<String, DtEvento> eventos = eventosLista == null ?
+						Collections.emptyMap()
+					    : eventosLista.stream().collect(Collectors.toMap(
+					            DtEvento::getNombre,
+					            e -> e,
+					            (a,b) -> a,
+					            LinkedHashMap::new));              
+			
 				String categoriaElegida = request.getParameter("cat");
 				List<DtEvento> eventosFiltrados;
 				if (categoriaElegida != null)
