@@ -41,26 +41,6 @@ public interface PatrocinioInstitucionPublisher {
 
     /**
      * 
-     * @return
-     *     returns publisher.HashMap
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/listarEventosYEdicionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/listarEventosYEdicionesResponse")
-    public HashMap listarEventosYEdiciones();
-
-    /**
-     * 
-     * @return
-     *     returns publisher.ArrayList
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosResponse")
-    public ArrayList obtenerPatrocinios();
-
-    /**
-     * 
      * @param arg0
      * @return
      *     returns publisher.DtPatrocinio
@@ -107,22 +87,6 @@ public interface PatrocinioInstitucionPublisher {
     @WebResult(partName = "return")
     @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
     public ArrayList obtenerTiposRegistro();
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @return
-     *     returns publisher.DtPatrocinio
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerDetallesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerDetallesResponse")
-    public DtPatrocinio obtenerDetalles(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1);
 
     /**
      * 
@@ -201,22 +165,6 @@ public interface PatrocinioInstitucionPublisher {
         String arg8)
         throws CostoExcedidoException_Exception, PatrocinioYaExiste_Exception
     ;
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @return
-     *     returns publisher.DtPatrocinio
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorInstitucionEventoRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorInstitucionEventoResponse")
-    public DtPatrocinio obtenerPatrocinioPorInstitucionEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1);
 
     /**
      * 

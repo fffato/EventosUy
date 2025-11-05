@@ -1,12 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*" %>
-<%@ page import="datatypes.DTTipoRegistro" %>
 <%@ page import="java.math.BigDecimal" %>
 <%@ page import="java.text.NumberFormat" %>
 <%@ page import="java.util.Locale" %>
-<%@ page import="datatypes.DTRegistro" %>
-<%@ page import="datatypes.DTPatrocinio" %>
-<%@ page import="datatypes.DTInstitucion" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
 
 	<%!
