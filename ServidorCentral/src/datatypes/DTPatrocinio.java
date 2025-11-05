@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.math.BigDecimal;
 
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import jakarta.xml.bind.annotation.XmlAccessType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -14,7 +15,10 @@ public class DTPatrocinio {
 	private String nombreEdicion;
 	private BigDecimal aporte;
 	private String codigoPromocional;
+	
+	@XmlJavaTypeAdapter(LocalDateAdapter.class)
 	private LocalDate fecha;
+	
 	private int maxEntradasPatrocinadas;
 	private NivelPatrocinio nivel;
 	private int idTipoRegistro;

@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import jakarta.xml.bind.annotation.XmlAccessType;
 
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -14,7 +15,10 @@ public class DTRegistro {
 	private String nicknameAsistente;
 	private String nombreEdicion;
 	private BigDecimal costo;
+	
+	@XmlJavaTypeAdapter(LocalDateTimeAdapter.class)
 	private LocalDateTime fecha;
+	
 	private boolean asistencia;
 
     public DTRegistro() {}
