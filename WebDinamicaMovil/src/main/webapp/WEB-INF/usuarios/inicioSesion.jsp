@@ -33,6 +33,18 @@
             <div class="row justify-content-center">
                 <div class="col-12 col-sm-8 col-md-6 col-lg-4">
                     <h3 class="text-center mb-4">Iniciar Sesión</h3>
+                    
+                    <%
+   					 String err = request.getParameter("err");
+   					 if (err != null && !err.isEmpty()) {
+					%>
+					    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+					        <%= err %>
+					        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					    </div>
+					<%
+					    }
+					%>
 
                     <form action="usuarios" method="post" class="w-100">
                         <input type="hidden" name="action" value="login">
