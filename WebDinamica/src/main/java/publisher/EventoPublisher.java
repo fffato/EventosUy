@@ -64,6 +64,256 @@ public interface EventoPublisher {
      * @param arg2
      * @param arg3
      * @param arg4
+     * @throws AsistenteYaEstaRegistradoException_Exception
+     * @throws NoHayCuposTipoRegistroException_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/altaRegistroAEventoRequest", output = "http://publisher/EventoPublisher/altaRegistroAEventoResponse", fault = {
+        @FaultAction(className = NoHayCuposTipoRegistroException_Exception.class, value = "http://publisher/EventoPublisher/altaRegistroAEvento/Fault/NoHayCuposTipoRegistroException"),
+        @FaultAction(className = AsistenteYaEstaRegistradoException_Exception.class, value = "http://publisher/EventoPublisher/altaRegistroAEvento/Fault/AsistenteYaEstaRegistradoException")
+    })
+    public void altaRegistroAEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        int arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        BigDecimal arg4)
+        throws AsistenteYaEstaRegistradoException_Exception, NoHayCuposTipoRegistroException_Exception
+    ;
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
+     * @throws NombreTipoDeRegistroParaEdicionExistenteException_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/altaDeTipoDeRegistroRequest", output = "http://publisher/EventoPublisher/altaDeTipoDeRegistroResponse", fault = {
+        @FaultAction(className = NombreTipoDeRegistroParaEdicionExistenteException_Exception.class, value = "http://publisher/EventoPublisher/altaDeTipoDeRegistro/Fault/NombreTipoDeRegistroParaEdicionExistenteException")
+    })
+    public void altaDeTipoDeRegistro(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        BigDecimal arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        int arg3,
+        @WebParam(name = "arg4", partName = "arg4")
+        String arg4)
+        throws NombreTipoDeRegistroParaEdicionExistenteException_Exception
+    ;
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns java.math.BigDecimal
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroRequest", output = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroResponse")
+    public BigDecimal obtenerCostoTipoRegistro(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtTipoRegistroArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getTodosTipoRegistroRequest", output = "http://publisher/EventoPublisher/getTodosTipoRegistroResponse")
+    public DtTipoRegistroArray getTodosTipoRegistro();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEventoArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosRequest", output = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosResponse")
+    public DtEventoArray obtenerEventosMasVisitados(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionExtendido
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionResponse")
+    public DtEdicionExtendido obtenerDTExtendidoEdicion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns net.java.dev.jaxb.array.StringArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getCategoriasRequest", output = "http://publisher/EventoPublisher/getCategoriasResponse")
+    public StringArray getCategorias();
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getTodosEdicionesRequest", output = "http://publisher/EventoPublisher/getTodosEdicionesResponse")
+    public DtEdicionArray getTodosEdiciones();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicion
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerDTEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTEdicionResponse")
+    public DtEdicion obtenerDTEdicion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/getEdicionesRequest", output = "http://publisher/EventoPublisher/getEdicionesResponse")
+    public DtEdicionArray getEdiciones();
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesResponse")
+    public DtEdicionArray obtenerEdiciones();
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/marcarAsistenciaRequest", output = "http://publisher/EventoPublisher/marcarAsistenciaResponse")
+    public void marcarAsistencia(
+        @WebParam(name = "arg0", partName = "arg0")
+        int arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        boolean arg1);
+
+    /**
+     * 
+     * @param arg0
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/finalizarEventoRequest", output = "http://publisher/EventoPublisher/finalizarEventoResponse")
+    public void finalizarEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/archivarEdicionRequest", output = "http://publisher/EventoPublisher/archivarEdicionResponse")
+    public void archivarEdicion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     */
+    @WebMethod
+    @Action(input = "http://publisher/EventoPublisher/agregarVisitaRequest", output = "http://publisher/EventoPublisher/agregarVisitaResponse")
+    public void agregarVisita(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtEventoArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEventosRequest", output = "http://publisher/EventoPublisher/obtenerEventosResponse")
+    public DtEventoArray obtenerEventos();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns java.lang.String
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerNombreEventoDeEdicionRequest", output = "http://publisher/EventoPublisher/obtenerNombreEventoDeEdicionResponse")
+    public String obtenerNombreEventoDeEdicion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorOrganizadorRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorOrganizadorResponse")
+    public DtEdicionArray obtenerEdicionesArchivadasPorOrganizador(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtEdicionArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoResponse")
+    public DtEdicionArray obtenerEdicionesArchivadasPorEvento(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @param arg4
      * @param arg5
      * @throws NombreEventoExistenteException_Exception
      */
@@ -131,255 +381,5 @@ public interface EventoPublisher {
         String arg10)
         throws NombreEdicionYaExiste_Exception
     ;
-
-    /**
-     * 
-     * @param arg0
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/archivarEdicionRequest", output = "http://publisher/EventoPublisher/archivarEdicionResponse")
-    public void archivarEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEdicion
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerDTEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTEdicionResponse")
-    public DtEdicion obtenerDTEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesResponse")
-    public DtEdicionArray obtenerEdiciones();
-
-    /**
-     * 
-     * @return
-     *     returns net.java.dev.jaxb.array.StringArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getCategoriasRequest", output = "http://publisher/EventoPublisher/getCategoriasResponse")
-    public StringArray getCategorias();
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/marcarAsistenciaRequest", output = "http://publisher/EventoPublisher/marcarAsistenciaResponse")
-    public void marcarAsistencia(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        boolean arg1);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getEdicionesRequest", output = "http://publisher/EventoPublisher/getEdicionesResponse")
-    public DtEdicionArray getEdiciones();
-
-    /**
-     * 
-     * @param arg0
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/finalizarEventoRequest", output = "http://publisher/EventoPublisher/finalizarEventoResponse")
-    public void finalizarEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getTodosEdicionesRequest", output = "http://publisher/EventoPublisher/getTodosEdicionesResponse")
-    public DtEdicionArray getTodosEdiciones();
-
-    /**
-     * 
-     * @param arg0
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/agregarVisitaRequest", output = "http://publisher/EventoPublisher/agregarVisitaResponse")
-    public void agregarVisita(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtEventoArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEventosRequest", output = "http://publisher/EventoPublisher/obtenerEventosResponse")
-    public DtEventoArray obtenerEventos();
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @throws AsistenteYaEstaRegistradoException_Exception
-     * @throws NoHayCuposTipoRegistroException_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/altaRegistroAEventoRequest", output = "http://publisher/EventoPublisher/altaRegistroAEventoResponse", fault = {
-        @FaultAction(className = NoHayCuposTipoRegistroException_Exception.class, value = "http://publisher/EventoPublisher/altaRegistroAEvento/Fault/NoHayCuposTipoRegistroException"),
-        @FaultAction(className = AsistenteYaEstaRegistradoException_Exception.class, value = "http://publisher/EventoPublisher/altaRegistroAEvento/Fault/AsistenteYaEstaRegistradoException")
-    })
-    public void altaRegistroAEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        int arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        BigDecimal arg4)
-        throws AsistenteYaEstaRegistradoException_Exception, NoHayCuposTipoRegistroException_Exception
-    ;
-
-    /**
-     * 
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @param arg4
-     * @throws NombreTipoDeRegistroParaEdicionExistenteException_Exception
-     */
-    @WebMethod
-    @Action(input = "http://publisher/EventoPublisher/altaDeTipoDeRegistroRequest", output = "http://publisher/EventoPublisher/altaDeTipoDeRegistroResponse", fault = {
-        @FaultAction(className = NombreTipoDeRegistroParaEdicionExistenteException_Exception.class, value = "http://publisher/EventoPublisher/altaDeTipoDeRegistro/Fault/NombreTipoDeRegistroParaEdicionExistenteException")
-    })
-    public void altaDeTipoDeRegistro(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        BigDecimal arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        int arg3,
-        @WebParam(name = "arg4", partName = "arg4")
-        String arg4)
-        throws NombreTipoDeRegistroParaEdicionExistenteException_Exception
-    ;
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEventoArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosRequest", output = "http://publisher/EventoPublisher/obtenerEventosMasVisitadosResponse")
-    public DtEventoArray obtenerEventosMasVisitados(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns java.math.BigDecimal
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroRequest", output = "http://publisher/EventoPublisher/obtenerCostoTipoRegistroResponse")
-    public BigDecimal obtenerCostoTipoRegistro(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtTipoRegistroArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/getTodosTipoRegistroRequest", output = "http://publisher/EventoPublisher/getTodosTipoRegistroResponse")
-    public DtTipoRegistroArray getTodosTipoRegistro();
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEdicionExtendido
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionRequest", output = "http://publisher/EventoPublisher/obtenerDTExtendidoEdicionResponse")
-    public DtEdicionExtendido obtenerDTExtendidoEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorOrganizadorRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorOrganizadorResponse")
-    public DtEdicionArray obtenerEdicionesArchivadasPorOrganizador(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtEdicionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoRequest", output = "http://publisher/EventoPublisher/obtenerEdicionesArchivadasPorEventoResponse")
-    public DtEdicionArray obtenerEdicionesArchivadasPorEvento(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns java.lang.String
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/EventoPublisher/obtenerNombreEventoDeEdicionRequest", output = "http://publisher/EventoPublisher/obtenerNombreEventoDeEdicionResponse")
-    public String obtenerNombreEventoDeEdicion(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
 
 }

@@ -28,27 +28,36 @@ public interface PatrocinioInstitucionPublisher {
 
     /**
      * 
-     * @param arg0
-     * @param arg1
-     * @param arg2
-     * @param arg3
-     * @throws InstitucionYaExisteExcepcion_Exception
+     * @return
+     *     returns publisher.DtInstitucionArray
      */
     @WebMethod
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucionResponse", fault = {
-        @FaultAction(className = InstitucionYaExisteExcepcion_Exception.class, value = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucion/Fault/InstitucionYaExisteExcepcion")
-    })
-    public void altaInstitucion(
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
+    public DtInstitucionArray obtenerInstituciones();
+
+    /**
+     * 
+     * @return
+     *     returns publisher.DtTipoRegistroArray
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
+    public DtTipoRegistroArray obtenerTiposRegistro();
+
+    /**
+     * 
+     * @param arg0
+     * @return
+     *     returns publisher.DtPatrocinio
+     */
+    @WebMethod
+    @WebResult(partName = "return")
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorIdRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorIdResponse")
+    public DtPatrocinio obtenerPatrocinioPorId(
         @WebParam(name = "arg0", partName = "arg0")
-        String arg0,
-        @WebParam(name = "arg1", partName = "arg1")
-        String arg1,
-        @WebParam(name = "arg2", partName = "arg2")
-        String arg2,
-        @WebParam(name = "arg3", partName = "arg3")
-        String arg3)
-        throws InstitucionYaExisteExcepcion_Exception
-    ;
+        int arg0);
 
     /**
      * 
@@ -106,49 +115,16 @@ public interface PatrocinioInstitucionPublisher {
 
     /**
      * 
-     * @return
-     *     returns publisher.DtInstitucionArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerInstitucionesResponse")
-    public DtInstitucionArray obtenerInstituciones();
-
-    /**
-     * 
-     * @return
-     *     returns publisher.DtTipoRegistroArray
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerTiposRegistroResponse")
-    public DtTipoRegistroArray obtenerTiposRegistro();
-
-    /**
-     * 
      * @param arg0
      * @return
-     *     returns publisher.DtPatrocinio
+     *     returns publisher.DtPatrocinioArray
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorIdRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrocinioPorIdResponse")
-    public DtPatrocinio obtenerPatrocinioPorId(
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionResponse")
+    public DtPatrocinioArray obtenerPatrociniosIdInstitucion(
         @WebParam(name = "arg0", partName = "arg0")
         int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns int
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerIdPatrocinioPorCodigoPromocionalRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerIdPatrocinioPorCodigoPromocionalResponse")
-    public int obtenerIdPatrocinioPorCodigoPromocional(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
 
     /**
      * 
@@ -167,13 +143,37 @@ public interface PatrocinioInstitucionPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.DtPatrocinioArray
+     *     returns int
      */
     @WebMethod
     @WebResult(partName = "return")
-    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerPatrociniosIdInstitucionResponse")
-    public DtPatrocinioArray obtenerPatrociniosIdInstitucion(
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/obtenerIdPatrocinioPorCodigoPromocionalRequest", output = "http://publisher/PatrocinioInstitucionPublisher/obtenerIdPatrocinioPorCodigoPromocionalResponse")
+    public int obtenerIdPatrocinioPorCodigoPromocional(
         @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
+        String arg0);
+
+    /**
+     * 
+     * @param arg0
+     * @param arg1
+     * @param arg2
+     * @param arg3
+     * @throws InstitucionYaExisteExcepcion_Exception
+     */
+    @WebMethod
+    @Action(input = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucionRequest", output = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucionResponse", fault = {
+        @FaultAction(className = InstitucionYaExisteExcepcion_Exception.class, value = "http://publisher/PatrocinioInstitucionPublisher/altaInstitucion/Fault/InstitucionYaExisteExcepcion")
+    })
+    public void altaInstitucion(
+        @WebParam(name = "arg0", partName = "arg0")
+        String arg0,
+        @WebParam(name = "arg1", partName = "arg1")
+        String arg1,
+        @WebParam(name = "arg2", partName = "arg2")
+        String arg2,
+        @WebParam(name = "arg3", partName = "arg3")
+        String arg3)
+        throws InstitucionYaExisteExcepcion_Exception
+    ;
 
 }

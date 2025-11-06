@@ -59,7 +59,7 @@ public class EventosServlet extends HttpServlet {
 
 	    request.setAttribute("categorias", categorias);
 	    request.setAttribute("eventos", eventos);
-	    request.setAttribute("ediciones", eventoPublisher.obtenerEdiciones());
+	    request.setAttribute("ediciones", eventoPublisher.obtenerEdiciones().getItem());
         request.setAttribute("eventosHot", eventoPublisher.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
         
         String query = request.getParameter("q");

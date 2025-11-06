@@ -114,23 +114,18 @@
 				<%
 				
 				List<DtEvento> eventosLista = (List<DtEvento>) request.getAttribute("eventos");
-				
-				Map<String, DtEvento> eventos = eventosLista == null ?
-						Collections.emptyMap()
-					    : eventosLista.stream().collect(Collectors.toMap(
-					            DtEvento::getNombre,
-					            e -> e,
-					            (a,b) -> a,
-					            LinkedHashMap::new));              
-			
 				String categoriaElegida = request.getParameter("cat");
-				List<DtEvento> eventosFiltrados;
-				if (categoriaElegida != null)
-					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
-				else
-					eventosFiltrados = eventos.values().stream().toList();
+			
+				List<DtEvento> eventosFiltrados = Collections.emptyList();
+				if (eventosLista != null) {
+				   if (categoriaElegida != null && !categoriaElegida.isEmpty()) {
+				      eventosFiltrados = eventosLista.stream().filter(e -> e.getCategorias() != null && e.getCategorias().contains(categoriaElegida)).toList();
+				    } else {
+				        eventosFiltrados = eventosLista;
+				    }
+				}
+				
 				for (DtEvento evento : eventosFiltrados) {
-					
 					if("ENCURSO".equals(evento.getEstado().toString())){
 				%>
 				<div class="card mb-3">
