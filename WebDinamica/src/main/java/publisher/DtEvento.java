@@ -11,9 +11,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtEvento complex type.
+ * <p>Clase Java para dtEvento complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>{@code
  * <complexType name="dtEvento">
@@ -65,7 +65,7 @@ public class DtEvento {
     protected int visitas;
 
     /**
-     * Gets the value of the nombre property.
+     * Obtiene el valor de la propiedad nombre.
      * 
      * @return
      *     possible object is
@@ -77,7 +77,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the nombre property.
+     * Define el valor de la propiedad nombre.
      * 
      * @param value
      *     allowed object is
@@ -89,7 +89,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the descripcion property.
+     * Obtiene el valor de la propiedad descripcion.
      * 
      * @return
      *     possible object is
@@ -101,7 +101,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the descripcion property.
+     * Define el valor de la propiedad descripcion.
      * 
      * @param value
      *     allowed object is
@@ -113,7 +113,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the sigla property.
+     * Obtiene el valor de la propiedad sigla.
      * 
      * @return
      *     possible object is
@@ -125,7 +125,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the sigla property.
+     * Define el valor de la propiedad sigla.
      * 
      * @param value
      *     allowed object is
@@ -137,7 +137,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the fechaAlta property.
+     * Obtiene el valor de la propiedad fechaAlta.
      * 
      * @return
      *     possible object is
@@ -149,7 +149,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the fechaAlta property.
+     * Define el valor de la propiedad fechaAlta.
      * 
      * @param value
      *     allowed object is
@@ -223,7 +223,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the img property.
+     * Obtiene el valor de la propiedad img.
      * 
      * @return
      *     possible object is
@@ -235,7 +235,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the img property.
+     * Define el valor de la propiedad img.
      * 
      * @param value
      *     allowed object is
@@ -247,7 +247,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the estado property.
+     * Obtiene el valor de la propiedad estado.
      * 
      * @return
      *     possible object is
@@ -259,7 +259,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the estado property.
+     * Define el valor de la propiedad estado.
      * 
      * @param value
      *     allowed object is
@@ -271,7 +271,7 @@ public class DtEvento {
     }
 
     /**
-     * Gets the value of the visitas property.
+     * Obtiene el valor de la propiedad visitas.
      * 
      */
     public int getVisitas() {
@@ -279,7 +279,7 @@ public class DtEvento {
     }
 
     /**
-     * Sets the value of the visitas property.
+     * Define el valor de la propiedad visitas.
      * 
      */
     public void setVisitas(int value) {

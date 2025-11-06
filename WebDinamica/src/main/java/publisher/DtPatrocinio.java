@@ -9,9 +9,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtPatrocinio complex type.
+ * <p>Clase Java para dtPatrocinio complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>{@code
  * <complexType name="dtPatrocinio">
@@ -64,7 +64,7 @@ public class DtPatrocinio {
     protected int idTipoRegistro;
 
     /**
-     * Gets the value of the id property.
+     * Obtiene el valor de la propiedad id.
      * 
      */
     public int getId() {
@@ -72,7 +72,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the id property.
+     * Define el valor de la propiedad id.
      * 
      */
     public void setId(int value) {
@@ -80,7 +80,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the idInstitucion property.
+     * Obtiene el valor de la propiedad idInstitucion.
      * 
      */
     public int getIdInstitucion() {
@@ -88,7 +88,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the idInstitucion property.
+     * Define el valor de la propiedad idInstitucion.
      * 
      */
     public void setIdInstitucion(int value) {
@@ -96,7 +96,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the nombreInstitucion property.
+     * Obtiene el valor de la propiedad nombreInstitucion.
      * 
      * @return
      *     possible object is
@@ -108,7 +108,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the nombreInstitucion property.
+     * Define el valor de la propiedad nombreInstitucion.
      * 
      * @param value
      *     allowed object is
@@ -120,7 +120,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the nombreEdicion property.
+     * Obtiene el valor de la propiedad nombreEdicion.
      * 
      * @return
      *     possible object is
@@ -132,7 +132,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the nombreEdicion property.
+     * Define el valor de la propiedad nombreEdicion.
      * 
      * @param value
      *     allowed object is
@@ -144,7 +144,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the aporte property.
+     * Obtiene el valor de la propiedad aporte.
      * 
      * @return
      *     possible object is
@@ -156,7 +156,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the aporte property.
+     * Define el valor de la propiedad aporte.
      * 
      * @param value
      *     allowed object is
@@ -168,7 +168,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the codigoPromocional property.
+     * Obtiene el valor de la propiedad codigoPromocional.
      * 
      * @return
      *     possible object is
@@ -180,7 +180,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the codigoPromocional property.
+     * Define el valor de la propiedad codigoPromocional.
      * 
      * @param value
      *     allowed object is
@@ -192,7 +192,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the fecha property.
+     * Obtiene el valor de la propiedad fecha.
      * 
      * @return
      *     possible object is
@@ -204,7 +204,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the fecha property.
+     * Define el valor de la propiedad fecha.
      * 
      * @param value
      *     allowed object is
@@ -216,7 +216,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the maxEntradasPatrocinadas property.
+     * Obtiene el valor de la propiedad maxEntradasPatrocinadas.
      * 
      */
     public int getMaxEntradasPatrocinadas() {
@@ -224,7 +224,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the maxEntradasPatrocinadas property.
+     * Define el valor de la propiedad maxEntradasPatrocinadas.
      * 
      */
     public void setMaxEntradasPatrocinadas(int value) {
@@ -232,7 +232,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the nivel property.
+     * Obtiene el valor de la propiedad nivel.
      * 
      * @return
      *     possible object is
@@ -244,7 +244,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the nivel property.
+     * Define el valor de la propiedad nivel.
      * 
      * @param value
      *     allowed object is
@@ -256,7 +256,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Gets the value of the idTipoRegistro property.
+     * Obtiene el valor de la propiedad idTipoRegistro.
      * 
      */
     public int getIdTipoRegistro() {
@@ -264,7 +264,7 @@ public class DtPatrocinio {
     }
 
     /**
-     * Sets the value of the idTipoRegistro property.
+     * Define el valor de la propiedad idTipoRegistro.
      * 
      */
     public void setIdTipoRegistro(int value) {

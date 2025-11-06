@@ -141,6 +141,7 @@
 												DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 												for (DtPatrocinio patrocinio : patrocinios) {
 													int idPatrocinio = patrocinio.getId();
+													
 											%>
 											<!-- Accordion de patrocinio -->
 											<div class="accordion-item">
@@ -182,7 +183,7 @@
 															<div class="col">
 																<p>
 																	<strong>Fecha Alta:</strong>
-																	<%=patrocinio.getFecha().format(formatter)%></p>
+																	<%=patrocinio.getFecha()%></p>
 															</div>
 														</div>
 													</div>

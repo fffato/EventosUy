@@ -11,9 +11,9 @@ import jakarta.xml.bind.annotation.XmlType;
 
 
 /**
- * <p>Java class for dtEdicionExtendido complex type.
+ * <p>Clase Java para dtEdicionExtendido complex type.
  * 
- * <p>The following schema fragment specifies the expected content contained within this class.
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
  * 
  * <pre>{@code
  * <complexType name="dtEdicionExtendido">
@@ -75,7 +75,7 @@ public class DtEdicionExtendido {
     protected String img;
 
     /**
-     * Gets the value of the nombre property.
+     * Obtiene el valor de la propiedad nombre.
      * 
      * @return
      *     possible object is
@@ -87,7 +87,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the nombre property.
+     * Define el valor de la propiedad nombre.
      * 
      * @param value
      *     allowed object is
@@ -99,7 +99,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the sigla property.
+     * Obtiene el valor de la propiedad sigla.
      * 
      * @return
      *     possible object is
@@ -111,7 +111,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the sigla property.
+     * Define el valor de la propiedad sigla.
      * 
      * @param value
      *     allowed object is
@@ -123,7 +123,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the inicio property.
+     * Obtiene el valor de la propiedad inicio.
      * 
      * @return
      *     possible object is
@@ -135,7 +135,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the inicio property.
+     * Define el valor de la propiedad inicio.
      * 
      * @param value
      *     allowed object is
@@ -147,7 +147,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the fin property.
+     * Obtiene el valor de la propiedad fin.
      * 
      * @return
      *     possible object is
@@ -159,7 +159,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the fin property.
+     * Define el valor de la propiedad fin.
      * 
      * @param value
      *     allowed object is
@@ -171,7 +171,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the ciudad property.
+     * Obtiene el valor de la propiedad ciudad.
      * 
      * @return
      *     possible object is
@@ -183,7 +183,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the ciudad property.
+     * Define el valor de la propiedad ciudad.
      * 
      * @param value
      *     allowed object is
@@ -195,7 +195,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the pais property.
+     * Obtiene el valor de la propiedad pais.
      * 
      * @return
      *     possible object is
@@ -207,7 +207,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the pais property.
+     * Define el valor de la propiedad pais.
      * 
      * @param value
      *     allowed object is
@@ -219,7 +219,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the nomorganizador property.
+     * Obtiene el valor de la propiedad nomorganizador.
      * 
      * @return
      *     possible object is
@@ -231,7 +231,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the nomorganizador property.
+     * Define el valor de la propiedad nomorganizador.
      * 
      * @param value
      *     allowed object is
@@ -336,7 +336,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the estado property.
+     * Obtiene el valor de la propiedad estado.
      * 
      * @return
      *     possible object is
@@ -348,7 +348,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the estado property.
+     * Define el valor de la propiedad estado.
      * 
      * @param value
      *     allowed object is
@@ -360,7 +360,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Gets the value of the img property.
+     * Obtiene el valor de la propiedad img.
      * 
      * @return
      *     possible object is
@@ -372,7 +372,7 @@ public class DtEdicionExtendido {
     }
 
     /**
-     * Sets the value of the img property.
+     * Define el valor de la propiedad img.
      * 
      * @param value
      *     allowed object is
