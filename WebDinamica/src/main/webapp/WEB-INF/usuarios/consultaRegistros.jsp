@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
+<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set, java.util.HashSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 <%@ page import="publisher.*" %>
 
@@ -139,7 +139,7 @@
 								List<DtEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
 								if(ediciones != null && !ediciones.isEmpty()) {
 									for(DtEdicionExtendido edicion : ediciones) {
-										Set<DtRegistro> registrosDeLaEdicion =  (Set<DtRegistro>)edicion.getRegistros();
+										List<DtRegistro> registrosDeLaEdicion = (List<DtRegistro>) edicion.getRegistros();
 										
 						%>
 				
