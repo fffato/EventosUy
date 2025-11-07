@@ -10,6 +10,7 @@
 
 <%@ page import="java.util.Map"%>
 <%@ page import="java.util.List"%>
+<%@ page import="java.util.ArrayList"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
 
@@ -103,7 +104,21 @@
 
 	<%
 	// --- LÓGICA DE FILTRADO ---
-	Map<String, DtEvento> eventos = (Map<String, DtEvento>) request.getAttribute("eventos");
+	
+	// --- obtengo la lista y me construyo el map <DtEvento.getNombre(),DtEvento> ---
+	List<DtEvento> listaEventos = (List<DtEvento>) request.getAttribute("eventos");
+
+	if (listaEventos == null) {
+	    listaEventos = new ArrayList<>();
+	}
+
+	// me construyo el Map<String,DtEvento>. Si hay nombres duplicados se conserva el primero.
+	Map<String, DtEvento> eventos = listaEventos.stream()
+	    .collect(java.util.stream.Collectors.toMap(
+	        DtEvento::getNombre,
+	        java.util.function.Function.identity(),
+	        (existing, replacement) -> existing
+	    ));
 	List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
 	String categoriaElegida = request.getParameter("cat");
 	String query = request.getParameter("q");
