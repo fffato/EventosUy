@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,6 +43,19 @@ import publisher.UsuarioExistenteExcepcion_Exception;
 import publisher.UsuarioPublisher;
 import publisher.UsuarioPublisherService;
 
+import com.itextpdf.io.font.constants.StandardFonts;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.kernel.font.PdfFontFactory;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Cell;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.properties.TextAlignment;
+
+
+
 @WebServlet("/usuarios")
 @MultipartConfig
 public class UsuariosServlet extends HttpServlet {
@@ -70,6 +85,9 @@ public class UsuariosServlet extends HttpServlet {
         String loggedUserNickname = (String) request.getSession(false).getAttribute("nickname");
         
         switch (request.getParameter("action")) {
+        	case "certificado":
+        		generarCertificado(request, response);
+        		return;
         	case "alta":
         		handleAltaUsuario(request, response);
         		return;
@@ -530,5 +548,120 @@ public class UsuariosServlet extends HttpServlet {
 		
 		response.sendRedirect(request.getContextPath() + "/home");
 	}
+	
+	private void generarCertificado(HttpServletRequest request, HttpServletResponse response) throws IOException {
+		//usuario 
+	    HttpSession ses = request.getSession(false);
+	    if (ses == null || ses.getAttribute("nickname") == null) {
+	        response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+	        return;
+	    }
+	    String nickLogueado = (String) ses.getAttribute("nickname");
+
+	    // registro id
+	    String idStr = request.getParameter("idRegistro");
+	    if (idStr == null) { response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta idRegistro"); return; }
+
+	    int idRegistro;
+	    try { idRegistro = Integer.parseInt(idStr); }
+	    catch (NumberFormatException ex) { response.sendError(HttpServletResponse.SC_BAD_REQUEST, "idRegistro inválido"); return; }
+
+	    // buscar el DTRegistro del asistente logueado
+	    DtRegistro reg = usuarioPublisher.getRegistrosAsistente(nickLogueado)
+	            .getItem()
+	            .stream()
+	            .filter(r -> r.getId() == idRegistro)
+	            .findFirst()
+	            .orElse(null);
+
+	    if (reg == null) { response.sendError(HttpServletResponse.SC_NOT_FOUND, "Registro no encontrado"); return; }
+	    if (!reg.isAsistencia()) { response.sendError(HttpServletResponse.SC_FORBIDDEN, "Aún no tiene asistencia marcada"); return; } //SI QUIEREN PROBARLO SIN MARCAR ASISTENCIA (O SEA CON ASISTENCIA QUE DIGA NO) SAQUEN EL ! ACA Y EN EL JSP (SI NO HAY QUE ENTRAR AL MOVIL PARA MARCAR ALGUNA ASISTENCIA Y RECIEN AHI PODES PROBARLO)
+
+	    // datos del usuario 
+	    DtUsuario u = usuarioPublisher.getUsuario(nickLogueado);
+	    String nombrePersona = u.getNombre();
+	    if (u instanceof DtAsistente a) {
+	        nombrePersona = (u.getNombre() != null ? u.getNombre() : "") + " " + (a.getApellido() != null ? a.getApellido() : "");
+	        nombrePersona = nombrePersona.trim();
+	    }
+
+	    // datos de edicion + evento
+	    String nombreEd = reg.getNombreEdicion();
+	    DtEdicion dted = eventoPublisher.getTodosEdiciones()
+	            .getItem()
+	            .stream()
+	            .filter(e -> e.getNombre().equals(nombreEd))
+	            .findFirst()
+	            .orElse(null);
+
+	    if (dted == null) { response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Edición no encontrada"); return; }
+
+	    String edicion = dted.getNombre();
+	    String evento  = eventoPublisher.obtenerNombreEventoDeEdicion(edicion);
+	    String ciudad  = dted.getCiudad();
+	    String pais    = dted.getPais();
+	    
+	    String organizadorNombre = dted.getNombreOrganizador();
+
+	    String fecha;
+	    try {
+	        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	        fecha = LocalDateTime.parse(reg.getFecha()).format(fmt);
+	    } catch (Exception e) {
+	        fecha = reg.getFecha(); 
+	    }
+
+	    // headers del PDF
+	    String file = "certificado.pdf";
+	    response.setContentType("application/pdf");
+	    response.setHeader("Content-Disposition", "attachment; filename=\"" + file + "\"");
+
+	    //  pdf con itext
+	    try (PdfWriter w = new PdfWriter(response.getOutputStream());
+	         PdfDocument pdf = new PdfDocument(w);
+	         Document doc = new Document(pdf)) {
+
+	    	var normal = PdfFontFactory.createFont(StandardFonts.HELVETICA);
+	    	var bold   = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD);
+
+
+	    	var titulo = new Paragraph("Certificado de Asistencia")
+	    	        .setFont(bold).setFontSize(18)
+	    	        .setTextAlignment(TextAlignment.CENTER);
+	    	doc.add(titulo);
+	    	doc.add(new Paragraph("\n"));
+
+
+	        doc.add(new Paragraph("Se deja constancia de que:"));
+	        doc.add(new Paragraph(nombrePersona).setFont(bold).setFontSize(15));
+	        doc.add(new Paragraph("ha asistido a la siguiente edición de evento:"));
+	        doc.add(new Paragraph("\n"));
+
+	        float[] cols = {120f, 350f};
+	        var t = new Table(cols);
+	        t.addCell(celda("Evento", bold));
+	        t.addCell(celda(evento, normal));
+	        t.addCell(celda("Edición", bold));
+	        t.addCell(celda(edicion, normal));
+	        t.addCell(celda("Ciudad", bold));
+	        t.addCell(celda(ciudad + (pais != null ? ", " + pais : ""), normal));
+	        t.addCell(celda("Fecha", bold));
+	        t.addCell(celda(fecha, normal));
+	        doc.add(t);
+
+	        //la letra repite dos veces asistente asi que supongo que capaz hay que poner el organizador?
+	        doc.add(new Paragraph("Organizador responsable: " + organizadorNombre));
+	        doc.add(new Paragraph("\nEste documento fue generado automaticamente por Eventos UY")
+	                .setFontSize(9)
+	                .setTextAlignment(TextAlignment.RIGHT));
+	    }
+	}
+
+	private Cell celda(String txt, PdfFont f) {
+	    return new Cell()
+	        .add(new Paragraph(txt).setFont(f))
+	        .setPadding(6f);
+	}
+
 	
 }

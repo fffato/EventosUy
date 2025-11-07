@@ -111,6 +111,16 @@
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
 		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
 		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.isAsistencia()  ? "SI" : "NO") %></p></div>
+		                             
+												<% if (registro.isAsistencia()) { %> 
+												  <div class="col-12 mt-2">
+												    <a class="btn btn-primary btn-sm"
+												       href="<%= request.getContextPath() %>/usuarios?action=certificado&idRegistro=<%= registro.getId() %>">
+												      Descargar certificado (PDF)
+												    </a>
+												  </div>
+												<% } %>
+		                                        
 		                                    </div>
 		                                    
 		                                </div>
