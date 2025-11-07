@@ -3,6 +3,7 @@ pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
 <%@ page import="publisher.DtEvento" %>
 <%@ page import="publisher.DtEventoArray" %>
+<%@ page import="jakarta.servlet.http.HttpSession" %>
 
 <%
 	DtEventoArray wrapper = (DtEventoArray) request.getAttribute("eventosHot");

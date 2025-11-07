@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
+<%@ page import="java.time.LocalDateTime" %>
 <%@ page import="publisher.*" %>
 
 
@@ -106,10 +107,10 @@
 		                                    <div class="row row-cols-3">
 		                                        <div class="col"><p><strong>Tipo de registro:</strong> <%= tiporeg.getNombre() %></p></div>
 		                                        <div class="col"><p><strong>Cupos: </strong> <%= tiporeg.getCupo() %></p></div>
-		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
+		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(registro.getFecha()).format(formatter) %></p></div>
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
 		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
-		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia()  ? "SI" : "NO") %></p></div>
+		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.isAsistencia()  ? "SI" : "NO") %></p></div>
 		                                    </div>
 		                                    
 		                                </div>
@@ -205,7 +206,7 @@
 			                                                <div class="row row-cols-3">
 			                                                    <div class="col"><p><strong>Nombre:</strong><%= asis.getNombre() %></p></div>
 			                                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= tiposRegistro.get(reg.getIdTipoRegistro()).getNombre() %></p></div>
-			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatter) %></p></div>
+			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(reg.getFecha()).format(formatter) %></p></div>
 			                                                    <div class="col"><p><strong>Costo del registro:</strong> <%= reg.getCosto() %></p></div>
 																<div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
 			                                                </div>

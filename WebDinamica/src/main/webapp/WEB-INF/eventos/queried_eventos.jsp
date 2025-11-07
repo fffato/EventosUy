@@ -207,7 +207,7 @@
 						<span class="badge bg-light text-dark border me-1"><%=categoria%></span>
 						<%
 						}
-						LocalDate f = evento.getFechaAlta();
+						LocalDate f = LocalDate.parse(evento.getFechaAlta());
 						%>
 						<br>Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%>
 					</small>

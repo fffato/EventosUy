@@ -5,6 +5,8 @@
 <%@ page import="publisher.*" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
+<%@ page import="java.time.LocalDateTime" %>
+<%@ page import="java.time.LocalDate" %>
 
 	<%!
 	String html(String s){
@@ -85,11 +87,11 @@
   <%
     
     String estado = (String) request.getAttribute("estado").toString();
-    java.time.LocalDate fechaFin = null;
+    LocalDate fechaFin = null;
     String fechaFinStr = (String) request.getAttribute("fin");
     if (fechaFinStr != null && !fechaFinStr.isBlank()) {
         java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        fechaFin = java.time.LocalDate.parse(fechaFinStr, fmt);
+        fechaFin = LocalDate.parse(fechaFinStr, fmt);
     }
 
     String organizadorEdicion = (String) request.getAttribute("organizador");
@@ -97,7 +99,7 @@
 
     boolean mostrarBoton = "aceptada".equalsIgnoreCase(estado)
                            && fechaFin != null
-                           && fechaFin.isBefore(java.time.LocalDate.now())
+                           && fechaFin.isBefore(LocalDate.now())
                            && organizadorEdicion != null
                            && organizadorEdicion.equalsIgnoreCase(organizadorLogueado);
 
@@ -225,7 +227,7 @@ if (videoAttr != null && videoAttr instanceof String) {
 		          <li class="list-group-item">
 		            <div><strong>Usuario:</strong> <%= r.getNicknameAsistente() %></div>
 		            <div><strong>Tipo:</strong> <%= tiposRegistro.get(r.getIdTipoRegistro()).getNombre() %></div>
-		            <div><strong>Fecha:</strong> <%= r.getFecha().format(formatter) %></div>
+		            <div><strong>Fecha:</strong> <%= LocalDateTime.parse(r.getFecha()).format(formatter) %></div>
 		          </li>
 		        <% } %>
 		      </ul>
@@ -240,9 +242,9 @@ if (videoAttr != null && videoAttr instanceof String) {
 		
 		    <div class="p-3 border rounded bg-light">
 		      <p class="mb-2"><strong>Usuario:</strong> <%= miRegistro.getNicknameAsistente() %></p>
-		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= miRegistro.getFecha().format(formatter) %></p>
+		      <p class="mb-2"><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(miRegistro.getFecha()).format(formatter) %></p>
 		      <p class="mb-2"><strong>Tipo de registro:</strong> <%= tiposRegistro.get(miRegistro.getIdTipoRegistro()).getNombre() %></p>
-			  <p class="mb-2"><strong>Asistencia:</strong> <%= (miRegistro.getAsistencia())?"SI":"NO" %></p>
+			  <p class="mb-2"><strong>Asistencia:</strong> <%= (miRegistro.isAsistencia())?"SI":"NO" %></p>
 		      <%
 		        boolean esPatro = false;
 		        try { esPatro = (miRegistro.getIdPatrocinio() != -1); } catch (Exception ignore) {}
@@ -469,7 +471,7 @@ String money(Object o) {
           
           <div class="col-12">
             <span class="fw-semibold">Fecha:</span>
-            <span><%= p.getFecha().format(formatter) %></span>
+            <span><%= LocalDate.parse(p.getFecha()).format(formatter) %></span>
           </div>
           
         </div>

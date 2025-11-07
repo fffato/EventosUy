@@ -115,7 +115,7 @@
                                     
                                 %>
                                     <p><strong>Apellido:</strong> <%= asistente.getApellido() %></p>
-                                    <p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac().format(formatoFecha) %></p>
+                                    <p><strong>Fecha de nacimiento:</strong> <%= LocalDate.parse(asistente.getFechaNac()).format(formatoFecha) %></p>
                                     <p><strong>Institucion:</strong> <%=nombreInsti%></p>
                                     <h6 class="mt-3">Registros:</h6>
                                     <% if (registros != null && !registros.isEmpty()) {
@@ -258,8 +258,8 @@
                                                     <p><strong>Ciudad:</strong> <%= ed.getCiudad() != null ? ed.getCiudad() : "—" %></p>
                                                     <p><strong>País:</strong> <%= ed.getPais() != null ? ed.getPais() : "—" %></p>
                                                     <p><strong>Organizador:</strong> <%= ed.getOrganizador() != null ? ed.getOrganizador() : "—" %></p>
-                                                    <p><strong>Inicio:</strong> <%= ed.getInicio() != null ? ed.getInicio().format(formatoFecha) : "—" %></p>
-                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? ed.getFin().format(formatoFecha) : "—" %></p>
+                                                    <p><strong>Inicio:</strong> <%= ed.getInicio() != null ? LocalDateTime.parse(ed.getInicio()).format(formatoFecha) : "—" %></p>
+                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? LocalDateTime(ed.getFin()).format(formatoFecha) : "—" %></p>
                                                     <p><strong>Estado:</strong> <%= ed.getEstado() != null ? ed.getEstado() : "—" %></p>
                                                   </div>
                                                   <div class="col-md-4">
