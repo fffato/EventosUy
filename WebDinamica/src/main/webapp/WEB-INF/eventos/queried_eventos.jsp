@@ -3,13 +3,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
-<%@ page import="datatypes.DTEvento"%>
-<%@ page import="datatypes.DTEdicion"%>
-<%@ page import="datatypes.EstadoEdicion"%>
+<%@ page import="publisher.DtEvento"%>
+<%@ page import="publisher.DtEdicion"%>
+<%@ page import="publisher.EstadoEdicion"%>
 
 
 <%@ page import="java.util.Map"%>
 <%@ page import="java.util.List"%>
+<%@ page import="java.util.ArrayList"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
 
@@ -103,12 +104,26 @@
 
 	<%
 	// --- LÓGICA DE FILTRADO ---
-	Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
-	List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
+	
+	// --- obtengo la lista y me construyo el map <DtEvento.getNombre(),DtEvento> ---
+	List<DtEvento> listaEventos = (List<DtEvento>) request.getAttribute("eventos");
+
+	if (listaEventos == null) {
+	    listaEventos = new ArrayList<>();
+	}
+
+	// me construyo el Map<String,DtEvento>. Si hay nombres duplicados se conserva el primero.
+	Map<String, DtEvento> eventos = listaEventos.stream()
+	    .collect(java.util.stream.Collectors.toMap(
+	        DtEvento::getNombre,
+	        java.util.function.Function.identity(),
+	        (existing, replacement) -> existing
+	    ));
+	List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
 	String categoriaElegida = request.getParameter("cat");
 	String query = request.getParameter("q");
 
-	List<DTEvento> eventosFiltrados = eventos.values().stream()
+	List<DtEvento> eventosFiltrados = eventos.values().stream()
 		.filter(e -> categoriaElegida == null || e.getCategorias().contains(categoriaElegida))
 		.filter(e -> {
 		    if (query == null || query.trim().isEmpty())
@@ -157,12 +172,12 @@
 	</div>
 	<%
 	} else {
-		for (DTEvento evento : eventosFiltrados) {
-			List<DTEdicion> edicionesDelEvento = ediciones.stream()
+		for (DtEvento evento : eventosFiltrados) {
+			List<DtEdicion> edicionesDelEvento = ediciones.stream()
 				.filter(e -> evento.getEdiciones().contains(e.getNombre()))
 				.toList();
 
-			List<DTEdicion> edicionesDisponibles;
+			List<DtEdicion> edicionesDisponibles;
 			if (request.getSession(false) != null && "organizador".equals(request.getSession(false).getAttribute("rol"))) {
 				edicionesDisponibles = edicionesDelEvento.stream()
 					.filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
@@ -207,7 +222,7 @@
 						<span class="badge bg-light text-dark border me-1"><%=categoria%></span>
 						<%
 						}
-						LocalDate f = evento.getFechaAlta();
+						LocalDate f = LocalDate.parse(evento.getFechaAlta());
 						%>
 						<br>Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%>
 					</small>
@@ -230,7 +245,7 @@
 				</div>
 				<%
 				} else {
-					for (DTEdicion edicion : edicionesDisponibles) {
+					for (DtEdicion edicion : edicionesDisponibles) {
 				%>
 				<div class="col">
 					<div class="card border-0 shadow-sm">

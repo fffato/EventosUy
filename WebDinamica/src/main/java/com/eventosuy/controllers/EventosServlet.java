@@ -59,7 +59,7 @@ public class EventosServlet extends HttpServlet {
 
 	    request.setAttribute("categorias", categorias);
 	    request.setAttribute("eventos", eventos);
-	    request.setAttribute("ediciones", eventoPublisher.obtenerEdiciones());
+	    request.setAttribute("ediciones", eventoPublisher.obtenerEdiciones().getItem());
         request.setAttribute("eventosHot", eventoPublisher.obtenerEventosMasVisitados(CANTIDAD_EVENTOS_HOT));
         
         String query = request.getParameter("q");
@@ -174,9 +174,11 @@ public class EventosServlet extends HttpServlet {
 		} catch (NombreEdicionYaExiste_Exception e) {
 			enviarToastConError(request, response, "Ya existe una edicion con ese nombre.");
 			e.printStackTrace();
+			return;
 		} catch (IllegalArgumentException e) {
 			enviarToastConError(request, response, e.getMessage());
 			e.printStackTrace();
+			return;
 		}
 
 	}
@@ -272,13 +274,11 @@ public class EventosServlet extends HttpServlet {
 	
 	private boolean esValidaImagen(Part img, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		if (img.getSize() > 1024 * 1024) {
-			enviarToastConError(request, response, "La imagen supera 1MB");
 			return false;
 		}
 
 		String contentType = img.getContentType();
 		if (!contentType.equals("image/jpeg") && !contentType.equals("image/png")) {
-			enviarToastConError(request, response, "Solo se permiten JPG o PNG");
 			return false;
 		}
 		

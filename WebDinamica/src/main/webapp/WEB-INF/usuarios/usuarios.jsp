@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*, java.time.format.DateTimeFormatter, java.math.BigDecimal" %>
-<%@ page import="datatypes.*" %>
+<%@ page import="java.time.LocalDateTime" %>
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="publisher.*" %>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -25,7 +27,7 @@
             <h1 class="fs-2 fw-bold mb-4">Listado de Usuarios</h1>
 
             <%
-                DTUsuario usuarioSesion = (DTUsuario) request.getSession().getAttribute("usuarioLogueado");
+                DtUsuario usuarioSesion = (DtUsuario) request.getSession().getAttribute("usuarioLogueado");
            		
                 if (usuarioSesion != null) {
                 	
@@ -34,20 +36,20 @@
             <% } %>
 
             <%
-                Map<String, DTUsuario> usuarios = (Map<String, DTUsuario>) request.getAttribute("usuarios");
-                Map<String, List<DTRegistro>> registrosPorAsistente = (Map<String, List<DTRegistro>>) request.getAttribute("registrosPorAsistente");
-                Map<String, List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String, List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
-                Map<Integer, DTTipoRegistro> tiposRegistro = (Map<Integer, DTTipoRegistro>) request.getAttribute("tiposRegistro");
-                Map<String, DTEdicion> todasEdiciones = (Map<String, DTEdicion>) request.getAttribute("TodasEdiciones");
+                Map<String, DtUsuario> usuarios = (Map<String, DtUsuario>) request.getAttribute("usuarios");
+                Map<String, List<DtRegistro>> registrosPorAsistente = (Map<String, List<DtRegistro>>) request.getAttribute("registrosPorAsistente");
+                Map<String, List<DtEdicionExtendido>> edicionesPorOrganizador = (Map<String, List<DtEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
+                Map<Integer, DtTipoRegistro> tiposRegistro = (Map<Integer, DtTipoRegistro>) request.getAttribute("tiposRegistro");
+                Map<String, DtEdicion> todasEdiciones = (Map<String, DtEdicion>) request.getAttribute("TodasEdiciones");
                 DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-				List<DTInstitucion> instituciones = (List<DTInstitucion>)request.getAttribute("instituciones");
+				List<DtInstitucion> instituciones = (List<DtInstitucion>)request.getAttribute("instituciones");
 				Map<String,Set<String>> seguidoresPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidoresPorUser");
 				Map<String,Set<String>> seguidosPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidosPorUser");
 				Set<String>seguidosLogueado = seguidosPorUsuario.get(request.getSession(false).getAttribute("nickname"));
 				
 				
                 if (usuarios != null && !usuarios.isEmpty()) {
-                    for (DTUsuario usuario : usuarios.values()) {
+                    for (DtUsuario usuario : usuarios.values()) {
                         String nickname = usuario.getNickname();
                         Set<String> seguidoresNickname = seguidoresPorUsuario.get(nickname);
             %>
@@ -101,27 +103,27 @@
                             <div>
                                 <p><strong>Mail:</strong> <%= usuario.getMail() %></p>
 
-                                <% if (usuario instanceof DTAsistente) {
-                                    DTAsistente asistente = (DTAsistente) usuario;
-                                    List<DTRegistro> registros = registrosPorAsistente != null ? registrosPorAsistente.get(nickname) : null;
+                                <% if (usuario instanceof DtAsistente) {
+                                    DtAsistente asistente = (DtAsistente) usuario;
+                                    List<DtRegistro> registros = registrosPorAsistente != null ? registrosPorAsistente.get(nickname) : null;
                                     Integer idInsti = asistente.getIdInstitucion();
                                     String nombreInsti;
                                     if(idInsti == -1){
                                     	nombreInsti= "El asistente no pertenece a una institución";
                                     }else{
-                                    	DTInstitucion dtinsti = instituciones.stream().filter(i -> i.getId() == idInsti).findFirst().get();
+                                    	DtInstitucion dtinsti = instituciones.stream().filter(i -> i.getId() == idInsti).findFirst().get();
                                     	nombreInsti = dtinsti.getNombre();
                                     }
                                     
                                 %>
                                     <p><strong>Apellido:</strong> <%= asistente.getApellido() %></p>
-                                    <p><strong>Fecha de nacimiento:</strong> <%= asistente.getFechaNac().format(formatoFecha) %></p>
+                                    <p><strong>Fecha de nacimiento:</strong> <%= LocalDate.parse(asistente.getFechaNac()).format(formatoFecha) %></p>
                                     <p><strong>Institucion:</strong> <%=nombreInsti%></p>
                                     <h6 class="mt-3">Registros:</h6>
                                     <% if (registros != null && !registros.isEmpty()) {
-                                        for (DTRegistro reg : registros) {
+                                        for (DtRegistro reg : registros) {
                                             String modalId = "modalReg" + reg.getId();
-                                            DTTipoRegistro tipo = tiposRegistro != null ? tiposRegistro.get(reg.getIdTipoRegistro()) : null;
+                                            DtTipoRegistro tipo = tiposRegistro != null ? tiposRegistro.get(reg.getIdTipoRegistro()) : null;
                                             String nombreTipo = (tipo != null) ? tipo.getNombre() : "Tipo desconocido";
                                     %>
                                         <div class="d-flex align-items-center justify-content-between mb-2">
@@ -164,7 +166,7 @@
                                                   <div class="tab-pane fade show active" id="registro<%=modalId%>" role="tabpanel" aria-labelledby="registro-tab<%=modalId%>">
                                                     <p><strong>Usuario:</strong> <%= reg.getNicknameAsistente() %></p>
                                                     <p><strong>Edición:</strong> <%= reg.getNombreEdicion() %></p>
-                                                    <p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatoFecha) %></p>
+                                                    <p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(reg.getFecha()).format(formatoFecha)%></p>
                                                     <p><strong>Tipo de registro:</strong> <%= nombreTipo %></p>
                                                     <p><strong>Patrocinio:</strong> <%= reg.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "Sí" : "No" %></p>
                                                     <p><strong>Costo:</strong> $<%= reg.getCosto() %></p>
@@ -172,7 +174,7 @@
 
                                                   <div class="tab-pane fade" id="edicion<%=modalId%>" role="tabpanel" aria-labelledby="edicion-tab<%=modalId%>">
                                                     <%
-                                                      DTEdicion edicionCompleta = todasEdiciones != null ? todasEdiciones.get(reg.getNombreEdicion()) : null;
+                                                      DtEdicion edicionCompleta = todasEdiciones != null ? todasEdiciones.get(reg.getNombreEdicion()) : null;
                                                       if (edicionCompleta != null) {
                                                     %>
                                                       <div class="row">
@@ -182,8 +184,8 @@
                                                           <p><strong>Ciudad:</strong> <%= edicionCompleta.getCiudad() %></p>
                                                           <p><strong>País:</strong> <%= edicionCompleta.getPais() %></p>
                                                           <p><strong>Organizador:</strong> <%= edicionCompleta.getNombreOrganizador() %></p>
-                                                          <p><strong>Inicio:</strong> <%= edicionCompleta.getInicio().format(formatoFecha) %></p>
-                                                          <p><strong>Fin:</strong> <%= edicionCompleta.getFin().format(formatoFecha) %></p>
+                                                          <p><strong>Inicio:</strong> <%= LocalDateTime.parse(edicionCompleta.getInicio()).format(formatoFecha)%></p>
+                                                          <p><strong>Fin:</strong> <%= LocalDateTime.parse(edicionCompleta.getFin()).format(formatoFecha)%></p>
                                                           <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
                                                         </div>
                                                         <div class="col-md-4">
@@ -225,18 +227,20 @@
 										</button>
                                     <%
                                     }
-                                } else if (usuario instanceof DTOrganizador) {
-                                    DTOrganizador org = (DTOrganizador) usuario;
-                                    List<DTEdicionExtendido> edicionesOrg = edicionesPorOrganizador != null ? edicionesPorOrganizador.get(nickname) : null;
+                                } else if (usuario instanceof DtOrganizador) {
+                                    DtOrganizador org = (DtOrganizador) usuario;
+                                    List<DtEdicionExtendido> edicionesOrg = edicionesPorOrganizador != null ? edicionesPorOrganizador.get(nickname) : null;
                                 %>
                                     <p><strong>Descripción:</strong> <%= org.getDescripcion() %></p>
                                     <p><strong>Website:</strong> <a href="<%= org.getWebSite() %>" target="_blank"><%= org.getWebSite() %></a></p>
                                     <h6 class="mt-3">Ediciones:</h6>
                                     
-                                    <% if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
-                                        for (DTEdicionExtendido ed : edicionesOrg) {
-                                            String modalId = "modalEd" + ed.getNombre().replaceAll("[^a-zA-Z0-9]", "");
-                                    %>
+                                   <% 
+									if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
+									    for (DtEdicionExtendido ed : edicionesOrg) {
+									        String modalId = "modalEd" + ed.getNombre().replaceAll("[^a-zA-Z0-9]", "");
+									%>
+                                   
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <span><%= ed.getNombre() %></span>
                                             <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
@@ -258,9 +262,9 @@
                                                     <p><strong>Sigla:</strong> <%= ed.getSigla() != null ? ed.getSigla() : "—" %></p>
                                                     <p><strong>Ciudad:</strong> <%= ed.getCiudad() != null ? ed.getCiudad() : "—" %></p>
                                                     <p><strong>País:</strong> <%= ed.getPais() != null ? ed.getPais() : "—" %></p>
-                                                    <p><strong>Organizador:</strong> <%= ed.getOrganizador() != null ? ed.getOrganizador() : "—" %></p>
-                                                    <p><strong>Inicio:</strong> <%= ed.getInicio() != null ? ed.getInicio().format(formatoFecha) : "—" %></p>
-                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? ed.getFin().format(formatoFecha) : "—" %></p>
+                                                    <p><strong>Organizador:</strong> <%= ed.getNomorganizador() != null ? ed.getNomorganizador() : "—" %></p>
+                                                    <p><strong>Inicio:</strong> <%= ed.getInicio() != null ? LocalDateTime.parse(ed.getInicio()).format(formatoFecha) : "—" %></p>
+                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? LocalDateTime.parse(ed.getFin()).format(formatoFecha) : "—" %></p>
                                                     <p><strong>Estado:</strong> <%= ed.getEstado() != null ? ed.getEstado() : "—" %></p>
                                                   </div>
                                                   <div class="col-md-4">

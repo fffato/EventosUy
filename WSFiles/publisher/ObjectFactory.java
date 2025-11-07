@@ -24,9 +24,8 @@ import jakarta.xml.bind.annotation.XmlRegistry;
 @XmlRegistry
 public class ObjectFactory {
 
-    private final static QName _CostoExcedidoException_QNAME = new QName("http://publisher/", "CostoExcedidoException");
-    private final static QName _InstitucionYaExisteExcepcion_QNAME = new QName("http://publisher/", "InstitucionYaExisteExcepcion");
-    private final static QName _PatrocinioYaExiste_QNAME = new QName("http://publisher/", "PatrocinioYaExiste");
+    private final static QName _MailExistenteExcepcion_QNAME = new QName("http://publisher/", "MailExistenteExcepcion");
+    private final static QName _UsuarioExistenteExcepcion_QNAME = new QName("http://publisher/", "UsuarioExistenteExcepcion");
 
     /**
      * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: publisher
@@ -36,43 +35,33 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link CostoExcedidoException }
+     * Create an instance of {@link MailExistenteExcepcion }
      * 
      * @return
-     *     the new instance of {@link CostoExcedidoException }
+     *     the new instance of {@link MailExistenteExcepcion }
      */
-    public CostoExcedidoException createCostoExcedidoException() {
-        return new CostoExcedidoException();
+    public MailExistenteExcepcion createMailExistenteExcepcion() {
+        return new MailExistenteExcepcion();
     }
 
     /**
-     * Create an instance of {@link InstitucionYaExisteExcepcion }
+     * Create an instance of {@link UsuarioExistenteExcepcion }
      * 
      * @return
-     *     the new instance of {@link InstitucionYaExisteExcepcion }
+     *     the new instance of {@link UsuarioExistenteExcepcion }
      */
-    public InstitucionYaExisteExcepcion createInstitucionYaExisteExcepcion() {
-        return new InstitucionYaExisteExcepcion();
+    public UsuarioExistenteExcepcion createUsuarioExistenteExcepcion() {
+        return new UsuarioExistenteExcepcion();
     }
 
     /**
-     * Create an instance of {@link PatrocinioYaExiste }
+     * Create an instance of {@link DtUsuario }
      * 
      * @return
-     *     the new instance of {@link PatrocinioYaExiste }
+     *     the new instance of {@link DtUsuario }
      */
-    public PatrocinioYaExiste createPatrocinioYaExiste() {
-        return new PatrocinioYaExiste();
-    }
-
-    /**
-     * Create an instance of {@link LocalDate }
-     * 
-     * @return
-     *     the new instance of {@link LocalDate }
-     */
-    public LocalDate createLocalDate() {
-        return new LocalDate();
+    public DtUsuario createDtUsuario() {
+        return new DtUsuario();
     }
 
     /**
@@ -86,33 +75,23 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link DtPatrocinio }
+     * Create an instance of {@link LocalDate }
      * 
      * @return
-     *     the new instance of {@link DtPatrocinio }
+     *     the new instance of {@link LocalDate }
      */
-    public DtPatrocinio createDtPatrocinio() {
-        return new DtPatrocinio();
+    public LocalDate createLocalDate() {
+        return new LocalDate();
     }
 
     /**
-     * Create an instance of {@link HashMap }
+     * Create an instance of {@link DtEdicionExtendido }
      * 
      * @return
-     *     the new instance of {@link HashMap }
+     *     the new instance of {@link DtEdicionExtendido }
      */
-    public HashMap createHashMap() {
-        return new HashMap();
-    }
-
-    /**
-     * Create an instance of {@link DtEdicion }
-     * 
-     * @return
-     *     the new instance of {@link DtEdicion }
-     */
-    public DtEdicion createDtEdicion() {
-        return new DtEdicion();
+    public DtEdicionExtendido createDtEdicionExtendido() {
+        return new DtEdicionExtendido();
     }
 
     /**
@@ -126,42 +105,59 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link JAXBElement }{@code <}{@link CostoExcedidoException }{@code >}
+     * Create an instance of {@link DtTipoRegistro }
      * 
-     * @param value
-     *     Java instance representing xml element's value.
      * @return
-     *     the new instance of {@link JAXBElement }{@code <}{@link CostoExcedidoException }{@code >}
+     *     the new instance of {@link DtTipoRegistro }
      */
-    @XmlElementDecl(namespace = "http://publisher/", name = "CostoExcedidoException")
-    public JAXBElement<CostoExcedidoException> createCostoExcedidoException(CostoExcedidoException value) {
-        return new JAXBElement<>(_CostoExcedidoException_QNAME, CostoExcedidoException.class, null, value);
+    public DtTipoRegistro createDtTipoRegistro() {
+        return new DtTipoRegistro();
     }
 
     /**
-     * Create an instance of {@link JAXBElement }{@code <}{@link InstitucionYaExisteExcepcion }{@code >}
+     * Create an instance of {@link DtRegistro }
      * 
-     * @param value
-     *     Java instance representing xml element's value.
      * @return
-     *     the new instance of {@link JAXBElement }{@code <}{@link InstitucionYaExisteExcepcion }{@code >}
+     *     the new instance of {@link DtRegistro }
      */
-    @XmlElementDecl(namespace = "http://publisher/", name = "InstitucionYaExisteExcepcion")
-    public JAXBElement<InstitucionYaExisteExcepcion> createInstitucionYaExisteExcepcion(InstitucionYaExisteExcepcion value) {
-        return new JAXBElement<>(_InstitucionYaExisteExcepcion_QNAME, InstitucionYaExisteExcepcion.class, null, value);
+    public DtRegistro createDtRegistro() {
+        return new DtRegistro();
     }
 
     /**
-     * Create an instance of {@link JAXBElement }{@code <}{@link PatrocinioYaExiste }{@code >}
+     * Create an instance of {@link DtPatrocinio }
+     * 
+     * @return
+     *     the new instance of {@link DtPatrocinio }
+     */
+    public DtPatrocinio createDtPatrocinio() {
+        return new DtPatrocinio();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link MailExistenteExcepcion }{@code >}
      * 
      * @param value
      *     Java instance representing xml element's value.
      * @return
-     *     the new instance of {@link JAXBElement }{@code <}{@link PatrocinioYaExiste }{@code >}
+     *     the new instance of {@link JAXBElement }{@code <}{@link MailExistenteExcepcion }{@code >}
      */
-    @XmlElementDecl(namespace = "http://publisher/", name = "PatrocinioYaExiste")
-    public JAXBElement<PatrocinioYaExiste> createPatrocinioYaExiste(PatrocinioYaExiste value) {
-        return new JAXBElement<>(_PatrocinioYaExiste_QNAME, PatrocinioYaExiste.class, null, value);
+    @XmlElementDecl(namespace = "http://publisher/", name = "MailExistenteExcepcion")
+    public JAXBElement<MailExistenteExcepcion> createMailExistenteExcepcion(MailExistenteExcepcion value) {
+        return new JAXBElement<>(_MailExistenteExcepcion_QNAME, MailExistenteExcepcion.class, null, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link UsuarioExistenteExcepcion }{@code >}
+     * 
+     * @param value
+     *     Java instance representing xml element's value.
+     * @return
+     *     the new instance of {@link JAXBElement }{@code <}{@link UsuarioExistenteExcepcion }{@code >}
+     */
+    @XmlElementDecl(namespace = "http://publisher/", name = "UsuarioExistenteExcepcion")
+    public JAXBElement<UsuarioExistenteExcepcion> createUsuarioExistenteExcepcion(UsuarioExistenteExcepcion value) {
+        return new JAXBElement<>(_UsuarioExistenteExcepcion_QNAME, UsuarioExistenteExcepcion.class, null, value);
     }
 
 }

@@ -42,32 +42,6 @@ public interface UsuarioPublisher {
      * 
      * @param arg0
      * @return
-     *     returns publisher.DtTipoRegistro
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/obtenerdtTipoRegistroIdRequest", output = "http://publisher/UsuarioPublisher/obtenerdtTipoRegistroIdResponse")
-    public DtTipoRegistro obtenerdtTipoRegistroId(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtInstitucion
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getDTInstitucionByIdRequest", output = "http://publisher/UsuarioPublisher/getDTInstitucionByIdResponse")
-    public DtInstitucion getDTInstitucionById(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
      *     returns publisher.DtUsuario
      */
     @WebMethod
@@ -158,12 +132,12 @@ public interface UsuarioPublisher {
     /**
      * 
      * @return
-     *     returns publisher.HashMap
+     *     returns publisher.ArrayList
      */
     @WebMethod
     @WebResult(partName = "return")
     @Action(input = "http://publisher/UsuarioPublisher/listarRequest", output = "http://publisher/UsuarioPublisher/listarResponse")
-    public HashMap listar();
+    public ArrayList listar();
 
     /**
      * 
@@ -175,42 +149,6 @@ public interface UsuarioPublisher {
     @WebResult(partName = "return")
     @Action(input = "http://publisher/UsuarioPublisher/getRegistrosAsistenteRequest", output = "http://publisher/UsuarioPublisher/getRegistrosAsistenteResponse")
     public ArrayList getRegistrosAsistente(
-        @WebParam(name = "arg0", partName = "arg0")
-        String arg0);
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns publisher.DtRegistro
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/getRegistrobyIdRequest", output = "http://publisher/UsuarioPublisher/getRegistrobyIdResponse")
-    public DtRegistro getRegistrobyId(
-        @WebParam(name = "arg0", partName = "arg0")
-        int arg0);
-
-    /**
-     * 
-     * @return
-     *     returns publisher.ArrayList
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/listarIdsRequest", output = "http://publisher/UsuarioPublisher/listarIdsResponse")
-    public ArrayList listarIds();
-
-    /**
-     * 
-     * @param arg0
-     * @return
-     *     returns boolean
-     */
-    @WebMethod
-    @WebResult(partName = "return")
-    @Action(input = "http://publisher/UsuarioPublisher/existeInstitucionRequest", output = "http://publisher/UsuarioPublisher/existeInstitucionResponse")
-    public boolean existeInstitucion(
         @WebParam(name = "arg0", partName = "arg0")
         String arg0);
 

@@ -1,19 +1,16 @@
-
-<%@page import="java.net.URLEncoder"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-
-<%@ page import="datatypes.DTEvento"%>
-<%@ page import="datatypes.DTEdicion"%>
-<%@ page import="datatypes.EstadoEdicion"%>
-
+<%@page import="java.net.URLEncoder"%>
+<%@ page import="publisher.DtEvento"%>
+<%@ page import="publisher.DtEdicion"%>
+<%@ page import="publisher.EstadoEdicion"%>
 
 <%@ page import="java.util.Map"%>
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.Collection"%>
 <%@ page import="java.time.LocalDate"%>
-
-<%@ page import="java.net.URLEncoder"%>
+<%@ page import="java.util.Collections, java.util.LinkedHashMap" %>
+<%@ page import="java.util.stream.Collectors" %>
 
 
 <!DOCTYPE html>
@@ -109,15 +106,20 @@
 				</div>
 
 				<%
-				Map<String, DTEvento> eventos = (Map<String, DTEvento>) request.getAttribute("eventos");
+				
+				List<DtEvento> eventosLista = (List<DtEvento>) request.getAttribute("eventos");
 				String categoriaElegida = request.getParameter("cat");
-				List<DTEvento> eventosFiltrados;
-				if (categoriaElegida != null)
-					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
-				else
-					eventosFiltrados = eventos.values().stream().toList();
-				for (DTEvento evento : eventosFiltrados) {
-					
+			
+				List<DtEvento> eventosFiltrados = Collections.emptyList();
+				if (eventosLista != null) {
+				   if (categoriaElegida != null && !categoriaElegida.isEmpty()) {
+				      eventosFiltrados = eventosLista.stream().filter(e -> e.getCategorias() != null && e.getCategorias().contains(categoriaElegida)).toList();
+				    } else {
+				        eventosFiltrados = eventosLista;
+				    }
+				}
+				
+				for (DtEvento evento : eventosFiltrados) {
 					if("ENCURSO".equals(evento.getEstado().toString())){
 				%>
 				<div class="card mb-3">
@@ -163,9 +165,17 @@
 
 									</small><br>
 									<%
-									LocalDate f = evento.getFechaAlta();
+									String fString = evento.getFechaAlta();
+									LocalDate f = null;
+									if (fString != null && !fString.isEmpty()) {
+									    // compatible con el DateTimeFormatter.ISO_DATE del adapter
+									    f = LocalDate.parse(fString);
+									}
 									%>
+									
+									<% if (f != null) { %>
 									<small class="text-body-secondary">Creado el <%=f.getDayOfMonth()%>/<%=f.getMonthValue()%>/<%=f.getYear()%></small>
+									<% } %>
 								</p>
 								<p class="card-text"></p>
 								<p class="d-inline-flex gap-1">
@@ -191,16 +201,16 @@
 								<div class="row g-2">
 
 									<%
-									List<DTEdicion> ediciones = (List<DTEdicion>) request.getAttribute("ediciones");
-									List<DTEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
+									List<DtEdicion> ediciones = (List<DtEdicion>) request.getAttribute("ediciones");
+									List<DtEdicion> edicionesDelEvento = ediciones.stream().filter(e -> evento.getEdiciones().contains(e.getNombre()))
 											.toList();
-									List<DTEdicion> edicionesDisponibles;
+									List<DtEdicion> edicionesDisponibles;
 									if ("organizador".equals(request.getSession(false).getAttribute("rol")))
 										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA
 										|| e.getNombreOrganizador().equals(request.getSession(false).getAttribute("nickname"))).toList();
 									else
 										edicionesDisponibles = edicionesDelEvento.stream().filter(e -> e.getEstado() == EstadoEdicion.ACEPTADA).toList();
-									for (DTEdicion edicion : edicionesDisponibles) {
+									for (DtEdicion edicion : edicionesDisponibles) {
 									%>
 									<div class="col">
 										<div class="card" style="width: 18rem;">

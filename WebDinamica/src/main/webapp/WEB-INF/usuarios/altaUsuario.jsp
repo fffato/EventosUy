@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
-<%@ page import="datatypes.DTInstitucion" %>
+<%@ page import="publisher.DtInstitucion" %>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -99,9 +99,9 @@
                     <select class="form-select" id="institucion" name="institucion">
                         <option value="" selected>Seleccione una institución...</option>
                         <% 
-                            List<DTInstitucion> instituciones = (List<DTInstitucion>) request.getAttribute("instituciones");
+                            List<DtInstitucion> instituciones = (List<DtInstitucion>) request.getAttribute("instituciones");
                             if (instituciones != null) {
-                                for (DTInstitucion inst : instituciones) {
+                                for (DtInstitucion inst : instituciones) {
                                     String selected = "";
                                     if (request.getParameter("institucion") != null &&
                                         request.getParameter("institucion").equals(inst.getNombre())) {

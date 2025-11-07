@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*" %>
-<%@ page import="datatypes.DTTipoRegistro" %>
+<%@ page import="publisher.DtTipoRegistro" %>
 
 <%
 String postAction = request.getParameter("postActionRegistro");
@@ -15,7 +15,7 @@ if (postAction == null || postAction.isBlank()) {
   }
 
   @SuppressWarnings("unchecked")
-  List<DTTipoRegistro> tiposReg = (List<DTTipoRegistro>) request.getAttribute("tipos");
+  List<DtTipoRegistro> tiposReg = (List<DtTipoRegistro>) request.getAttribute("tipos");
 %>
 
 <div class="modal fade" id="modalRegistroAedicion"
@@ -52,7 +52,7 @@ if (postAction == null || postAction.isBlank()) {
             <option value="" selected disabled>Elige una opción</option>
             <%
               if (tiposReg != null) {
-                for (DTTipoRegistro t : tiposReg) {
+                for (DtTipoRegistro t : tiposReg) {
             %>
               <option value="<%= t.getId() %>"
                       data-costo="<%= (t.getCosto() == null ? "" : t.getCosto().toPlainString()) %>"

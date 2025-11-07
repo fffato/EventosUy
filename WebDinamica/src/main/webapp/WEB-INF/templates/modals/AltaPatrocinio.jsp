@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*" %>
-<%@ page import="datatypes.DTTipoRegistro" %>
+<%@ page import="publisher.DtTipoRegistro" %>
+<%@ page import="publisher.DtInstitucionArray" %>
+<%@ page import="publisher.DtInstitucion" %>
 
 <div class="modal fade" id="modalAltaPatrocinio" tabindex="-1" aria-labelledby="labelAltaPatrocinio" aria-hidden="true">
   <div class="modal-dialog modal-lg"><!-- sin scrollable, grande para que entre todo -->
@@ -27,21 +29,18 @@
 <%
   }
 %>
-
           <%
-            // instituciones (opcional)
-            Object instObj = request.getAttribute("instituciones");
-            List<?> instituciones = null;
-            if (instObj instanceof List) instituciones = (List<?>) instObj;
-            boolean hayInstituciones = (instituciones != null && !instituciones.isEmpty());
+          	  DtInstitucionArray array = (DtInstitucionArray) request.getAttribute("instituciones");
+	          List<DtInstitucion> instituciones = array.getItem();
+              boolean hayInstituciones = (instituciones != null && !instituciones.isEmpty());
 
             // tipos (de la edición actual)
             Object tiposObj = request.getAttribute("tipos");
-            List<DTTipoRegistro> tiposList = null;
+            List<DtTipoRegistro> tiposList = null;
             if (tiposObj instanceof List) {
-              tiposList = (List<DTTipoRegistro>) tiposObj;
+              tiposList = (List<DtTipoRegistro>) tiposObj;
             } else if (tiposObj instanceof Collection) {
-              tiposList = new ArrayList<>((Collection<DTTipoRegistro>) tiposObj);
+              tiposList = new ArrayList<>((Collection<DtTipoRegistro>) tiposObj);
             }
             boolean hayTipos = (tiposList != null && !tiposList.isEmpty());
 
@@ -87,7 +86,7 @@
     <option value="" selected disabled><%= hayTipos ? "Elige una opción" : "No hay tipos disponibles" %></option>
     <%
       if (hayTipos) {
-        for (DTTipoRegistro tr : tiposList) {
+        for (DtTipoRegistro tr : tiposList) {
           String optVal;
           try {
             java.lang.reflect.Method idTipo = tr.getClass().getMethod("getId");

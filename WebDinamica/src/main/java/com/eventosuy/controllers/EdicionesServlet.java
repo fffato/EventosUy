@@ -15,13 +15,13 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.WebServiceException;
 import publisher.AsistenteYaEstaRegistradoException_Exception;
 import publisher.CostoExcedidoException_Exception;
 import publisher.DtEdicion;
@@ -66,10 +66,8 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
 
 		String nomEdicion = URLDecoder.decode(request.getParameter("ed"), "UTF-8");
-//		nomEdicion = "Tecnología Punta del Este 2026"; // prueba
 		if (nomEdicion == null || nomEdicion.isBlank()) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 			return;
@@ -138,7 +136,7 @@ public class EdicionesServlet extends HttpServlet {
 
 			List<DtEvento> eventos = eventoPublisher.obtenerEventos().getItem();
 			DtEvento eventoReal = eventos.stream()
-					                     .filter(e -> e.getNombre() == nombreEvento)
+					                     .filter(e -> e.getNombre().equals(nombreEvento))
 					                     .findFirst()
 					                     .get();
 			
@@ -352,6 +350,15 @@ public class EdicionesServlet extends HttpServlet {
 				int idPatrocinio;
 				try {
 				    idPatrocinio = patInstPublisher.obtenerIdPatrocinioPorCodigoPromocional(code);
+				} catch (WebServiceException wse) {
+				    redirectError(
+				        request,
+				        response,
+				        nombreEdicion,
+				        "Código de patrocinio inválido o inexistente."
+				    );
+				    return;
+				
 				} catch (IllegalArgumentException iae) {
 					redirectError(
 							request, 

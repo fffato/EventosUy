@@ -1,7 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
-<%@ page import="datatypes.*" %>
+<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set, java.util.HashSet" %>
+<%@ page import="java.time.LocalDateTime" %>
+<%@ page import="publisher.*" %>
 
 
 <!DOCTYPE html>
@@ -51,17 +52,17 @@
 					<%
 						
 						String rol = (String)request.getSession(false).getAttribute("rol");
-						Map<String,DTEdicion>	TodasEdiciones = (Map<String,DTEdicion>) request.getAttribute("TodasEdiciones");
-						Map<Integer,DTTipoRegistro> tiposRegistro = (Map<Integer,DTTipoRegistro>) request.getAttribute("tiposRegistro");
+						Map<String,DtEdicion>	TodasEdiciones = (Map<String,DtEdicion>) request.getAttribute("TodasEdiciones");
+						Map<Integer,DtTipoRegistro> tiposRegistro = (Map<Integer,DtTipoRegistro>) request.getAttribute("tiposRegistro");
 						if(rol.equals("asistente")) {
-					  		Map<String, List<DTRegistro>> regsporasistente = (Map<String,List<DTRegistro>>)request.getAttribute("registrosPorAsistente");
-							List<DTRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
+					  		Map<String, List<DtRegistro>> regsporasistente = (Map<String,List<DtRegistro>>)request.getAttribute("registrosPorAsistente");
+							List<DtRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
 				
 							if(registrosAsistente != null && !registrosAsistente.isEmpty()) {
-								for(DTRegistro registro:registrosAsistente){
+								for(DtRegistro registro:registrosAsistente){
 									String nombreed = registro.getNombreEdicion();
-									DTEdicion dted = TodasEdiciones.get(nombreed);
-									DTTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
+									DtEdicion dted = TodasEdiciones.get(nombreed);
+									DtTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
 	                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 	                        								
 					%>
@@ -106,10 +107,10 @@
 		                                    <div class="row row-cols-3">
 		                                        <div class="col"><p><strong>Tipo de registro:</strong> <%= tiporeg.getNombre() %></p></div>
 		                                        <div class="col"><p><strong>Cupos: </strong> <%= tiporeg.getCupo() %></p></div>
-		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= registro.getFecha().format(formatter) %></p></div>
+		                                        <div class="col"><p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(registro.getFecha()).format(formatter) %></p></div>
 		                                        <div class="col"><p><strong>Costo del registro:</strong><%= registro.getCosto() %></p></div>
 		                                        <div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
-		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.getAsistencia()  ? "SI" : "NO") %></p></div>
+		                                        <div class="col"><p><strong>Asistencia:</strong> <%= (registro.isAsistencia()  ? "SI" : "NO") %></p></div>
 		                                    </div>
 		                                    
 		                                </div>
@@ -134,11 +135,11 @@
 							}
 							
 							}else{ 
-								Map<String,List<DTEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DTEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
-								List<DTEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
+								Map<String,List<DtEdicionExtendido>> edicionesPorOrganizador = (Map<String,List<DtEdicionExtendido>>) request.getAttribute("edicionesPorOrganizador");
+								List<DtEdicionExtendido> ediciones = edicionesPorOrganizador.get(request.getSession(false).getAttribute("nickname"));
 								if(ediciones != null && !ediciones.isEmpty()) {
-									for(DTEdicionExtendido edicion : ediciones) {
-										Set<DTRegistro> registrosDeLaEdicion =  (Set<DTRegistro>)edicion.getRegistros();
+									for(DtEdicionExtendido edicion : ediciones) {
+										List<DtRegistro> registrosDeLaEdicion = (List<DtRegistro>) edicion.getRegistros();
 										
 						%>
 				
@@ -179,15 +180,15 @@
 	                                    <div class="col">
 	                                        <%
 	                                        	if(registrosDeLaEdicion != null && !registrosDeLaEdicion.isEmpty()) {
-		                                        	Map<String,DTUsuario> users = (Map<String,DTUsuario>)request.getAttribute("usuarios");
-		                                        	for(DTRegistro reg: registrosDeLaEdicion) {
+		                                        	Map<String,DtUsuario> users = (Map<String,DtUsuario>)request.getAttribute("usuarios");
+		                                        	for(DtRegistro reg: registrosDeLaEdicion) {
 		                                        		String nameedicion = edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
 		                                        		String accordionId = "accordionUsuarios_" + nameedicion + "_" + reg.getId();
 		                                        		String headingId   = "heading_" + nameedicion + "_" + reg.getId();
 		                                        		String collapseId  = "user_" + nameedicion + "_" + reg.getId();;
 		                                        		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-		                                        		DTUsuario asis = users.get(reg.getNicknameAsistente());
-		                                        		tiposRegistro = (Map<Integer, DTTipoRegistro>) request.getAttribute("tiposRegistro");
+		                                        		DtUsuario asis = users.get(reg.getNicknameAsistente());
+		                                        		tiposRegistro = (Map<Integer, DtTipoRegistro>) request.getAttribute("tiposRegistro");
 	                                        %>
 	                                        <div class="accordion accordion-flush" id="<%= accordionId %>">
 		                                        <div class="accordion-item">
@@ -205,7 +206,7 @@
 			                                                <div class="row row-cols-3">
 			                                                    <div class="col"><p><strong>Nombre:</strong><%= asis.getNombre() %></p></div>
 			                                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= tiposRegistro.get(reg.getIdTipoRegistro()).getNombre() %></p></div>
-			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatter) %></p></div>
+			                                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(reg.getFecha()).format(formatter) %></p></div>
 			                                                    <div class="col"><p><strong>Costo del registro:</strong> <%= reg.getCosto() %></p></div>
 																<div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
 			                                                </div>
