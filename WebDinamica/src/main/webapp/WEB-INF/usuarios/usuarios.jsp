@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.*, java.time.format.DateTimeFormatter, java.math.BigDecimal" %>
+<%@ page import="java.time.LocalDateTime" %>
+<%@ page import="java.time.LocalDate" %>
 <%@ page import="publisher.*" %>
 
 <!DOCTYPE html>
@@ -164,7 +166,7 @@
                                                   <div class="tab-pane fade show active" id="registro<%=modalId%>" role="tabpanel" aria-labelledby="registro-tab<%=modalId%>">
                                                     <p><strong>Usuario:</strong> <%= reg.getNicknameAsistente() %></p>
                                                     <p><strong>Edición:</strong> <%= reg.getNombreEdicion() %></p>
-                                                    <p><strong>Fecha de registro:</strong> <%= reg.getFecha().format(formatoFecha) %></p>
+                                                    <p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(reg.getFecha()).format(formatoFecha)%></p>
                                                     <p><strong>Tipo de registro:</strong> <%= nombreTipo %></p>
                                                     <p><strong>Patrocinio:</strong> <%= reg.getCosto().compareTo(BigDecimal.ZERO) == 0 ? "Sí" : "No" %></p>
                                                     <p><strong>Costo:</strong> $<%= reg.getCosto() %></p>
@@ -182,8 +184,8 @@
                                                           <p><strong>Ciudad:</strong> <%= edicionCompleta.getCiudad() %></p>
                                                           <p><strong>País:</strong> <%= edicionCompleta.getPais() %></p>
                                                           <p><strong>Organizador:</strong> <%= edicionCompleta.getNombreOrganizador() %></p>
-                                                          <p><strong>Inicio:</strong> <%= edicionCompleta.getInicio().format(formatoFecha) %></p>
-                                                          <p><strong>Fin:</strong> <%= edicionCompleta.getFin().format(formatoFecha) %></p>
+                                                          <p><strong>Inicio:</strong> <%= LocalDateTime.parse(edicionCompleta.getInicio()).format(formatoFecha)%></p>
+                                                          <p><strong>Fin:</strong> <%= LocalDateTime.parse(edicionCompleta.getFin()).format(formatoFecha)%></p>
                                                           <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
                                                         </div>
                                                         <div class="col-md-4">
@@ -233,9 +235,12 @@
                                     <p><strong>Website:</strong> <a href="<%= org.getWebSite() %>" target="_blank"><%= org.getWebSite() %></a></p>
                                     <h6 class="mt-3">Ediciones:</h6>
                                     
-                                    <% if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
-                                            String modalId = "modalEd" + ed.getNombre().replaceAll("[^a-zA-Z0-9]", "");
-                                    %>
+                                   <% 
+									if (edicionesOrg != null && !edicionesOrg.isEmpty()) {
+									    for (DtEdicionExtendido ed : edicionesOrg) {
+									        String modalId = "modalEd" + ed.getNombre().replaceAll("[^a-zA-Z0-9]", "");
+									%>
+                                   
                                         <div class="d-flex align-items-center justify-content-between mb-2">
                                             <span><%= ed.getNombre() %></span>
                                             <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#<%=modalId%>">Ver información</button>
@@ -257,9 +262,9 @@
                                                     <p><strong>Sigla:</strong> <%= ed.getSigla() != null ? ed.getSigla() : "—" %></p>
                                                     <p><strong>Ciudad:</strong> <%= ed.getCiudad() != null ? ed.getCiudad() : "—" %></p>
                                                     <p><strong>País:</strong> <%= ed.getPais() != null ? ed.getPais() : "—" %></p>
-                                                    <p><strong>Organizador:</strong> <%= ed.getOrganizador() != null ? ed.getOrganizador() : "—" %></p>
+                                                    <p><strong>Organizador:</strong> <%= ed.getNomorganizador() != null ? ed.getNomorganizador() : "—" %></p>
                                                     <p><strong>Inicio:</strong> <%= ed.getInicio() != null ? LocalDateTime.parse(ed.getInicio()).format(formatoFecha) : "—" %></p>
-                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? LocalDateTime(ed.getFin()).format(formatoFecha) : "—" %></p>
+                                                    <p><strong>Fin:</strong> <%= ed.getFin() != null ? LocalDateTime.parse(ed.getFin()).format(formatoFecha) : "—" %></p>
                                                     <p><strong>Estado:</strong> <%= ed.getEstado() != null ? ed.getEstado() : "—" %></p>
                                                   </div>
                                                   <div class="col-md-4">
