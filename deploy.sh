@@ -4,6 +4,13 @@
 # Genera los archivos de WSIMPORT cuando se corre el script y los copia donde
 # corresponda para cada web.
 
+if [[ $1 == "" ]]; then
+  echo "Espero el directorio de webapps de Tomcat."
+  echo "El script debe llamarse asi"
+  echo "./deploy.sh {webapps_dir}"
+  exit
+fi
+
 serv_central_dir="./ServidorCentral"
 serv_central_jar="target/\
 ServidorCentral-0.0.1-SNAPSHOT-jar-with-dependencies.jar"
@@ -14,8 +21,6 @@ publisher_targets=(
   "./WebDinamica/src/main/java/publisher" 
   "./WebDinamicaMovil/src/main/java/publisher"
 )
-
-tomcat_webapps_dir="~/.local/share/apache-tomcat-11.0.11/webapps/"
 
 web_wars=( 
   "./WebDinamica/target/WebDinamica-0.0.1-SNAPSHOT.war"
@@ -36,6 +41,6 @@ mvn -f "./WebDinamicaMovil/pom.xml" package
 mvn -f "./WebDinamica/pom.xml" package
 
 for war in "${web_wars[@]}"; do
-  cp $war $tomcat_webapps_dir
+  cp $war $1
 done
 
