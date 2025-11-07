@@ -66,10 +66,8 @@ public class EdicionesServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
 
 		String nomEdicion = URLDecoder.decode(request.getParameter("ed"), "UTF-8");
-//		nomEdicion = "Tecnología Punta del Este 2026"; // prueba
 		if (nomEdicion == null || nomEdicion.isBlank()) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Falta el parámetro 'ed'");
 			return;
@@ -138,7 +136,7 @@ public class EdicionesServlet extends HttpServlet {
 
 			List<DtEvento> eventos = eventoPublisher.obtenerEventos().getItem();
 			DtEvento eventoReal = eventos.stream()
-					                     .filter(e -> e.getNombre() == nombreEvento)
+					                     .filter(e -> e.getNombre().equals(nombreEvento))
 					                     .findFirst()
 					                     .get();
 			
