@@ -15,13 +15,13 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.xml.ws.WebServiceException;
 import publisher.AsistenteYaEstaRegistradoException_Exception;
 import publisher.CostoExcedidoException_Exception;
 import publisher.DtEdicion;
@@ -350,6 +350,15 @@ public class EdicionesServlet extends HttpServlet {
 				int idPatrocinio;
 				try {
 				    idPatrocinio = patInstPublisher.obtenerIdPatrocinioPorCodigoPromocional(code);
+				} catch (WebServiceException wse) {
+				    redirectError(
+				        request,
+				        response,
+				        nombreEdicion,
+				        "Código de patrocinio inválido o inexistente."
+				    );
+				    return;
+				
 				} catch (IllegalArgumentException iae) {
 					redirectError(
 							request, 
