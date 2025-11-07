@@ -429,10 +429,11 @@ String money(Object o) {
             <span><%= s(p.getNombreInstitucion()) %></span>
           </div>
            <div class="col-12 col-md-4">
-            <% DtInstitucion institucion=null;
-            for (DtInstitucion inst : (List<DtInstitucion>) request.getAttribute("instituciones"))
+            <% DtInstitucionArray array = (DtInstitucionArray) request.getAttribute("instituciones");
+            DtInstitucion institucion = null;
+            for (DtInstitucion inst : (List<DtInstitucion>) array.getItem())
             	    if (inst.getNombre().equals(p.getNombreInstitucion())) {
-            	        institucion = inst;
+            	    	institucion = inst;
             	        break;
             	    } 
             %>
