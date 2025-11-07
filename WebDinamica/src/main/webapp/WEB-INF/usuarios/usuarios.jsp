@@ -45,13 +45,20 @@
 				List<DtInstitucion> instituciones = (List<DtInstitucion>)request.getAttribute("instituciones");
 				Map<String,Set<String>> seguidoresPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidoresPorUser");
 				Map<String,Set<String>> seguidosPorUsuario = (Map<String,Set<String>>)request.getAttribute("seguidosPorUser");
-				Set<String>seguidosLogueado = seguidosPorUsuario.get(request.getSession(false).getAttribute("nickname"));
-				
+				String nicknameLogueado = (String) request.getSession(false).getAttribute("nickname");
+				Set<String>seguidosLogueado = seguidosPorUsuario.get(nicknameLogueado);
+				String rol = (String)request.getSession(false).getAttribute("rol");
+				boolean esVisitante = "visitante".equals(rol);
 				
                 if (usuarios != null && !usuarios.isEmpty()) {
                     for (DtUsuario usuario : usuarios.values()) {
                         String nickname = usuario.getNickname();
                         Set<String> seguidoresNickname = seguidoresPorUsuario.get(nickname);
+                        boolean esMismoUsuario = nickname.equals(nicknameLogueado);
+                        boolean loSigo = seguidosLogueado != null && seguidosLogueado.contains(nickname);
+
+                        boolean mostrarBotonSeguir = !esVisitante && !esMismoUsuario && !loSigo;
+                        boolean mostrarBotonDejarSeguir = !esVisitante && !esMismoUsuario && loSigo;
             %>
 
             <div class="accordion mb-3" id="accordion<%=nickname%>">
@@ -68,7 +75,7 @@
                     <div id="collapse<%=nickname%>" class="accordion-collapse collapse"
                         aria-labelledby="heading<%=nickname%>" data-bs-parent="#accordion<%=nickname%>">
                         <div class="accordion-body d-flex flex-column position-relative">
-                        <% if (!nickname.equals(request.getSession(false).getAttribute("nickname"))&& !seguidosLogueado.contains(nickname)){ %>
+                        <% if (mostrarBotonSeguir){ %>
                         <div class="position-absolute top-0 end-0 p-2">
 					        <form action="<%=request.getContextPath()%>/usuarios" method="post" class="m-0">
 					            
@@ -78,7 +85,7 @@
 					        </form>
 					    </div>
 					    <%}else{
-					    	if (!nickname.equals(request.getSession(false).getAttribute("nickname"))&& seguidosLogueado.contains(nickname)){%> 
+					    	if (mostrarBotonDejarSeguir){%> 
 					    	<div class="position-absolute top-0 end-0 p-2">
 						        <form action="<%=request.getContextPath()%>/usuarios" method="post" class="m-0">
 						            

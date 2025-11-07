@@ -25,6 +25,70 @@
 
         <form id="altaUsuarioForm" action="usuarios" method="post" enctype="multipart/form-data" novalidate>
             <input type="hidden" name="accion" value="alta">
+            <!-- Rol -->
+            <div class="mb-4">
+                <label for="rol" class="form-label">Tipo de usuario</label>
+                <select class="form-select" id="rol" name="rol" required>
+                    <option value="" selected disabled>Seleccione...</option>
+                    <option value="asistente"   <%= "asistente".equals(request.getParameter("rol")) ? "selected" : "" %>>Asistente</option>
+   					<option value="organizador" <%= "organizador".equals(request.getParameter("rol")) ? "selected" : "" %>>Organizador</option>
+                </select>
+            </div>
+
+            <!-- Campos Asistente -->
+            <div id="asistenteFields" class="d-none">
+                <hr>
+                <h5 class="mb-3">Datos de Asistente</h5>
+
+                <div class="mb-3">
+                    <label for="apellido" class="form-label">Apellido (obligatorio)</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido" value="<%= request.getParameter("apellido") != null ? request.getParameter("apellido") : "" %>">
+                </div>
+
+                <div class="mb-3">
+                    <label for="fechaNac" class="form-label">Fecha de Nacimiento (obligatorio)</label>
+                    <input type="date" class="form-control" id="fechaNac" name="fechaNac" value="<%= request.getParameter("fechaNac") != null ? request.getParameter("fechaNac") : "" %>">
+                </div>
+
+                <div class="mb-3">
+                    <label for="institucion" class="form-label">Institución (opcional)</label>
+                    <select class="form-select" id="institucion" name="institucion">
+                        <option value="" selected>Seleccione una institución...</option>
+                        <% 
+                            List<DtInstitucion> instituciones =  (List<DtInstitucion>)request.getAttribute("instituciones");
+                            if (instituciones != null) {
+                                for (DtInstitucion inst : instituciones) {
+                                    String selected = "";
+                                    if (request.getParameter("institucion") != null &&
+                                        request.getParameter("institucion").equals(inst.getNombre())) {
+                                        selected = "selected";
+                                    }
+                        %>
+                            <option value="<%= inst.getNombre() %>" <%= selected %>><%= inst.getNombre() %></option>
+                        <% 
+                                }
+                            } 
+                        %>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Campos Organizador -->
+            <div id="organizadorFields" class="d-none">
+                <hr>
+                <h5 class="mb-3">Datos de Organizador</h5>
+
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripción (obligatorio)</label>
+                    <textarea class="form-control" id="descripcion" name="descripcion" rows="3" ><%= request.getParameter("descripcion") != null ? request.getParameter("descripcion") : "" %></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="webSite" class="form-label">Sitio Web (opcional)</label>
+                    <input type="text" class="form-control" id="webSite" name="webSite"
+                           placeholder="example.com o www.example.com" value="<%= request.getParameter("webSite") != null ? request.getParameter("webSite") : "" %>">
+                </div>
+            </div>
 
             <!-- Nickname -->
             <div class="mb-3">
@@ -50,13 +114,15 @@
             <!-- Contraseña -->
             <div class="mb-3">
                 <label for="password" class="form-label">Contraseña (obligatorio)</label>
-                <input type="password" class="form-control" id="password" name="password" required>
+                <input type="password" class="form-control" id="password" name="password"
+                value="<%= request.getParameter("password") != null ? request.getParameter("password") : "" %>" required>
             </div>
 
             <!-- Confirmar contraseña -->
             <div class="mb-3">
                 <label for="passwordConfirm" class="form-label">Confirmar contraseña (obligatorio)</label>
-                <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" required>
+                <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm"
+                value="<%= request.getParameter("passwordConfirm") != null ? request.getParameter("passwordConfirm") : "" %>" required>
             </div>
 
 			<!-- Imagen -->
@@ -69,70 +135,7 @@
                 <input type="file" class="form-control" id="img" name="img" accept="image/*">
             </div>
 
-            <!-- Rol -->
-            <div class="mb-4">
-                <label for="rol" class="form-label">Tipo de usuario</label>
-                <select class="form-select" id="rol" name="rol" required>
-                    <option value="" selected disabled>Seleccione...</option>
-                    <option value="asistente">Asistente</option>
-                    <option value="organizador">Organizador</option>
-                </select>
-            </div>
-
-            <!-- Campos Asistente -->
-            <div id="asistenteFields" class="d-none">
-                <hr>
-                <h5 class="mb-3">Datos de Asistente</h5>
-
-                <div class="mb-3">
-                    <label for="apellido" class="form-label">Apellido (obligatorio)</label>
-                    <input type="text" class="form-control" id="apellido" name="apellido">
-                </div>
-
-                <div class="mb-3">
-                    <label for="fechaNac" class="form-label">Fecha de Nacimiento (obligatorio)</label>
-                    <input type="date" class="form-control" id="fechaNac" name="fechaNac">
-                </div>
-
-                <div class="mb-3">
-                    <label for="institucion" class="form-label">Institución (opcional)</label>
-                    <select class="form-select" id="institucion" name="institucion">
-                        <option value="" selected>Seleccione una institución...</option>
-                        <% 
-                            List<DtInstitucion> instituciones = (List<DtInstitucion>) request.getAttribute("instituciones");
-                            if (instituciones != null) {
-                                for (DtInstitucion inst : instituciones) {
-                                    String selected = "";
-                                    if (request.getParameter("institucion") != null &&
-                                        request.getParameter("institucion").equals(inst.getNombre())) {
-                                        selected = "selected";
-                                    }
-                        %>
-                            <option value="<%= inst.getNombre() %>" <%= selected %>><%= inst.getNombre() %></option>
-                        <% 
-                                }
-                            } 
-                        %>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Campos Organizador -->
-            <div id="organizadorFields" class="d-none">
-                <hr>
-                <h5 class="mb-3">Datos de Organizador</h5>
-
-                <div class="mb-3">
-                    <label for="descripcion" class="form-label">Descripción (obligatorio)</label>
-                    <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
-                </div>
-
-                <div class="mb-3">
-                    <label for="webSite" class="form-label">Sitio Web (opcional)</label>
-                    <input type="text" class="form-control" id="webSite" name="webSite"
-                           placeholder="example.com o www.example.com">
-                </div>
-            </div>
+            
 
             <!-- Botones -->
             <div class="text-center mt-4">
@@ -143,7 +146,7 @@
     </div>
 </div>
 
-<<script>
+<script>
   const form = document.getElementById('altaUsuarioForm');
   const submitBtn = form.querySelector('button[type="submit"]');
 

@@ -410,7 +410,7 @@ public class UsuariosServlet extends HttpServlet {
 		request.setAttribute("alertaError", alertHtml.toString());
 
 		request.setAttribute("errores", errores);
-		request.setAttribute("instituciones", patInstPublisher.obtenerInstituciones());
+		request.setAttribute("instituciones", patInstPublisher.obtenerInstituciones().getItem());
 		request.getRequestDispatcher("/WEB-INF/usuarios/altaUsuario.jsp").forward(request, response);
 	}
 
@@ -496,26 +496,16 @@ public class UsuariosServlet extends HttpServlet {
 
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 		DtUsuario usuario = null;
-		switch (request.getParameter("identificador")) {
-			case "mail":
-				usuario = usuarioPublisher.getUsuarioPorMail(request.getParameter("valorIdentificador"));
-				if(usuario == null) {
-					setErrorEnSession(request, response, "No existe un usuario con mail " + request.getParameter("valorIdentificador"));
-					return;
-				}
-				break;
-			case "nickname":
-				usuario = usuarioPublisher.getUsuario(request.getParameter("valorIdentificador"));
-				if(usuario == null) {
-					setErrorEnSession(request, response, "No existe un usuario con nickname " + request.getParameter("valorIdentificador"));
-					return;
-				}
-				break;
-			default:
-				setErrorEnSession(request, response, "Error en el identificador");
+		String parametrologin = request.getParameter("nickmail");
+		usuario = usuarioPublisher.getUsuarioPorMail(parametrologin);
+		if (usuario.getNickname().equals("")) {
+			usuario = usuarioPublisher.getUsuario(parametrologin);
+			if (usuario.getNickname().equals("") ) {
+				setErrorEnSession(request, response, "No existe un usuario con mail/nickname " + parametrologin);
 				return;
+			}
 		}
-		
+
 		authenticateUser(
 			request,
 			response,
