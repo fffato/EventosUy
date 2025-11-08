@@ -6,6 +6,8 @@
 <%@ page import="publisher.DtEvento"%>
 <%@ page import="publisher.DtEdicion"%>
 <%@ page import="publisher.EstadoEdicion"%>
+<%@ page import="publisher.EstadoEvento"%>
+
 
 
 <%@ page import="java.util.Map"%>
@@ -125,6 +127,7 @@
 
 	List<DtEvento> eventosFiltrados = eventos.values().stream()
 		.filter(e -> categoriaElegida == null || e.getCategorias().contains(categoriaElegida))
+		.filter(e -> e.getEstado() != EstadoEvento.FINALIZADO)
 		.filter(e -> {
 		    if (query == null || query.trim().isEmpty())
 		        return true;
