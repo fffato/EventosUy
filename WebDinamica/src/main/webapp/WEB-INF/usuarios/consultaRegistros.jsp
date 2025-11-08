@@ -3,6 +3,7 @@
 <%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set, java.util.HashSet" %>
 <%@ page import="java.time.LocalDateTime" %>
 <%@ page import="publisher.*" %>
+<%@ page import="java.util.stream.Collectors" %>
 
 
 <!DOCTYPE html>
@@ -181,6 +182,13 @@
 	                                    <a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#<%= collapseIdE %>" role="button" aria-expanded="false" aria-controls="<%= collapseIdE %>">
 	                                        Ver registros
 	                                    </a>
+	                                    
+	                                    <%
+										    String collapseIdA = "asistencias_" + edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
+										%>
+										<a class="btn btn-secondary btn-sm" data-bs-toggle="collapse" href="#<%= collapseIdA %>" role="button" aria-expanded="false" aria-controls="<%= collapseIdA %>">
+										    Ver asistencias
+										</a>                        
 	                                </p>
 	                            </div>
 	                        </div>
@@ -246,6 +254,75 @@
 	                                </div>
 	                            </div>
 	                        </div>
+	  
+	                        <%
+							    // solo registros con asistencia en SI
+							    List<DtRegistro> asistidos = (registrosDeLaEdicion == null)
+							        ? java.util.Collections.emptyList()
+							        : registrosDeLaEdicion.stream()
+							            .filter(DtRegistro::isAsistencia)
+							            .collect(Collectors.toList());
+							%>
+							
+							<div class="collapse" id="<%= collapseIdA %>">
+							    <div class="container mb-3">
+							        <div class="row g-2">
+							            <div class="col">
+							                <%
+							                    if (asistidos != null && !asistidos.isEmpty()) {
+							                        Map<String,DtUsuario> users = (Map<String,DtUsuario>)request.getAttribute("usuarios");
+							                        Map<Integer,DtTipoRegistro> tiposRegistroA = (Map<Integer, DtTipoRegistro>) request.getAttribute("tiposRegistro");
+							                        for (DtRegistro reg : asistidos) {
+							                            String nameedicionA = edicion.getNombre().replaceAll("[^a-zA-Z0-9_-]", "_");
+							                            String accordionIdA = "accordionAsist_" + nameedicionA + "_" + reg.getId();
+							                            String headingIdA   = "headingAsist_" + nameedicionA + "_" + reg.getId();
+							                            String collapseUserA= "userAsist_"  + nameedicionA + "_" + reg.getId();
+							                            DateTimeFormatter formatterA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+							                            DtUsuario asis = users.get(reg.getNicknameAsistente());
+							                %>
+							                <div class="accordion accordion-flush" id="<%= accordionIdA %>">
+							                    <div class="accordion-item">
+							                        <h2 class="accordion-header" id="<%= headingIdA %>">
+							                            <button class="accordion-button collapsed" type="button"
+							                                    data-bs-toggle="collapse" data-bs-target="#<%= collapseUserA %>"
+							                                    aria-expanded="false" aria-controls="<%= collapseUserA %>">
+							                                <%= reg.getNicknameAsistente() %>
+							                            </button>
+							                        </h2>
+							                        <div id="<%= collapseUserA %>" class="accordion-collapse collapse"
+							                             aria-labelledby="<%= headingIdA %>" data-bs-parent="#<%= accordionIdA %>">
+							                            <div class="accordion-body">
+							                                <div class="row row-cols-3">
+							                                    <div class="col"><p><strong>Nombre:</strong> <%= asis.getNombre() %></p></div>
+							                                    <div class="col"><p><strong>Tipo de registro:</strong> <%= tiposRegistroA.get(reg.getIdTipoRegistro()).getNombre() %></p></div>
+							                                    <div class="col"><p><strong>Fecha de registro:</strong> <%= LocalDateTime.parse(reg.getFecha()).format(formatterA) %></p></div>
+							                                    <div class="col"><p><strong>Costo del registro:</strong> <%= reg.getCosto() %></p></div>
+							                                    <div class="col"><p><strong>Patrocinio:</strong> <%= (reg.getIdPatrocinio() == -1 ? "NO" : "SI") %></p></div>
+							                                    <div class="col"><p><strong>Asistencia:</strong> SI</p></div>
+							                                </div>
+							                            </div>
+							                        </div>
+							                    </div>
+							                </div>
+							                <%
+							                        }
+							                    } else {
+							                %>
+							                <!-- Mensaje cuando no hay asistencias -->
+							                <div class="accordion-item">
+							                    <h2 class="accordion-header">
+							                        <button class="accordion-button text-secondary bg-light" type="button" disabled>
+							                            <i class="bi bi-emoji-frown me-2"></i> Esta edición aún no tiene asistencias registradas.
+							                        </button>
+							                    </h2>
+							                </div>
+							                <%
+							                    }
+							                %>
+							            </div>
+							        </div>
+							    </div>
+							</div>		                        
 	                    </div>
                 	</div>
                 	<!-- FIN DEL PARA TODA EDICION -->
