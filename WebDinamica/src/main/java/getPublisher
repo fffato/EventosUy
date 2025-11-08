@@ -5,8 +5,8 @@ rm -rf publisher/
 
 echo "Obteniendo archivos de wsdl..."
 
-~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/pat-inst-pub?wsdl
-~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/user-pub?wsdl
-~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/evento-pub?wsdl
+wsimport -keep http://localhost:9128/pat-inst-pub?wsdl
+wsimport -keep http://localhost:9128/user-pub?wsdl
+wsimport -keep http://localhost:9128/evento-pub?wsdl
 
 echo "Archivos obtenidos exitosamente"
