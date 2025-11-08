@@ -596,9 +596,17 @@ public class UsuariosServlet extends HttpServlet {
 	    String fecha;
 	    try {
 	        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-	        fecha = LocalDateTime.parse(reg.getFecha()).format(fmt);
+	        fecha = LocalDateTime.parse(dted.getInicio()).format(fmt);
 	    } catch (Exception e) {
-	        fecha = reg.getFecha(); 
+	        fecha = dted.getInicio(); 
+	    }
+	    
+	    String fechaFin;
+	    try {
+	        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	        fechaFin = LocalDateTime.parse(dted.getFin()).format(fmt);
+	    } catch (Exception e) {
+	        fechaFin = dted.getFin(); 
 	    }
 
 	    // headers del PDF
@@ -636,11 +644,11 @@ public class UsuariosServlet extends HttpServlet {
 	        t.addCell(celda("Ciudad", bold));
 	        t.addCell(celda(ciudad + (pais != null ? ", " + pais : ""), normal));
 	        t.addCell(celda("Fecha", bold));
-	        t.addCell(celda(fecha, normal));
+	        t.addCell(celda(fecha + " - " + fechaFin, normal));
 	        doc.add(t);
 
 	        //la letra repite dos veces asistente asi que supongo que capaz hay que poner el organizador?
-	        doc.add(new Paragraph("Organizador responsable: " + organizadorNombre));
+	        doc.add(new Paragraph("\nOrganizador responsable: " + organizadorNombre));
 	        doc.add(new Paragraph("\nEste documento fue generado automaticamente por Eventos UY")
 	                .setFontSize(9)
 	                .setTextAlignment(TextAlignment.RIGHT));
