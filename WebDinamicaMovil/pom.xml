@@ -7,7 +7,7 @@
   <name>webmovil</name>
   <description>Servidor Web movil</description>
   <build>
-  <finalname>WebDinamicaMovil</finalname>
+  <finalName>WebDinamicaMovil</finalName>
    <resources>
       <resource>
         <directory>src/main/java</directory>
