@@ -57,7 +57,9 @@
 	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	<div class="container">
 	 <%
-	 	
+	 	String imagenEdicion = (String)request.getAttribute("imgEdicion");
+		 String imagenEvento = (String)request.getAttribute("imgEvento");
+		 String imagenOrganizador =(String) request.getAttribute("imgOrganizador");
 	    String ok = request.getParameter("ok");
 	    String okMsg = request.getParameter("msg");
 	    if ("1".equals(ok)) {
@@ -88,7 +90,9 @@
      <div class="row g-3 align-items-start mb-4">
   <!-- Imagen -->
   <div class="col-auto">
-    <img src="data:image/jpeg;base64,${imgEdicion}"
+    <img src="<%= (imagenEdicion == null || imagenEdicion.isEmpty()) 
+              ? "./media/noimage.png" 
+              : "data:image/jpeg;base64," + imagenEdicion %>"
          alt="Imagen de la edición"
          class="img-thumbnail"
          style="width: 220px; height: 180px; object-fit: cover;">
@@ -235,7 +239,9 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="data:image/jpeg;base64,${imgEvento}"
+          <img src="<%= (imagenEvento == null || imagenEvento.isEmpty()) 
+              ? "./media/noimage.png" 
+              : "data:image/jpeg;base64," + imagenEvento %>"
                alt="Evento" class="rounded me-2" width="48" height="48">
           <div>${evento}</div>
         </div>
@@ -245,7 +251,9 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="data:image/jpeg;base64,${imgOrganizador}"
+          <img src="<%= (imagenOrganizador == null || imagenOrganizador.isEmpty()) 
+              ? "./media/noimage.png" 
+              : "data:image/jpeg;base64," + imagenOrganizador %>"
                alt="Organizador" class="rounded me-2" width="48" height="48">
           <div>${organizador}</div>
         </div>
