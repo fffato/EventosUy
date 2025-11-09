@@ -75,7 +75,7 @@
 		                    <div class="row g-0">
 		                        <div class="col-md-4">
 			                         <div class="d-flex -h-100 justify-content-center align-items-center" ">
-			                            <img src="./media/<%= dted.getImg() %>" class="img-fluid img-thumbnail"> 
+			                            <img src="<%= dted.getImg() %>" class="img-fluid img-thumbnail"> 
 			                         </div>
 		                        </div>
 		                        <div class="col-md-8">
@@ -160,7 +160,7 @@
 					<div class="card mb-3 " >
 	                    <div class="row g-0 align-items-center">
 	                         <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
-	                            <img src="./media/<%= edicion.getImg() %>" class="img-fluid img-thumbnail"> 
+	                            <img src="<%= edicion.getImg() %>" class="img-fluid img-thumbnail"> 
 	                        </div>
 	                        
 	                        <div class="col-md-8">

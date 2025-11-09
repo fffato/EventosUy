@@ -39,7 +39,7 @@
         <div class="mb-3 text-center">
             <img id="profilePreview" 
                  src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
-                       ? request.getContextPath() + "/media/" + usuario.getImg() 
+                       ? request.getContextPath() + usuario.getImg() 
                        : request.getContextPath() + "/media/noimage.png" %>" 
                  alt="Foto de perfil" class="rounded-circle border" style="width:150px;height:150px;object-fit:cover;">
             <div class="mt-2">

@@ -60,8 +60,8 @@ public class ManejadorInstitucion {
 		this.contadorIds = 1;
 	}
 
-	public int crear(String nombre, String website, String descripcion, String img) {
-		Institucion nuevaI = new Institucion(contadorIds++, nombre, website, descripcion, img);
+	public int crear(String nombre, String website, String descripcion, String img64) {
+		Institucion nuevaI = new Institucion(contadorIds++, nombre, website, descripcion, img64);
 		instituciones.put(nuevaI.getId(), nuevaI);
 		return nuevaI.getId();
 	}

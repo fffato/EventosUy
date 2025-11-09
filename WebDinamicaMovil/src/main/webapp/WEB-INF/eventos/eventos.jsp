@@ -118,6 +118,7 @@
 				<%
 				Map<String, DtEvento> eventos = (Map<String, DtEvento>) request.getAttribute("eventos");
 				String categoriaElegida = request.getParameter("cat");
+				
 				List<DtEvento> eventosFiltrados;
 				if (categoriaElegida != null)
 					eventosFiltrados = eventos.values().stream().filter(e -> e.getCategorias().contains(categoriaElegida)).toList();
@@ -131,7 +132,7 @@
 					<div class="row g-0 align-items-center">
 						<div
 							class="d-flex justify-content-center align-items-center h-100 col-md-4">
-							<img src="./media/<%=evento.getImg()%>"
+							<img src="${evento.img != null && !evento.img.isEmpty() ? 'data:image/png;base64,' + evento.img : './media/noimage.png'}"
 								class="img-thumbnail img-fluid">
 						</div>
 						<div class="col-md-8">

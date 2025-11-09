@@ -57,6 +57,9 @@
 	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	<div class="container">
 	 <%
+	 	String imagenEdicion = request.getParameter("imgEdicion");
+		 String imagenEvento = request.getParameter("imgEvento");
+		 String imagenOrganizador = request.getParameter("imgOrganizador");
 	    String ok = request.getParameter("ok");
 	    String okMsg = request.getParameter("msg");
 	    if ("1".equals(ok)) {
@@ -87,7 +90,7 @@
      <div class="row g-3 align-items-start mb-4">
   <!-- Imagen -->
   <div class="col-auto">
-    <img src="${pageContext.request.contextPath}/media/${imgEdicion}"
+    <img src="${imagenEdicion != null && !imagenEdicion.isEmpty() ? 'data:image/png;base64,' + imagenEdicion : './media/noimage.png'}"
          alt="Imagen de la edición"
          class="img-thumbnail"
          style="width: 220px; height: 180px; object-fit: cover;">
@@ -112,7 +115,7 @@
 		  boolean listarRegistros = Boolean.TRUE.equals(request.getAttribute("listarRegistros"));
 		  boolean detallarRegistro = Boolean.TRUE.equals(request.getAttribute("detallarRegistro"));
           boolean mostrarRegistrar  = Boolean.TRUE.equals(request.getAttribute("mostrarRegistrar"));
-
+		
 		  @SuppressWarnings("unchecked")
 		  List<DtRegistro> registros = (List<DtRegistro>) request.getAttribute("registros");
 		  DtRegistro miRegistro = (DtRegistro) request.getAttribute("miRegistro");
@@ -234,7 +237,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/media/${imgEvento}"
+          <img src="${imagenEvento != null && !imagenEvento.isEmpty() ? 'data:image/png;base64,' + imagenEvento : './media/noimage.png'}"
                alt="Evento" class="rounded me-2" width="48" height="48">
           <div>${evento}</div>
         </div>
@@ -244,7 +247,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/media/${imgOrganizador}"
+          <img src="${imagenOrganizador != null && !imagenOrganizador.isEmpty() ? 'data:image/png;base64,' + imagenOrganizador : './media/noimage.png'}"
                alt="Organizador" class="rounded me-2" width="48" height="48">
           <div>${organizador}</div>
         </div>
@@ -389,7 +392,9 @@ String money(Object o) {
             	    } 
             %>
          <img
-      src="./media/<%= institucion == null ? "noimage.png" : institucion.getImg() %>"
+      src="<%= (institucion == null || institucion.getImg64() == null || institucion.getImg64().isEmpty()) 
+           ? "./media/noimage.png" 
+           : "data:image/png;base64," + institucion.getImg64() %>"
       class="img-fluid img-thumbnail"
       style="max-width: 100%; height: auto; object-fit: contain; background: #fff;">
   </div>

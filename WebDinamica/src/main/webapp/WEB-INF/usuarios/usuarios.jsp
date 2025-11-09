@@ -99,7 +99,7 @@
 
                             <!-- Imagen -->
                            <div class="me-3">
-    					   		<img src="./media/<%= usuario.getImg() %>"
+    					   		<img src="<%= usuario.getImg() %>"
          						alt="Usuario"
         						class="img-thumbnail"
          						style="width: 120px; height: 120px; object-fit: cover;">
@@ -196,7 +196,7 @@
                                                           <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
                                                         </div>
                                                         <div class="col-md-4">
-                                                          <img src="./media/<%= edicionCompleta.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
+                                                          <img src="<%= edicionCompleta.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
                                                         </div>
                                                       </div>
                                                     <%
@@ -276,7 +276,7 @@
                                                   </div>
                                                   <div class="col-md-4">
                                                    
-                                                   <img src="./media/<%= ed.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
+                                                   <img src="<%= ed.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
                                                   </div>
                                                 </div>
                                               </div>

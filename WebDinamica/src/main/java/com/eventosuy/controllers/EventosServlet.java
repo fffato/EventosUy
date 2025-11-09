@@ -9,6 +9,7 @@ import java.net.URLEncoder;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
@@ -204,7 +205,7 @@ public class EventosServlet extends HttpServlet {
 			categorias.getItem().add(categoria);
 
 		try {
-			String img = "noimage.png";
+			String img = "";
 			if (recibiImg(request)) {
 				if (!esValidaImagen(request.getPart("imagen"), request, response)) {
 					enviarToastConError(request, response, "La imgen no es valida");
@@ -252,6 +253,15 @@ public class EventosServlet extends HttpServlet {
 	private String manejarImagen(HttpServletRequest request, HttpServletResponse response)
 			throws IOException, ServletException {
 		Part imgPart = request.getPart("imagen");
+	    if (imgPart != null && imgPart.getSize() > 0) {
+	        byte[] bytes = imgPart.getInputStream().readAllBytes();
+	        return Base64.getEncoder().encodeToString(bytes);
+	    }
+	    return "";
+		
+		
+		/*
+		Part imgPart = request.getPart("imagen");
         String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
         String fileExtension = fileName.substring(fileName.lastIndexOf("."));
         String newFileName = UUID.randomUUID().toString() + fileExtension;
@@ -264,7 +274,7 @@ public class EventosServlet extends HttpServlet {
         imgPart.write(uploadDir + newFileName);
 
         System.out.println("Escribi imagen " + uploadDir + newFileName);
-		return newFileName;
+		return newFileName;*/
 	}
 
 	private void enviarToastConError(HttpServletRequest request, HttpServletResponse response, String errorMsg)

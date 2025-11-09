@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.Month;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -54,6 +55,7 @@ public class CargadorDatosPrueba {
 	private final Map<String, Map<String, String>> tiposRegistro;
 	private final Map<String, Map<String, String>> registros;
 	private boolean callAsLibrary;
+	private final String carpetaImagenes = "/persistencia/datos-prueba-tarea2p2-img-v1_0/";
 
 	public CargadorDatosPrueba(String prefijo, boolean callAsLibrary) {
 		this.callAsLibrary = callAsLibrary;
@@ -132,7 +134,7 @@ public class CargadorDatosPrueba {
 			nombreInstitucion = atribsParticulares.get("Institucion");
 
 		try {
-			img = asistente.get("Imagen").equals("-") ? "noimage.png" : asistente.get("Imagen");
+			img = imagenABase64(asistente.get("Imagen"));
 			controladorUsuario.altaDeAsistente(asistente.get("Nickname"), asistente.get("Nombre"),
 					asistente.get("Correo"), asistente.get("Contraseña"), atribsParticulares.get("Apellido"),
 					this.string2LocalDate(atribsParticulares.get("FechaNacimiento"), "/", "dd/mm/yyyy"),
@@ -150,7 +152,7 @@ public class CargadorDatosPrueba {
 		ControladorUsuario controladorUsuario = this.factory.getControladorUsuario();
 		String img;
 		try {
-			img = organizador.get("Imagen").equals("-") ? "noimage.png" : organizador.get("Imagen");
+			img = imagenABase64(organizador.get("Imagen"));
 			controladorUsuario.altaDeOrganizador(organizador.get("Nickname"), organizador.get("Nombre"),
 					organizador.get("Correo"), organizador.get("Contraseña"), atribsParticulares.get("Descripcion"),
 					atribsParticulares.get("SitioWeb"), img);
@@ -168,7 +170,7 @@ public class CargadorDatosPrueba {
 		for (Map<String, String> institucion : this.instituciones.values())
 			try {
 				contrPatInst.altaInstitucion(institucion.get("Nombre"), institucion.get("SitioWeb"),
-						institucion.get("Descripcion"), "noimage.png" // ojo al piojo
+						institucion.get("Descripcion"), "" // ojo al piojo
 				);
 			} catch (InstitucionYaExisteExcepcion e) {
 				System.out.println("Hay problemas con la institucion " + institucion.get("Nombre"));
@@ -183,9 +185,10 @@ public class CargadorDatosPrueba {
 		for (Map<String, String> evento : this.eventos.values()) {
 			Set<String> nombreCategorias = nombreCategoriasFromRefList(evento.get("Categorias"));
 			try {
+				String img = imagenABase64(evento.get("Imagen"));
 				contrEvento.altaDeEvento(evento.get("Nombre"), evento.get("Descripcion"), evento.get("Sigla"),
 						this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"), nombreCategorias,
-						evento.get("Imagen").equals("-") ? "noimage.png" : evento.get("Imagen"));
+						img);
 			} catch (NombreEventoExistenteException e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
@@ -197,13 +200,14 @@ public class CargadorDatosPrueba {
 		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> edicion : this.ediciones.values())
 			try {
+				String img = imagenABase64(edicion.get("Imagen"));
 				contrEvento.altaDeEdicion(this.nombreEventoPorRef(edicion.get("Evento")),
 						this.nicknameUsuarioPorRef(edicion.get("Organizador")), edicion.get("Nombre"),
 						edicion.get("Sigla"), edicion.get("Ciudad"), edicion.get("Pais"),
 						this.string2LocalDateTime(edicion.get("FechaInicio")),
 						this.string2LocalDateTime(edicion.get("FechaFin")),
 						this.string2LocalDateTime(edicion.get("FechaAlta")),
-						edicion.get("Imagen").equals("-") ? "noimage.png" : edicion.get("Imagen"), "video");
+						img, "video");
 
 				// El estado por defecto es Ingresada
 				if ("Aceptada".equals(edicion.get("Estado")))
@@ -339,6 +343,26 @@ public class CargadorDatosPrueba {
 
 		return archivo;
 	}
+	
+	//---------------------CAMBIO PARA LAS IMAGENES-----------------------------------------
+	private String imagenABase64(String nombreArchivo) {
+        if (nombreArchivo == null || nombreArchivo.equals("-")) {
+            return ""; // placeholder si no hay imagen
+        }
+
+        try (InputStream is = CargadorDatosPrueba.class.getResourceAsStream(carpetaImagenes + nombreArchivo)) {
+            if (is == null) {
+                throw new IllegalArgumentException("No se encontró la imagen: " + nombreArchivo);
+            }
+            byte[] bytes = is.readAllBytes();
+            return Base64.getEncoder().encodeToString(bytes);
+        } catch (IOException e) {
+            throw new RuntimeException("Error leyendo la imagen " + nombreArchivo, e);
+        }
+    }
+	
+//----------------------------------------------------------------------
+	
 
 	public static void printNestedMap(Map<String, Map<String, String>> data) {
 		for (Map.Entry<String, Map<String, String>> outerEntry : data.entrySet()) {

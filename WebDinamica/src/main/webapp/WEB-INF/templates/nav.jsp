@@ -85,7 +85,7 @@
                            id="dropdownUsuario" data-bs-toggle="dropdown" aria-expanded="false">
 
                             <!-- Imagen -->
-                            <img src="./media/<%= sesion.getAttribute("img") %>"
+                            <img src="<%="data:image/jpeg;base64," + sesion.getAttribute("img") %>"
                                  alt="Usuario"
                                  class="rounded-circle me-2"
                                  style="width: 40px; height: 40px; object-fit: cover;">

@@ -76,7 +76,7 @@
       <div class="row g-4 align-items-start">
         <!-- Imagen, falta esto -->
         <div class="col-md-4">
-          <img src="${pageContext.request.contextPath}/media/${imgEdicion}"
+          <img src="data:image/jpeg;base64,${imgEdicion}"
                class="card-img-top img-thumbnail" alt="Imagen de la edición">
         </div>
 
@@ -272,7 +272,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/media/${imgEvento}"
+          <img src="data:image/jpeg;base64,${imgEvento}"
                alt="Evento" class="rounded me-2" width="48" height="48">
           <div>${evento}</div>
         </div>
@@ -282,7 +282,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${pageContext.request.contextPath}/media/${imgOrganizador}"
+          <img src="data:image/jpeg;base64,${imgOrganizador}"
                alt="Organizador" class="rounded me-2" width="48" height="48">
           <div>${organizador}</div>
         </div>
@@ -438,7 +438,9 @@ String money(Object o) {
             	    } 
             %>
          <img
-      src="./media/<%= institucion == null ? "noimage.png" : institucion.getImg() %>"
+      src="<%= (institucion == null || institucion.getImg64() == null || institucion.getImg64().isEmpty()) 
+           ? "./media/noimage.png" 
+           : "data:image/png;base64," + institucion.getImg64() %>"
       class="img-fluid img-thumbnail"
       style="max-width: 100%; height: auto; object-fit: contain; background: #fff;">
   </div>

@@ -87,7 +87,9 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 				throw new IllegalArgumentException("No existe la institución: " + idInstitucion);
 			}
 		}
-
+		if (img == null || img.isBlank()) {
+	        img ="";
+	    }
 		// Crear asistente, pasando idInst = -1 si no se seleccionó institución
 		manejador.crearAsistente(nickname, nombre, mail, password, apellido, fechaNacimiento, idInst, img);
 	}
@@ -102,6 +104,9 @@ public class ControladorUsuarioImpl implements ControladorUsuario {
 		if (manejador.existeMail(mail)) {
 			throw new MailExistenteExcepcion("El mail del usuario ya esta en uso.");
 		}
+		if (img == null || img.isBlank()) {
+	        img ="";
+	    }
 		manejador.crearOrganizador(nickname, nombre, mail, password, descripcion, webSite, img);
 	}
 

@@ -15,7 +15,7 @@ import datatypes.DTTipoRegistro;
 import java.util.List;
 
 public interface ControladorPatrocinioInstitucion {
-	void altaInstitucion(String nombre, String website, String descripcion, String img)
+	void altaInstitucion(String nombre, String website, String descripcion, String img64)
 			throws InstitucionYaExisteExcepcion;
 
 	void altaPatrocinio(String nombreEdicion, int idInstitucion, NivelPatrocinio nivel, BigDecimal aporte,
@@ -72,5 +72,6 @@ public interface ControladorPatrocinioInstitucion {
 	public int obtenerIdPatrocinioPorCodigoPromocional(String codigoPromocional);
 
 	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int idInstitucion);
+
 
 }

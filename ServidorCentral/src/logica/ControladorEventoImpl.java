@@ -43,7 +43,9 @@ public class ControladorEventoImpl implements EventoPublisher {
 		ManejadorEvento manejadorEvento = ManejadorEvento.getInstance();
 		if (!manejadorEvento.existe(nombre)) {
 			
-			//al crear un evento, setteamos el estado en EnCurso
+			if (img == null || img.isBlank()) {
+		        img ="";
+		    }
 			manejadorEvento.crear(nombre, descripcion, sigla, fechaAlta, categorias, img, EstadoEvento.ENCURSO); // crea y agrega al manejdaor
 																							// el evento creado
 		} else {
@@ -150,7 +152,9 @@ public class ControladorEventoImpl implements EventoPublisher {
 		if (evento.getEstado() == EstadoEvento.FINALIZADO)
 			throw new IllegalArgumentException("El evento " + nombreEvento + 
 					" fue finalizado");
-
+		if (img == null || img.isBlank()) {
+	        img ="";
+	    }
 		manejadorEdicion.crear(nombreEdicion, sigla, inicio, fin, ciudad, pais, nicknameOrganizador, fechaCreacion,
 				img, urlVideo, nombreEvento);
 

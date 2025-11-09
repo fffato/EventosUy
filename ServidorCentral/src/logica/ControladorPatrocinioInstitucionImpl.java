@@ -2,32 +2,37 @@ package logica;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-import java.util.ArrayList;
+import java.util.stream.Collectors;
 
+import datatypes.DTEdicion;
+import datatypes.DTInstitucion;
+import datatypes.DTPatrocinio;
+import datatypes.DTTipoRegistro;
+import datatypes.NivelPatrocinio;
 import excepciones.CostoExcedidoException;
 import excepciones.InstitucionYaExisteExcepcion;
 import excepciones.PatrocinioYaExiste;
-import datatypes.NivelPatrocinio;
-import datatypes.DTTipoRegistro;
-import datatypes.DTPatrocinio;
-import datatypes.DTEdicion;
-import datatypes.DTInstitucion;
 
 public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocinioInstitucion {
 
 	@Override
-	public void altaInstitucion(String nombre, String website, String descripcion, String img)
+	public void altaInstitucion(String nombre, String website, String descripcion, String img64)//img64 tiene que ser en base64 una imagen
 			throws InstitucionYaExisteExcepcion {
 		boolean existe = ManejadorInstitucion.getInstance().obtener().values().stream()
 				.anyMatch(i -> i.getNombre().equalsIgnoreCase(nombre));
 		if (existe) {
 			throw new InstitucionYaExisteExcepcion("Ya existe una institución con el nombre '" + nombre + "'.");
 		}
-		ManejadorInstitucion.getInstance().crear(nombre, website, descripcion, img);
+		
+		// si viene vacío → usar base64 default
+	    if (img64 == null || img64.isBlank()) {
+	        img64 ="";
+	    }
+		ManejadorInstitucion.getInstance().crear(nombre, website, descripcion, img64);
 	}
 
 	@Override
@@ -145,4 +150,9 @@ public class ControladorPatrocinioInstitucionImpl implements ControladorPatrocin
 	public List<DTPatrocinio> obtenerPatrociniosIdInstitucion(int idInstitucion) {
 		return ManejadorPatrocinio.getInstance().getPatrociniosPorIdInstitucion(idInstitucion);
 	}
+	
+	
+	
+	
+	
 }

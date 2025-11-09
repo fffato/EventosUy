@@ -12,18 +12,18 @@ public class DTInstitucion {
 	private String website;
 	private String descripcion;
 	private ArrayList<String> asistentes; // coleccion de identificadores de asistentes
-	private String img;
+	private String img64;
 
     public DTInstitucion() {}
 
 	public DTInstitucion(int id, String nombre, String website, String descripcion, ArrayList<String> asistentes,
-			String img) {
+			  String img64) {
 		this.nombre = nombre;
 		this.website = website;
 		this.descripcion = descripcion;
 		this.asistentes = asistentes;
 		this.id = id;
-		this.img = img;
+		this.img64 = img64;
 	}
 
 	public int getId() {
@@ -46,9 +46,7 @@ public class DTInstitucion {
 		return asistentes;
 	}
 
-	public String getImg() {
-		return img;
-	}
+	
 
 	public void setId(int id) {
 		this.id = id;
@@ -69,9 +67,14 @@ public class DTInstitucion {
 	public void setAsistentes(ArrayList<String> asistentes) {
 		this.asistentes = asistentes;
 	}
-
-	public void setImg(String img) {
-		this.img = img;
+	
+	public String getimg64() {
+		return img64;
 	}
+	
+	public void setimg64(String img64) {
+		this.img64 = img64;
+	}
+
 
 }

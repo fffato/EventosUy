@@ -123,5 +123,6 @@ public class PatrocinioInstitucionPublisher {
                       .obtenerPatrociniosIdInstitucion(idInstitucion)
                       .toArray(new DTPatrocinio[0]);
     }
+   
 }
 

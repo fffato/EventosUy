@@ -3,6 +3,7 @@ package com.eventosuy.controllers;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +49,7 @@ public class PatrociniosServlet extends HttpServlet {
 		
 		for(DtInstitucion dtinstitucion: instituciones) {
 			int id = dtinstitucion.getId();
+			
 			List<DtPatrocinio> patrocinios = patInstPublisher.obtenerPatrociniosIdInstitucion(id).getItem();
 			mapInstitucionesPatrocinios.put(id, patrocinios);
 		}
@@ -61,7 +63,7 @@ public class PatrociniosServlet extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		final String DEFAULT_IMG = "noimage.png";
+		//final String DEFAULT_IMG = "noimage.png";
 		
 		PatrocinioInstitucionPublisherService patInstPublisherService = new PatrocinioInstitucionPublisherService();
 		PatrocinioInstitucionPublisher patInstPublisher = patInstPublisherService
@@ -71,12 +73,16 @@ public class PatrociniosServlet extends HttpServlet {
 		String sitio = request.getParameter("sitio");
 		String descripcion = request.getParameter("descripcion");
 		Part imgPart = request.getPart("imagen");
-		String img = DEFAULT_IMG;
+		String img = "";
+	
 		
 		boolean recibimosImagen = imgPart != null && imgPart.getSize() > 0;
-		if (recibimosImagen)
-			img = handleImagePost(nombre, imgPart);
-
+		if (recibimosImagen) {
+			img = Base64.getEncoder().encodeToString(imgPart.getInputStream().readAllBytes());
+		}else {
+		    // default base64 que vos generaste del png gris 128
+		    img = "iVBORw0KGgoAAAANSUhEUgAAAI AAAACACAIAAADTED8xAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFpJREFUeJztwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BJppAAG/jGjNAAAAAElFTkSuQmCC".replace(" ","");
+		}
 		try {
 			patInstPublisher.altaInstitucion(nombre, sitio, descripcion, img);
 			response.sendRedirect(
@@ -88,7 +94,7 @@ public class PatrociniosServlet extends HttpServlet {
 		}
 
 	}
-	
+	/*
 	private String handleImagePost(String nombreinstitucion, Part imgPart) throws IOException {
 		String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
 		String fileExtension = fileName.substring(fileName.lastIndexOf("."));
@@ -101,6 +107,6 @@ public class PatrociniosServlet extends HttpServlet {
 		
 		imgPart.write(uploadDir + newFileName);
 		return newFileName;
-	}
+	}*/
 
 }

@@ -197,7 +197,9 @@
 	<div class="card mb-4">
 		<div class="row g-0 align-items-center">
 			<div class="col-md-4 d-flex justify-content-center">
-				<img src="./media/<%=evento.getImg()%>" class="img-thumbnail img-fluid"
+				<img src="<%= (evento == null || evento.getImg() == null || evento.getImg().isEmpty()) 
+         								  ? "./media/noimage.png" 
+         								  : "data:image/jpeg;base64," + evento.getImg() %>" class="img-thumbnail img-fluid"
 					style="max-height: 180px;">
 			</div>
 			<div class="col-md-8">

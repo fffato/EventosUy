@@ -105,7 +105,9 @@
 							<div
 								class="d-flex justify-content-center align-items-start col-md-4"
 								style="min-height: 200px;">
-								<img src="./media/<%=institucion.getImg()%>"
+								<img src="<%= (institucion == null || institucion.getImg64() == null || institucion.getImg64().isEmpty()) 
+         								  ? "./media/noimage.png" 
+         								  : "data:image/jpeg;base64," + institucion.getImg64() %>"
 									class="img-thumbnail w-40">
 							</div>
 							<div class="col-md-8">
