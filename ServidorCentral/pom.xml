@@ -5,6 +5,7 @@
   <version>0.0.1-SNAPSHOT</version>
   <description>El servidor central</description>
   <properties>
+        <junit-bom-scope>import</junit-bom-scope>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <build>
@@ -53,6 +54,13 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.5.4</version>
+            <configuration>
+    <useModulePath>false</useModulePath>
+  </configuration>
+        </plugin>
+                <plugin>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <version>3.5.4</version>
         </plugin>
     </plugins>
   </build>
@@ -60,14 +68,15 @@
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-api</artifactId>
-      <version>6.0.0</version>
-	</dependency>
-	<dependency>
-        <groupId>org.junit.jupiter</groupId>
-        <artifactId>junit-jupiter-engine</artifactId>
-        <version>5.9.1</version>
-        <scope>test</scope>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.0</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <version>5.10.0</version>
+      <scope>compile</scope>
     </dependency>
 	<dependency>
 	  <groupId>jakarta.xml.ws</groupId>
