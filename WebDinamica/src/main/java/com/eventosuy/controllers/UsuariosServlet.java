@@ -64,6 +64,18 @@ public class UsuariosServlet extends HttpServlet {
     private EventoPublisher eventoPublisher;
     private PatrocinioInstitucionPublisher patInstPublisher;
 
+    private static final String DEFAULT_IMG_B64 =
+        "iVBORw0KGgoAAAANSUhEUgAAAI AAAACACAIAAADTED8xAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAFpJREFUeJztwTEBAAAAwqD1T20ND6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BJppAAG/jGjNAAAAAElFTkSuQmCC"
+            .replace(" ", "");
+
+    private String toBase64OrDefault(Part imgPart) throws IOException {
+        if (imgPart != null && imgPart.getSize() > 0) {
+            byte[] bytes = imgPart.getInputStream().readAllBytes();
+            return java.util.Base64.getEncoder().encodeToString(bytes);
+        }
+        return DEFAULT_IMG_B64;
+    }
+
     public UsuariosServlet() {
         super();
         
@@ -256,32 +268,38 @@ public class UsuariosServlet extends HttpServlet {
 
     }
 
-	private void handleModificarPost(HttpServletRequest request, HttpServletResponse response, DtUsuario loggedUserDetails)
-			throws IOException, ServletException {
-		String nombre = request.getParameter("nombre");
-		if (nombre == null || nombre.isBlank()) 
-			nombre = loggedUserDetails.getNombre();
+    private void handleModificarPost(HttpServletRequest request, HttpServletResponse response, DtUsuario loggedUserDetails)
+            throws IOException, ServletException {
+        String nombre = request.getParameter("nombre");
+        if (nombre == null || nombre.isBlank())
+            nombre = loggedUserDetails.getNombre();
 
-		String password = request.getParameter("password");
-		if (password == null || password.isBlank()) 
-			password = loggedUserDetails.getPassword();
+        String password = request.getParameter("password");
+        if (password == null || password.isBlank())
+            password = loggedUserDetails.getPassword();
+        
+        Part imgPart = request.getPart("img");
+        String imgToSend;
+        if (imgPart != null && imgPart.getSize() > 0) {
+            imgToSend = toBase64OrDefault(imgPart); 
+        } else {
+            imgToSend = loggedUserDetails.getImg(); 
+        }
 
-		String img = loggedUserDetails.getImg();
-		Part imgPart = request.getPart("img");
-		if (imgPart != null && imgPart.getSize() > 0)
-		    img = handleImagePost(loggedUserDetails.getNickname(), imgPart);
+        if (loggedUserDetails instanceof DtAsistente asistente) {
+            handleModificarAsistentePost(request, nombre, password, imgToSend, asistente);
+        } else if (loggedUserDetails instanceof DtOrganizador org) {
+            handleModificarOrganizadorPost(request, nombre, password, imgToSend, org);
+        }
 
-		if (loggedUserDetails instanceof DtAsistente asistente) {
-		    handleModificarAsistentePost(request, nombre, password, img, asistente);
-		} else if (loggedUserDetails instanceof DtOrganizador org) {
-		    handleModificarOrganizadorPost(request, nombre, password, img, org);
-		}
+        DtUsuario actualizado = usuarioPublisher.getUsuario(loggedUserDetails.getNickname());
+        HttpSession ses = request.getSession(false);
+        ses.setAttribute("usuarioLogueado", actualizado);
+        ses.setAttribute("img", actualizado.getImg());
 
-		loggedUserDetails = usuarioPublisher.getUsuario(loggedUserDetails.getNickname());
-		request.getSession().setAttribute("usuarioLogueado", loggedUserDetails);
-		request.getSession(false).setAttribute("img", img);
-		response.sendRedirect(request.getContextPath() + "/home");
-	}
+        response.sendRedirect(request.getContextPath() + "/home");
+    }
+
 
 	private void handleModificarOrganizadorPost(HttpServletRequest request, String nombre, String password, String img,
 			DtOrganizador org) {
@@ -329,10 +347,8 @@ public class UsuariosServlet extends HttpServlet {
 		String nickname = request.getParameter("nickname");
 		
 		try {
-		    Part imgPart = request.getPart("img");
-		    String img = "noimage.png"; // imagen por defecto
-		    if (imgPart != null && imgPart.getSize() > 0)
-		        img = handleImagePost(nickname, imgPart);
+			Part imgPart = request.getPart("img");
+			String imgB64 = toBase64OrDefault(imgPart);
 
 		    switch (request.getParameter("rol")) {
 				case "asistente":
@@ -343,7 +359,7 @@ public class UsuariosServlet extends HttpServlet {
 						request.getParameter("nombre"), 
 						request.getParameter("mail"), 
 						request.getParameter("password"), 
-						img
+						imgB64
 					);
 					break;
 				case "organizador":
@@ -354,11 +370,11 @@ public class UsuariosServlet extends HttpServlet {
 						request.getParameter("nombre"), 
 						request.getParameter("mail"), 
 						request.getParameter("password"), 
-						img
+						imgB64
 					);
 					break;
 			}
-		    request.getSession(false).setAttribute("img", img);
+		    request.getSession(false).setAttribute("img", imgB64);
 		} catch (UsuarioExistenteExcepcion_Exception e) {
 		    errores.put("nickname", "El nombre de usuario ya está en uso.");
 		} catch (MailExistenteExcepcion_Exception e) {
@@ -480,7 +496,7 @@ public class UsuariosServlet extends HttpServlet {
 		);
 	}
 
-	private String handleImagePost(String nickname, Part imgPart) throws IOException {
+	/*private String handleImagePost(String nickname, Part imgPart) throws IOException {
 		String fileName = Paths.get(imgPart.getSubmittedFileName()).getFileName().toString();
 		String fileExtension = fileName.substring(fileName.lastIndexOf("."));
 		String newFileName = nickname + fileExtension; // nombre único
@@ -492,7 +508,7 @@ public class UsuariosServlet extends HttpServlet {
 		
 		imgPart.write(uploadDir + newFileName);
 		return newFileName;
-	}
+	} */
 
 	private void handleLoginPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
 		DtUsuario usuario = null;

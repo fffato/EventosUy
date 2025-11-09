@@ -99,11 +99,18 @@
 
                             <!-- Imagen -->
                            <div class="me-3">
-    					   		<img src="<%= usuario.getImg() %>"
-         						alt="Usuario"
-        						class="img-thumbnail"
-         						style="width: 120px; height: 120px; object-fit: cover;">
+    					   		<%
+								String uimg = usuario.getImg();
+								String userImgSrc = (uimg != null && !uimg.isEmpty())
+								                  ? (uimg.startsWith("data:image") ? uimg : "data:image/jpeg;base64," + uimg)
+								                  : (request.getContextPath() + "/media/noimage.png");
+								%>
+								<img src="<%= userImgSrc %>" alt="Usuario" class="img-thumbnail"
+								     style="width:120px;height:120px;object-fit:cover;" loading="lazy">
 						</div>
+						
+						
+						
                            
 
                             <!-- Información -->
@@ -196,7 +203,13 @@
                                                           <p><strong>Estado:</strong> <%= edicionCompleta.getEstado() %></p>
                                                         </div>
                                                         <div class="col-md-4">
-                                                          <img src="<%= edicionCompleta.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
+                                                          <%
+														String eci = edicionCompleta.getImg();
+														String eciSrc = (eci != null && !eci.isEmpty())
+														              ? (eci.startsWith("data:image") ? eci : "data:image/jpeg;base64," + eci)
+														              : (request.getContextPath() + "/media/noimage.png");
+														%>
+														<img src="<%= eciSrc %>" alt="Edición" class="img-fluid rounded shadow-sm" loading="lazy">
                                                         </div>
                                                       </div>
                                                     <%
@@ -275,8 +288,13 @@
                                                     <p><strong>Estado:</strong> <%= ed.getEstado() != null ? ed.getEstado() : "—" %></p>
                                                   </div>
                                                   <div class="col-md-4">
+                                                  
+                                                   <img src="<%= (ed.getImg()!=null && !ed.getImg().isEmpty())
+												            ? ("data:image/jpeg;base64," + ed.getImg())
+												            : (request.getContextPath() + "/media/noimage.png") %>"
+												     alt="Edición"
+												     class="img-fluid rounded shadow-sm">
                                                    
-                                                   <img src="<%= ed.getImg() %>" alt="Edicion" class="img-fluid rounded shadow-sm">
                                                   </div>
                                                 </div>
                                               </div>

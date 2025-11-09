@@ -75,7 +75,13 @@
 		                    <div class="row g-0">
 		                        <div class="col-md-4">
 			                         <div class="d-flex -h-100 justify-content-center align-items-center" ">
-			                            <img src="<%= dted.getImg() %>" class="img-fluid img-thumbnail"> 
+						               <%
+										String edImg = dted.getImg();
+										String edSrc = (edImg != null && !edImg.isEmpty())
+										             ? (edImg.startsWith("data:image") ? edImg : "data:image/jpeg;base64," + edImg)
+										             : (request.getContextPath() + "/media/noimage.png");
+										%>
+										<img src="<%= edSrc %>" class="img-fluid img-thumbnail" loading="lazy" alt="Imagen de edición">
 			                         </div>
 		                        </div>
 		                        <div class="col-md-8">
@@ -160,7 +166,13 @@
 					<div class="card mb-3 " >
 	                    <div class="row g-0 align-items-center">
 	                         <div class="d-flex justify-content-center align-items-center h-100 col-md-4">
-	                            <img src="<%= edicion.getImg() %>" class="img-fluid img-thumbnail"> 
+	                            <%
+								String edx = edicion.getImg();
+								String edxSrc = (edx != null && !edx.isEmpty())
+								              ? (edx.startsWith("data:image") ? edx : "data:image/jpeg;base64," + edx)
+								              : (request.getContextPath() + "/media/noimage.png");
+								%>
+								<img src="<%= edxSrc %>" class="img-fluid img-thumbnail" loading="lazy" alt="Imagen de edición">
 	                        </div>
 	                        
 	                        <div class="col-md-8">

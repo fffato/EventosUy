@@ -4,7 +4,15 @@
 
 <%
     HttpSession sesion = request.getSession(false);
-	String rol = (String) session.getAttribute("rol");
+	String rol = (sesion != null && sesion.getAttribute("rol") != null)
+	? (String) sesion.getAttribute("rol")
+	: "visitante";
+	
+	//Imagen en sesión (Base64 o vacío)
+	String imgSes = (sesion != null) ? (String) sesion.getAttribute("img") : null;
+	String avatarSrc = (imgSes != null && !imgSes.isEmpty())
+	     ? (imgSes.startsWith("data:image") ? imgSes : "data:image/jpeg;base64," + imgSes)
+	     : (request.getContextPath() + "/media/noimage.png");
 %>
 
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -85,10 +93,11 @@
                            id="dropdownUsuario" data-bs-toggle="dropdown" aria-expanded="false">
 
                             <!-- Imagen -->
-                            <img src="<%="data:image/jpeg;base64," + sesion.getAttribute("img") %>"
-                                 alt="Usuario"
-                                 class="rounded-circle me-2"
-                                 style="width: 40px; height: 40px; object-fit: cover;">
+                            <img src="<%= avatarSrc %>"
+						     alt="Usuario"
+						     class="rounded-circle me-2"
+						     style="width:40px;height:40px;object-fit:cover;">
+
 
                             <!-- Nombre -->
                             <span class="fw-semibold"><%= sesion.getAttribute("nickname") %></span>

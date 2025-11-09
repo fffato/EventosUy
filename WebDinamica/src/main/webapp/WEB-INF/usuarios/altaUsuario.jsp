@@ -23,7 +23,12 @@
 
         <div id="errorCliente" class="alert alert-danger d-none" role="alert"></div>
 
-        <form id="altaUsuarioForm" action="usuarios" method="post" enctype="multipart/form-data" novalidate>
+        <form id="altaUsuarioForm"
+	      action="<%= request.getContextPath() %>/usuarios"
+	      method="post"
+	      enctype="multipart/form-data"
+	      novalidate>
+
             <input type="hidden" name="accion" value="alta">
             <!-- Rol -->
             <div class="mb-4">
@@ -127,8 +132,10 @@
 
 			<!-- Imagen -->
             <div class="mb-3 text-center">
-                <img id="previewImg" src="<%= getServletContext().getContextPath() + "/media/default.png" %>" 
-                     alt="Vista previa" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
+			       <img id="previewImg"
+			     src="<%= request.getContextPath() + "/media/noimage.png" %>"
+			     alt="Vista previa" class="img-thumbnail"
+			     style="width:150px;height:150px;object-fit:cover;">
             </div>
             <div class="mb-3">
                 <label for="img" class="form-label">Imagen de perfil (opcional)</label>

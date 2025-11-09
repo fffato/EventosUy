@@ -37,11 +37,13 @@
 
         <!-- Imagen de perfil -->
         <div class="mb-3 text-center">
-            <img id="profilePreview" 
-                 src="<%= usuario.getImg() != null && !usuario.getImg().isEmpty() 
-                       ? request.getContextPath() + usuario.getImg() 
-                       : request.getContextPath() + "/media/noimage.png" %>" 
-                 alt="Foto de perfil" class="rounded-circle border" style="width:150px;height:150px;object-fit:cover;">
+            <img id="profilePreview"
+			     src="<%= (usuario.getImg()!=null && !usuario.getImg().isEmpty())
+			             ? ("data:image/jpeg;base64," + usuario.getImg())
+			             : (request.getContextPath() + "/media/noimage.png") %>"
+			     alt="Foto de perfil"
+			     class="rounded-circle border"
+			     style="width:150px;height:150px;object-fit:cover;">
             <div class="mt-2">
                 <input type="file" id="profileImage" name="img" class="form-control" accept="image/*">
             </div>
