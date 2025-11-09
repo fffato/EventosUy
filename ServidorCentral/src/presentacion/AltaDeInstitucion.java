@@ -108,7 +108,7 @@ public class AltaDeInstitucion extends JInternalFrame {
 			}
 
 			try {
-				ICPI.altaInstitucion(nombre, website, descripcion, "noimage.png");
+				ICPI.altaInstitucion(nombre, website, descripcion, "");
 				JOptionPane.showMessageDialog(this, "Institución creada con éxito.", "Éxito",
 						JOptionPane.INFORMATION_MESSAGE);
 				dispose();

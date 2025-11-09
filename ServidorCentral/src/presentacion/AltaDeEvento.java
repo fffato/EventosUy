@@ -207,7 +207,7 @@ public class AltaDeEvento extends JInternalFrame {
 			}
 
 			try {
-				ctrlevent.altaDeEvento(nombre, descripcion, sigla, fechaAlta, nombresCategorias, "noimage.png");
+				ctrlevent.altaDeEvento(nombre, descripcion, sigla, fechaAlta, nombresCategorias, "");
 				JOptionPane.showMessageDialog(this, "El Evento se dio de alta correctamente", "Alta de evento",
 						JOptionPane.INFORMATION_MESSAGE);
 

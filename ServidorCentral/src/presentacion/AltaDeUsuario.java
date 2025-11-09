@@ -45,7 +45,7 @@ public class AltaDeUsuario extends JInternalFrame {
 	private LocalDate fechaNac;
 	private JPasswordField txtPassword;
 	private JPasswordField txtConfirmPassword;
-	private String img = "noimage.png";
+	private String img = "";
 
 	public AltaDeUsuario(ControladorUsuario ICU) {
 		super("Alta de Usuario", true, true, true);
