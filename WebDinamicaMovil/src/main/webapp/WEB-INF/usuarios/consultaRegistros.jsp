@@ -54,7 +54,13 @@
 				<div class="card mb-3 shadow-sm border-0">
 					<div class="row g-0">
 						<div class="col-md-4">
-							<img src="./media/<%= dted.getImg() %>" 
+							<%
+										String edImg = dted.getImg();
+										String edSrc = (edImg != null && !edImg.isEmpty())
+										             ? (edImg.startsWith("data:image") ? edImg : "data:image/jpeg;base64," + edImg)
+										             : (request.getContextPath() + "/media/noimage.png");
+										%>
+							<img src="<%= edSrc %>" 
 								 class="img-fluid rounded-start h-100 object-fit-cover" 
 								 alt="<%= nombreed %>">
 						</div>

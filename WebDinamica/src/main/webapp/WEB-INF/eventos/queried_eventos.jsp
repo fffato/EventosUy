@@ -255,7 +255,9 @@
 				<div class="col">
 					<div class="card border-0 shadow-sm">
 						<div class="d-flex justify-content-center align-items-center p-2" style="height: 150px;">
-							<img src="./media/<%=edicion.getImg()%>" class="img-thumbnail w-75 h-100" alt="Sin imagen">
+							<img src="<%= (edicion == null || edicion.getImg() == null || edicion.getImg().isEmpty()) 
+         								  ? "./media/noimage.png" 
+         								  : "data:image/jpeg;base64," + edicion.getImg() %>" class="img-thumbnail w-75 h-100" alt="Sin imagen">
 						</div>
 						<div class="card-body">
 							<form action="eventos" method="post">

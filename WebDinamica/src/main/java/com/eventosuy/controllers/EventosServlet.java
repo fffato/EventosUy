@@ -138,7 +138,7 @@ public class EventosServlet extends HttpServlet {
 		String fin = LocalDate.parse(request.getParameter("fin")).atStartOfDay().toString();
 
 		try {
-			String img = "noimage.png";
+			String img = "";
 			if (recibiImg(request)) {
 				if (!esValidaImagen(request.getPart("imagen"), request, response)) {
 					enviarToastConError(request, response, "La imagen no es valida");
