@@ -132,7 +132,9 @@
 					<div class="row g-0 align-items-center">
 						<div
 							class="d-flex justify-content-center align-items-center h-100 col-md-4">
-							<img src="${evento.img != null && !evento.img.isEmpty() ? 'data:image/png;base64,' + evento.img : './media/noimage.png'}"
+							<img src="<%= (evento.getImg() == null || evento.getImg() == null || evento.getImg().isEmpty()) 
+         								  ? "./media/noimage.png" 
+         								  : "data:image/jpeg;base64," + evento.getImg() %>"
 								class="img-thumbnail img-fluid">
 						</div>
 						<div class="col-md-8">
@@ -185,7 +187,9 @@
 										<div class="card" style="width: 18rem;">
 											<div class="d-flex justify-content-center align-items-center"
 												style="height: 150px;">
-												<img src="./media/<%=edicion.getImg()%>"
+												<img src="<%= (edicion == null || edicion.getImg() == null || edicion.getImg().isEmpty()) 
+         								  ? "./media/noimage.png" 
+         								  : "data:image/jpeg;base64," + edicion.getImg() %>"
 													class="img-thumbnail w-75 h-100" alt="No imagen">
 											</div>
 											<div class="card-body">
