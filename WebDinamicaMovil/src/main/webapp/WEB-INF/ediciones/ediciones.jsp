@@ -57,9 +57,7 @@
 	<jsp:include page="/WEB-INF/templates/nav.jsp" />
 	<div class="container">
 	 <%
-	 	String imagenEdicion = request.getParameter("imgEdicion");
-		 String imagenEvento = request.getParameter("imgEvento");
-		 String imagenOrganizador = request.getParameter("imgOrganizador");
+	 	
 	    String ok = request.getParameter("ok");
 	    String okMsg = request.getParameter("msg");
 	    if ("1".equals(ok)) {
@@ -90,7 +88,7 @@
      <div class="row g-3 align-items-start mb-4">
   <!-- Imagen -->
   <div class="col-auto">
-    <img src="${imagenEdicion != null && !imagenEdicion.isEmpty() ? 'data:image/png;base64,' + imagenEdicion : './media/noimage.png'}"
+    <img src="data:image/jpeg;base64,${imgEdicion}"
          alt="Imagen de la edición"
          class="img-thumbnail"
          style="width: 220px; height: 180px; object-fit: cover;">
@@ -237,7 +235,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Evento</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${imagenEvento != null && !imagenEvento.isEmpty() ? 'data:image/png;base64,' + imagenEvento : './media/noimage.png'}"
+          <img src="data:image/jpeg;base64,${imgEvento}"
                alt="Evento" class="rounded me-2" width="48" height="48">
           <div>${evento}</div>
         </div>
@@ -247,7 +245,7 @@ if (videoAttr != null && videoAttr instanceof String) {
       <div class="mb-3">
         <div class="fw-bold small text-uppercase text-muted">Organizador</div>
         <div class="d-flex align-items-center mt-2">
-          <img src="${imagenOrganizador != null && !imagenOrganizador.isEmpty() ? 'data:image/png;base64,' + imagenOrganizador : './media/noimage.png'}"
+          <img src="data:image/jpeg;base64,${imgOrganizador}"
                alt="Organizador" class="rounded me-2" width="48" height="48">
           <div>${organizador}</div>
         </div>
