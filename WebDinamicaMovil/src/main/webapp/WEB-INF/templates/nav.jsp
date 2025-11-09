@@ -4,7 +4,12 @@
 <%
     HttpSession sesion = request.getSession(false);
     String rol = (String) sesion.getAttribute("rol");
+    String imgSes = (sesion != null) ? (String) sesion.getAttribute("img") : null;
+	String avatarSrc = (imgSes != null && !imgSes.isEmpty())
+	 ? (imgSes.startsWith("data:image") ? imgSes : "data:image/jpeg;base64," + imgSes)
+		: (request.getContextPath() + "/media/noimage.png");
 %>
+
 
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container position-relative">
@@ -20,7 +25,9 @@
       <div class="d-lg-none ms-auto">
         <div class="dropdown">
           <a href="#" id="dropdownUsuarioBtn" data-bs-toggle="dropdown" aria-expanded="false" class="d-block">
-            <img src="./media/<%= sesion.getAttribute("img") %>" 
+          	
+          	
+            <img src="<%= avatarSrc %>" 
                  alt="Usuario" 
                  class="rounded-circle" style="width: 35px; height: 35px; object-fit: cover;">
           </a>
@@ -37,7 +44,8 @@
         <div class="dropdown">
           <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
              id="dropdownUsuarioDesktop" data-bs-toggle="dropdown" aria-expanded="false">
-            <img src="./media/<%= sesion.getAttribute("img") %>" 
+
+            <img src="<%= avatarSrc %>" 
                  alt="Usuario"
                  class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
             <span class="fw-semibold"><%= sesion.getAttribute("nickname") %></span>
