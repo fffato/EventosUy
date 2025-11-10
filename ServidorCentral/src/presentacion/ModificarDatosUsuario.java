@@ -57,6 +57,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
 
 	// Lista con todos los usuarios (para filtrar)
 	private List<String> todosLosUsuarios;
+	private String img;
 
 	public ModificarDatosUsuario(ControladorUsuario ICU) {
 		super("Modificar datos de Usuario", true, true, true, true);
@@ -273,7 +274,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
 						}
 						nuevaPass = p1;
 					}
-					String img = "";
+					//String img = "";
 					controlador.modificarAsistente(txtNickname.getText(), txtNombreA.getText(), nuevaPass,
 							txtApellido.getText(), fecha, img);
 					JOptionPane.showMessageDialog(ModificarDatosUsuario.this,
@@ -424,6 +425,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
 			txtFechaNac.setText(da.getFechaNac().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
 			cardLayout.show(panelContenedor, "Asistente");
 			panelActual = "Asistente";
+			img = da.getImg();
 		} else if (dt instanceof DTOrganizador) {
 			DTOrganizador dta = (DTOrganizador) dt;
 			txtNickname2.setText(dta.getNickname());
@@ -435,6 +437,7 @@ public class ModificarDatosUsuario extends JInternalFrame {
 			txtLink.setText(dta.getWebSite());
 			cardLayout.show(panelContenedor, "Organizador");
 			panelActual = "Organizador";
+			img = dta.getImg();
 		}
 	}
 }
