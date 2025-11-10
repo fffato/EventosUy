@@ -1,10 +1,12 @@
 package test.java;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
@@ -199,5 +201,61 @@ public class ManejadorEdicionTest {
 		boolean result = mjdrEdicion.agregarTipoAEdicion("NoExiste", 12345);
 		assertFalse(result);
 	}
+	 @Test
+	    public void testSetEstadoEdicionYEsAceptada() {
+	        Edicion ed = nuevaEdicion();
+	        mjdrEdicion.agregar(ed);
+
+	        // Estado inicial
+	        assertFalse(mjdrEdicion.esAceptada("Jornadas 2025"));
+
+	        // Cambiar estado a ACEPTADA
+	        mjdrEdicion.setEstadoEdicion("Jornadas 2025", EstadoEdicion.ACEPTADA);
+	        assertTrue(mjdrEdicion.esAceptada("Jornadas 2025"));
+
+	        // Cambiar estado a RECHAZADA
+	        mjdrEdicion.setEstadoEdicion("Jornadas 2025", EstadoEdicion.RECHAZADA);
+	        assertFalse(mjdrEdicion.esAceptada("Jornadas 2025"));
+
+	        // Intentar con edición inexistente
+	        assertThrows(IllegalArgumentException.class, () -> {
+	            mjdrEdicion.setEstadoEdicion("NoExiste", EstadoEdicion.ACEPTADA);
+	        });
+
+	        assertThrows(IllegalArgumentException.class, () -> {
+	            mjdrEdicion.esAceptada("NoExiste");
+	        });
+	    }
+
+	    @Test
+	    public void testObtenerEdiciones() {
+	        mjdrEdicion.clear();
+	        mjdrEdicion.agregar(nuevaEdicion());
+	        mjdrEdicion.crear("Conf 2026", "C26", LocalDateTime.of(2026, 6, 1, 9, 0),
+	                LocalDateTime.of(2026, 6, 3, 18, 0), "MVD", "UY", "Org", LocalDateTime.now(),
+	                "noimage.png", "urlVideo", evento);
+
+	        List<DTEdicion> lista = mjdrEdicion.obtenerEdiciones();
+	        assertEquals(2, lista.size());
+	        assertTrue(lista.stream().anyMatch(e -> "Jornadas 2025".equals(e.getNombre())));
+	        assertTrue(lista.stream().anyMatch(e -> "Conf 2026".equals(e.getNombre())));
+	    }
+
+	    @Test
+	    public void testArchivarEdicion() {
+	        mjdrEdicion.agregar(nuevaEdicion());
+
+	        // No debería lanzar excepción si existe
+	        assertDoesNotThrow(() -> mjdrEdicion.archivarEdicion("Jornadas 2025"));
+
+	        // Debería lanzar si no existe
+	        assertThrows(IllegalArgumentException.class, () -> mjdrEdicion.archivarEdicion("NoExiste"));
+	    }
+
+	    @Test
+	    public void testGetEdicionesArchivadasPorOrganizador() {
+	        List<DTEdicion> resultado = mjdrEdicion.getEdicionesArchivadasPorOrganizador("Org");
+	        assertNull(resultado, "Por ahora el método devuelve null (no implementado)");
+	    }
 
 }

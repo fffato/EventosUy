@@ -1,7 +1,10 @@
 package test.java;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -409,4 +412,126 @@ public class ControladorEventoImplTest {
 		assertEquals("Ed1", reg.getNombreEdicion());
 		assertEquals(tipoId, reg.getIdTipoRegistro());
 	}
+	// ---------- TESTS ADICIONALES DE COBERTURA TOTAL ----------
+
+	@Test
+	void testActualizarEstadoEdicion() throws IllegalArgumentException, NombreEdicionYaExiste {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.altaDeEdicion("EventoTest", "organizador1", "EdicionCambio", "E", "MVD", "UY",
+				LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now(), "img", "url");
+		controladorEvento.actualizarEstadoEdicion("EdicionCambio", datatypes.EstadoEdicion.ACEPTADA);
+		assertTrue(manejadorEdicion.esAceptada("EdicionCambio"));
+	}
+
+	@Test
+	void testFinalizarEvento() {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.finalizarEvento("EventoTest");
+		assertEquals(EstadoEvento.FINALIZADO, manejadorEvento.obtener("EventoTest").getEstado());
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.finalizarEvento("NoExiste"));
+	}
+
+	@Test
+	void testArchivarEdicion() {
+		inicializarTestsAltaDeEdicion();
+		LocalDateTime finPasado = LocalDateTime.now().minusDays(2);
+		manejadorEdicion.crear("EdicionArch", "SIG", finPasado.minusDays(1), finPasado, "MVD", "UY", "organizador1",
+				LocalDateTime.now(), "noimage.png", "url", "EventoTest");
+		manejadorEdicion.setEstadoEdicion("EdicionArch", datatypes.EstadoEdicion.ACEPTADA);
+		assertDoesNotThrow(() -> controladorEvento.archivarEdicion("EdicionArch"));
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.archivarEdicion("NoExiste"));
+	}
+
+	@Test
+	void testObtenerNombreEventoDeEdicion() throws IllegalArgumentException, NombreEdicionYaExiste {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.altaDeEdicion("EventoTest", "organizador1", "EdicionXYZ", "ED", "MVD", "UY",
+				LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now(), "img", "url");
+		String nombreEvento = controladorEvento.obtenerNombreEventoDeEdicion("EdicionXYZ");
+		assertEquals("EventoTest", nombreEvento);
+		assertNull(controladorEvento.obtenerNombreEventoDeEdicion("NoExiste"));
+	}
+
+	@Test
+	void testObtenerCostoTipoRegistro() {
+		manejadorTipoRegistro.clear();
+		int id = manejadorTipoRegistro.crear("VIP", "desc", new BigDecimal("500"), 10, "Ed1");
+		assertEquals(new BigDecimal("500"), controladorEvento.obtenerCostoTipoRegistro(id));
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerCostoTipoRegistro(-5));
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerCostoTipoRegistro(999));
+	}
+
+	@Test
+	void testObtenerDTEdicion() throws IllegalArgumentException, NombreEdicionYaExiste {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.altaDeEdicion("EventoTest", "organizador1", "EdicionABC", "ED", "MVD", "UY",
+				LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now(), "img", "url");
+		assertNotNull(controladorEvento.obtenerDTEdicion("EdicionABC"));
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerDTEdicion(" "));
+	}
+
+	@Test
+	void testGetTodosTipoRegistro() {
+		manejadorTipoRegistro.crear("General", "desc", BigDecimal.ONE, 10, "Ed1");
+		assertFalse(controladorEvento.getTodosTipoRegistro().isEmpty());
+	}
+
+	@Test
+	void testAltaRegistroAEventoPatrocinado() throws Exception {
+		String edicion = "EdicionPat";
+		String asistente = "patroUser";
+
+		manejadorUsuario.crearAsistente(asistente, "Patro", "patro@mail.com", "pass", "Desc",
+				LocalDate.of(1990, 1, 1), 1, "img");
+		manejadorEvento.crear("EventoPat", "desc", "SIG", LocalDate.now(), Set.of("Tech"), "img", EstadoEvento.ENCURSO);
+		manejadorEdicion.crear(edicion, "SIG", LocalDateTime.now(), LocalDateTime.now().plusDays(1), "MVD", "UY",
+				"patroUser", LocalDateTime.now(), "img", "url", "EventoPat");
+		int idTipo = manejadorTipoRegistro.crear("VIP", "desc", new BigDecimal("1000"), 10, edicion);
+
+		controladorEvento.altaRegistroAEventoPatrocinado(asistente, edicion, idTipo, LocalDateTime.now(), 5);
+		assertTrue(manejadorRegistro.estaRegistradoAsistenteAEdicion(asistente, edicion));
+	}
+
+	@Test
+	void testObtenerEdicionesAceptadas() throws IllegalArgumentException, NombreEdicionYaExiste {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.altaDeEdicion("EventoTest", "organizador1", "EdAceptada", "E", "MVD", "UY",
+				LocalDateTime.now(), LocalDateTime.now().plusDays(1), LocalDateTime.now(), "img", "url");
+		manejadorEdicion.setEstadoEdicion("EdAceptada", datatypes.EstadoEdicion.ACEPTADA);
+		Set<String> aceptadas = controladorEvento.obtenerEdicionesAceptadas("EventoTest");
+		assertTrue(aceptadas.contains("EdAceptada"));
+	}
+
+	@Test
+	void testMarcarAsistencia() {
+		manejadorRegistro.clear();
+		int tipo = manejadorTipoRegistro.crear("VIP", "desc", BigDecimal.TEN, 10, "Ed1");
+		manejadorRegistro.addRegistro(1, tipo, "user", "Ed1", BigDecimal.TEN, LocalDateTime.now(), false);
+		controladorEvento.marcarAsistencia(1, true);
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.marcarAsistencia(999, true));
+	}
+
+	@Test
+	void testObtenerEdicionesArchivadasPorOrganizadorYEvento() {
+		inicializarTestsAltaDeEdicion();
+		String org = "organizador1";
+		manejadorEdicion.crear("EdFin", "SIG", LocalDateTime.now().minusDays(3), LocalDateTime.now().minusDays(1),
+				"MVD", "UY", org, LocalDateTime.now(), "img", "url", "EventoTest");
+		manejadorEdicion.setEstadoEdicion("EdFin", datatypes.EstadoEdicion.ACEPTADA);
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerEdicionesArchivadasPorOrganizador("NoExiste"));
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerEdicionesArchivadasPorEvento("NoExiste"));
+	}
+
+	@Test
+	void testAgregarVisitaYEventosMasVisitados() {
+		inicializarTestsAltaDeEdicion();
+		controladorEvento.agregarVisita("EventoTest");
+		controladorEvento.agregarVisita("EventoTest");
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.agregarVisita("NoExiste"));
+		var masVisitados = controladorEvento.obtenerEventosMasVisitados(1);
+		assertEquals(1, masVisitados.size());
+		assertEquals("EventoTest", masVisitados.get(0).getNombre());
+		assertThrows(IllegalArgumentException.class, () -> controladorEvento.obtenerEventosMasVisitados(0));
+	}
+
 }

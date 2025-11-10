@@ -76,4 +76,77 @@ class AsistenteTest {
 		assertEquals(Integer.valueOf(42), dto.getIdInstitucion());
 		assertEquals(Collections.emptyList(), dto.getRegistros());
 	}
+
+	@Test
+	public void testSeguirYDejarDeSeguir() {
+		// Seguir usuarios
+		assertEquals(true, asistente.seguir("userA"));
+		assertEquals(true, asistente.seguir("userB"));
+		assertEquals(2, asistente.cantidadSeguidos());
+		assertEquals(List.of("userA", "userB").size(), asistente.listarSeguidosNicknames().size());
+
+		// No vuelve a agregar si ya seguía
+		assertEquals(false, asistente.seguir("userA"));
+		assertEquals(2, asistente.cantidadSeguidos());
+
+		// Dejar de seguir
+		assertEquals(true, asistente.dejarDeSeguir("userA"));
+		assertEquals(false, asistente.dejarDeSeguir("userA")); // ya no lo sigue
+		assertEquals(1, asistente.cantidadSeguidos());
+	}
+
+	@Test
+	public void testAgregarYQuitarSeguidor() {
+		assertEquals(true, asistente.agregarSeguidor("otro1"));
+		assertEquals(true, asistente.agregarSeguidor("otro2"));
+		assertEquals(2, asistente.cantidadSeguidores());
+
+		// No vuelve a agregar el mismo
+		assertEquals(false, asistente.agregarSeguidor("otro1"));
+		assertEquals(2, asistente.cantidadSeguidores());
+
+		// Quitar seguidores
+		assertEquals(true, asistente.quitarSeguidor("otro1"));
+		assertEquals(false, asistente.quitarSeguidor("otro1")); // ya no está
+		assertEquals(1, asistente.cantidadSeguidores());
+	}
+
+	@Test
+	public void testEstaSiguiendoYEsSeguidoPor() {
+		asistente.seguir("userZ");
+		asistente.agregarSeguidor("fan1");
+
+		assertEquals(true, asistente.estaSiguiendo("userZ"));
+		assertEquals(false, asistente.estaSiguiendo("userX"));
+
+		assertEquals(true, asistente.esSeguidoPor("fan1"));
+		assertEquals(false, asistente.esSeguidoPor("fan2"));
+	}
+
+	@Test
+	public void testListarSeguidosYSeguidores() {
+		asistente.seguir("u1");
+		asistente.seguir("u2");
+		asistente.agregarSeguidor("f1");
+		asistente.agregarSeguidor("f2");
+
+		List<String> seguidos = asistente.listarSeguidosNicknames();
+		List<String> seguidores = asistente.listarSeguidoresNicknames();
+
+		assertEquals(2, seguidos.size());
+		assertEquals(2, seguidores.size());
+		assertEquals(true, seguidos.contains("u1"));
+		assertEquals(true, seguidores.contains("f2"));
+	}
+
+	@Test
+	public void testOperacionesConNicknamesInvalidos() {
+		// No deben lanzar excepción, pero devuelven false
+		assertEquals(false, asistente.seguir(null));
+		assertEquals(false, asistente.seguir(""));
+		assertEquals(false, asistente.dejarDeSeguir(null));
+		assertEquals(false, asistente.agregarSeguidor(""));
+		assertEquals(false, asistente.quitarSeguidor(null));
+	}
+
 }

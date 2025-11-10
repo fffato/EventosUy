@@ -211,4 +211,80 @@ public class ManejadorUsuarioTest {
 		});
 		assertTrue(ex.getMessage().contains("no existe"));
 	}
+	@Test
+	public void testSeguirYListar() {
+		manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "contr", "Perez",
+				LocalDate.of(1990, 5, 15), 1, "noimage.png");
+		manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "contr",
+				"Desc", "www.web.com", "noimage.png");
+
+		manejador.seguir("asist1", "org1");
+
+		assertTrue(manejador.getSeguidosNicknames("asist1").contains("org1"));
+		assertTrue(manejador.getSeguidoresNicknames("org1").contains("asist1"));
+	}
+
+	@Test
+	public void testSeguirAsistenteASistente() {
+		manejador.crearAsistente("a1", "Ana", "a1@mail.com", "contr", "Perez",
+				LocalDate.of(1990, 1, 1), 1, "img");
+		manejador.crearAsistente("a2", "Luis", "a2@mail.com", "contr", "Gomez",
+				LocalDate.of(1992, 2, 2), 2, "img");
+
+		manejador.seguir("a1", "a2");
+
+		assertTrue(manejador.getSeguidosNicknames("a1").contains("a2"));
+		assertTrue(manejador.getSeguidoresNicknames("a2").contains("a1"));
+	}
+
+	@Test
+	public void testDejarDeSeguir() {
+		manejador.crearAsistente("asist1", "Ana", "ana@mail.com", "contr", "Perez",
+				LocalDate.of(1990, 5, 15), 1, "noimage.png");
+		manejador.crearOrganizador("org1", "Juan", "juan@mail.com", "contr",
+				"Desc", "www.web.com", "noimage.png");
+
+		manejador.seguir("asist1", "org1");
+		manejador.dejarDeSeguir("asist1", "org1");
+
+		assertFalse(manejador.getSeguidosNicknames("asist1").contains("org1"));
+		assertFalse(manejador.getSeguidoresNicknames("org1").contains("asist1"));
+	}
+
+	@Test
+	public void testSeguirConArgumentosInvalidos() {
+		manejador.crearAsistente("a1", "Ana", "a1@mail.com", "contr", "Perez",
+				LocalDate.of(1990, 1, 1), 1, "img");
+
+		// null nicknames
+		assertThrows(IllegalArgumentException.class, () -> manejador.seguir(null, "a1"));
+		assertThrows(IllegalArgumentException.class, () -> manejador.seguir("a1", null));
+
+		// seguirse a sí mismo
+		assertThrows(IllegalArgumentException.class, () -> manejador.seguir("a1", "a1"));
+
+		// follower inexistente
+		assertThrows(IllegalArgumentException.class, () -> manejador.seguir("noExiste", "a1"));
+
+		// target inexistente
+		assertThrows(IllegalArgumentException.class, () -> manejador.seguir("a1", "noExiste"));
+	}
+
+	@Test
+	public void testDejarDeSeguirConArgumentosInvalidos() {
+		manejador.crearAsistente("a1", "Ana", "a1@mail.com", "contr", "Perez",
+				LocalDate.of(1990, 1, 1), 1, "img");
+
+		assertThrows(IllegalArgumentException.class, () -> manejador.dejarDeSeguir(null, "a1"));
+		assertThrows(IllegalArgumentException.class, () -> manejador.dejarDeSeguir("a1", null));
+		assertThrows(IllegalArgumentException.class, () -> manejador.dejarDeSeguir("a1", "a1"));
+		assertThrows(IllegalArgumentException.class, () -> manejador.dejarDeSeguir("noExiste", "a1"));
+		assertThrows(IllegalArgumentException.class, () -> manejador.dejarDeSeguir("a1", "noExiste"));
+	}
+
+	@Test
+	public void testGetSeguidosYSeguidoresDeUsuarioInexistente() {
+		assertThrows(IllegalArgumentException.class, () -> manejador.getSeguidosNicknames("noExiste"));
+		assertThrows(IllegalArgumentException.class, () -> manejador.getSeguidoresNicknames("noExiste"));
+	}
 }
