@@ -102,14 +102,40 @@
   <!-- Texto e info -->
   <div class="col">
   <h2 class="h4 fw-semibold mb-3">${nombre}</h2>
+<%
+String inicioStr = (String) request.getAttribute("inicio");
+String finStr = (String) request.getAttribute("fin");
+String fechaAltaStr = (String) request.getAttribute("fechaAlta");
+
+java.time.format.DateTimeFormatter inputFmt = java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+java.time.format.DateTimeFormatter outputFmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+String inicioFmt = "";
+String finFmt = "";
+String altaFmt = "";
+
+if (inicioStr != null && !inicioStr.isBlank()) {
+    inicioFmt = java.time.LocalDate.parse(inicioStr, inputFmt).format(outputFmt);
+}
+if (finStr != null && !finStr.isBlank()) {
+    finFmt = java.time.LocalDate.parse(finStr, inputFmt).format(outputFmt);
+}
+if (fechaAltaStr != null && !fechaAltaStr.isBlank()) {
+    altaFmt = java.time.LocalDate.parse(fechaAltaStr, inputFmt).format(outputFmt);
+}
+%>
+
+
+
+
 
   <div class="fs-6 lh-base">
     <div><span class="text-body-secondary fw-semibold">Ciudad:</span> ${ciudad}</div>
     <div><span class="text-body-secondary fw-semibold">País:</span> ${pais}</div>
     <div><span class="text-body-secondary fw-semibold">Sigla:</span> ${sigla}</div>
-    <div><span class="text-body-secondary fw-semibold">Inicio:</span> ${inicio}</div>
-    <div><span class="text-body-secondary fw-semibold">Fin:</span> ${fin}</div>
-    <div><span class="text-body-secondary fw-semibold">Alta:</span> ${fechaAlta}</div>
+<div><span class="text-body-secondary fw-semibold">Inicio:</span> <%= inicioFmt %></div>
+<div><span class="text-body-secondary fw-semibold">Fin:</span> <%= finFmt %></div>
+<div><span class="text-body-secondary fw-semibold">Alta:</span> <%= altaFmt %></div>
   </div>
 
   
