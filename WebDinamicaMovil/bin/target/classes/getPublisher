@@ -1,0 +1,12 @@
+#!/bin/bash
+
+echo "Eliminando archivos viejos"
+rm -rf publisher/
+
+echo "Obteniendo archivos de wsdl..."
+
+~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/pat-inst-pub?wsdl
+~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/user-pub?wsdl
+~/.local/bin/jaxws-ri/bin/wsimport.sh -keep http://localhost:9128/evento-pub?wsdl
+
+echo "Archivos obtenidos exitosamente"
