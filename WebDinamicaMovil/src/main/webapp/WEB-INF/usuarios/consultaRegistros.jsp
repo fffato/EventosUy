@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ page import="java.util.Map, java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
+<%@ page import="java.util.Map, java.time.LocalDateTime , java.util.List, java.time.format.DateTimeFormatter, java.math.BigDecimal, java.util.Set" %>
 <%@ page import="publisher.*" %>
 
 <!DOCTYPE html>
@@ -37,7 +37,8 @@
 					String rol = (String)request.getSession(false).getAttribute("rol");
 					Map<String,DtEdicion> TodasEdiciones = (Map<String,DtEdicion>) request.getAttribute("TodasEdiciones");
 					Map<Integer,DtTipoRegistro> tiposRegistro = (Map<Integer,DtTipoRegistro>) request.getAttribute("tiposRegistro");
-
+					LocalDateTime fechaedicion= null;
+					LocalDateTime fechaHoy = LocalDateTime.now();
 					if(rol.equals("asistente")) {
 						Map<String, List<DtRegistro>> regsporasistente = (Map<String,List<DtRegistro>>)request.getAttribute("registrosPorAsistente");
 						List<DtRegistro> registrosAsistente = regsporasistente.get(request.getSession(false).getAttribute("nickname"));
@@ -46,6 +47,7 @@
 							for(DtRegistro registro : registrosAsistente) {
 								String nombreed = registro.getNombreEdicion();
 								DtEdicion dted = TodasEdiciones.get(nombreed);
+								fechaedicion = LocalDateTime.parse(dted.getInicio());
 								DtTipoRegistro tiporeg = tiposRegistro.get(registro.getIdTipoRegistro());
 								DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 				%>
@@ -95,7 +97,9 @@
 								<div class="col"><p><strong>Patrocinio:</strong> <%= (registro.getIdPatrocinio() == -1 ? "No" : "Sí") %></p></div>
 								<div class="col"><p><strong>Asistencia:</strong> <%= (registro.isAsistencia() ? "SI" : "NO") %></p></div>
 							</div>
-							<%if(!registro.isAsistencia()){ %>
+							<%
+								
+							if(!registro.isAsistencia() && (fechaHoy.isBefore(fechaedicion))){ %>
 							<form action="usuarios?action=confirmarAsistencia" method="post" class="mt-3">
 						      <input type="hidden" name="idRegistro" value="<%= registro.getId() %>">
 						      <button type="submit" class="btn btn-success btn-sm w-100">Confirmar asistencia</button>
