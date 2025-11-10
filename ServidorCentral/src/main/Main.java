@@ -10,7 +10,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		CargadorDatosPrueba datosPrueba = new CargadorDatosPrueba(
-				"../DatosPrueba/Tarea2/Parte2/datos-prueba-tarea2p2-csv-v1_1/2025", false);
+				"datos-prueba-tarea3-csv-v1_0/2025", true);
 		datosPrueba.cargarTareaUnoEntregaTres();
         publishWebServices();
 		new Principal();

@@ -18,10 +18,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import datatypes.DTEvento;
 import datatypes.DTInstitucion;
 import datatypes.DTPatrocinio;
 import datatypes.DTTipoRegistro;
 import datatypes.EstadoEdicion;
+import datatypes.EstadoEvento;
 import datatypes.NivelPatrocinio;
 import excepciones.AsistenteYaEstaRegistradoException;
 import excepciones.CostoExcedidoException;
@@ -34,10 +36,14 @@ import excepciones.NombreEventoExistenteException;
 import excepciones.NombreTipoDeRegistroParaEdicionExistenteException;
 import excepciones.PatrocinioYaExiste;
 import excepciones.UsuarioExistenteExcepcion;
-import logica.EventoPublisher;
 import logica.ControladorPatrocinioInstitucion;
 import logica.ControladorUsuario;
+import logica.EventoPublisher;
 import logica.Factory;
+import logica.ManejadorEdicion;
+import logica.ManejadorEvento;
+import logica.ManejadorRegistro;
+import logica.ManejadorUsuario;
 
 public class CargadorDatosPrueba {
 	private String separador = ";";
@@ -54,8 +60,9 @@ public class CargadorDatosPrueba {
 	private final Map<String, Map<String, String>> instituciones;
 	private final Map<String, Map<String, String>> tiposRegistro;
 	private final Map<String, Map<String, String>> registros;
+	private final Map<String, Map<String, String>> seguidos;
 	private boolean callAsLibrary;
-	private final String carpetaImagenes = "/persistencia/datos-prueba-tarea2p2-img-v1_0/";
+	private final String carpetaImagenes = "/persistencia/datos-prueba-tarea3-img-v1_0/";
 
 	public CargadorDatosPrueba(String prefijo, boolean callAsLibrary) {
 		this.callAsLibrary = callAsLibrary;
@@ -72,6 +79,7 @@ public class CargadorDatosPrueba {
 		this.instituciones = this.leerCSV(this.prefijoTareaUno + "Instituciones.csv");
 		this.tiposRegistro = this.leerCSV(this.prefijoTareaUno + "TipoRegistro.csv");
 		this.registros = this.leerCSV(this.prefijoTareaUno + "Registros.csv");
+		this.seguidos = this.leerCSV(this.prefijoTareaUno + "SeguidoresSeguidos.csv");
 	}
 
 	public void cargarTareaUnoEntregaTres() {
@@ -83,6 +91,15 @@ public class CargadorDatosPrueba {
 		this.cargarTiposRegistro();
 		this.cargarPatrocinios();
 		this.cargarRegistros();
+		this.cargarSeguidos();
+	}
+
+	private void cargarSeguidos() {
+		for (Map<String, String> seguidor : this.seguidos.values())
+			factory.getControladorUsuario().seguirUsuario(
+				seguidor.get("NickNameSeguidor"), 
+				seguidor.get("NickNameSeguido")
+			);
 	}
 
 	private void cargarCategorias() {
@@ -186,9 +203,19 @@ public class CargadorDatosPrueba {
 			Set<String> nombreCategorias = nombreCategoriasFromRefList(evento.get("Categorias"));
 			try {
 				String img = imagenABase64(evento.get("Imagen"));
-				contrEvento.altaDeEvento(evento.get("Nombre"), evento.get("Descripcion"), evento.get("Sigla"),
-						this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"), nombreCategorias,
+				contrEvento.altaDeEvento(
+						evento.get("Nombre"), 
+						evento.get("Descripcion"), 
+						evento.get("Sigla"),
+						this.string2LocalDate(evento.get("FechaAlta"), "/", "dd/mm/yyyy"), 
+						nombreCategorias,
 						img);
+				
+				if (evento.get("Finalizado").equalsIgnoreCase("si"))
+					contrEvento.finalizarEvento(evento.get("Nombre"));
+				
+				for (int i = 0; i < Integer.valueOf(evento.get("Visitas")); i++)
+					contrEvento.agregarVisita(evento.get("Nombre"));
 			} catch (NombreEventoExistenteException e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
@@ -198,16 +225,44 @@ public class CargadorDatosPrueba {
 
 	private void cargarEdiciones() {
 		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
+		ManejadorEdicion manejadorEdicion = ManejadorEdicion.getInstance();
 		for (Map<String, String> edicion : this.ediciones.values())
 			try {
+				DTEvento evento = contrEvento.consultaDeEvento(
+						nombreEventoPorRef(edicion.get("Evento")));
 				String img = imagenABase64(edicion.get("Imagen"));
+				if (evento.getEstado() == EstadoEvento.FINALIZADO) {
+					manejadorEdicion .crear(
+							edicion.get("Nombre"), 
+							edicion.get("Sigla"), 
+							this.string2LocalDateTime(edicion.get("FechaInicio")), 
+							this.string2LocalDateTime(edicion.get("FechaFin")), 
+							edicion.get("Ciudad"), 
+							edicion.get("Pais"), 
+							this.nicknameUsuarioPorRef(edicion.get("Organizador")), 
+							this.string2LocalDateTime(edicion.get("FechaAlta")),
+							img, 
+							edicion.get("Video"), 
+							this.nombreEventoPorRef(edicion.get("Evento"))
+						);
+
+					ManejadorEvento.getInstance().agregarEdicionAEvento(
+							this.nombreEventoPorRef(edicion.get("Evento")), 
+							edicion.get("Nombre")
+						);
+					ManejadorUsuario.getInstance().agregarEdicionAOrganizador(
+							this.nicknameUsuarioPorRef(edicion.get("Organizador")),
+							edicion.get("Nombre")
+						);
+				} else {
 				contrEvento.altaDeEdicion(this.nombreEventoPorRef(edicion.get("Evento")),
 						this.nicknameUsuarioPorRef(edicion.get("Organizador")), edicion.get("Nombre"),
 						edicion.get("Sigla"), edicion.get("Ciudad"), edicion.get("Pais"),
 						this.string2LocalDateTime(edicion.get("FechaInicio")),
 						this.string2LocalDateTime(edicion.get("FechaFin")),
 						this.string2LocalDateTime(edicion.get("FechaAlta")),
-						img, "video");
+						img, edicion.get("Video"));
+				}
 
 				// El estado por defecto es Ingresada
 				if ("Aceptada".equals(edicion.get("Estado")))
@@ -261,6 +316,8 @@ public class CargadorDatosPrueba {
 	}
 
 	private void cargarRegistros() {
+		final String ASISTE  = "S";
+		ManejadorRegistro mjdrRegistro = ManejadorRegistro.getInstance();
 		EventoPublisher contrEvento = this.factory.getControladorEventoImpl();
 		for (Map<String, String> registro : this.registros.values())
 			try {
@@ -277,6 +334,16 @@ public class CargadorDatosPrueba {
 							this.string2LocalDateTime(registro.get("FechaRegistro")),
 							this.idPatrocinioPorRef(registro.get("Patrocinio")));
 				}
+
+				int idRegistro = 
+						mjdrRegistro.getRegistroPorNombreEdicionYNicknameAsistente(
+								nicknameUsuarioPorRef(registro.get("Usuario")), 
+								nombreEdicionPorRef(registro.get("EdicionEvento"))
+							).getId();
+					contrEvento.marcarAsistencia(
+							idRegistro, 
+							registro.get("Asiste").equalsIgnoreCase(ASISTE)
+						);
 			} catch (NoHayCuposTipoRegistroException e) {
 				System.out.println(e.getMessage());
 				e.printStackTrace();
@@ -346,14 +413,12 @@ public class CargadorDatosPrueba {
 	
 	//---------------------CAMBIO PARA LAS IMAGENES-----------------------------------------
 	private String imagenABase64(String nombreArchivo) {
-        if (nombreArchivo == null || nombreArchivo.equals("-")) {
+        if (nombreArchivo == null || nombreArchivo.equals("-"))
             return ""; // placeholder si no hay imagen
-        }
 
         try (InputStream is = CargadorDatosPrueba.class.getResourceAsStream(carpetaImagenes + nombreArchivo)) {
-            if (is == null) {
+            if (is == null)
                 throw new IllegalArgumentException("No se encontró la imagen: " + nombreArchivo);
-            }
             byte[] bytes = is.readAllBytes();
             return Base64.getEncoder().encodeToString(bytes);
         } catch (IOException e) {
