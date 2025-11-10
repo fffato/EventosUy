@@ -1,12 +1,16 @@
 #!/bin/bash
 
+WSIMPORT="/ens/devel01/tpgr28/jaxws-ri/wsimport.sh"
+CENTRAL_ADDR="pcunix146.fing.edu.uy"
+CENTRAL_PORT=9128
+
 echo "Eliminando archivos viejos"
 rm -rf publisher/
 
 echo "Obteniendo archivos de wsdl..."
 
-wsimport -keep http://localhost:9128/pat-inst-pub?wsdl
-wsimport -keep http://localhost:9128/user-pub?wsdl
-wsimport -keep http://localhost:9128/evento-pub?wsdl
+$WSIMPORT -keep http://$CENTRAL_ADDR:$CENTRAL_PORT/pat-inst-pub?wsdl
+$WSIMPORT -keep http://$CENTRAL_ADDR:$CENTRAL_PORT/user-pub?wsdl
+$WSIMPORT -keep http://$CENTRAL_ADDR:$CENTRAL_PORT/evento-pub?wsdl
 
 echo "Archivos obtenidos exitosamente"
