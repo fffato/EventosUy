@@ -1,8 +1,8 @@
 #!/bin/bash
 
-WSIMPORT="/ens/devel01/tpgr28/jaxws-ri/wsimport.sh"
-CENTRAL_ADDR="pcunix146.fing.edu.uy"
-CENTRAL_PORT=9128
+WSIMPORT="/ens/devel01/tpgr28/jaxws-ri/bin/wsimport.sh"
+CENTRAL_ADDR="pcunix81.fing.edu.uy"
+CENTRAL_PORT=9148
 
 echo "Eliminando archivos viejos"
 rm -rf publisher/
